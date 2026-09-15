@@ -1,0 +1,148 @@
+{
+  "created_utc": "2026-09-15T17:58:11.929741+00:00",
+  "scope": "Review: cached-count reconciliation, synthetic probes, and frozen-model integrity",
+  "new_fits": 0,
+  "new_patient_waveforms_read": 0,
+  "new_patient_predictions": 0,
+  "internal_counts_reconciled": {
+    "A": {
+      "TP": 4791,
+      "FN": 69,
+      "FP": 291,
+      "TN": 17910
+    },
+    "B": {
+      "TP": 4848,
+      "FN": 12,
+      "FP": 169,
+      "TN": 18032
+    }
+  },
+  "internal_subject_macro_from_saved_results": {
+    "A": {
+      "sensitivity": {
+        "mean": 0.8650641319639479,
+        "subjects": [
+          "100",
+          "105",
+          "113",
+          "114",
+          "124"
+        ]
+      },
+      "specificity": {
+        "mean": 0.95396885102409,
+        "subjects": [
+          "100",
+          "103",
+          "105",
+          "113",
+          "114",
+          "118",
+          "123",
+          "124",
+          "125"
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.8916754604750837,
+        "subjects": [
+          "100",
+          "105",
+          "113",
+          "114",
+          "124"
+        ]
+      }
+    },
+    "B": {
+      "sensitivity": {
+        "mean": 0.9074764626158833,
+        "subjects": [
+          "100",
+          "105",
+          "113",
+          "114",
+          "124"
+        ]
+      },
+      "specificity": {
+        "mean": 0.9604143465269165,
+        "subjects": [
+          "100",
+          "103",
+          "105",
+          "113",
+          "114",
+          "118",
+          "123",
+          "124",
+          "125"
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.9186825717535949,
+        "subjects": [
+          "100",
+          "105",
+          "113",
+          "114",
+          "124"
+        ]
+      }
+    }
+  },
+  "external_proxy_counts_reconciled": {
+    "TP": 346,
+    "FN": 960,
+    "FP": 99,
+    "TN": 1207
+  },
+  "flat_probe": {
+    "scope": "Full processing analyze() path on a synthetic zero signal; no HTTP/browser request",
+    "sampling_rate": 250,
+    "samples": 2500,
+    "detected_beats": 0,
+    "research_stage0": {
+      "stage0_status": "signal_invalid",
+      "reason": "constant_no_information",
+      "finite_fraction": 1.0,
+      "is_exact_constant": true,
+      "duration_seconds": 10.0
+    },
+    "current_qdb_class": 1,
+    "current_qdb_probabilities": {
+      "class_1": 1.0,
+      "class_2": 0.0,
+      "class_3": 0.0
+    },
+    "current_review_status": "no_additional_warning",
+    "current_severe_noise_flag": false
+  },
+  "conditional_template_probe": {
+    "signal": "Synthetic 1 Hz sinusoid, not an ECG",
+    "automatic_detector_agreement": null,
+    "automatic_template_mean": null,
+    "supplied_periodic_candidate_template_mean": 0.9991556256141688,
+    "supplied_candidate_template_details": {
+      "complete_beats": 10,
+      "template": "pointwise median",
+      "minimum_beats": 3
+    },
+    "interpretation": "Conditional template similarity can be high for periodic non-ECG. The automatic detectors found no beats in this example. This is not an observed end-to-end periodic-artifact classification failure."
+  },
+  "current_app_files_differing_from_historical_step3_snapshot": [
+    "backend/app/models.py",
+    "backend/app/ai/context.py",
+    "backend/app/ai/providers.py",
+    "backend/app/quality/research_runtime.py"
+  ],
+  "four_frozen_models_match_prior_manifest_and_unchanged": true,
+  "model_sha256": {
+    "stage7a-qrs-usability-logistic-research.json": "959d1ab3b15de391337868e3100960d9f5e6ecafdc6ca876f50cc09c6c00aabb",
+    "butqdb-sqi-v2-research.json": "a9d48b84d990ace0f4fb7ffed8ce46d9ab35f657baeba53d22dbbe36e80e4794",
+    "challenge2017-noise-sqi-v1.json": "9545f4be65d4ed9364c5731b3229f9f38cecb4bceccc4f3436fe09dea056a82a",
+    "challenge2011-sqi-v2-research.json": "0bd124699f36425d8a5fbf2847a8c3a01c7f38454b79c88df5720e9858d5d031"
+  },
+  "note": "Fresh pytest/typecheck execution outcomes are recorded separately in the review report."
+}

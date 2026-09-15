@@ -1,0 +1,10 @@
+{
+  "checked_files": 70,
+  "all_unchanged": true,
+  "changed_files": [],
+  "model_sha256": {
+    "butqdb-sqi-v2-research.json": "a9d48b84d990ace0f4fb7ffed8ce46d9ab35f657baeba53d22dbbe36e80e4794",
+    "challenge2011-sqi-v2-research.json": "0bd124699f36425d8a5fbf2847a8c3a01c7f38454b79c88df5720e9858d5d031",
+    "challenge2017-noise-sqi-v1.json": "9545f4be65d4ed9364c5731b3229f9f38cecb4bceccc4f3436fe09dea056a82a"
+  }
+}

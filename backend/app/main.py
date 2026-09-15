@@ -1,0 +1,622 @@
+import re
+import secrets
+import shutil
+from contextlib import asynccontextmanager
+from datetime import UTC, datetime, timedelta
+from threading import BoundedSemaphore
+from typing import Annotated
+from uuid import uuid4
+
+import httpx
+import numpy as np
+from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy import select
+
+from app.ai.context import build_context
+from app.ai.providers import provider
+from app.api_models import Health, HistoryRow, SignalPayload, UploadInspection
+from app.config import settings
+from app.importing import configure_import, inspect_table
+from app.limits import RequestSizeLimit
+from app.models import (
+    Annotation,
+    AssistantRequest,
+    AssistantResponse,
+    Beat,
+    CompareRequest,
+    Event,
+    FilterRequest,
+    ImportConfiguration,
+    ImportRequest,
+    ProcessingConfig,
+    Quality,
+    QualityConfig,
+    Recording,
+    Region,
+    RenameRequest,
+    SavedRegion,
+    Segment,
+    Summary,
+)
+from app.processing.pipeline import analyze, analyze_segment
+from app.processing.preprocessing import parse_table
+from app.quality.inference import research_model_state
+from app.quality.migration import replace_quality
+from app.quality.research_runtime import research_metadata
+from app.sources import SyntheticSource
+from app.storage import (
+    RecordRow,
+    UploadRow,
+    compact_history,
+    database,
+    initialize,
+    owned,
+    owner_hash,
+    read_analysis,
+    read_arrays,
+    record_directory,
+    recording,
+    save_analysis,
+    utcnow,
+)
+
+processing_slots = BoundedSemaphore(2)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    initialize()
+    # Expire abandoned mapping uploads after a day; recordings remain until explicitly deleted.
+    with database() as db:
+        cutoff = (datetime.now(UTC) - timedelta(days=1)).isoformat()
+        for upload in db.scalars(select(UploadRow).where(UploadRow.created_at < cutoff)):
+            (settings.data_dir / f"upload-{upload.id}.txt").unlink(missing_ok=True)
+            db.delete(upload)
+    yield
+
+
+app = FastAPI(title="ECG Insight", version="0.1.0", lifespan=lifespan)
+app.add_middleware(RequestSizeLimit)
+origins = settings.allowed_origins.split(",")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_headers=["Content-Type"],
+)
+
+
+@app.middleware("http")
+async def browser_session(request: Request, call_next):
+    origin = request.headers.get("origin")
+    if request.method in ("POST", "PATCH", "DELETE") and origin and origin not in origins:
+        return JSONResponse({"detail": "This origin is not allowed to modify ECG sessions."}, status_code=403)
+    token = request.cookies.get("ecg_session")
+    fresh = token is None or not re.fullmatch(r"[A-Za-z0-9_-]{43}", token)
+    if fresh:
+        token = secrets.token_urlsafe(32)
+    request.state.owner = owner_hash(token)
+    response = await call_next(request)
+    if fresh:
+        response.set_cookie(
+            "ecg_session",
+            token,
+            httponly=True,
+            samesite="strict",
+            secure=settings.cookie_secure,
+            max_age=60 * 60 * 24 * 90,
+        )
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
+@app.exception_handler(ValueError)
+async def value_error(request, exc):
+    return JSONResponse({"detail": str(exc)}, status_code=422)
+
+
+@app.get("/api/health", response_model=Health)
+def health():
+    configured = (
+        settings.ai_provider == "demo"
+        or settings.ai_provider in ("openai", "local")
+        and bool(settings.ai_model)
+        and (bool(settings.openai_api_key) or settings.ai_provider == "local")
+    )
+    return Health(
+        status="ok",
+        ai_provider=settings.ai_provider,
+        ai_configured=configured,
+        max_upload_mb=settings.max_upload_mb,
+    )
+
+
+@app.get("/api/ecg", response_model=list[HistoryRow])
+def history(request: Request):
+    with database() as db:
+        return [
+            compact_history(row)
+            for row in db.scalars(
+                select(RecordRow)
+                .where(RecordRow.owner == request.state.owner)
+                .order_by(RecordRow.created_at.desc())
+            )
+        ]
+
+
+@app.get("/api/quality/methods")
+def quality_methods():
+    metadata = research_metadata(research_model_state("qdb"), research_model_state("challenge2017"))
+    return {
+        "feature_version": "ecg-sqi-v2.0",
+        "model_status": "research_experimental",
+        "model_metadata": metadata,
+        "assessment": "input",
+        "probability_meter_enabled": False,
+        "limitation": metadata["info"],
+    }
+
+
+@app.post("/api/ecg/{record_id}/quality", response_model=Recording)
+def configure_quality(record_id: str, payload: QualityConfig, request: Request):
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        arrays = read_arrays(row)
+        with processing_slots:
+            analysis = replace_quality(read_analysis(row), arrays["raw"], payload)
+        arrays["quality_analysis_signal"] = arrays["raw"].copy()
+        save_analysis(row, analysis, arrays)
+        row.conversation = []
+        return recording(row)
+
+
+@app.get("/api/ecg/{record_id}/quality", response_model=Quality)
+def get_quality(record_id: str, request: Request):
+    with database() as db:
+        return read_analysis(owned(db, record_id, request.state.owner)).quality
+
+
+@app.post("/api/ecg/upload", response_model=UploadInspection)
+def upload(request: Request, file: Annotated[UploadFile, File()]):
+    filename = (file.filename or "recording.csv").replace("\\", "/").split("/")[-1][:160]
+    if not filename.lower().endswith((".csv", ".txt")):
+        raise HTTPException(415, "Choose a CSV or TXT ECG file.")
+    content = file.file.read(settings.max_upload_mb * 1024 * 1024 + 1)
+    if len(content) > settings.max_upload_mb * 1024 * 1024:
+        raise HTTPException(413, f"File exceeds the {settings.max_upload_mb} MB limit.")
+    frame = parse_table(content, settings.max_samples)
+    upload_id = str(uuid4())
+    (settings.data_dir / f"upload-{upload_id}.txt").write_bytes(content)
+    with database() as db:
+        db.add(UploadRow(id=upload_id, owner=request.state.owner, filename=filename, created_at=utcnow()))
+    return inspect_table(frame, upload_id, filename)
+
+
+@app.get("/api/ecg/uploads/{upload_id}/inspection", response_model=UploadInspection)
+def inspect_upload(upload_id: str, request: Request, preview_fs: float | None = Query(None, ge=50, le=10000)):
+    with database() as db:
+        row = db.scalar(
+            select(UploadRow).where(UploadRow.id == upload_id, UploadRow.owner == request.state.owner)
+        )
+        if row is None:
+            raise HTTPException(404, "Upload not found in this browser session.")
+        content = (settings.data_dir / f"upload-{row.id}.txt").read_bytes()
+        return inspect_table(parse_table(content, settings.max_samples), row.id, row.filename, preview_fs)
+
+
+@app.get("/api/ecg/{record_id}/inspection", response_model=UploadInspection)
+def inspect_record(record_id: str, request: Request, preview_fs: float | None = Query(None, ge=50, le=10000)):
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        path = record_directory(row.id) / "original-upload.txt"
+        if not path.exists():
+            raise HTTPException(422, "This recording has no uploaded source file to reconfigure.")
+        return inspect_table(
+            parse_table(path.read_bytes(), settings.max_samples), row.id, row.filename, preview_fs
+        )
+
+
+def new_record(
+    owner,
+    filename,
+    raw,
+    fs,
+    units,
+    source_units,
+    source,
+    source_bytes=None,
+    import_notes=None,
+    import_configuration=None,
+):
+    config = ProcessingConfig(highcut=min(40, fs * 0.4))
+    with processing_slots:
+        result, arrays = analyze(raw, fs, config, units == "mV")
+    result.warnings = (import_notes or []) + result.warnings
+    result.import_configuration = import_configuration
+    if import_configuration:
+        result.summary.duration = import_configuration.duration
+    row = RecordRow(
+        id=str(uuid4()),
+        owner=owner,
+        filename=filename,
+        created_at=utcnow(),
+        units=units,
+        source_units=source_units,
+        source=source,
+        status="ready",
+        annotations=[],
+        regions={},
+        conversation=[],
+    )
+    save_analysis(row, result, arrays)
+    if source_bytes is not None:
+        (record_directory(row.id) / "original-upload.txt").write_bytes(source_bytes)
+    with database() as db:
+        db.add(row)
+        db.flush()
+        return recording(row)
+
+
+@app.post("/api/ecg/analyze", response_model=Recording)
+def import_ecg(payload: ImportRequest, request: Request):
+    with database() as db:
+        upload = db.scalar(
+            select(UploadRow).where(UploadRow.id == payload.upload_id, UploadRow.owner == request.state.owner)
+        )
+        if upload is None:
+            raise HTTPException(404, "Upload not found in this browser session. Upload the file again.")
+        content = (settings.data_dir / f"upload-{upload.id}.txt").read_bytes()
+        filename = upload.filename
+    frame = parse_table(content, settings.max_samples)
+    raw, units, notes, confirmed = configure_import(frame, payload)
+    result = new_record(
+        request.state.owner,
+        filename,
+        raw,
+        confirmed.sampling_rate,
+        units,
+        payload.units,
+        "Uploaded ECG",
+        content,
+        notes,
+        confirmed,
+    )
+    with database() as db:
+        upload = db.get(UploadRow, payload.upload_id)
+        if upload:
+            db.delete(upload)
+    (settings.data_dir / f"upload-{payload.upload_id}.txt").unlink(missing_ok=True)
+    return result
+
+
+@app.post("/api/ecg/{record_id}/configure", response_model=Recording)
+def reconfigure(record_id: str, payload: ImportConfiguration, request: Request):
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        path = record_directory(row.id) / "original-upload.txt"
+        if not path.exists():
+            raise HTTPException(422, "This recording has no uploaded source file to reconfigure.")
+        raw, units, notes, confirmed = configure_import(
+            parse_table(path.read_bytes(), settings.max_samples), payload
+        )
+        previous = read_analysis(row)
+        quality_config = previous.quality.config.model_copy(deep=True)
+        if units != row.units:
+            quality_config.acquisition_min = quality_config.acquisition_max = (
+                quality_config.amplitude_resolution
+            ) = None
+        config = previous.processing_config.model_copy(deep=True)
+        # Retain compatible filter settings; report any Nyquist-related adjustment.
+        if config.highcut >= confirmed.sampling_rate / 2:
+            config.highcut = confirmed.sampling_rate * 0.4
+            config.lowcut = min(config.lowcut, config.highcut / 2)
+            notes.append(
+                f"Low-pass cutoff adjusted to {config.highcut:g} Hz for the confirmed sampling rate."
+            )
+        if config.notch_enabled and config.notch_frequency >= confirmed.sampling_rate / 2:
+            config.notch_enabled = False
+            notes.append("Notch disabled because its frequency reaches the new Nyquist limit.")
+        with processing_slots:
+            analysis, arrays = analyze(raw, confirmed.sampling_rate, config, units == "mV", quality_config)
+        analysis.import_configuration = confirmed
+        analysis.summary.duration = confirmed.duration
+        analysis.warnings = notes + analysis.warnings
+        row.units, row.source_units = units, payload.units
+        # Old time/beat references are invalid under the new import configuration.
+        row.annotations, row.regions, row.conversation = [], {}, []
+        save_analysis(row, analysis, arrays)
+        return recording(row)
+
+
+@app.post("/api/ecg/demo", response_model=Recording)
+def demo(request: Request):
+    raw, fs = SyntheticSource().read()
+    return new_record(request.state.owner, "Synthetic ECG Demo", raw, fs, "mV", "mV", "Synthetic ECG Demo")
+
+
+@app.post("/api/ecg/filter", response_model=Recording)
+def reprocess(payload: FilterRequest, request: Request):
+    with database() as db:
+        row = owned(db, payload.recording_id, request.state.owner)
+        prior = read_analysis(row)
+        arrays = read_arrays(row)
+        with processing_slots:
+            analysis, arrays = analyze(
+                arrays["raw"],
+                prior.summary.sampling_rate,
+                payload.config,
+                row.units == "mV",
+                prior.quality.config,
+            )
+        analysis.import_configuration = prior.import_configuration
+        analysis.summary.duration = prior.summary.duration
+        analysis.warnings = [
+            w for w in prior.warnings if w.startswith(("Source amplitude", "Manual rate", "Timestamp jitter"))
+        ] + analysis.warnings
+        save_analysis(row, analysis, arrays)
+        return recording(row)
+
+
+@app.get("/api/ecg/{record_id}", response_model=Recording)
+def get_record(record_id: str, request: Request):
+    with database() as db:
+        return recording(owned(db, record_id, request.state.owner))
+
+
+@app.get("/api/ecg/{record_id}/summary", response_model=Summary)
+def summary(record_id: str, request: Request):
+    with database() as db:
+        return read_analysis(owned(db, record_id, request.state.owner)).summary
+
+
+@app.get("/api/ecg/{record_id}/signal", response_model=SignalPayload)
+def signal_view(
+    record_id: str,
+    request: Request,
+    start: float = Query(0, ge=0),
+    end: float | None = None,
+    max_points: int = Query(3000, ge=100, le=20000),
+):
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        analysis, arrays = read_analysis(row), read_arrays(row)
+        fs, duration = analysis.summary.sampling_rate, analysis.summary.duration
+        end = duration if end is None else end
+        if not np.isfinite(end) or end <= start or start > duration or end > duration + 1e-6:
+            raise ValueError("Viewport must lie within this recording.")
+        lo, hi = int(np.floor(start * fs)), min(len(arrays["raw"]), int(np.ceil(end * fs)) + 1)
+        indices = np.arange(lo, hi)
+        if len(indices) > max_points:
+            # Preserve raw and filtered extrema in each time bin, plus endpoints.
+            bins = np.array_split(indices, max(1, (max_points - 2) // 4))
+            selected = [lo, hi - 1]
+            for group in bins:
+                for stage in ("prepared", "filtered"):
+                    values = arrays[stage][group]
+                    selected += [int(group[np.argmin(values)]), int(group[np.argmax(values)])]
+            indices = np.unique(selected)
+        raw = arrays["raw"][indices]
+        return SignalPayload(
+            times=(indices / fs).tolist(),
+            sample_indices=indices.tolist(),
+            raw=[float(x) if np.isfinite(x) else None for x in raw],
+            filtered=arrays["filtered"][indices].tolist(),
+            baseline=arrays["baseline"][indices].tolist(),
+            bandpass=arrays["bandpass"][indices].tolist(),
+            original_samples=hi - lo,
+            displayed_samples=len(indices),
+            revision=analysis.revision,
+        )
+
+
+@app.get("/api/ecg/{record_id}/beats", response_model=list[Beat])
+def beats(record_id: str, request: Request):
+    with database() as db:
+        return read_analysis(owned(db, record_id, request.state.owner)).beats
+
+
+@app.get("/api/ecg/{record_id}/beats/{index}")
+def beat_window(record_id: str, index: int, request: Request) -> dict:
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        analysis, arrays = read_analysis(row), read_arrays(row)
+        if not 1 <= index <= len(analysis.beats):
+            raise HTTPException(404, "Beat not found.")
+        beat = analysis.beats[index - 1]
+        fs = analysis.summary.sampling_rate
+        lo, hi = (
+            max(0, beat.sample - round(fs * 0.25)),
+            min(len(arrays["raw"]), beat.sample + round(fs * 0.45) + 1),
+        )
+        return {
+            "beat": beat.model_dump(),
+            "time": ((np.arange(lo, hi) - beat.sample) / fs * 1000).tolist(),
+            "signal": arrays["filtered"][lo:hi].tolist(),
+            "template": arrays["template"].tolist(),
+            "template_time": (arrays["beat_time"] * 1000).tolist(),
+        }
+
+
+@app.get("/api/ecg/{record_id}/morphology")
+def morphology(record_id: str, request: Request) -> dict:
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        analysis, arrays = read_analysis(row), read_arrays(row)
+        fs, windows = analysis.summary.sampling_rate, []
+        for beat in analysis.beats[:60]:
+            lo, hi = beat.sample - round(fs * 0.25), beat.sample + round(fs * 0.45) + 1
+            if lo >= 0 and hi <= len(arrays["filtered"]):
+                windows.append(arrays["filtered"][lo:hi].tolist())
+        return {
+            "time": (arrays["beat_time"] * 1000).tolist(),
+            "template": arrays["template"].tolist(),
+            "windows": windows,
+            "display_note": "At most 60 individual beats displayed; the mean template uses all complete beats.",
+        }
+
+
+@app.get("/api/ecg/{record_id}/frequency")
+def frequency(record_id: str, request: Request) -> dict:
+    with database() as db:
+        arrays = read_arrays(owned(db, record_id, request.state.owner))
+        return {
+            "frequency": arrays["psd_frequency"].tolist(),
+            "power": arrays["psd_power"].tolist(),
+            "raw_power": arrays["psd_raw_power"].tolist(),
+        }
+
+
+@app.get("/api/ecg/{record_id}/events", response_model=list[Event])
+def events(record_id: str, request: Request):
+    with database() as db:
+        return read_analysis(owned(db, record_id, request.state.owner)).events
+
+
+@app.post("/api/ecg/{record_id}/segment/analyze", response_model=Segment)
+def segment(record_id: str, payload: Region, request: Request):
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        result = analyze_segment(read_analysis(row), read_arrays(row), payload, row.units)
+        row.regions = {**row.regions, "selected": payload.model_dump()}
+        return result
+
+
+@app.post("/api/ecg/{record_id}/compare")
+def compare(record_id: str, payload: CompareRequest, request: Request) -> dict:
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        analysis, arrays = read_analysis(row), read_arrays(row)
+        a, b = [analyze_segment(analysis, arrays, region, row.units) for region in (payload.a, payload.b)]
+        row.regions = {**row.regions, "a": payload.a.model_dump(), "b": payload.b.model_dump()}
+        return {"a": a.model_dump(), "b": b.model_dump()}
+
+
+@app.delete("/api/ecg/{record_id}/selection")
+def clear_selection(record_id: str, request: Request) -> dict:
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        row.regions = {key: value for key, value in row.regions.items() if key != "selected"}
+    return {"ok": True}
+
+
+@app.post("/api/ecg/{record_id}/regions")
+def save_region(record_id: str, payload: SavedRegion, request: Request) -> dict:
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        if payload.end > row.summary["duration"] or payload.end - payload.start < 0.1:
+            raise ValueError("Choose at least 100 ms within this recording.")
+        row.regions = {**row.regions, payload.slot: {"start": payload.start, "end": payload.end}}
+        return row.regions
+
+
+@app.post("/api/ecg/{record_id}/annotations")
+def annotate(record_id: str, payload: Annotation, request: Request) -> dict:
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        if payload.end > row.summary["duration"]:
+            raise ValueError("Annotation must lie within the recording.")
+        annotation = {"id": str(uuid4()), **payload.model_dump(), "created_at": utcnow()}
+        row.annotations = [*row.annotations, annotation]
+        return annotation
+
+
+@app.delete("/api/ecg/{record_id}/annotations/{annotation_id}")
+def remove_annotation(record_id: str, annotation_id: str, request: Request) -> dict:
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        row.annotations = [a for a in row.annotations if a["id"] != annotation_id]
+    return {"ok": True}
+
+
+@app.get("/api/ecg/{record_id}/conversation")
+def conversation(record_id: str, request: Request) -> list[dict]:
+    with database() as db:
+        return owned(db, record_id, request.state.owner).conversation
+
+
+@app.post("/api/ecg/{record_id}/assistant", response_model=AssistantResponse)
+async def assistant(record_id: str, payload: AssistantRequest, request: Request):
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        context = build_context(row, payload)
+        history = [
+            turn
+            for turn in row.conversation
+            if turn.get("references", {}).get("revision") == context.revision
+        ]
+    # Urgent symptom guidance is available even without an AI provider.
+    if re.search(
+        r"severe chest pain|fainting|severe shortness of breath|can't breathe|cannot breathe",
+        payload.message,
+        re.IGNORECASE,
+    ):
+        result = AssistantResponse(
+            answer="If you are experiencing severe chest pain, fainting, or severe difficulty breathing, seek urgent medical help now or call your local emergency number. Do not wait for ECG Insight to analyze this recording.",
+            provider="safety",
+            context=context,
+        )
+    else:
+        try:
+            result = await provider(payload.demo_mode).answer(payload.message, context, history)
+        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
+            # Never expose provider credentials, upstream response bodies, or internal endpoints.
+            result = AssistantResponse(
+                answer="The AI provider could not complete this request. Your ECG analysis is unchanged. Try again or use the demo explainer.",
+                provider="error",
+                limitations=["External AI response unavailable."],
+                context=context,
+            )
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        if row.revision != context.revision:
+            raise HTTPException(
+                409,
+                "Recording configuration changed while the assistant was responding. Ask again using the current analysis.",
+            )
+        refs = {
+            "recording_id": record_id,
+            "revision": context.revision,
+            "segment": {k: context.selected_segment[k] for k in ("start", "end")}
+            if context.selected_segment
+            else None,
+            "beat_index": context.selected_beat.index if context.selected_beat else None,
+            "event_ids": [e.id for e in context.relevant_events],
+        }
+        row.conversation = [
+            *row.conversation,
+            {
+                "message": payload.message,
+                "response": result.model_dump(exclude={"context"}),
+                "references": refs,
+                "created_at": utcnow(),
+            },
+        ][-100:]
+    return result
+
+
+@app.patch("/api/ecg/{record_id}", response_model=HistoryRow)
+def rename(record_id: str, payload: RenameRequest, request: Request):
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        if not payload.filename.strip():
+            raise ValueError("Enter a recording name.")
+        row.filename = payload.filename.strip()
+        return compact_history(row)
+
+
+@app.delete("/api/ecg/{record_id}")
+def delete(record_id: str, request: Request) -> dict:
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        folder = record_directory(row.id).resolve()
+        root = settings.data_dir.resolve()
+        if folder.parent != root:
+            raise ValueError("Invalid recording path.")
+        db.delete(row)
+    if folder.exists():
+        shutil.rmtree(folder)
+    return {"ok": True}
