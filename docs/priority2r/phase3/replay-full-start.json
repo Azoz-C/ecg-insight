@@ -1,0 +1,11 @@
+{
+  "started_utc": "2026-09-23T14:41:44.724786+00:00",
+  "source_sha256": {
+    "backend/research/priority2r_phase3/__init__.py": "e3cab3a455ad9dda9fa042cd177cfbe28d6a1924d65e1ddba24e25814aa82771",
+    "backend/research/priority2r_phase3/common.py": "a54b20d1554f2fae360033791b07221f82638da1353c586d89f0259a01fa8eae",
+    "backend/research/priority2r_phase3/audits.py": "08bf6bd0a5a2b2fba489ca46ee5cbe272b0e84ecdcf7f09846bd369c6cc11b7a",
+    "backend/research/priority2r_phase3/replay.py": "f8f19e1fae6558d7c268671f3e00d53915bc479777fac56dac5f96c25512a214"
+  },
+  "protocol_sha256": "e2d3dee01d0f3f43e267c54d0fe17e223a35a933e633df1c5c9097b01e066b42",
+  "workers": 2
+}

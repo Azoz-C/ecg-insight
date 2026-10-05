@@ -2,9 +2,7 @@ import hashlib
 import json
 from contextlib import contextmanager
 from datetime import UTC, datetime
-from functools import lru_cache
 from pathlib import Path
-from threading import RLock
 
 import numpy as np
 from sqlalchemy import JSON, String, create_engine, select
@@ -83,7 +81,6 @@ def owned(session: Session, record_id: str, owner: str) -> RecordRow:
     row = session.scalar(select(RecordRow).where(RecordRow.id == record_id, RecordRow.owner == owner))
     if row is None:
         raise HTTPException(404, "Recording not found in this browser session.")
-    read_analysis(row)  # Retire legacy SQI/chat before any endpoint can expose it.
     return row
 
 
@@ -97,39 +94,42 @@ def save_analysis(row: RecordRow, analysis: Analysis, arrays: dict):
     row.summary = analysis.summary.model_dump()
 
 
-_quality_migration_lock = RLock()
-
-
-@lru_cache(maxsize=128)
-def _upgrade_quality(record_id, revision, folder_path):
-    from app.quality.migration import replace_quality
-
-    folder = Path(folder_path)
-    data = json.loads((folder / f"{revision}.json").read_text(encoding="utf-8"))
-    from app.models import QualityConfig
-
-    prior_config = data.get("quality", {}).get("config")
-    data["quality"] = {}  # Never validate or carry over legacy feature semantics.
-    analysis = Analysis.model_validate(data)
-    with np.load(folder / f"{revision}.npz", allow_pickle=False) as archive:
-        arrays = {key: archive[key] for key in archive.files}
-    replace_quality(analysis, arrays["raw"], QualityConfig(**prior_config) if prior_config else None)
-    arrays["quality_analysis_signal"] = arrays["raw"].copy()
-    np.savez_compressed(folder / f"{analysis.revision}.npz", **arrays)
-    (folder / f"{analysis.revision}.json").write_text(analysis.model_dump_json(), encoding="utf-8")
-    return analysis.revision
-
-
 def read_analysis(row: RecordRow) -> Analysis:
     folder = record_directory(row.id)
     data = json.loads((folder / f"{row.revision}.json").read_text(encoding="utf-8"))
-    if data.get("quality", {}).get("schema_version") != 3:
-        with _quality_migration_lock:
-            row.revision = _upgrade_quality(row.id, row.revision, str(folder.resolve()))
-        data = json.loads((folder / f"{row.revision}.json").read_text(encoding="utf-8"))
-        row.summary = data["summary"]
-        row.conversation = []
-    return Analysis.model_validate(data)
+    if data.get("quality", {}).get("schema_version") != 4:
+        # Presentation only: never rewrite archived bytes, revisions, or conversations.
+        from app.models import Quality
+        from app.quality.common import feature
+        from app.quality.features import FEATURE_NAMES
+
+        old = data.get("quality", {})
+        historical = Quality(
+            historical_schema_version=old.get("schema_version", 1),
+            provenance_status="historical_not_reassessed",
+            assessment_status="historical_not_reassessed",
+            assessment_reasons=["Explicit reanalysis required for current validity checks."],
+            label="Historical analysis — not reassessed; review required.",
+            combined_review_status="requires_review",
+            review_status="requires_review",
+            classification="requires_review",
+            features={k: feature(None, "Historical result not reassessed") for k in FEATURE_NAMES},
+            model_metadata={
+                "historical_model_metadata": old.get("model_metadata", {}),
+                "historical_revision": row.revision,
+            },
+            config=old.get("config", {}),
+        )
+        data["quality"] = historical.model_dump()
+        data["summary"]["quality_score"] = None
+        data["summary"]["quality_label"] = historical.label
+        data["warnings"] = [*data.get("warnings", []), historical.label]
+    analysis = Analysis.model_validate(data)
+    if analysis.qualified is None:
+        from app.processing.qualified import legacy_qualified
+
+        analysis.qualified = legacy_qualified(analysis)
+    return analysis
 
 
 def read_arrays(row: RecordRow) -> dict:
@@ -155,7 +155,7 @@ def recording(row: RecordRow) -> Recording:
 
 
 def compact_history(row: RecordRow) -> dict:
-    read_analysis(row)
+    analysis = read_analysis(row)
     return {
         "id": row.id,
         "filename": row.filename,
@@ -163,5 +163,8 @@ def compact_history(row: RecordRow) -> dict:
         "source": row.source,
         "status": row.status,
         "units": row.units,
-        "summary": row.summary,
+        "summary": analysis.summary.model_dump(),
+        "qualified_summary": analysis.qualified.summary.model_dump(),
+        "data_coverage": analysis.qualified.coverage.model_dump(),
+        "measurement_status": {k: v.model_dump() for k, v in analysis.qualified.measurement_status.items()},
     }

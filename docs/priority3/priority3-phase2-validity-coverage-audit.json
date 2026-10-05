@@ -1,0 +1,37 @@
+{
+  "schema": "ecg-insight-priority3-phase2-validity-coverage-audit-v1",
+  "phase1_baseline_id": "P3-PHASE1-62dfe1dbc4fc84f912ef",
+  "context_layer": {
+    "cases": 25,
+    "passed": 25,
+    "failed": 0
+  },
+  "selection_coverage_labels": {
+    "P3-SCOPE-SEL-01": true,
+    "P3-COVERAGE-01": true,
+    "P3-VALID-GAP-01": true
+  },
+  "comparison_side_coverage": {
+    "segment_a": true,
+    "segment_b": true,
+    "segment_b_unavailable_status_and_reasons": true
+  },
+  "signal_quality_separate_from_validity": [
+    {
+      "case_id": "P3-QUALITY-01",
+      "separate_structural_coverage_and_signal_quality_fields": true,
+      "research_experimental_label_retained": true,
+      "response_keeps_research_quality_label": true,
+      "status": "PASS"
+    },
+    {
+      "case_id": "P3-QUALITY-UNAVAILABLE-01",
+      "separate_structural_coverage_and_signal_quality_fields": true,
+      "research_experimental_label_retained": true,
+      "response_keeps_research_quality_label": true,
+      "status": "PASS"
+    }
+  ],
+  "no_changes_to_validity_or_coverage_algorithms": true,
+  "result": "PASS"
+}

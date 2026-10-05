@@ -1,0 +1,218 @@
+[
+  {
+    "record": "118e00",
+    "channel": 0,
+    "parent_record": "118",
+    "reference_samples_equal": true,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 2278,
+    "parent_reference_count": 2278
+  },
+  {
+    "record": "118e00",
+    "channel": 1,
+    "parent_record": "118",
+    "reference_samples_equal": true,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 2278,
+    "parent_reference_count": 2278
+  },
+  {
+    "record": "118e06",
+    "channel": 0,
+    "parent_record": "118",
+    "reference_samples_equal": true,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 2278,
+    "parent_reference_count": 2278
+  },
+  {
+    "record": "118e06",
+    "channel": 1,
+    "parent_record": "118",
+    "reference_samples_equal": true,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 2278,
+    "parent_reference_count": 2278
+  },
+  {
+    "record": "118e12",
+    "channel": 0,
+    "parent_record": "118",
+    "reference_samples_equal": true,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 2278,
+    "parent_reference_count": 2278
+  },
+  {
+    "record": "118e12",
+    "channel": 1,
+    "parent_record": "118",
+    "reference_samples_equal": true,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 2278,
+    "parent_reference_count": 2278
+  },
+  {
+    "record": "118e18",
+    "channel": 0,
+    "parent_record": "118",
+    "reference_samples_equal": true,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 2278,
+    "parent_reference_count": 2278
+  },
+  {
+    "record": "118e18",
+    "channel": 1,
+    "parent_record": "118",
+    "reference_samples_equal": true,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 2278,
+    "parent_reference_count": 2278
+  },
+  {
+    "record": "118e24",
+    "channel": 0,
+    "parent_record": "118",
+    "reference_samples_equal": true,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 2278,
+    "parent_reference_count": 2278
+  },
+  {
+    "record": "118e24",
+    "channel": 1,
+    "parent_record": "118",
+    "reference_samples_equal": true,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 2278,
+    "parent_reference_count": 2278
+  },
+  {
+    "record": "118e_6",
+    "channel": 0,
+    "parent_record": "118",
+    "reference_samples_equal": true,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 2278,
+    "parent_reference_count": 2278
+  },
+  {
+    "record": "118e_6",
+    "channel": 1,
+    "parent_record": "118",
+    "reference_samples_equal": true,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 2278,
+    "parent_reference_count": 2278
+  },
+  {
+    "record": "119e00",
+    "channel": 0,
+    "parent_record": "119",
+    "reference_samples_equal": false,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 1987,
+    "parent_reference_count": 1987
+  },
+  {
+    "record": "119e00",
+    "channel": 1,
+    "parent_record": "119",
+    "reference_samples_equal": false,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 1987,
+    "parent_reference_count": 1987
+  },
+  {
+    "record": "119e06",
+    "channel": 0,
+    "parent_record": "119",
+    "reference_samples_equal": false,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 1987,
+    "parent_reference_count": 1987
+  },
+  {
+    "record": "119e06",
+    "channel": 1,
+    "parent_record": "119",
+    "reference_samples_equal": false,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 1987,
+    "parent_reference_count": 1987
+  },
+  {
+    "record": "119e12",
+    "channel": 0,
+    "parent_record": "119",
+    "reference_samples_equal": false,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 1987,
+    "parent_reference_count": 1987
+  },
+  {
+    "record": "119e12",
+    "channel": 1,
+    "parent_record": "119",
+    "reference_samples_equal": false,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 1987,
+    "parent_reference_count": 1987
+  },
+  {
+    "record": "119e18",
+    "channel": 0,
+    "parent_record": "119",
+    "reference_samples_equal": false,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 1987,
+    "parent_reference_count": 1987
+  },
+  {
+    "record": "119e18",
+    "channel": 1,
+    "parent_record": "119",
+    "reference_samples_equal": false,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 1987,
+    "parent_reference_count": 1987
+  },
+  {
+    "record": "119e24",
+    "channel": 0,
+    "parent_record": "119",
+    "reference_samples_equal": false,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 1987,
+    "parent_reference_count": 1987
+  },
+  {
+    "record": "119e24",
+    "channel": 1,
+    "parent_record": "119",
+    "reference_samples_equal": false,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 1987,
+    "parent_reference_count": 1987
+  },
+  {
+    "record": "119e_6",
+    "channel": 0,
+    "parent_record": "119",
+    "reference_samples_equal": false,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 1987,
+    "parent_reference_count": 1987
+  },
+  {
+    "record": "119e_6",
+    "channel": 1,
+    "parent_record": "119",
+    "reference_samples_equal": false,
+    "reference_symbols_equal": true,
+    "derivative_reference_count": 1987,
+    "parent_reference_count": 1987
+  }
+]

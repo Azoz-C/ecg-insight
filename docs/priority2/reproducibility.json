@@ -1,0 +1,66 @@
+{
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5",
+    "wfdb": "4.3.1",
+    "matplotlib": "3.11.1",
+    "pydantic": "2.13.5",
+    "pytest": "9.1.1",
+    "ruff": "0.16.6"
+  },
+  "research_source_sha256": {
+    "backend/research/priority2/evaluation.py": "dffac7203c696a9875e0b48753b9d37925b4136282e147b0b0cc2d77b5c21e49",
+    "backend/research/priority2/prepare.py": "b86fe70494b0ca22832ea995301d2da92957b971947ce65953d67fa00301b090",
+    "backend/research/priority2/run.py": "e2ce39ce49d2f04f19a5ef112ca8820fefb1149b5ae781d7c6de6938239d5dbe",
+    "backend/research/priority2/summarize.py": "73c3ce66921ecde2f34f0d2acb668c05185479f5eecbd275c2f802d9358ac360",
+    "backend/research/priority2/verify.py": "8ccfca87080a84ba3ef2a5f0e2c30d247e8d5ec9b53ea342076f415baa50c3ad",
+    "backend/research/priority2/__init__.py": "7b6ad85d2d5ae78347873c3eb6f4c196345f3d00ff66d8e72b109b3e76225a66",
+    "backend/tests/test_priority2_evaluation.py": "96730ec76ca4e84cccb54ce877560948051d753053a7404b25158c2c38716400"
+  },
+  "stages": {
+    "baseline-run": {
+      "started_utc": "2026-09-17T11:19:47.910691+00:00",
+      "completed_utc": "2026-09-17T11:21:11.090148+00:00",
+      "stage": "baseline",
+      "design_sha256": "9ae470bd9f93903ef51198802d488e025e284f6c3ad3d941c7c035a2d2b9630a",
+      "evaluator_sha256": "e2bf7245e0a40cabc7589d2c0b486672793c9f70c85609c417b61549b0d2bced"
+    },
+    "engineering-edges-run": {
+      "started_utc": "2026-09-17T11:42:32.710295+00:00",
+      "completed_utc": "2026-09-17T11:42:37.798959+00:00",
+      "stage": "engineering-edges",
+      "design_sha256": "9ae470bd9f93903ef51198802d488e025e284f6c3ad3d941c7c035a2d2b9630a",
+      "evaluator_sha256": "e2ce39ce49d2f04f19a5ef112ca8820fefb1149b5ae781d7c6de6938239d5dbe"
+    },
+    "gaps-run": {
+      "started_utc": "2026-09-17T11:21:26.049101+00:00",
+      "completed_utc": "2026-09-17T11:42:40.518222+00:00",
+      "stage": "gaps",
+      "design_sha256": "9ae470bd9f93903ef51198802d488e025e284f6c3ad3d941c7c035a2d2b9630a",
+      "evaluator_sha256": "e2ce39ce49d2f04f19a5ef112ca8820fefb1149b5ae781d7c6de6938239d5dbe"
+    },
+    "nstdb-run": {
+      "started_utc": "2026-09-17T11:21:15.317182+00:00",
+      "completed_utc": "2026-09-17T11:21:36.878908+00:00",
+      "stage": "nstdb",
+      "design_sha256": "9ae470bd9f93903ef51198802d488e025e284f6c3ad3d941c7c035a2d2b9630a",
+      "evaluator_sha256": "e2bf7245e0a40cabc7589d2c0b486672793c9f70c85609c417b61549b0d2bced"
+    },
+    "responses-run": {
+      "started_utc": "2026-09-17T11:19:58.466968+00:00",
+      "completed_utc": "2026-09-17T11:20:04.376892+00:00",
+      "stage": "responses",
+      "design_sha256": "9ae470bd9f93903ef51198802d488e025e284f6c3ad3d941c7c035a2d2b9630a",
+      "evaluator_sha256": "1c30ab4c647c80be745e36eb43bf8f01c54ed0ef93027757eb56d9af8aa30c4f"
+    }
+  },
+  "study_design_sha256": "9ae470bd9f93903ef51198802d488e025e284f6c3ad3d941c7c035a2d2b9630a",
+  "data_manifest_sha256": "881025226445a95c260477324de09e0d1a13ce7d774c2cc4da595b67e9d5f1dd",
+  "array_precision": "float64 errors and waveform, integer original samples; no waveform resampling",
+  "randomness": "none; deterministic annotation-index and record-order design",
+  "stage_source_hash_note": "Stage evaluator_sha256 records runner disk bytes at completion. Research formatting, verification and reporting code evolved during this task; production processing hashes and the sealed principal study design did not change. Final sources reproduce the specified scoring; no detector/filter tuning occurred.",
+  "large_output_bytes": 4769124160
+}

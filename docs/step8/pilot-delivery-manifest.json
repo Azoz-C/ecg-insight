@@ -1,0 +1,61 @@
+{
+  "scope": "Immutable generated pilot artifacts; preserve original reservations and source-range inventory.",
+  "artifact_count": 2797,
+  "files": {
+    "backend/research/step8-output/annotation-pilot-v1/integrity-inventory.json": {
+      "bytes": 621321,
+      "sha256": "d7dc260159262cd665e92991906cddad1b11f1bdca7ec069f1d88d242ea64098"
+    },
+    "backend/research/step8-output/annotation-pilot-v1/qualification.json": {
+      "bytes": 27262,
+      "sha256": "e40567d1485c814741ccea303740fd441db1bb740f6f4a69ebc809869675f32d"
+    },
+    "backend/research/step8-output/annotation-pilot-v1/collection-audit.json": {
+      "bytes": 653,
+      "sha256": "931563edc49621725f8bedacb7b73fba53782a3bf53e83bcbe4b0171821faad4"
+    },
+    "backend/research/step8-output/annotation-pilot-v1/browser-verification.json": {
+      "bytes": 543,
+      "sha256": "cb313d7149d6f9d8f2f8570ebe5c3a789a2d7d9e0c8d419944571530641020a6"
+    },
+    "backend/research/step8-output/annotation-pilot-v1/readiness.json": {
+      "bytes": 584,
+      "sha256": "ad3d9fc738dd286445ee076ba42d2bdb54663dd2371bfb5622a5226d0fd7453c"
+    },
+    "backend/research/step8-output/annotation-pilot-v1/packet/R1.zip": {
+      "bytes": 1110249,
+      "sha256": "a413e60ad42deaffa9abae07c17050e8a2842958c2626f5bab0519f1f6adc6c7"
+    },
+    "backend/research/step8-output/annotation-pilot-v1/packet/R2.zip": {
+      "bytes": 1110248,
+      "sha256": "eddf4b4df8af39aa3d971993d6a81defee8f16bda2493907841f07312e9beb52"
+    },
+    "backend/research/step8-output/annotation-pilot-v1/packet/custodian/manifest.json": {
+      "bytes": 1038463,
+      "sha256": "8a445cd580f7f8717904c0cdb9654dbff0e7e58990430c1d30f4131919a617dc"
+    },
+    "backend/research/step8-output/annotation-pilot-v1/packet/custodian/raw-windows.npz": {
+      "bytes": 1427895,
+      "sha256": "53072cbdcd324145360c258ab6e6a00e8318e341e05a2ec55877c2686d3015e9"
+    },
+    "docs/step8/cohort-reservations.json": {
+      "bytes": 21194,
+      "sha256": "7c36b33131105b0e9905afc107978631d39d76e4e03eb95ffd21f3ce1fab1449"
+    },
+    "docs/step8/pilot-qualification.md": {
+      "bytes": 6943,
+      "sha256": "d82de32c75df9b48c38fe3b1ec77817499e3942e1c511471ba119c7ef368736c"
+    },
+    "docs/step8/annotation-readiness-v2.json": {
+      "bytes": 6990,
+      "sha256": "b19a83975ab4af0c151c929aa45bb95fece905f4c66b871319e6c59e849f8606"
+    }
+  },
+  "source_code": {
+    "backend/research/step8/ltstdb_pilot.py": "1adee4723f9d88c06ec0af74ebe15d684bcb36b9fad723ef4ed40ebc35f98e22",
+    "backend/research/step8/contracts.py": "864961ae5af105aa3c30648ce6d024b5d79fb219c8411967fb2e98c2a9e592a2",
+    "backend/research/step8/review.py": "aa9bfdeeacc69c1bb2742026b30213f7f593e35f774eb9055afb02c165d077a2",
+    "backend/research/step8/prepare.py": "a1723b69602be940e2448c6297764fb28c8ab2e7658a10741503cdbaad42f419",
+    "backend/research/step8/verify_pilot_browser.mjs": "43917d7c46f7988eec7dfd51ff000d361e867e4470e0814ae76932ba987b3403"
+  }
+}

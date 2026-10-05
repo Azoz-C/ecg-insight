@@ -1,0 +1,18 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-unlock-rerun-test-results-v1",
+  "recorded_utc": "2026-10-01T13:03:06.179337+00:00",
+  "provider_config_focused_tests": {
+    "status": "PASS",
+    "passed": 3,
+    "failed": 0,
+    "warnings": 2,
+    "test_process_provider_forced_to_none": true
+  },
+  "git_diff_check": {
+    "status": "PASS",
+    "exit_code": 0,
+    "informational_crlf_notices": true
+  },
+  "full_regression": "NOT_RUN; no production/scientific source changed",
+  "external_requests_made_by_tests": 0
+}

@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "artifact_inventory": 2772,
+    "research_sources": 7,
+    "dataset_archives": 2,
+    "dataset_files": 180,
+    "design_seal": 3,
+    "repro_manifest": 2,
+    "architecture_sources": 10,
+    "protected_files": 168
+  },
+  "mismatches": [],
+  "documented_priority2_pipeline_import_reorder_verified": true,
+  "artifact_inventory_sha256": "b0a304d01ef4e008f02dc1a471e27d75ad7c79fadd3cec7fe884799497634041"
+}

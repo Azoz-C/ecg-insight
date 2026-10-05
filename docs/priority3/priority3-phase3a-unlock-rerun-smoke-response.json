@@ -1,0 +1,29 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-unlock-rerun-smoke-response-v1",
+  "recorded_utc": "2026-10-01T13:03:06.062801+00:00",
+  "classification": "LLM_PROVIDER_CONNECTIVITY_FAILED",
+  "classification_confidence": "provisional; exact upstream cause was not retained",
+  "success": false,
+  "external_request_count": 1,
+  "provider": "openai",
+  "adapter": "OpenAICompatibleProvider",
+  "configured_model": "gpt-6-luna",
+  "provider_request_id": null,
+  "provider_request_id_status": "not captured; may have been returned",
+  "provider_http_status": null,
+  "provider_http_status_status": "not captured",
+  "finish_reason": null,
+  "usage": null,
+  "latency_ms": null,
+  "application_provider": "error",
+  "application_response_text": "The AI provider could not complete this request. Your ECG analysis is unchanged. Try again or use the demo explainer.",
+  "application_response_nonempty": true,
+  "application_response_limitations": [
+    "External AI response unavailable."
+  ],
+  "provider_response_text": null,
+  "response_parsing_succeeded": false,
+  "diagnostic": "The app returned provider=error and its generic unavailable message. Available evidence cannot distinguish HTTP authentication/model/request rejection from network failure or an adapter response-shape error.",
+  "instrumentation_note": "The one-shot wrapper held provider metadata only in memory. A local SQLite cleanup permission error interrupted final evidence writing. The synthetic database was inspected and removed. No second request was made.",
+  "secret_or_authorization_value_recorded": false
+}

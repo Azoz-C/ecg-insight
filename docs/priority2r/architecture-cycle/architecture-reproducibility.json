@@ -1,0 +1,275 @@
+{
+  "artifact_inventory": {
+    "artifact_count": 54,
+    "exclusion_policy": [
+      "architecture-artifact-inventory.json",
+      "architecture-reproducibility.json",
+      "architecture-verification.json"
+    ],
+    "path": "docs/priority2r/architecture-cycle/architecture-artifact-inventory.json",
+    "sha256": "956133129e868957829ec3665934c1f83eb8f6efb763dd1d9f7377bf114e4191"
+  },
+  "candidate_lock": false,
+  "created_utc": "2026-09-24T16:53:58.919157+00:00",
+  "data_role": "Previously exposed development only; no new annotated ECG data or independent-validation set was used.",
+  "environment": {
+    "packages": {
+      "matplotlib": "3.11.1",
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "pydantic": "2.13.5",
+      "pytest": "9.1.1",
+      "ruff": "0.16.6",
+      "scipy": "1.18.1",
+      "wfdb": "4.3.1"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "figure_provenance_sha256": "a4506f3053c92a69c496fc77d28feacf5ddbc63486127bece65419ae19e0a256",
+  "output_cache_manifest": {
+    "artifact_count": 6440,
+    "includes_cached_detector_results_and_traces": true,
+    "manifest_excludes_itself": true,
+    "path": "backend/research/results/priority2r/architecture-cycle/architecture-output-manifest.json",
+    "sha256": "daec5a170ed27269e6df7432bbd1c51376767b9ab15ddea332564e4d6e8e9f3b",
+    "total_bytes": 450981342
+  },
+  "output_row_counts": {
+    "architecture-boundary-results.csv": 800,
+    "architecture-boundary-summary.csv": 4,
+    "architecture-context-results.csv": 47520,
+    "architecture-current-threshold-miss-recovery.csv": 17840,
+    "architecture-engineering-results.csv": 66,
+    "architecture-gap-results.csv": 2960,
+    "architecture-localization-results.csv": 192,
+    "architecture-native-full-results.csv": 288,
+    "architecture-native-record-results.csv": 144,
+    "architecture-native-symbol-results.csv": 1650,
+    "architecture-native-timing.csv": 1081030,
+    "architecture-nstdb-results.csv": 1680,
+    "architecture-record104-results.csv": 5,
+    "architecture-short-span-results.csv": 336
+  },
+  "phase4": false,
+  "prior_evidence": {
+    "c01_c02_config_sha256": {
+      "R2R-C01": "5905e04ab3142dfacda69daa5550230926c28665df16a3ce064b9125b93f20b1",
+      "R2R-C02": "c4286dc60c61433c3bc4671332fcca7a0e8e27c6d93d6c230538b1146d6ef269"
+    },
+    "c01_c02_source_sha256": {
+      "backend/research/priority2r/candidates.py": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983",
+      "backend/research/priority2r/case.py": "554f80a46c09243976dbf954b50dbe5775521983025495e7cffe83c6735e6592",
+      "backend/research/priority2r/data.py": "54923dbc6235b18779b6d93609370175ba53c39e61e131db56b578817b0f2fe0",
+      "backend/research/priority2r/experiments.py": "c51a813f9efa59a57fafed5297085e5634b57e440c4ca619ae9573e2b58c3a6e",
+      "backend/research/priority2r/trace.py": "b121f99eeb7e9baafa00a3be40ab39e95dcbe492caf6e7b976f2310c322d0e5c"
+    },
+    "cycle2": {
+      "classification": "ROOT CAUSES IMPROVED, BUT NO DEFENSIBLE REMEDIATION CANDIDATE YET",
+      "inventory_sha256": "23c1a514d3fda69f4402c57a7c689c2b2cfc89c20949f650ec4689c8303dbf06",
+      "report_sha256": "18299a22ff3c8006071f8355768bfd38c4864435bd4473ce723ce153a6f6d119"
+    },
+    "cycle2_artifacts": 69,
+    "dataset_manifest_sha256": "881025226445a95c260477324de09e0d1a13ce7d774c2cc4da595b67e9d5f1dd",
+    "evaluator_sha256": "dffac7203c696a9875e0b48753b9d37925b4136282e147b0b0cc2d77b5c21e49",
+    "frozen_input_files": 25529,
+    "frozen_input_manifest": "backend/research/results/priority2r/cycle2/input-hashes.json",
+    "frozen_input_manifest_sha256": "fa46f231f5ab3a59df63a59198e9b8b443bbc212b994566e602f9bd2a227cb12",
+    "mismatches": [],
+    "phase1": {
+      "status": "passed",
+      "verification_sha256": "c3640bcb1f1838e26884b9270ac763ce5508cee34496c13ddce17cf2e5a50dbf"
+    },
+    "phase2": {
+      "status": "passed",
+      "verification_sha256": "3e726f4fae4362c6d0a8093a80ab1a413f5b1c59e9a9d632f9fa0c5aea095db7"
+    },
+    "phase3": {
+      "decision": "LOCK NEITHER — RETURN TO REMEDIATION DEVELOPMENT",
+      "inventory_sha256": "dbcb97bd2e799c4ec96dc1887a1f2ed0ac8e5e3c0281188f15fd0ec298577aa5",
+      "report_sha256": "ebca93c4d98ad69a246ca69274910b33218af7b26a276d7495c435d74d1bfb0e"
+    },
+    "phase3_artifacts": 780,
+    "prior_regression_counts": {
+      "cycle2": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 17,
+        "skipped": 0,
+        "tests": 17
+      },
+      "frozen_evaluator": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 38,
+        "skipped": 0,
+        "tests": 38
+      },
+      "full_backend": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 441,
+        "skipped": 0,
+        "tests": 441
+      },
+      "git_diff_check": {
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration",
+        "exit_code": 0,
+        "log": "backend/research/results/priority2r/cycle2/verification/cycle2-git-diff-check.log",
+        "log_sha256": "6587fda025447eaa2e7643aac203b837e9fdc20a83ff41f9d93c59622d0f9fd3",
+        "seconds": 0.19038830004865304
+      },
+      "priority2r_regression": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 83,
+        "skipped": 0,
+        "tests": 83
+      },
+      "production_changed": false,
+      "ruff": {
+        "command": [
+          "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend\\.venv\\Scripts\\python.exe",
+          "-m",
+          "ruff",
+          "check",
+          "."
+        ],
+        "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend",
+        "exit_code": 0,
+        "log": "backend/research/results/priority2r/cycle2/verification/cycle2-ruff.log",
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "seconds": 0.2111305000144057
+      },
+      "status": "passed",
+      "tests_or_tolerances_weakened": false
+    },
+    "priority2": {
+      "artifact_inventory_sha256": "b0a304d01ef4e008f02dc1a471e27d75ad7c79fadd3cec7fe884799497634041",
+      "decision": "REMEDIATION REQUIRED"
+    },
+    "quality_model_sha256": {}
+  },
+  "priority3": false,
+  "production_changed": false,
+  "protected_input_manifest": {
+    "file_count": 25529,
+    "frontend_files_in_manifest": 113,
+    "mismatches": [],
+    "path": "backend/research/results/priority2r/cycle2/input-hashes.json",
+    "sha256": "fa46f231f5ab3a59df63a59198e9b8b443bbc212b994566e602f9bd2a227cb12"
+  },
+  "run_commands": [
+    "python -m research.priority2r_architecture.run full",
+    "python -m research.priority2r_architecture.run gaps",
+    "python -m research.priority2r_architecture.run context",
+    "python -m research.priority2r_architecture.run nstdb",
+    "python -m research.priority2r_architecture.run engineering",
+    "python -m research.priority2r_architecture.run registry",
+    "python -m research.priority2r_architecture.figures --replace-generated-figures"
+  ],
+  "runner_corrections": [
+    {
+      "path": "docs/priority2r/architecture-cycle/architecture-runner-correction-01.json",
+      "sha256": "b5cbf64458ea41e4d7cb75727fb8505a00896c4c427743c8ec5fc724aa17e6e3"
+    },
+    {
+      "path": "docs/priority2r/architecture-cycle/architecture-runner-correction-02.json",
+      "sha256": "3eacc68e19b5785c02d1ccf707ac859e9aaa70985a50a71621ca41ab0201a1e6"
+    },
+    {
+      "path": "docs/priority2r/architecture-cycle/architecture-runner-correction-03.json",
+      "sha256": "d2f149b5413f6a549d00a51680523f1766784e3bd2e5e68bfccef3a84d0115b9"
+    },
+    {
+      "path": "docs/priority2r/architecture-cycle/architecture-runner-correction-04.json",
+      "sha256": "9edb929cf908fe1778c4a16b3b41a093f239f3ce270f07e0567ae13e1b4c39ab"
+    }
+  ],
+  "schema": "priority2r-architecture-reproducibility-v1",
+  "source_and_protocol": {
+    "detector_adapter_sha256": "f36d7fe6b88c602ae6820ba007e5b219be4f6656776b183a9f48a686f8790438",
+    "eligibility_sha256": "be2009eb6c8f9e923dbb2686acd0110499179177d225ff9cce3daf0220554118",
+    "figure_generator_sha256": "e07b8f386ddcc1bf4205450a8854275d3e3cdc5cab25143a0477d8a3c0bb9ab5",
+    "frozen_evaluator_sha256": "dffac7203c696a9875e0b48753b9d37925b4136282e147b0b0cc2d77b5c21e49",
+    "protected_production_source_comparison": {
+      "backend/app/processing/filters.py": {
+        "actual_sha256": "a7bdb57433c7d06d98eb683cc1a3c1d372cdee26e16f962f7af8b56bc2c37a88",
+        "expected_sha256": "a7bdb57433c7d06d98eb683cc1a3c1d372cdee26e16f962f7af8b56bc2c37a88",
+        "match": true
+      },
+      "backend/app/processing/peaks.py": {
+        "actual_sha256": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+        "expected_sha256": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+        "match": true
+      },
+      "backend/app/processing/qualified.py": {
+        "actual_sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+        "expected_sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+        "match": true
+      },
+      "backend/app/processing/validity.py": {
+        "actual_sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+        "expected_sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+        "match": true
+      },
+      "backend/research/priority2/evaluation.py": {
+        "actual_sha256": "dffac7203c696a9875e0b48753b9d37925b4136282e147b0b0cc2d77b5c21e49",
+        "expected_sha256": "dffac7203c696a9875e0b48753b9d37925b4136282e147b0b0cc2d77b5c21e49",
+        "match": true
+      },
+      "backend/research/priority2r/candidates.py": {
+        "actual_sha256": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983",
+        "expected_sha256": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983",
+        "match": true
+      },
+      "backend/research/priority2r/trace.py": {
+        "actual_sha256": "b121f99eeb7e9baafa00a3be40ab39e95dcbe492caf6e7b976f2310c322d0e5c",
+        "expected_sha256": "b121f99eeb7e9baafa00a3be40ab39e95dcbe492caf6e7b976f2310c322d0e5c",
+        "match": true
+      }
+    },
+    "protocol_sha256": "e472a6568fbb78b3d449908c5c0bfaf1e8983e80d1b1a7062a633d867bd940f9",
+    "research_runner_sha256": "ffc05ec6c12df164235752e36be77e571ec0f7f8b967e0cbbd79b267264c60a8",
+    "source_audit_sha256": "a5216a94d2b63ea66f5242b910baed8bda84e44af99ba743cb45a007c0fb997e",
+    "study_seal_sha256": "fea3fab5f7ddf33c28c06fce0a3f3727d0ca21c5a3af8f06875bd5fc0cab8fcc",
+    "tests_sha256": "62015414434a8f670d728d4c6211e79b12580c3d7d695bae72c10294b850d796",
+    "wfdb_license_sha256": "12e06e4e62afe9a31864587484f78d511a7a3b5eb63de48b31f6997c0eeee474",
+    "wfdb_qrs_source_sha256": "ea01fb189275a636a39d139d3c3dbe6e21a36d606f84987b7a2f5c5fd035284a"
+  },
+  "status": "passed",
+  "study_head_at_start": "a35f2f7ed102bf5d90efcbab28d18cbc5d98b3db",
+  "superseded_evidence_archive_manifest_sha256": "fc35a27b99554802571386581368bec7846c6d27157e3b774e6ba3bb1dfcdef6",
+  "timeout_handling": {
+    "canonical_full_status_gap_comparison_mismatches": 0,
+    "full_record_timeouts": [
+      {
+        "architecture": "wfdb_gqrs_4_3_1_default",
+        "channel": "1",
+        "detector_status": "execution_timeout",
+        "metric_status": "unavailable",
+        "record": "200",
+        "runtime_seconds": "886.14013",
+        "unavailable_observed_references": "2601"
+      }
+    ],
+    "gap_comparison_unavailable_rows": 0,
+    "gap_descendant_records": [
+      "100",
+      "106",
+      "114",
+      "122",
+      "203",
+      "213",
+      "222",
+      "234"
+    ],
+    "timeout_scored_as_zero_detections": false,
+    "unavailable_observed_references_unscored": 2601
+  }
+}

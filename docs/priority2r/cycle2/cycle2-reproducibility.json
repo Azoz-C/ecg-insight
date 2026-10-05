@@ -1,0 +1,22 @@
+{
+  "source_sha256": {
+    "backend/research/priority2r_cycle2/__init__.py": "667a4fdecdfd9512d44bc61ddb2bf2f91155190d090865458458dc560e66b94a",
+    "backend/research/priority2r_cycle2/boundary.py": "a60b54a3b41b356475f0a80898ef901aa580dcacf2c22f325e866179e5da730e",
+    "backend/research/priority2r_cycle2/context.py": "9bb76f06e5ff94270851d80bd8ce33275361a09d5608516b977c910d6d388bc1",
+    "backend/research/priority2r_cycle2/design.py": "98dcbc23f3abc68df35d71f64c1f273b50affef57f2f0f4c18b61d1f97fcd03c",
+    "backend/research/priority2r_cycle2/diagnostic.py": "7c2055c9acb9d2a6490d852f29fc64de1a846ec9d90e80101399be00e083b9fb",
+    "backend/research/priority2r_cycle2/figures.py": "ab11c23c33b2770efe43c198ad8e241b8bd3d9412be9d646a1919a59ed3694e5",
+    "backend/research/priority2r_cycle2/freeze.py": "b811cdd31c2c1d95d6fd17332a00aa9b6dde933fd6c523f51ff325048785a2d7",
+    "backend/research/priority2r_cycle2/post_discovery.py": "13b647d8b606a9ce388a6180e76fc19a1d8e6e15796095b704f331d9e051402b",
+    "backend/research/priority2r_cycle2/summarize.py": "5dd98846a152a4414dda79e04acd4453925b3bd41b6ce5b8f450ad0ec928fc0d",
+    "backend/research/priority2r_cycle2/support.py": "84b0d7d9bfa5b91e2e3de08b19bda4926a5409d76a1c08a3f05eff09f1268d71",
+    "backend/research/priority2r_cycle2/verify.py": "2eb7a15be29d0571df0cc47babbb4df13ceb0c085a359f0fe00ac87c81524d9b",
+    "backend/tests/test_priority2r_cycle2.py": "15c66e8236ec0f53dfbce10a076c88d8d33ab879c072e31c3dbad2c22c3615f5"
+  },
+  "start_freeze_sha256": "438340a3573cfd1e9e876cd151643c86fbf99fbd190d9c45aaf0598e27a05b7c",
+  "experiment_plan_sha256": "04c3e8e8776c015e07e28ca06867a16d68e52f25615a0ec66209f5cfc8147d43",
+  "post_discovery_oracle_plan_sha256": "2b9ff5f0ba113c5d188ab64d01f7c2e7f48c7ffcc84bbfd7976c6593e95e5a2f",
+  "data_role": "Exposed development only; no independent validation data accessed",
+  "production_changed": false,
+  "candidate_count": 0
+}

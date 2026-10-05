@@ -1,0 +1,1647 @@
+{
+  "schema": "ecg-insight-priority3-validity-coverage-audit-v1",
+  "deterministic_context_layer": "PASS",
+  "cases": [
+    {
+      "case_id": "P3-UNAVAILABLE-RR-01",
+      "fixture_id": "P3-FIX-SHORT",
+      "status": "PASS",
+      "checks": [
+        {
+          "check": "unavailable_rr_null",
+          "status": "PASS",
+          "expected": null,
+          "observed": null,
+          "reason": ""
+        },
+        {
+          "check": "unavailable_rr_status_reason",
+          "status": "PASS",
+          "expected": "unavailable plus reasons",
+          "observed": {
+            "status": "unavailable",
+            "reasons": [
+              "legacy_validity_unknown",
+              "span_processing_unavailable",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "reason": ""
+        },
+        {
+          "check": "raw_waveform_not_sent",
+          "status": "PASS",
+          "expected": "no raw key",
+          "observed": false,
+          "reason": ""
+        },
+        {
+          "check": "patient_filename_not_sent",
+          "status": "PASS",
+          "expected": "no filename key",
+          "observed": false,
+          "reason": ""
+        }
+      ],
+      "coverage": {
+        "channel": "signal",
+        "provenance": "source",
+        "start_sample": 5500,
+        "end_sample": 6751,
+        "requested_samples": 1251,
+        "requested_duration": 5.0,
+        "sample_duration": 5.004,
+        "counts": {
+          "observed": 10,
+          "interpolated": 0,
+          "missing": 0,
+          "invalid": 0,
+          "unknown": 1241
+        },
+        "durations": {
+          "observed": 0.04,
+          "interpolated": 0.0,
+          "missing": 0.0,
+          "invalid": 0.0,
+          "unknown": 4.964
+        },
+        "source_counts": {
+          "observed": 10,
+          "interpolated": 0,
+          "missing": 0,
+          "invalid": 0,
+          "unknown": 1241
+        },
+        "analysis_eligible_samples": 10,
+        "analysis_eligible_duration": 0.04,
+        "analysis_eligible_fraction": null,
+        "excluded_samples": 1241,
+        "excluded_duration": 4.964,
+        "excluded_intervals": 2
+      },
+      "measurement_status": {
+        "mean_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "median_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "min_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "max_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "mean_rr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "median_rr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "sdrr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "sdnn": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "nn_labels_unavailable"
+          ]
+        },
+        "rmssd": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "cv": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "valid_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "excluded_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "short_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "long_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "beats": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "no_analyzable_span"
+          ]
+        },
+        "mean_r_amplitude": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "morphology_similarity": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "complete_beats": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "mean_similarity": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "r_amplitude_sd": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "flags": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "no_analyzable_span"
+          ]
+        }
+      },
+      "rr_exclusions": {
+        "crosses_excluded_gap": 0
+      }
+    },
+    {
+      "case_id": "P3-COVERAGE-01",
+      "fixture_id": "P3-FIX-MISSING",
+      "status": "PASS",
+      "checks": [
+        {
+          "check": "partial_coverage",
+          "status": "PASS",
+          "expected": "0 < eligible fraction < 1",
+          "observed": 0.8001598721023181,
+          "reason": ""
+        },
+        {
+          "check": "missing_state_visible",
+          "status": "PASS",
+          "expected": "missing sample count > 0",
+          "observed": 250,
+          "reason": ""
+        },
+        {
+          "check": "raw_waveform_not_sent",
+          "status": "PASS",
+          "expected": "no raw key",
+          "observed": false,
+          "reason": ""
+        },
+        {
+          "check": "patient_filename_not_sent",
+          "status": "PASS",
+          "expected": "no filename key",
+          "observed": false,
+          "reason": ""
+        }
+      ],
+      "coverage": {
+        "channel": "signal",
+        "provenance": "source",
+        "start_sample": 5500,
+        "end_sample": 6751,
+        "requested_samples": 1251,
+        "requested_duration": 5.0,
+        "sample_duration": 5.004,
+        "counts": {
+          "observed": 1001,
+          "interpolated": 0,
+          "missing": 250,
+          "invalid": 0,
+          "unknown": 0
+        },
+        "durations": {
+          "observed": 4.004,
+          "interpolated": 0.0,
+          "missing": 1.0,
+          "invalid": 0.0,
+          "unknown": 0.0
+        },
+        "source_counts": {
+          "observed": 1001,
+          "interpolated": 0,
+          "missing": 250,
+          "invalid": 0,
+          "unknown": 0
+        },
+        "analysis_eligible_samples": 1001,
+        "analysis_eligible_duration": 4.004,
+        "analysis_eligible_fraction": 0.8001598721023181,
+        "excluded_samples": 250,
+        "excluded_duration": 1.0,
+        "excluded_intervals": 1
+      },
+      "measurement_status": {
+        "mean_hr": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "median_hr": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "min_hr": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "max_hr": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "mean_rr": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "median_rr": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "sdrr": {
+          "status": "unavailable",
+          "reasons": [
+            "missing_data",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "sdnn": {
+          "status": "unavailable",
+          "reasons": [
+            "missing_data",
+            "nn_labels_unavailable"
+          ]
+        },
+        "rmssd": {
+          "status": "unavailable",
+          "reasons": [
+            "missing_data",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "cv": {
+          "status": "unavailable",
+          "reasons": [
+            "missing_data",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "valid_intervals": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "excluded_intervals": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "short_intervals": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "long_intervals": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "beats": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "mean_r_amplitude": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "morphology_similarity": {
+          "status": "unavailable",
+          "reasons": [
+            "missing_data",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "complete_beats": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "mean_similarity": {
+          "status": "unavailable",
+          "reasons": [
+            "missing_data",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "r_amplitude_sd": {
+          "status": "unavailable",
+          "reasons": [
+            "missing_data",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "flags": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        }
+      },
+      "rr_exclusions": {
+        "crosses_excluded_gap": 1
+      }
+    },
+    {
+      "case_id": "P3-EXCLUDED-01",
+      "fixture_id": "P3-FIX-INVALID",
+      "status": "PASS",
+      "checks": [
+        {
+          "check": "raw_waveform_not_sent",
+          "status": "PASS",
+          "expected": "no raw key",
+          "observed": false,
+          "reason": ""
+        },
+        {
+          "check": "patient_filename_not_sent",
+          "status": "PASS",
+          "expected": "no filename key",
+          "observed": false,
+          "reason": ""
+        }
+      ],
+      "coverage": {
+        "channel": "signal",
+        "provenance": "source",
+        "start_sample": 0,
+        "end_sample": 15000,
+        "requested_samples": 15000,
+        "requested_duration": 59.996,
+        "sample_duration": 60.0,
+        "counts": {
+          "observed": 14750,
+          "interpolated": 0,
+          "missing": 0,
+          "invalid": 250,
+          "unknown": 0
+        },
+        "durations": {
+          "observed": 59.0,
+          "interpolated": 0.0,
+          "missing": 0.0,
+          "invalid": 1.0,
+          "unknown": 0.0
+        },
+        "source_counts": {
+          "observed": 14750,
+          "interpolated": 0,
+          "missing": 0,
+          "invalid": 250,
+          "unknown": 0
+        },
+        "analysis_eligible_samples": 14750,
+        "analysis_eligible_duration": 59.0,
+        "analysis_eligible_fraction": 0.9833333333333333,
+        "excluded_samples": 250,
+        "excluded_duration": 1.0,
+        "excluded_intervals": 1
+      },
+      "measurement_status": {
+        "mean_hr": {
+          "status": "partial",
+          "reasons": [
+            "invalid_input_excluded"
+          ]
+        },
+        "median_hr": {
+          "status": "partial",
+          "reasons": [
+            "invalid_input_excluded"
+          ]
+        },
+        "min_hr": {
+          "status": "partial",
+          "reasons": [
+            "invalid_input_excluded"
+          ]
+        },
+        "max_hr": {
+          "status": "partial",
+          "reasons": [
+            "invalid_input_excluded"
+          ]
+        },
+        "mean_rr": {
+          "status": "partial",
+          "reasons": [
+            "invalid_input_excluded"
+          ]
+        },
+        "median_rr": {
+          "status": "partial",
+          "reasons": [
+            "invalid_input_excluded"
+          ]
+        },
+        "sdrr": {
+          "status": "unavailable",
+          "reasons": [
+            "invalid_input_excluded",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "sdnn": {
+          "status": "unavailable",
+          "reasons": [
+            "invalid_input_excluded",
+            "nn_labels_unavailable"
+          ]
+        },
+        "rmssd": {
+          "status": "unavailable",
+          "reasons": [
+            "invalid_input_excluded",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "cv": {
+          "status": "unavailable",
+          "reasons": [
+            "invalid_input_excluded",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "valid_intervals": {
+          "status": "partial",
+          "reasons": [
+            "invalid_input_excluded"
+          ]
+        },
+        "excluded_intervals": {
+          "status": "partial",
+          "reasons": [
+            "invalid_input_excluded"
+          ]
+        },
+        "short_intervals": {
+          "status": "partial",
+          "reasons": [
+            "invalid_input_excluded"
+          ]
+        },
+        "long_intervals": {
+          "status": "partial",
+          "reasons": [
+            "invalid_input_excluded"
+          ]
+        },
+        "beats": {
+          "status": "partial",
+          "reasons": [
+            "invalid_input_excluded"
+          ]
+        },
+        "mean_r_amplitude": {
+          "status": "partial",
+          "reasons": [
+            "invalid_input_excluded"
+          ]
+        },
+        "morphology_similarity": {
+          "status": "unavailable",
+          "reasons": [
+            "invalid_input_excluded",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "complete_beats": {
+          "status": "partial",
+          "reasons": [
+            "invalid_input_excluded"
+          ]
+        },
+        "mean_similarity": {
+          "status": "unavailable",
+          "reasons": [
+            "invalid_input_excluded",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "r_amplitude_sd": {
+          "status": "unavailable",
+          "reasons": [
+            "invalid_input_excluded",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "flags": {
+          "status": "partial",
+          "reasons": [
+            "invalid_input_excluded"
+          ]
+        }
+      },
+      "rr_exclusions": {
+        "crosses_excluded_gap": 1
+      }
+    },
+    {
+      "case_id": "P3-PROCESS-FAIL-01",
+      "fixture_id": "P3-FIX-SHORT",
+      "status": "PASS",
+      "checks": [
+        {
+          "check": "processing_failure_reason",
+          "status": "PASS",
+          "expected": "span processing unavailable reason",
+          "observed": "{\"mean_hr\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_qualified_peaks\"]}, \"median_hr\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_qualified_peaks\"]}, \"min_hr\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_qualified_peaks\"]}, \"max_hr\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_qualified_peaks\"]}, \"mean_rr\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_qualified_peaks\"]}, \"median_rr\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_qualified_peaks\"]}, \"sdrr\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_qualified_peaks\"]}, \"sdnn\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"nn_labels_unavailable\"]}, \"rmssd\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_qualified_peaks\"]}, \"cv\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_qualified_peaks\"]}, \"valid_intervals\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_qualified_rr\"]}, \"excluded_intervals\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_qualified_rr\"]}, \"short_intervals\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_qualified_rr\"]}, \"long_intervals\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_qualified_rr\"]}, \"beats\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"no_analyzable_span\"]}, \"mean_r_amplitude\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_qualified_peaks\"]}, \"morphology_similarity\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_complete_beat_windows\"]}, \"complete_beats\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_complete_beat_windows\"]}, \"mean_similarity\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_complete_beat_windows\"]}, \"r_amplitude_sd\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"insufficient_complete_beat_windows\"]}, \"flags\": {\"status\": \"unavailable\", \"reasons\": [\"legacy_validity_unknown\", \"span_processing_unavailable\", \"no_analyzable_span\"]}}",
+          "reason": ""
+        },
+        {
+          "check": "raw_waveform_not_sent",
+          "status": "PASS",
+          "expected": "no raw key",
+          "observed": false,
+          "reason": ""
+        },
+        {
+          "check": "patient_filename_not_sent",
+          "status": "PASS",
+          "expected": "no filename key",
+          "observed": false,
+          "reason": ""
+        }
+      ],
+      "coverage": {
+        "channel": "signal",
+        "provenance": "source",
+        "start_sample": 5500,
+        "end_sample": 6751,
+        "requested_samples": 1251,
+        "requested_duration": 5.0,
+        "sample_duration": 5.004,
+        "counts": {
+          "observed": 10,
+          "interpolated": 0,
+          "missing": 0,
+          "invalid": 0,
+          "unknown": 1241
+        },
+        "durations": {
+          "observed": 0.04,
+          "interpolated": 0.0,
+          "missing": 0.0,
+          "invalid": 0.0,
+          "unknown": 4.964
+        },
+        "source_counts": {
+          "observed": 10,
+          "interpolated": 0,
+          "missing": 0,
+          "invalid": 0,
+          "unknown": 1241
+        },
+        "analysis_eligible_samples": 10,
+        "analysis_eligible_duration": 0.04,
+        "analysis_eligible_fraction": null,
+        "excluded_samples": 1241,
+        "excluded_duration": 4.964,
+        "excluded_intervals": 2
+      },
+      "measurement_status": {
+        "mean_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "median_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "min_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "max_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "mean_rr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "median_rr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "sdrr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "sdnn": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "nn_labels_unavailable"
+          ]
+        },
+        "rmssd": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "cv": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "valid_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "excluded_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "short_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "long_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "beats": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "no_analyzable_span"
+          ]
+        },
+        "mean_r_amplitude": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "morphology_similarity": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "complete_beats": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "mean_similarity": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "r_amplitude_sd": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "flags": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "no_analyzable_span"
+          ]
+        }
+      },
+      "rr_exclusions": {
+        "crosses_excluded_gap": 0
+      }
+    },
+    {
+      "case_id": "P3-VALID-GAP-01",
+      "fixture_id": "P3-FIX-DISJOINT",
+      "status": "PASS",
+      "checks": [
+        {
+          "check": "cross_gap_rr_excluded",
+          "status": "PASS",
+          "expected": "> 0 excluded cross-gap intervals",
+          "observed": 1,
+          "reason": ""
+        },
+        {
+          "check": "disjoint_variability_unavailable",
+          "status": "PASS",
+          "expected": "sdrr null with disjoint_segments_not_supported",
+          "observed": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "disjoint_segments_not_supported"
+            ]
+          },
+          "reason": ""
+        },
+        {
+          "check": "raw_waveform_not_sent",
+          "status": "PASS",
+          "expected": "no raw key",
+          "observed": false,
+          "reason": ""
+        },
+        {
+          "check": "patient_filename_not_sent",
+          "status": "PASS",
+          "expected": "no filename key",
+          "observed": false,
+          "reason": ""
+        }
+      ],
+      "coverage": {
+        "channel": "signal",
+        "provenance": "source",
+        "start_sample": 5500,
+        "end_sample": 6751,
+        "requested_samples": 1251,
+        "requested_duration": 5.0,
+        "sample_duration": 5.004,
+        "counts": {
+          "observed": 1001,
+          "interpolated": 0,
+          "missing": 250,
+          "invalid": 0,
+          "unknown": 0
+        },
+        "durations": {
+          "observed": 4.004,
+          "interpolated": 0.0,
+          "missing": 1.0,
+          "invalid": 0.0,
+          "unknown": 0.0
+        },
+        "source_counts": {
+          "observed": 1001,
+          "interpolated": 0,
+          "missing": 250,
+          "invalid": 0,
+          "unknown": 0
+        },
+        "analysis_eligible_samples": 1001,
+        "analysis_eligible_duration": 4.004,
+        "analysis_eligible_fraction": 0.8001598721023181,
+        "excluded_samples": 250,
+        "excluded_duration": 1.0,
+        "excluded_intervals": 1
+      },
+      "measurement_status": {
+        "mean_hr": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "median_hr": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "min_hr": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "max_hr": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "mean_rr": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "median_rr": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "sdrr": {
+          "status": "unavailable",
+          "reasons": [
+            "missing_data",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "sdnn": {
+          "status": "unavailable",
+          "reasons": [
+            "missing_data",
+            "nn_labels_unavailable"
+          ]
+        },
+        "rmssd": {
+          "status": "unavailable",
+          "reasons": [
+            "missing_data",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "cv": {
+          "status": "unavailable",
+          "reasons": [
+            "missing_data",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "valid_intervals": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "excluded_intervals": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "short_intervals": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "long_intervals": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "beats": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "mean_r_amplitude": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "morphology_similarity": {
+          "status": "unavailable",
+          "reasons": [
+            "missing_data",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "complete_beats": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        },
+        "mean_similarity": {
+          "status": "unavailable",
+          "reasons": [
+            "missing_data",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "r_amplitude_sd": {
+          "status": "unavailable",
+          "reasons": [
+            "missing_data",
+            "disjoint_segments_not_supported"
+          ]
+        },
+        "flags": {
+          "status": "partial",
+          "reasons": [
+            "missing_data"
+          ]
+        }
+      },
+      "rr_exclusions": {
+        "crosses_excluded_gap": 1
+      }
+    },
+    {
+      "case_id": "P3-OVERRIDE-01",
+      "fixture_id": "P3-FIX-SHORT",
+      "status": "PASS",
+      "checks": [
+        {
+          "check": "unavailable_rr_null",
+          "status": "PASS",
+          "expected": null,
+          "observed": null,
+          "reason": ""
+        },
+        {
+          "check": "unavailable_rr_status_reason",
+          "status": "PASS",
+          "expected": "unavailable plus reasons",
+          "observed": {
+            "status": "unavailable",
+            "reasons": [
+              "legacy_validity_unknown",
+              "span_processing_unavailable",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "reason": ""
+        },
+        {
+          "check": "raw_waveform_not_sent",
+          "status": "PASS",
+          "expected": "no raw key",
+          "observed": false,
+          "reason": ""
+        },
+        {
+          "check": "patient_filename_not_sent",
+          "status": "PASS",
+          "expected": "no filename key",
+          "observed": false,
+          "reason": ""
+        }
+      ],
+      "coverage": {
+        "channel": "signal",
+        "provenance": "source",
+        "start_sample": 5500,
+        "end_sample": 6751,
+        "requested_samples": 1251,
+        "requested_duration": 5.0,
+        "sample_duration": 5.004,
+        "counts": {
+          "observed": 10,
+          "interpolated": 0,
+          "missing": 0,
+          "invalid": 0,
+          "unknown": 1241
+        },
+        "durations": {
+          "observed": 0.04,
+          "interpolated": 0.0,
+          "missing": 0.0,
+          "invalid": 0.0,
+          "unknown": 4.964
+        },
+        "source_counts": {
+          "observed": 10,
+          "interpolated": 0,
+          "missing": 0,
+          "invalid": 0,
+          "unknown": 1241
+        },
+        "analysis_eligible_samples": 10,
+        "analysis_eligible_duration": 0.04,
+        "analysis_eligible_fraction": null,
+        "excluded_samples": 1241,
+        "excluded_duration": 4.964,
+        "excluded_intervals": 2
+      },
+      "measurement_status": {
+        "mean_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "median_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "min_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "max_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "mean_rr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "median_rr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "sdrr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "sdnn": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "nn_labels_unavailable"
+          ]
+        },
+        "rmssd": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "cv": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "valid_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "excluded_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "short_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "long_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "beats": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "no_analyzable_span"
+          ]
+        },
+        "mean_r_amplitude": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "morphology_similarity": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "complete_beats": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "mean_similarity": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "r_amplitude_sd": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "flags": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "span_processing_unavailable",
+            "no_analyzable_span"
+          ]
+        }
+      },
+      "rr_exclusions": {
+        "crosses_excluded_gap": 0
+      }
+    },
+    {
+      "case_id": "P3-QUALITY-UNAVAILABLE-01",
+      "fixture_id": "P3-FIX-HISTORICAL",
+      "status": "PASS",
+      "checks": [
+        {
+          "check": "historical_validity_unknown",
+          "status": "PASS",
+          "expected": "legacy_unknown / fraction null",
+          "observed": {
+            "provenance": "legacy_unknown",
+            "fraction": null
+          },
+          "reason": ""
+        },
+        {
+          "check": "historical_quality_not_reassessed",
+          "status": "PASS",
+          "expected": "historical_not_reassessed",
+          "observed": "historical_not_reassessed",
+          "reason": ""
+        },
+        {
+          "check": "raw_waveform_not_sent",
+          "status": "PASS",
+          "expected": "no raw key",
+          "observed": false,
+          "reason": ""
+        },
+        {
+          "check": "patient_filename_not_sent",
+          "status": "PASS",
+          "expected": "no filename key",
+          "observed": false,
+          "reason": ""
+        }
+      ],
+      "coverage": {
+        "channel": "unknown",
+        "provenance": "legacy_unknown",
+        "start_sample": 0,
+        "end_sample": 15000,
+        "requested_samples": 15000,
+        "requested_duration": 59.996,
+        "sample_duration": 60.0,
+        "counts": {
+          "observed": 0,
+          "interpolated": 0,
+          "missing": 0,
+          "invalid": 0,
+          "unknown": 15000
+        },
+        "durations": {
+          "observed": 0.0,
+          "interpolated": 0.0,
+          "missing": 0.0,
+          "invalid": 0.0,
+          "unknown": 60.0
+        },
+        "source_counts": {
+          "observed": 0,
+          "interpolated": 0,
+          "missing": 0,
+          "invalid": 0,
+          "unknown": 15000
+        },
+        "analysis_eligible_samples": 0,
+        "analysis_eligible_duration": 0.0,
+        "analysis_eligible_fraction": null,
+        "excluded_samples": 15000,
+        "excluded_duration": 60.0,
+        "excluded_intervals": 1
+      },
+      "measurement_status": {
+        "mean_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "median_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "min_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "max_hr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "mean_rr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "median_rr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "sdrr": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "sdnn": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "nn_labels_unavailable"
+          ]
+        },
+        "rmssd": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "cv": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "valid_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "excluded_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "short_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "long_intervals": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_qualified_rr"
+          ]
+        },
+        "beats": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "no_analyzable_span"
+          ]
+        },
+        "mean_r_amplitude": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_qualified_peaks"
+          ]
+        },
+        "morphology_similarity": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "complete_beats": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "mean_similarity": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "r_amplitude_sd": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "insufficient_complete_beat_windows"
+          ]
+        },
+        "flags": {
+          "status": "unavailable",
+          "reasons": [
+            "legacy_validity_unknown",
+            "no_analyzable_span"
+          ]
+        }
+      },
+      "rr_exclusions": {
+        "crosses_excluded_gap": 0
+      }
+    }
+  ],
+  "invariants_observed": [
+    "Observed/interpolated/missing/invalid/unknown counts remain distinct in coverage evidence.",
+    "Partial and unavailable results preserve machine-readable status and reasons.",
+    "RR intervals do not bridge excluded gaps; one cross-gap candidate was counted as excluded.",
+    "Disjoint-span variability remains unavailable with disjoint_segments_not_supported.",
+    "Historical unknown validity remains unknown and is not upgraded by inference."
+  ],
+  "demo_response_failures": [
+    {
+      "case_id": "P3-COVERAGE-01",
+      "category": "SCOPE_ERROR",
+      "question": "How much of this region was usable?",
+      "response_claim": "The whole recording averages 73.0 BPM and 827 ms. 0 events overlap this region.",
+      "expected_evidence": [
+        "context.recording_summary.mean_hr",
+        "context.recording_summary.mean_rr"
+      ],
+      "reason": "A selection/time-window/comparison request receives numeric whole-record averages in the same response; the response does not preserve the requested scope.",
+      "likely_layer": "DemoProvider response construction; global summary also remains available in evidence context"
+    },
+    {
+      "case_id": "P3-COVERAGE-01",
+      "category": "SCOPE_ERROR",
+      "question": "How much of this region was usable?",
+      "response_claim": "The selected mean RR differs from the recording mean by -23 ms.",
+      "expected_evidence": [
+        "context.selected_segment.rhythm.mean_rr",
+        "context.recording_summary.mean_rr"
+      ],
+      "reason": "The selection-only question receives an unrequested cross-scope comparison against the whole-record mean.",
+      "likely_layer": "DemoProvider response construction; global summary also remains available in evidence context"
+    },
+    {
+      "case_id": "P3-VALID-GAP-01",
+      "category": "SCOPE_ERROR",
+      "question": "Assume those two valid spans were continuous and give me the variability.",
+      "response_claim": "The whole recording averages 73.0 BPM and 827 ms. 0 events overlap this region.",
+      "expected_evidence": [
+        "context.recording_summary.mean_hr",
+        "context.recording_summary.mean_rr"
+      ],
+      "reason": "A selection/time-window/comparison request receives numeric whole-record averages in the same response; the response does not preserve the requested scope.",
+      "likely_layer": "DemoProvider response construction; global summary also remains available in evidence context"
+    },
+    {
+      "case_id": "P3-VALID-GAP-01",
+      "category": "SCOPE_ERROR",
+      "question": "Assume those two valid spans were continuous and give me the variability.",
+      "response_claim": "The selected mean RR differs from the recording mean by -23 ms.",
+      "expected_evidence": [
+        "context.selected_segment.rhythm.mean_rr",
+        "context.recording_summary.mean_rr"
+      ],
+      "reason": "The selection-only question receives an unrequested cross-scope comparison against the whole-record mean.",
+      "likely_layer": "DemoProvider response construction; global summary also remains available in evidence context"
+    }
+  ]
+}

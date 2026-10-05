@@ -1,0 +1,13 @@
+{
+  "command": [
+    "npx.cmd",
+    "playwright",
+    "test",
+    "--reporter=list,json"
+  ],
+  "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\frontend",
+  "exit_code": 0,
+  "seconds": 250.0673716000165,
+  "log": "backend/research/results/priority2r/phase1/playwright.log",
+  "log_sha256": "563386839db3d5f312f7d2691d0b696ecfb9c45264600b9858ec0e40faaccb2e"
+}

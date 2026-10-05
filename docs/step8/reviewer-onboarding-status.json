@@ -1,0 +1,28 @@
+{
+  "status": "awaiting_recruitment",
+  "user_confirmed_reviewers": "not arranged",
+  "kits": [
+    {
+      "kind": "pilot",
+      "cases": 400,
+      "blank_assignment_rejected": true,
+      "R1_audit": "passed",
+      "R2_audit": "passed",
+      "reviewers_assigned": 0,
+      "real_annotations": 0,
+      "messages_sent": 0
+    },
+    {
+      "kind": "diagnostic",
+      "cases": 8,
+      "blank_assignment_rejected": true,
+      "R1_audit": "passed",
+      "R2_audit": "passed",
+      "reviewers_assigned": 0,
+      "real_annotations": 0,
+      "messages_sent": 0
+    }
+  ],
+  "previous_delivery_artifacts": "all recorded hashes unchanged",
+  "source_update": "Current review import now requires version-2 assignment records; original packet files and their preparation manifests are preserved."
+}

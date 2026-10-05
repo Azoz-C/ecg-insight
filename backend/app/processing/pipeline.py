@@ -10,8 +10,11 @@ from app.processing.features import rhythm_metrics
 from app.processing.filters import filter_signal
 from app.processing.peaks import detect_r_peaks
 from app.processing.preprocessing import prepare_signal
+from app.processing.qualified import qualify_analysis, qualify_segment
 from app.processing.quality import quality_metrics, recording_quality
 from app.processing.rhythm import detect_events
+from app.processing.validity import prepared_validity
+from app.quality.validity import signal_validity
 
 
 def analyze(
@@ -20,14 +23,20 @@ def analyze(
     config: ProcessingConfig,
     calibrated: bool,
     quality_config: QualityConfig | None = None,
+    data_validity=None,
 ):
     started = time.perf_counter()
+    validity = signal_validity(raw, fs)
+    if validity.status == "invalid_input":
+        raise ValueError("Invalid ECG input: " + ", ".join(validity.reasons))
     prepared, warnings = prepare_signal(raw, fs)
     stages, coefficients = filter_signal(prepared, fs, config)
     peaks, detector = detect_r_peaks(stages["filtered"], fs)
     rhythm = rhythm_metrics(peaks / fs)
     beats, template, beat_time, morphology = segment_beats(stages["filtered"], peaks, fs)
     quality = recording_quality(raw, fs, config=quality_config)
+    if quality.assessment_status != "available":
+        warnings.append(quality.label)
     events = detect_events(beats, rhythm, quality)
     if len(peaks) < 3:
         warnings.append("Not enough R-peaks were detected for reliable RR analysis.")
@@ -82,6 +91,8 @@ def analyze(
         "psd_power": p,
         "psd_raw_power": rp,
     }
+    result.data_validity = prepared_validity(raw, data_validity)
+    result.qualified = qualify_analysis(result, arrays)
     return result, arrays
 
 
@@ -93,7 +104,11 @@ def analyze_segment(analysis: Analysis, arrays: dict, region: Region, units: str
     rhythm = rhythm_metrics(np.asarray([b.timestamp for b in selected]))
     similarities = [b.morphology_similarity for b in selected if b.morphology_similarity is not None]
     raw = arrays["raw"][int(np.ceil(region.start * fs)) : int(np.floor(region.end * fs)) + 1]
-    quality = quality_metrics(raw, fs, config=analysis.quality.config)
+    quality = (
+        analysis.quality.model_copy(deep=True)
+        if analysis.quality.provenance_status == "historical_not_reassessed"
+        else quality_metrics(raw, fs, config=analysis.quality.config)
+    )
     events = [e for e in analysis.events if e.start_time <= region.end and e.end_time >= region.start]
     if rhythm.mean_hr is None:
         interpretation = "Insufficient complete RR intervals inside this region to estimate heart rate."
@@ -101,6 +116,7 @@ def analyze_segment(analysis: Analysis, arrays: dict, region: Region, units: str
         interpretation = f"{len(selected)} detected beats; mean instantaneous rate {rhythm.mean_hr:.1f} BPM and mean RR {rhythm.mean_rr:.0f} ms."
     interpretation += f" Input quality: {quality.label}. Individual SQIs do not establish technical acceptability without calibration. Only intervals wholly inside the selection are counted."
     return Segment(
+        qualified=qualify_segment(analysis, region),
         **region.model_dump(),
         duration=region.end - region.start,
         beats=len(selected),

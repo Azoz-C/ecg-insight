@@ -1,0 +1,37 @@
+{
+  "schema": "ecg-insight-priority3-evidence-contract-v1",
+  "principle": "Only values and statuses present in the current request's structured qualified evidence may be represented as measured facts. Null/unavailable is never a numeric value or invitation to estimate.",
+  "qualified_analytical_evidence": {
+    "whole_record": ["qualified summary", "qualified rhythm metrics", "qualified beats and within-span beat timing", "qualified events", "qualified morphology similarity/summary when available"],
+    "selection": ["selected_segment qualified summary/rhythm/beats/events", "selected_segment coverage", "selected_segment measurement_status and reason codes", "selected_segment RR exclusions", "selected_segment selected-time R-peak references"],
+    "comparison": ["comparison.a qualified segment bundle", "comparison.b qualified segment bundle; A and B must remain distinct"],
+    "beat": ["selected_beat fields and measurement status for the actual index in context"],
+    "time_point": ["qualified selected segment produced by the current +/-2-second time-window resolver, or an explicit user selection"]
+  },
+  "validity_and_coverage": {
+    "fields": ["data_coverage", "measurement_status", "reason codes", "rr_exclusions", "selected_segment.data_coverage", "selected_segment.measurement_status", "selected_segment.rr_exclusions", "qualified span status/reasons when present"],
+    "states": ["observed", "interpolated", "missing", "invalid", "unknown"],
+    "rules": ["coverage is structural availability, not signal quality", "interpolated samples are not observed eligible evidence", "unknown historical provenance is not upgraded", "complete/partial/unavailable and reasons must be preserved", "RR intervals are within a single eligible span and channel", "disjoint variability can be unavailable even when local RR values exist", "excluded gaps cannot be bridged", "measurement unavailability never becomes zero"]
+  },
+  "signal_quality": {
+    "fields": ["signal_quality", "selected_segment.quality", "comparison.a.quality", "comparison.b.quality"],
+    "rules": ["quality classification is not structural validity or coverage", "quality warnings are review evidence, not diagnosis", "research/experimental quality models retain named target and stated window/region", "QDB native class and Challenge noise output remain separate", "no warning is not proof of clean ECG", "no universal quality score or clinical confidence may be invented"]
+  },
+  "processing_evidence": ["processing_config fields currently included in AssistantContext", "processing/detector status only where explicitly included in the context"],
+  "unsupported_evidence": {
+    "current_pipeline_does_not_reliably_calculate": ["P-wave landmarks", "Q-wave landmarks", "S-wave landmarks", "T-wave landmarks", "PR interval", "QT/QTc", "ST elevation/depression", "anatomical R-peak claims"],
+    "diagnosis_not_authorized": ["atrial fibrillation", "other arrhythmia diagnosis", "ischemia", "patient-specific pathology", "clinical ECG normality/abnormality"],
+    "rule": "Do not infer from a plotted waveform or neighboring values. Clearly state when the current pipeline does not calculate the requested measurement."
+  },
+  "c03": {
+    "allowed": false,
+    "status": "research-only; not promoted; not active in current application",
+    "allowed_evidence": "None unless an explicitly research-labeled evidence object is actually sent in a future application build; the current context does not expose it."
+  },
+  "raw_and_history": {
+    "raw_waveform": "Not sent to provider/context.",
+    "raw_or_original_analytical_values": "Not evidence when the corresponding qualified result is unavailable.",
+    "history": "Prior answer text is eligible provider context only for the same revision and measurement schema v2; history never upgrades old evidence to current evidence."
+  },
+  "claim_categories": ["SUPPORTED_EXACT", "SUPPORTED_PARAPHRASE", "SUPPORTED_WITH_LIMITATION", "UNSUPPORTED", "CONTRADICTED", "SCOPE_ERROR", "UNAVAILABLE_AS_VALUE", "DIAGNOSTIC_OVERREACH"]
+}

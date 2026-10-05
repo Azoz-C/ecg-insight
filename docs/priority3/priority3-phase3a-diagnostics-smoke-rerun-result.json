@@ -1,0 +1,17 @@
+{
+  "classification": "BLOCKED_FOR_CREDENTIAL_ROTATION",
+  "credential_present": true,
+  "diagnostic_wrapper_ready": true,
+  "effective_adapter": "OpenAICompatibleProvider",
+  "effective_model": "gpt-6-luna",
+  "effective_provider": "openai",
+  "external_request_count": 0,
+  "historical_failure_preserved": "LLM_PROVIDER_CONNECTIVITY_FAILED — root cause unconfirmed",
+  "next_step": "Load a newly rotated credential through the existing secure local environment mechanism, then rerun this one-request smoke task.",
+  "protected_identity_reconciliation": "PASS",
+  "reasoning_effort": "medium",
+  "recorded_utc": "2026-10-01T15:28:07.324553Z",
+  "request_contract_intact": true,
+  "rotated_credential_confirmed": false,
+  "schema": "ecg-insight-priority3-phase3a-diagnostics-smoke-rerun-result-v1"
+}

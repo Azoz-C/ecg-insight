@@ -1,0 +1,91 @@
+{
+  "assistant_or_scientific_source_modified_by_this_task": false,
+  "branch_final": "master",
+  "branch_start": "master",
+  "c03_status": "research-only and not promoted",
+  "checked_utc": "2026-10-01T14:39:07.185892Z",
+  "current_hashes_sha256": {
+    "assistant_route_source_sha256": "b765a6ff1f5c86c32166580e752933e20e31c8f5ea04b08e6dfbdb211de6afb1",
+    "c03_canonical_sha256": "97bbdc8282e04ec10ce42583ba19b788f3bd039a5db574fad57ea76ec26d734a",
+    "config_source_sha256": "1aaf0fd1e864f798d1279aaaa41ea613782717920d9df628e102600a8b9dd4da",
+    "context_source_sha256": "109ca21ab5382419613f501936f788c1ba2e431b63c777363068883d60b7b506",
+    "diagnostic_module_sha256": "87c00015fa0e48db7ca82c5a5431f56d7684b7bde73f2d1e4c1ab5d0bccd804c",
+    "diagnostic_test_sha256": "5407748ce77a3bddbe6cd8bd56dad6c836939c0e6ef8aa6c4827ea8643280807",
+    "frozen_corpus_sha256": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+    "phase3b_request_contract_sha256": "c869fbccc973c9c621b04873c45e78cb36a1913693e6ed9f28a34e8c0650ef31",
+    "provider_source_sha256": "81c8da75d4d11f4ab6c30e6f0257e1a4b04a07d22bf74c717ad2e0379e868eac",
+    "system_prompt_sha256": "5b5ff2a74b29081fe24ee32c874738b1e6dd03d672b6286e4ae79bdb911f02ac"
+  },
+  "diagnostic_and_test_tooling_added": [
+    "backend/research/priority3/diagnostics.py",
+    "backend/tests/test_priority3_diagnostics.py"
+  ],
+  "external_requests_made": 0,
+  "git_head_final": "a35f2f7ed102bf5d90efcbab28d18cbc5d98b3db",
+  "git_head_start": "a35f2f7ed102bf5d90efcbab28d18cbc5d98b3db",
+  "historical_evidence_hash_checks": {
+    "priority3-phase3a-final-freeze.json": {
+      "actual_sha256": "db9e057e8986581c29a5f6ef0d083b4f5a9562db575c20bb1f1c34612c4e917e",
+      "expected_sha256": "db9e057e8986581c29a5f6ef0d083b4f5a9562db575c20bb1f1c34612c4e917e",
+      "matches": true
+    },
+    "priority3-phase3a-unlock-rerun-final-freeze.json": {
+      "actual_sha256": "e15166486ae9a7eb2f41a9d00fc6c0d66ed9245c4c9c22d348727ad6621096be",
+      "expected_sha256": "e15166486ae9a7eb2f41a9d00fc6c0d66ed9245c4c9c22d348727ad6621096be",
+      "matches": true
+    },
+    "priority3-phase3a-unlock-rerun-provider-errors.json": {
+      "actual_sha256": "1420755476a4472c3816575e6705e5274fcb9995ea6b5032f6921c5a68b6d0a3",
+      "expected_sha256": "1420755476a4472c3816575e6705e5274fcb9995ea6b5032f6921c5a68b6d0a3",
+      "matches": true
+    },
+    "priority3-phase3a-unlock-rerun-smoke-response.json": {
+      "actual_sha256": "0f6448b7b99d14d65607a13ff678f8af565ce5cb1610ce22271de973e33abd2b",
+      "expected_sha256": "0f6448b7b99d14d65607a13ff678f8af565ce5cb1610ce22271de973e33abd2b",
+      "matches": true
+    },
+    "priority3-phase3b-final-freeze.json": {
+      "actual_sha256": "b43eb0187cc5a5fc4cafe6ce17b60bb539feba670ae13a66375f938be6d0463d",
+      "expected_sha256": "b43eb0187cc5a5fc4cafe6ce17b60bb539feba670ae13a66375f938be6d0463d",
+      "matches": true
+    }
+  },
+  "historical_evidence_unchanged": true,
+  "integrity_result": "PASS",
+  "production_source_modified_by_this_task": false,
+  "protected_identity_checks": {
+    "assistant_route_unchanged": true,
+    "c03_canonical_sha256": true,
+    "config_source_unchanged": true,
+    "context_source_unchanged": true,
+    "corpus_sha256": true,
+    "latest_unlock_freeze_id": true,
+    "phase1_baseline": true,
+    "phase3b_freeze_id": true,
+    "provider_source_unchanged": true,
+    "system_prompt_sha256": true
+  },
+  "schema": "ecg-insight-priority3-phase3a-diagnostics-source-integrity-v1",
+  "start_worktree_entries_preserved": false,
+  "starting_freeze_id": "P3-PHASE3A-DIAG-START-20261001T142351Z",
+  "starting_hashes_sha256": {
+    "assistant_route": "backend/app/main.py",
+    "assistant_route_sha256": "b765a6ff1f5c86c32166580e752933e20e31c8f5ea04b08e6dfbdb211de6afb1",
+    "config": "backend/app/config.py",
+    "config_sha256": "1aaf0fd1e864f798d1279aaaa41ea613782717920d9df628e102600a8b9dd4da",
+    "context": "backend/app/ai/context.py",
+    "context_sha256": "109ca21ab5382419613f501936f788c1ba2e431b63c777363068883d60b7b506",
+    "diagnostic_harness": "backend/research/priority3/verify.py",
+    "diagnostic_harness_sha256": "1576e8c755580934c0d1f57573c2c7af98d2df67f4331a011dab00c9983bcca5",
+    "provider": "backend/app/ai/providers.py",
+    "provider_sha256": "81c8da75d4d11f4ab6c30e6f0257e1a4b04a07d22bf74c717ad2e0379e868eac"
+  },
+  "worktree_status_check": {
+    "all_starting_entries_preserved": true,
+    "final_entry_count": 620,
+    "new_entries_count": 13,
+    "note": "Complete snapshots can differ only by newly created diagnostics artifacts; an initial intermediate status read omitted .env.example, but the final snapshot includes it and all starting entries.",
+    "starting_entries_missing": [],
+    "starting_entry_count": 607
+  }
+}

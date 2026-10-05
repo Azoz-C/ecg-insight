@@ -1,0 +1,22 @@
+{
+  "rows": [
+    {
+      "support_clipped_vs_full": false,
+      "blocks": 154286,
+      "threshold_exactly_equal_full": 44123,
+      "absolute_threshold_difference_p50": 1.0083080204115191e-17,
+      "absolute_threshold_difference_p95": 2.0383000842727483e-16,
+      "absolute_threshold_difference_max": 5.388800843304049e-07
+    },
+    {
+      "support_clipped_vs_full": true,
+      "blocks": 1810,
+      "threshold_exactly_equal_full": 0,
+      "absolute_threshold_difference_p50": 2.6759232351463e-05,
+      "absolute_threshold_difference_p95": 0.000976151356731794,
+      "absolute_threshold_difference_max": 0.0044626744036620975
+    }
+  ],
+  "units": "Frozen squared-gradient integrated-energy units",
+  "interpretation": "Descriptive exact differences; no negligible-error cutoff, safe distance, or reliability tolerance introduced"
+}

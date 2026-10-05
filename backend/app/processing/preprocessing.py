@@ -37,7 +37,9 @@ def parse_table(content: bytes, max_samples: int = 2_000_000) -> pd.DataFrame:
     if header == 0 and len({x.strip() for x in first}) != len(first):
         raise ValueError("Column headers must be unique. Rename duplicate headers before importing.")
     try:
-        frame = pd.read_csv(io.StringIO(text), sep=sep, header=header, engine="python", skip_blank_lines=False)
+        frame = pd.read_csv(
+            io.StringIO(text), sep=sep, header=header, engine="python", skip_blank_lines=False
+        )
     except (ValueError, pd.errors.ParserError) as exc:
         raise ValueError("Could not read the CSV/TXT table. Check delimiters and row lengths.") from exc
     frame.columns = [
@@ -47,6 +49,23 @@ def parse_table(content: bytes, max_samples: int = 2_000_000) -> pd.DataFrame:
         raise ValueError("Recording has no samples or exceeds the sample limit.")
     if not any(pd.to_numeric(frame[c], errors="coerce").notna().mean() >= 0.5 for c in frame.columns):
         raise ValueError("No usable numeric columns were found.")
+    # Retain lexical missing markers before pandas collapses them with NaN.
+    # The public numeric table and import acceptance rules remain unchanged.
+    lexical = pd.read_csv(
+        io.StringIO(text),
+        sep=sep,
+        header=header,
+        engine="python",
+        skip_blank_lines=False,
+        keep_default_na=False,
+    )
+    frame.attrs["missing_markers"] = {
+        name: [
+            str(v).strip().lower() in ("", "na", "n/a", "null", "none") or v is None
+            for v in lexical.iloc[:, i]
+        ]
+        for i, name in enumerate(frame.columns)
+    }
     return frame
 
 

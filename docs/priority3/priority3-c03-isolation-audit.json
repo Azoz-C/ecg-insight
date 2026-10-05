@@ -1,0 +1,18 @@
+{
+  "schema": "ecg-insight-priority3-c03-isolation-audit-v1",
+  "candidate_id": "R2R-C03",
+  "candidate_configuration_sha256": "97bbdc8282e04ec10ce42583ba19b788f3bd039a5db574fad57ea76ec26d734a",
+  "candidate_status": "RESEARCH-ONLY LOCKED CANDIDATE — NOT PROMOTED",
+  "context_c03_isolation_check": {
+    "check": "c03_absent_from_assistant_evidence",
+    "status": "PASS",
+    "expected": "C03 absent",
+    "observed": true,
+    "reason": ""
+  },
+  "active_classifier_status": "Not configured",
+  "c03_named_in_demo_responses": false,
+  "application_detector_replacement_authorized": false,
+  "result": "PASS",
+  "external_validation": "NOT ESTABLISHED; Phase4B invalidated by frozen lineage audit"
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "npm.cmd",
+    "run",
+    "lint"
+  ],
+  "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\frontend",
+  "exit_code": 0,
+  "seconds": 44.78628449997632,
+  "log": "backend/research/results/priority2r/phase1/frontend-lint.log",
+  "log_sha256": "ca8031eefa10e28bbcc4def4ff8d75444b0ce84db4f2701413fde48958bbb3bd"
+}

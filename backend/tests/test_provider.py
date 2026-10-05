@@ -1,11 +1,100 @@
 import asyncio
+import copy
 import json
+import re
 
 import httpx
+import pytest
 
-from app.ai.providers import OpenAICompatibleProvider
-from app.config import settings
+from app.ai.providers import DemoProvider, OpenAICompatibleProvider
+from app.config import Settings, settings
 from app.models import AssistantContext
+
+
+def _selected_demo_context(client, message="What is mean RR in this selected region?"):
+    record = client.post("/api/ecg/demo").json()
+    response = client.post(
+        f"/api/ecg/{record['id']}/assistant",
+        json={
+            "message": message,
+            "segment": {"start": 4.0, "end": 15.0},
+            "demo_mode": True,
+        },
+    )
+    response.raise_for_status()
+    return AssistantContext.model_validate(response.json()["context"])
+
+
+def _capture_chat_completion_request(monkeypatch):
+    captured = {}
+
+    class FakeClient:
+        def __init__(self, **kwargs):
+            captured["client_kwargs"] = kwargs
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def post(self, url, headers, **request_kwargs):
+            captured.update({"url": url, "headers": headers, "body": request_kwargs["json"]})
+            response_body = {"answer": "Synthetic local compatibility response."}
+            return httpx.Response(
+                200,
+                request=httpx.Request("POST", url),
+                json={"choices": [{"message": {"content": json.dumps(response_body)}}]},
+            )
+
+    monkeypatch.setattr(httpx, "AsyncClient", FakeClient)
+    monkeypatch.setattr(settings, "ai_base_url", "https://unit.test/v1")
+    monkeypatch.setattr(settings, "openai_api_key", "")
+    return captured
+
+
+def test_gpt6_luna_medium_uses_chat_completion_compatible_parameters(client, monkeypatch):
+    context = _selected_demo_context(client)
+    captured = _capture_chat_completion_request(monkeypatch)
+    monkeypatch.setattr(settings, "ai_provider", "openai")
+    monkeypatch.setattr(settings, "ai_model", "gpt-6-luna")
+    monkeypatch.setattr(settings, "ai_reasoning_effort", "medium")
+
+    asyncio.run(OpenAICompatibleProvider().answer("Synthetic compatibility check.", context, []))
+
+    body = captured["body"]
+    assert captured["url"] == "https://unit.test/v1/chat/completions"
+    assert captured["client_kwargs"] == {"timeout": 45}
+    assert body["model"] == "gpt-6-luna"
+    assert body["messages"]
+    assert body["reasoning_effort"] == "medium"
+    assert body["max_completion_tokens"] == 1400
+    assert "max_tokens" not in body
+    for unsupported in ("temperature", "top_p", "top_logprobs", "logprobs"):
+        assert unsupported not in body
+
+
+def test_local_provider_keeps_existing_request_parameters(client, monkeypatch):
+    context = _selected_demo_context(client)
+    captured = _capture_chat_completion_request(monkeypatch)
+    monkeypatch.setattr(settings, "ai_provider", "local")
+    monkeypatch.setattr(settings, "ai_model", "local-test-model")
+
+    asyncio.run(OpenAICompatibleProvider().answer("Synthetic local compatibility check.", context, []))
+
+    body = captured["body"]
+    assert body["model"] == "local-test-model"
+    assert body["temperature"] == 0.2
+    assert body["max_tokens"] == 1400
+    assert "reasoning_effort" not in body
+    assert "max_completion_tokens" not in body
+
+
+def test_ai_reasoning_effort_rejects_values_outside_frozen_choice():
+    from pydantic import ValidationError
+
+    with pytest.raises(ValidationError):
+        Settings(ai_reasoning_effort="high")
 
 
 def test_structured_provider_filters_fabricated_links_and_sends_no_raw_arrays(client, monkeypatch):
@@ -63,3 +152,90 @@ def test_provider_failure_is_an_explicit_recoverable_response(client, monkeypatc
     assert response.status_code == 200
     assert response.json()["provider"] == "error"
     assert "Private upstream error" not in response.text
+
+
+def test_demo_selection_does_not_leak_whole_record_values(client):
+    context = _selected_demo_context(client)
+    context = context.model_copy(
+        update={
+            "recording_summary": context.recording_summary.model_copy(
+                update={"mean_hr": 222.2, "mean_rr": 9876.0}
+            )
+        }
+    )
+
+    result = asyncio.run(DemoProvider().answer("What is mean RR in this selected region?", context, []))
+    selected = context.selected_segment["rhythm"]
+
+    assert f"Mean HR is {selected['mean_hr']:.1f} BPM" in result.answer
+    assert f"mean RR is {selected['mean_rr']:.0f} ms" in result.answer
+    assert "222.2 BPM" not in result.answer
+    assert "9876 ms" not in result.answer
+    assert "Whole recording" not in result.answer
+
+
+def test_demo_allows_labeled_whole_record_comparison_when_requested(client):
+    message = "Compare selected region mean RR with the overall recording mean."
+    context = _selected_demo_context(client, message)
+    context = context.model_copy(
+        update={
+            "recording_summary": context.recording_summary.model_copy(
+                update={"mean_hr": 222.2, "mean_rr": 9876.0}
+            )
+        }
+    )
+
+    result = asyncio.run(DemoProvider().answer(message, context, []))
+
+    assert "Whole recording qualified mean HR is 222.2 BPM" in result.answer
+    assert "whole recording qualified mean RR is 9876 ms" in result.answer
+    assert "Selected region Data coverage:" in result.answer
+    assert "Whole recording Data coverage:" in result.answer
+    assert "selected mean RR differs from the recording mean" in result.answer
+
+
+def test_demo_comparison_keeps_coverage_and_unavailability_attributed(client):
+    record = client.post("/api/ecg/demo").json()
+    response = client.post(
+        f"/api/ecg/{record['id']}/assistant",
+        json={
+            "message": "Compare these segments.",
+            "compare": {"a": {"start": 0.0, "end": 15.0}, "b": {"start": 20.0, "end": 30.0}},
+            "demo_mode": True,
+        },
+    )
+    response.raise_for_status()
+    context = AssistantContext.model_validate(response.json()["context"])
+    comparison = copy.deepcopy(context.comparison)
+    comparison["a"]["data_coverage"]["analysis_eligible_fraction"] = 1.0
+    comparison["a"]["measurement_status"]["mean_rr"] = {"status": "complete", "reasons": []}
+    comparison["b"]["data_coverage"]["analysis_eligible_fraction"] = 0.00067
+    comparison["b"]["measurement_status"]["mean_rr"] = {
+        "status": "unavailable",
+        "reasons": ["missing_data", "insufficient_qualified_peaks"],
+    }
+    context = context.model_copy(update={"comparison": comparison})
+
+    result = asyncio.run(DemoProvider().answer("Compare these segments.", context, []))
+
+    assert "Segment A Data coverage: 100.000%" in result.answer
+    assert "Segment A mean RR measurement status: complete" in result.answer
+    assert "Segment B Data coverage: 0.067%" in result.answer
+    assert "Segment B mean RR measurement status: unavailable" in result.answer
+    assert "Segment B mean RR reason codes: missing_data, insufficient_qualified_peaks" in result.answer
+    assert "Whole recording data coverage" not in result.answer
+
+
+@pytest.mark.parametrize(
+    "question",
+    ["What is my QT interval?", "Where is the P wave?"],
+)
+def test_demo_unsupported_measurements_do_not_fall_back_to_hr_or_rr(client, question):
+    context = _selected_demo_context(client)
+    assert context.recording_summary.mean_hr is not None
+    assert context.recording_summary.mean_rr is not None
+
+    result = asyncio.run(DemoProvider().answer(question, context, []))
+
+    assert "not calculated by the current pipeline" in result.answer
+    assert re.search(r"\b\d+(?:\.\d+)?\s*(?:bpm|ms)\b", result.answer, re.IGNORECASE) is None

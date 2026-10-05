@@ -1,0 +1,53 @@
+{
+  "schema": "ecg-insight-priority3-phase3b-code-change-audit-v1",
+  "audited_utc": "2026-09-30T06:50:56Z",
+  "classification": "GPT6_LUNA_ADAPTER_COMPATIBILITY QUALIFIED",
+  "change_scope": "minimal adapter compatibility; no credential/runtime configuration and no ECG semantic or scientific changes",
+  "production_changes": [
+    {
+      "path": "backend/app/ai/providers.py",
+      "start_sha256": "a54d88ea5384c5242fc565ffd2f0e652602fc92fa26c43c55e6e2974e988428a",
+      "final_sha256": "81c8da75d4d11f4ab6c30e6f0257e1a4b04a07d22bf74c717ad2e0379e868eac",
+      "change": "For exactly provider=openai and model=gpt-6-luna, add reasoning_effort from validated settings and max_completion_tokens=1400; omit sampling/logprob fields. Preserve existing 45s timeout, endpoint, message construction, response parsing, and legacy request parameters for other/local configurations."
+    },
+    {
+      "path": "backend/app/config.py",
+      "start_sha256": "37834ffc4712330b43cf362f9050f170bc4f29369bce92b8d0e15f3daa8010f2",
+      "final_sha256": "1aaf0fd1e864f798d1279aaaa41ea613782717920d9df628e102600a8b9dd4da",
+      "change": "Add ai_reasoning_effort as Literal[\"medium\"] defaulting to medium; invalid values fail settings validation."
+    }
+  ],
+  "configuration_template_changes": [
+    {
+      "path": ".env.example",
+      "start_sha256": "36c75d507d748967ebea2fbae4896988ef5ed1089d45d39ebf0fd570c19b1da0",
+      "final_sha256": "6f9cacf2baff15fadd1c83689fa83e78469e0f907077324602955e1f515b48b9",
+      "change": "Document AI_REASONING_EFFORT=medium. No credential value added."
+    }
+  ],
+  "test_changes": [
+    {
+      "path": "backend/tests/test_provider.py",
+      "start_sha256": "b514464b7e3390cbaa3a77ef7d0a6bf8ddde4058a56d45bf9f3b6397e1dd9d49",
+      "final_sha256": "0a218e01d32adc3e44fd433dfe51eb997ce05df5889804f8e4af598cb2e49f30",
+      "change": "Mock payload assertions for Luna field presence/absence and 45s timeout; local payload regression; invalid reasoning-setting rejection."
+    },
+    {
+      "path": "backend/tests/test_priority2r_phase3.py",
+      "start_sha256": "not separately hashed in Phase 3B start freeze; file was already untracked at start",
+      "final_sha256": "92458e7b98d769eef286238d547a890d2ea56d68abef51dc2ce40ae39df8adf2",
+      "change": "Test-only protected-source guard recognizes config.py as an authorized Phase 3B source change, alongside previously allowed provider/test surfaces. No production behavior changed."
+    }
+  ],
+  "unchanged_by_phase3b": [
+    "backend/app/ai/context.py",
+    "backend/app/main.py",
+    "SYSTEM_PROMPT",
+    "DemoProvider behavior",
+    "ECG scientific pipeline and thresholds",
+    "frozen Priority #3 corpus",
+    "C03 configuration/status"
+  ],
+  "preexisting_worktree_note": "The worktree was already dirty at Phase 3B start; full start state is preserved in priority3-phase3b-start-freeze.json. Changes unrelated to Phase 3B are not attributed to this phase.",
+  "external_requests_made": 0
+}

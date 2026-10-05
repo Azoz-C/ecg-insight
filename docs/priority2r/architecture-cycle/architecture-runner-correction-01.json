@@ -1,0 +1,21 @@
+{
+  "status": "disclosed_outcome_independent_runner_correction",
+  "trigger": "The first gap-stage attempt raised ValueError while serializing a boundary distance represented as the integral numeric string '0.0'.",
+  "stage_state_at_failure": {
+    "gap_csv_artifacts_written": false,
+    "gap_span_trace_artifacts_written": 0,
+    "detector_or_scorer_output_changed": false
+  },
+  "correction": {
+    "file": "backend/research/priority2r_architecture/run.py",
+    "behavior": "Parse the boundary distance as a finite numeric value and require it to be exactly integral before converting it to int; reject fractional values rather than truncating.",
+    "detector_source_or_configuration_changed": false,
+    "comparison_or_matching_logic_changed": false,
+    "protocol_or_eligibility_seal_changed": false
+  },
+  "verification": {
+    "regression_test": "backend/tests/test_priority2r_architecture.py::test_integer_sample_accepts_serialized_integral_floats_without_truncation",
+    "test_cases": ["'0.0' becomes 0", "'17' becomes 17", "'17.25' is rejected"]
+  },
+  "interpretation": "This runner-only serialization correction followed completion of the native full-record stage and preceded committed gap-stage results. It does not revise any sealed detector architecture, parameter, comparator, or study outcome."
+}

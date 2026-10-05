@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "verified_utc": "2026-09-23T14:34:28.802762+00:00",
+  "distinct_files": 24732,
+  "groups": {
+    "priority2_artifacts": 2772,
+    "phase2_artifacts": 21534,
+    "protected_sources": 191,
+    "protected_models": 7,
+    "phase1_evidence": 24,
+    "phase1_tools": 4,
+    "phase2_sources_tests": 25,
+    "candidate_sources": 5,
+    "priority2_sources": 7,
+    "dataset_archives": 2,
+    "dataset_files": 180,
+    "verification_manifests": 2
+  },
+  "mismatches": [],
+  "handoff_anchors": {
+    "docs/priority2/artifact-inventory.json": "b0a304d01ef4e008f02dc1a471e27d75ad7c79fadd3cec7fe884799497634041",
+    "docs/priority2r/phase2/artifact-inventory.json": "001db0448cf5e77f8a55c7d14cfc6b471951a684ab8f448e3662feabeec069ad",
+    "docs/priority2r/README.md": "3be2c0e54b1e820999feb174ad1f8d50d1a7cb1163899436701eaf56a01a3d89"
+  },
+  "prior_evidence_unchanged": true,
+  "frontend_unchanged": true,
+  "models_unchanged": true,
+  "data_role": "MIT-BIH/NSTDB/gap fixtures remain development/exposed; all other annotated ECG quarantined",
+  "environment": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "wfdb": "4.3.1",
+      "pandas": "3.0.5",
+      "pytest": "9.1.1",
+      "ruff": "0.16.6",
+      "matplotlib": "3.11.1",
+      "pydantic": "2.13.5"
+    }
+  },
+  "head": "a35f2f7ed102bf5d90efcbab28d18cbc5d98b3db",
+  "git_status": " M README.md\n M backend/app/ai/context.py\n M backend/app/ai/providers.py\n M backend/app/api_models.py\n M backend/app/importing.py\n M backend/app/main.py\n M backend/app/models.py\n M backend/app/processing/features.py\n M backend/app/processing/pipeline.py\n M backend/app/processing/preprocessing.py\n M backend/app/quality/features.py\n M backend/app/quality/research_runtime.py\n M backend/app/storage.py\n M backend/research/step8_integrity.py\n M backend/tests/test_api.py\n M backend/tests/test_importing.py\n M backend/tests/test_quality.py\n M backend/tests/test_staged_quality.py\n M backend/tests/test_step3_qdb_failure_analysis.py\n M backend/tests/test_step5_ecgassess_validation.py\n M frontend/app/recordings/page.tsx\n M frontend/components/ecg/analysis-tabs.tsx\n M frontend/components/ecg/compare-panel.tsx\n M frontend/components/ecg/ecg-viewer.tsx\n M frontend/components/ecg/quality-panel.tsx\n M frontend/components/ecg/segment-panel.tsx\n M frontend/components/ecg/workspace.tsx\n M frontend/components/report.tsx\n M frontend/lib/api.ts\n M frontend/tests/workspace.spec.ts\n M frontend/types/ecg.ts\n?? backend/app/processing/qualified.py\n?? backend/app/processing/validity.py\n?? backend/app/quality/validity.py\n?? backend/research/priority2/\n?? backend/research/priority2r/\n?? backend/research/priority2r_phase3/\n?? backend/research/step8/\n?? backend/tests/test_measurement_validity.py\n?? backend/tests/test_priority2_evaluation.py\n?? backend/tests/test_priority2r_candidates.py\n?? backend/tests/test_priority2r_summaries.py\n?? backend/tests/test_priority2r_trace.py\n?? backend/tests/test_step8_engineering.py\n?? backend/tests/test_step8_onboarding.py\n?? backend/tests/test_step8_pilot.py\n?? backend/tests/test_step8_research.py\n?? docs/priority1-signal-validity-aware-measurements.md\n?? docs/priority2/\n?? docs/priority2r/\n?? docs/step8/\n?? frontend/components/ecg/data-coverage.tsx\n?? frontend/components/ecg/validity-notice.tsx\n?? frontend/lib/qualified.ts\n?? frontend/tests/measurement-validity.spec.ts\n?? frontend/tests/step8.spec.ts\n",
+  "priority2_import_order_exception": "Existing documented import-only reorder; current pipeline bytes match Phase 1 exactly; no new exception",
+  "input_hash_manifest_sha256": "437fcdd65c4f492619d900badb2747bdaff5033df0404f814bec7e2263d250d1"
+}

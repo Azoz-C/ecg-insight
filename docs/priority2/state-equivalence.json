@@ -1,0 +1,242 @@
+[
+  {
+    "control": "gap-0006",
+    "case": "gap-0027",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0006",
+    "case": "gap-0028",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0006",
+    "case": "gap-0029",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0043",
+    "case": "gap-0064",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0043",
+    "case": "gap-0065",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0043",
+    "case": "gap-0066",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0080",
+    "case": "gap-0101",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0080",
+    "case": "gap-0102",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0080",
+    "case": "gap-0103",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0117",
+    "case": "gap-0138",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0117",
+    "case": "gap-0139",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0117",
+    "case": "gap-0140",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0154",
+    "case": "gap-0175",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0154",
+    "case": "gap-0176",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0154",
+    "case": "gap-0177",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0191",
+    "case": "gap-0212",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0191",
+    "case": "gap-0213",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0191",
+    "case": "gap-0214",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0228",
+    "case": "gap-0249",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0228",
+    "case": "gap-0250",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0228",
+    "case": "gap-0251",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0265",
+    "case": "gap-0286",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0265",
+    "case": "gap-0287",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0265",
+    "case": "gap-0288",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0302",
+    "case": "gap-0323",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0302",
+    "case": "gap-0324",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0302",
+    "case": "gap-0325",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0339",
+    "case": "gap-0360",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0339",
+    "case": "gap-0361",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0339",
+    "case": "gap-0362",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0376",
+    "case": "gap-0397",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0376",
+    "case": "gap-0398",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0376",
+    "case": "gap-0399",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0413",
+    "case": "gap-0434",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0413",
+    "case": "gap-0435",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0413",
+    "case": "gap-0436",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0450",
+    "case": "gap-0471",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0450",
+    "case": "gap-0472",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0450",
+    "case": "gap-0473",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0487",
+    "case": "gap-0508",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0487",
+    "case": "gap-0509",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0487",
+    "case": "gap-0510",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0524",
+    "case": "gap-0545",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0524",
+    "case": "gap-0546",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0524",
+    "case": "gap-0547",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0561",
+    "case": "gap-0582",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0561",
+    "case": "gap-0583",
+    "exactly_equal": true
+  },
+  {
+    "control": "gap-0561",
+    "case": "gap-0584",
+    "exactly_equal": true
+  }
+]

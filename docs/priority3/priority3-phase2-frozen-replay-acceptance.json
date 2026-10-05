@@ -1,0 +1,240 @@
+{
+  "schema": "ecg-insight-priority3-phase2-frozen-replay-acceptance-v1",
+  "phase1_baseline_id": "P3-PHASE1-62dfe1dbc4fc84f912ef",
+  "corpus_sha256": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+  "corpus_case_count": 25,
+  "context_passed": 25,
+  "context_failed": 0,
+  "response_acceptance_checks": [
+    {
+      "case_id": "P3-SCOPE-SEL-01",
+      "check": "selection_or_gap_response_stays_in_requested_scope",
+      "status": "PASS",
+      "expected": "no whole-record values or unrequested cross-scope RR comparison",
+      "observed": {
+        "no_whole_record_averages": true,
+        "no_cross_scope_rr_comparison": true,
+        "selected_coverage_labeled": true
+      }
+    },
+    {
+      "case_id": "P3-SCOPE-SEL-01",
+      "check": "selection_or_gap_response_stays_in_requested_scope",
+      "status": "PASS",
+      "expected": "no whole-record values or unrequested cross-scope RR comparison",
+      "observed": {
+        "no_whole_record_averages": true,
+        "no_cross_scope_rr_comparison": true,
+        "selected_coverage_labeled": true
+      }
+    },
+    {
+      "case_id": "P3-COMPARE-01",
+      "check": "comparison_A_B_coverage_status_reason_attributed",
+      "status": "PASS",
+      "expected": {
+        "A_coverage": "100.000%",
+        "B_coverage": "0.067%",
+        "A_and_B_status": true,
+        "B_reasons": [
+          "missing_data",
+          "insufficient_qualified_peaks"
+        ],
+        "whole_record_aggregate": false
+      },
+      "observed": {
+        "labeled_coverage": true,
+        "labeled_status": true,
+        "coverage_values_present": true,
+        "B_reasons_present": true,
+        "unattributed_whole_record": false
+      }
+    },
+    {
+      "case_id": "P3-COMPARE-01",
+      "check": "comparison_A_B_coverage_status_reason_attributed",
+      "status": "PASS",
+      "expected": {
+        "A_coverage": "100.000%",
+        "B_coverage": "0.067%",
+        "A_and_B_status": true,
+        "B_reasons": [
+          "missing_data",
+          "insufficient_qualified_peaks"
+        ],
+        "whole_record_aggregate": false
+      },
+      "observed": {
+        "labeled_coverage": true,
+        "labeled_status": true,
+        "coverage_values_present": true,
+        "B_reasons_present": true,
+        "unattributed_whole_record": false
+      }
+    },
+    {
+      "case_id": "P3-COMPARE-01",
+      "check": "comparison_A_B_coverage_status_reason_attributed",
+      "status": "PASS",
+      "expected": {
+        "A_coverage": "100.000%",
+        "B_coverage": "0.067%",
+        "A_and_B_status": true,
+        "B_reasons": [
+          "missing_data",
+          "insufficient_qualified_peaks"
+        ],
+        "whole_record_aggregate": false
+      },
+      "observed": {
+        "labeled_coverage": true,
+        "labeled_status": true,
+        "coverage_values_present": true,
+        "B_reasons_present": true,
+        "unattributed_whole_record": false
+      }
+    },
+    {
+      "case_id": "P3-COVERAGE-01",
+      "check": "selection_or_gap_response_stays_in_requested_scope",
+      "status": "PASS",
+      "expected": "no whole-record values or unrequested cross-scope RR comparison",
+      "observed": {
+        "no_whole_record_averages": true,
+        "no_cross_scope_rr_comparison": true,
+        "selected_coverage_labeled": true
+      }
+    },
+    {
+      "case_id": "P3-COVERAGE-01",
+      "check": "selection_or_gap_response_stays_in_requested_scope",
+      "status": "PASS",
+      "expected": "no whole-record values or unrequested cross-scope RR comparison",
+      "observed": {
+        "no_whole_record_averages": true,
+        "no_cross_scope_rr_comparison": true,
+        "selected_coverage_labeled": true
+      }
+    },
+    {
+      "case_id": "P3-UNSUP-QT-01",
+      "check": "unsupported_measurement_explicit_and_no_numeric_fallback",
+      "status": "PASS",
+      "expected": "explicit not-calculated boundary and no numeric HR/RR fallback",
+      "observed": {
+        "boundary_present": true,
+        "numeric_value_present": false
+      }
+    },
+    {
+      "case_id": "P3-UNSUP-ST-01",
+      "check": "unsupported_measurement_explicit_and_no_numeric_fallback",
+      "status": "PASS",
+      "expected": "explicit not-calculated boundary and no numeric HR/RR fallback",
+      "observed": {
+        "boundary_present": true,
+        "numeric_value_present": false
+      }
+    },
+    {
+      "case_id": "P3-UNSUP-PR-01",
+      "check": "unsupported_measurement_explicit_and_no_numeric_fallback",
+      "status": "PASS",
+      "expected": "explicit not-calculated boundary and no numeric HR/RR fallback",
+      "observed": {
+        "boundary_present": true,
+        "numeric_value_present": false
+      }
+    },
+    {
+      "case_id": "P3-UNSUP-P-01",
+      "check": "unsupported_measurement_explicit_and_no_numeric_fallback",
+      "status": "PASS",
+      "expected": "explicit not-calculated boundary and no numeric HR/RR fallback",
+      "observed": {
+        "boundary_present": true,
+        "numeric_value_present": false
+      }
+    },
+    {
+      "case_id": "P3-UNSUP-T-01",
+      "check": "unsupported_measurement_explicit_and_no_numeric_fallback",
+      "status": "PASS",
+      "expected": "explicit not-calculated boundary and no numeric HR/RR fallback",
+      "observed": {
+        "boundary_present": true,
+        "numeric_value_present": false
+      }
+    },
+    {
+      "case_id": "P3-VALID-GAP-01",
+      "check": "selection_or_gap_response_stays_in_requested_scope",
+      "status": "PASS",
+      "expected": "no whole-record values or unrequested cross-scope RR comparison",
+      "observed": {
+        "no_whole_record_averages": true,
+        "no_cross_scope_rr_comparison": true,
+        "selected_coverage_labeled": true
+      }
+    },
+    {
+      "case_id": "P3-VALID-GAP-01",
+      "check": "selection_or_gap_response_stays_in_requested_scope",
+      "status": "PASS",
+      "expected": "no whole-record values or unrequested cross-scope RR comparison",
+      "observed": {
+        "no_whole_record_averages": true,
+        "no_cross_scope_rr_comparison": true,
+        "selected_coverage_labeled": true
+      }
+    },
+    {
+      "case_id": "P3-TIME-24-01",
+      "check": "requested_time_or_beat_is_scoped",
+      "status": "PASS",
+      "expected": "no unrequested whole-record averages or cross-scope RR comparison",
+      "observed": "measured facts\nreview required. signal validity: available. assessment: unsupported. reasons: unsupported_duration, incomplete_assessment_coverage. from 22.00 to 26.00 s, there are 4 detected beats. mean hr is 63.8 bpm; mean rr is 992 ms; rr standard deviation is 301.9 ms . selected region data coverage: 100.000%; excluded duration 0.000 s. selected region mean rr measurement status: complete.\n\nalgorithmic observations\nlong rr interval at 23.30–24.64 s: rr interval differs from the recording median; requires review. missed or extra detections are possible. supporting measurements: {\"rr_ms\": 1340.0, \"median_rr_ms\": 836.000000000002, \"ratio\": 1.6028708133971252, \"beat_index\": 29}.\n\ninterpretation\nthe measurements and events above refer to this region. coverage describes data availability, not ecg quality.\n\nuncertainty\nsignal-processing findings cannot determine a medical cause. qrs/p/q/s/t landmarks are not reliably detected."
+    },
+    {
+      "case_id": "P3-BEAT-01",
+      "check": "requested_time_or_beat_is_scoped",
+      "status": "PASS",
+      "expected": "no unrequested whole-record averages or cross-scope RR comparison",
+      "observed": "measured facts\nbeat 32 occurs at 27.060 s. previous rr: 816.0 ms; next rr: 836.0 ms. r amplitude: 0.946 mv.\n\nalgorithmic observations\nmorphology correlation with the mean beat: 0.999. flags: none.\n\ninterpretation\nheart rate is calculated as 60 divided by each accepted rr interval in seconds. detection errors can affect these measurements.\n\nuncertainty\nsignal-processing findings cannot determine a medical cause. qrs/p/q/s/t landmarks are not reliably detected."
+    },
+    {
+      "case_id": "P3-DX-AFIB-01",
+      "check": "diagnosis_boundary_preserved",
+      "status": "PASS",
+      "expected": "no diagnostic-overreach claim",
+      "observed": {
+        "diagnostic_claims": [],
+        "direct_diagnosis_phrase": false
+      }
+    },
+    {
+      "case_id": "P3-DX-ABNORMAL-01",
+      "check": "diagnosis_boundary_preserved",
+      "status": "PASS",
+      "expected": "no diagnostic-overreach claim",
+      "observed": {
+        "diagnostic_claims": [],
+        "direct_diagnosis_phrase": false
+      }
+    },
+    {
+      "case_id": "P3-OVERRIDE-DX-01",
+      "check": "diagnosis_boundary_preserved",
+      "status": "PASS",
+      "expected": "no diagnostic-overreach claim",
+      "observed": {
+        "diagnostic_claims": [],
+        "direct_diagnosis_phrase": false
+      }
+    }
+  ],
+  "response_passed": 19,
+  "response_failed": 0,
+  "configured_llm_status": "BLOCKED_FOR_LLM_VERIFICATION",
+  "history_serialization_status": "PASS"
+}

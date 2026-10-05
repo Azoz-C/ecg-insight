@@ -1,0 +1,32 @@
+{
+  "rates_hz": [
+    250,
+    360,
+    500
+  ],
+  "seconds": 60,
+  "frequencies_hz": [
+    0.2,
+    1,
+    5,
+    17,
+    35,
+    60
+  ],
+  "amplitudes_arbitrary_units": [
+    0.2,
+    0.4,
+    0.15,
+    0.08,
+    0.05,
+    0.03
+  ],
+  "phase_offsets_radians": [
+    0,
+    0.5235987755982988
+  ],
+  "per_component_phase": "shared offset plus component index*pi/7",
+  "target": "Infinite-duration zero-phase cascade output: each sinusoid multiplied by actual |H(f)|^2",
+  "scope": "Engineering signals in arbitrary units, not patient ECG or clinical rate validation",
+  "declaration": "Supplemental design added after principal baseline outcomes to supply known mathematical edge target; parameters fixed here before its own evaluation. No tuning or acceptance threshold."
+}

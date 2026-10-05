@@ -1,0 +1,63 @@
+{
+  "gate_values": [
+    "PASS",
+    "FAIL",
+    "UNRESOLVED"
+  ],
+  "candidates": {
+    "R2R-C01": {
+      "A": {
+        "status": "PASS",
+        "explanation": "Registered Phase 2 source/config hashes unchanged; all 96 full and 592 gap raw replays exactly reproduce arrays, peaks, matching and timing. No new parameter, annotation input or variant."
+      },
+      "B": {
+        "status": "PASS",
+        "explanation": "Observed spans filtered independently with gaps retained; original coordinates/span identities and unavailable accounting reproduced. All Priority #1 production sources and regressions remain frozen; no RR, selection, coverage, validity or quality policy change."
+      },
+      "C": {
+        "status": "PASS",
+        "explanation": "Frozen evaluator source/inclusion hashes, 150 ms inclusive matching, flutter exclusions and denominators preserved. All candidate replays and NSTDB baseline interval results agree exactly."
+      },
+      "D": {
+        "status": "PASS",
+        "explanation": "Every global threshold block and clipped support follows the declared original-coordinate formula, with unchanged upstream arrays and exact zero-origin invariance."
+      },
+      "E": {
+        "status": "UNRESOLVED",
+        "explanation": "All development strata and regressions are explicit and mechanistically interpretable. Gap anchoring loses 1,859 baseline matches and gains 1,707 while reducing FP by 112; uninterrupted MIT-BIH/NSTDB outputs stay unchanged. These tradeoffs have no established acceptability criterion, so no post-result tolerance is invented."
+      },
+      "F": {
+        "status": "FAIL",
+        "explanation": "C01 fixes the threshold-block coordinate origin but leaves all fully observed outputs, record 104/channel 0, and the 0/200 immediate-boundary result unchanged. It establishes neither boundary-safe detection nor sufficient short-span context; it is too narrow to be THE Priority #2R remediation."
+      }
+    },
+    "R2R-C02": {
+      "A": {
+        "status": "PASS",
+        "explanation": "Registered Phase 2 source/config hashes unchanged; all 96 full and 592 gap raw replays exactly reproduce arrays, peaks, matching and timing. No new parameter, annotation input or variant."
+      },
+      "B": {
+        "status": "PASS",
+        "explanation": "Observed spans filtered independently with gaps retained; original coordinates/span identities and unavailable accounting reproduced. All Priority #1 production sources and regressions remain frozen; no RR, selection, coverage, validity or quality policy change."
+      },
+      "C": {
+        "status": "PASS",
+        "explanation": "Frozen evaluator source/inclusion hashes, 150 ms inclusive matching, flutter exclusions and denominators preserved. All candidate replays and NSTDB baseline interval results agree exactly."
+      },
+      "D": {
+        "status": "PASS",
+        "explanation": "Every refinement/competition step checked using actual energies and preceding survivors. All changed decisions and final samples trace to direct energy-coordinate divergences or their downstream survivor-state effects; no unexplained change."
+      },
+      "E": {
+        "status": "UNRESOLVED",
+        "explanation": "Full-record losses (6) and gains (10), adverse record/channel cases, repeated gap outcomes, and every noisy/clean NSTDB stratum are retained with causal lineage. Some comparisons exchange missed references and false detections. An overall acceptable tradeoff is not established; no score or degradation tolerance is invented."
+      },
+      "F": {
+        "status": "FAIL",
+        "explanation": "C02 corrects a real competition inconsistency, but fully observed FN remain 9322, including 8920 below-threshold misses. Record 104/channel 0 retains 999 FN (998 threshold) and immediate-boundary matching remains 0/200. Its narrow effect does not remediate the dominant failure or establish boundary/short-span reliability."
+      }
+    }
+  },
+  "numeric_score": null,
+  "acceptance_thresholds_invented": false
+}

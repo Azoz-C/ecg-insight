@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "isolated_reference_oracles": 8920,
+  "downstream_decisions": {
+    "append": 8889,
+    "competition_rejected": 27,
+    "replace_previous": 1,
+    "endpoint_rejection": 3
+  },
+  "local_matches_after_isolated_admission": 8669,
+  "nondeployable": true,
+  "no_threshold_coefficient_fitted": true,
+  "interpretation": "This oracle isolates the consequence of admitting each observed opportunity one at a time; it does not quantify joint false positives, interacting threshold admissions or a candidate-wide score."
+}

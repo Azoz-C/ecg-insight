@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "turn_count": 4,
+  "first_turn_response_has_context": false,
+  "first_turn_references": {
+    "measurement_schema_version": 2,
+    "recording_id": "0ed429e7-632e-404d-a6a3-b5eb2853f555",
+    "revision": "860d3a64-9e3f-488c-b492-6ab66a3566cd",
+    "segment": {
+      "start": 10,
+      "end": 16
+    },
+    "beat_index": null,
+    "event_ids": []
+  },
+  "interpretation": "Persisted response omits full evidence context; revision/schema/segment/beat/event references survive serialization."
+}

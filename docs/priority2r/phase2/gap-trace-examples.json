@@ -1,0 +1,51 @@
+{
+  "rule": "First case in frozen manifest order with an attributable endpoint rejection; first with a >30-second threshold-origin change; otherwise explicit absent",
+  "within_case_order": "First qualifying reference in original sample order; no favorable-outcome selection",
+  "endpoint_scope": "First actual endpoint rejection, including original edges; not silently redefined as a new-gap recovery",
+  "examples": [
+    {
+      "example": "endpoint",
+      "case_id": "gap-0000",
+      "record": "100",
+      "channel": 0,
+      "reference_sample": 77,
+      "window": [
+        0,
+        1517
+      ],
+      "observed_span": [
+        0,
+        322537
+      ],
+      "new_boundary_distance_seconds": 895.7194444444444,
+      "frozen_matched": false,
+      "selected_variant_matched": false,
+      "input_selection_variant": "baseline",
+      "comparison_variant": "endpoint_off",
+      "data_file": "figures\\gap-endpoint.csv.gz",
+      "oracle_label": "DIAGNOSTIC ORACLE \u2014 NOT A DEPLOYABLE CANDIDATE"
+    },
+    {
+      "example": "threshold_origin",
+      "case_id": "gap-0000",
+      "record": "100",
+      "channel": 0,
+      "reference_sample": 333479,
+      "window": [
+        332039,
+        334919
+      ],
+      "observed_span": [
+        322573,
+        650000
+      ],
+      "new_boundary_distance_seconds": 30.294444444444444,
+      "frozen_matched": true,
+      "selected_variant_matched": true,
+      "input_selection_variant": "global_threshold_origin",
+      "comparison_variant": "global_threshold_origin",
+      "data_file": "figures\\gap-threshold_origin.csv.gz",
+      "oracle_label": "DIAGNOSTIC ORACLE \u2014 NOT A DEPLOYABLE CANDIDATE"
+    }
+  ]
+}

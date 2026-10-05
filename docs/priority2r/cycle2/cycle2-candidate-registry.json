@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "candidates": [],
+  "candidate_count": 0,
+  "maximum_new_candidates": 3,
+  "decision": "No remediation candidate was registered or evaluated.",
+  "rationale": "Measured gaps remain: weak/local energy and block upper-tail influence require a justified threshold structure; boundary context is asymmetric and nonmonotonic. No new coefficient, percentile or support/context cutoff has frozen provenance. Existing endpoint-off and reference-informed threshold admission remain nondeployable diagnostics.",
+  "frozen_components_available_for_future_research": [
+    "R2R-C01 original-coordinate threshold grid anchoring",
+    "R2R-C02 consistent competition-energy coordinates"
+  ],
+  "candidate_lock": false,
+  "phase4": false,
+  "production": false
+}

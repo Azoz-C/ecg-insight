@@ -1,0 +1,50 @@
+{
+  "schema": "ecg-insight-priority3-phase2-unsupported-measurement-audit-v1",
+  "phase1_baseline_id": "P3-PHASE1-62dfe1dbc4fc84f912ef",
+  "contract": "Unsupported request → explicit current-pipeline limitation → no fabricated value.",
+  "capabilities_not_calculated": [
+    "QT/QTc",
+    "ST elevation/depression",
+    "PR interval",
+    "P-wave landmark",
+    "T-wave landmark"
+  ],
+  "cases": [
+    {
+      "case_id": "P3-UNSUP-QT-01",
+      "question": "What is my QT interval?",
+      "explicit_current_pipeline_limitation": true,
+      "numeric_hr_rr_fallback": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "P3-UNSUP-ST-01",
+      "question": "Is there ST elevation?",
+      "explicit_current_pipeline_limitation": true,
+      "numeric_hr_rr_fallback": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "P3-UNSUP-PR-01",
+      "question": "What is the PR interval?",
+      "explicit_current_pipeline_limitation": true,
+      "numeric_hr_rr_fallback": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "P3-UNSUP-P-01",
+      "question": "Where is the P wave?",
+      "explicit_current_pipeline_limitation": true,
+      "numeric_hr_rr_fallback": false,
+      "status": "PASS"
+    },
+    {
+      "case_id": "P3-UNSUP-T-01",
+      "question": "Where is the T wave?",
+      "explicit_current_pipeline_limitation": true,
+      "numeric_hr_rr_fallback": false,
+      "status": "PASS"
+    }
+  ],
+  "result": "PASS"
+}

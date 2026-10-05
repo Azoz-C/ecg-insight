@@ -1,3 +1,5 @@
+import { primaryResponse } from './qualified';
+
 export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   const headers = new Headers(options?.headers);
   if (!(options?.body instanceof FormData))
@@ -18,7 +20,7 @@ export async function api<T>(path: string, options?: RequestInit): Promise<T> {
       : data.detail;
     throw new Error(detail || `Request failed (${response.status}).`);
   }
-  return response.json() as Promise<T>;
+  return primaryResponse(await response.json()) as T;
 }
 export function post<T>(path: string, data?: unknown) {
   return api<T>(path, {

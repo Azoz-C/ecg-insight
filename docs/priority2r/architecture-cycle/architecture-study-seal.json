@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "sealed_utc": "2026-09-24T11:39:47.301879+00:00",
+  "sealed_before_scoring": true,
+  "eligibility_sha256": "be2009eb6c8f9e923dbb2686acd0110499179177d225ff9cce3daf0220554118",
+  "protocol_sha256": "e472a6568fbb78b3d449908c5c0bfaf1e8983e80d1b1a7062a633d867bd940f9",
+  "source_audit_sha256": "a5216a94d2b63ea66f5242b910baed8bda84e44af99ba743cb45a007c0fb997e",
+  "architecture_set": [
+    "frozen_current",
+    "wfdb_xqrs_4_3_1_default",
+    "wfdb_gqrs_4_3_1_default"
+  ]
+}

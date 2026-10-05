@@ -96,7 +96,21 @@ export default function Recordings() {
                     {new Date(row.created_at).toLocaleDateString('en-GB')}
                   </td>
                   <td>{format(row.summary.duration, 1)} s</td>
-                  <td>{format(row.summary.mean_hr)} BPM</td>
+                  <td>
+                    {row.measurement_status?.mean_hr.status === 'unavailable' ||
+                    row.summary.mean_hr == null
+                      ? 'Unavailable'
+                      : `${format(row.summary.mean_hr)} BPM`}
+                    {row.measurement_status?.mean_hr.status === 'partial' &&
+                      ' · Partial'}
+                    <small>
+                      {' '}
+                      · Data coverage{' '}
+                      {row.data_coverage?.analysis_eligible_fraction == null
+                        ? 'unknown'
+                        : `${format(row.data_coverage.analysis_eligible_fraction * 100, 2)}%`}
+                    </small>
+                  </td>
                   <td>
                     <span style={{ color: '#81d6b4' }}>
                       Research · open quality panel

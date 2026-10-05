@@ -1,0 +1,837 @@
+{
+  "version": 1,
+  "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1",
+  "seed": 20260916,
+  "dataset_version": "1.0.0",
+  "created_at_utc": "2026-09-16T11:56:25.425240+00:00",
+  "publisher": "https://physionet.org/files/ltstdb/1.0.0/",
+  "records_sha256": "9b959ea7d31f4b14a28e8271ee4758ace6bcd436a8f044c912cbf232b5ba6ec7",
+  "publisher_checksums_sha256": "88b8c6d17451d758defb3355526430d607f0eeccf7fc9bb7dc992cde212c220e",
+  "baseline_exposure_sha256": "fb091d88d44d3308e83e9977e7a6a4fb6ca1cac5641f25517782e598f7f52bc9",
+  "assignments": [
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "001",
+      "patient_group": "LTSTDB:001",
+      "records": [
+        "s20011"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "002",
+      "patient_group": "LTSTDB:002",
+      "records": [
+        "s20021"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "003",
+      "patient_group": "LTSTDB:003",
+      "records": [
+        "s20031"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "004",
+      "patient_group": "LTSTDB:004",
+      "records": [
+        "s20041"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "005",
+      "patient_group": "LTSTDB:005",
+      "records": [
+        "s20051"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "006",
+      "patient_group": "LTSTDB:006",
+      "records": [
+        "s20061"
+      ],
+      "role": "unallocated_reserve",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "007",
+      "patient_group": "LTSTDB:007",
+      "records": [
+        "s20071"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "008",
+      "patient_group": "LTSTDB:008",
+      "records": [
+        "s20081"
+      ],
+      "role": "unallocated_reserve",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "009",
+      "patient_group": "LTSTDB:009",
+      "records": [
+        "s20091"
+      ],
+      "role": "unallocated_reserve",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "010",
+      "patient_group": "LTSTDB:010",
+      "records": [
+        "s20101"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "011",
+      "patient_group": "LTSTDB:011",
+      "records": [
+        "s20111"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "012",
+      "patient_group": "LTSTDB:012",
+      "records": [
+        "s20121"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "013",
+      "patient_group": "LTSTDB:013",
+      "records": [
+        "s20131"
+      ],
+      "role": "unallocated_reserve",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "014",
+      "patient_group": "LTSTDB:014",
+      "records": [
+        "s20141"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "015",
+      "patient_group": "LTSTDB:015",
+      "records": [
+        "s20151"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "016",
+      "patient_group": "LTSTDB:016",
+      "records": [
+        "s20161"
+      ],
+      "role": "unallocated_reserve",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "017",
+      "patient_group": "LTSTDB:017",
+      "records": [
+        "s20171"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "018",
+      "patient_group": "LTSTDB:018",
+      "records": [
+        "s20181"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "019",
+      "patient_group": "LTSTDB:019",
+      "records": [
+        "s20191"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "020",
+      "patient_group": "LTSTDB:020",
+      "records": [
+        "s20201"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "021",
+      "patient_group": "LTSTDB:021",
+      "records": [
+        "s20211"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "022",
+      "patient_group": "LTSTDB:022",
+      "records": [
+        "s20221"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "023",
+      "patient_group": "LTSTDB:023",
+      "records": [
+        "s20231"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "024",
+      "patient_group": "LTSTDB:024",
+      "records": [
+        "s20241"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "025",
+      "patient_group": "LTSTDB:025",
+      "records": [
+        "s20251"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "026",
+      "patient_group": "LTSTDB:026",
+      "records": [
+        "s20261"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "027",
+      "patient_group": "LTSTDB:027",
+      "records": [
+        "s20271",
+        "s20272",
+        "s20273",
+        "s20274"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "028",
+      "patient_group": "LTSTDB:028",
+      "records": [
+        "s20281"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "029",
+      "patient_group": "LTSTDB:029",
+      "records": [
+        "s20291"
+      ],
+      "role": "previously_exposed",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "030",
+      "patient_group": "LTSTDB:030",
+      "records": [
+        "s20301"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "031",
+      "patient_group": "LTSTDB:031",
+      "records": [
+        "s20311"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "032",
+      "patient_group": "LTSTDB:032",
+      "records": [
+        "s20321"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "033",
+      "patient_group": "LTSTDB:033",
+      "records": [
+        "s20331"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "034",
+      "patient_group": "LTSTDB:034",
+      "records": [
+        "s20341"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "035",
+      "patient_group": "LTSTDB:035",
+      "records": [
+        "s20351"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "036",
+      "patient_group": "LTSTDB:036",
+      "records": [
+        "s20361"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "037",
+      "patient_group": "LTSTDB:037",
+      "records": [
+        "s20371"
+      ],
+      "role": "unallocated_reserve",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "038",
+      "patient_group": "LTSTDB:038",
+      "records": [
+        "s20381"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "039",
+      "patient_group": "LTSTDB:039",
+      "records": [
+        "s20391"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "040",
+      "patient_group": "LTSTDB:040",
+      "records": [
+        "s20401"
+      ],
+      "role": "unallocated_reserve",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "041",
+      "patient_group": "LTSTDB:041",
+      "records": [
+        "s20411"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "042",
+      "patient_group": "LTSTDB:042",
+      "records": [
+        "s20421"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "043",
+      "patient_group": "LTSTDB:043",
+      "records": [
+        "s20431"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "044",
+      "patient_group": "LTSTDB:044",
+      "records": [
+        "s20441"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "045",
+      "patient_group": "LTSTDB:045",
+      "records": [
+        "s20451"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "046",
+      "patient_group": "LTSTDB:046",
+      "records": [
+        "s20461"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "047",
+      "patient_group": "LTSTDB:047",
+      "records": [
+        "s20471"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "048",
+      "patient_group": "LTSTDB:048",
+      "records": [
+        "s20481"
+      ],
+      "role": "unallocated_reserve",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "049",
+      "patient_group": "LTSTDB:049",
+      "records": [
+        "s20491"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "050",
+      "patient_group": "LTSTDB:050",
+      "records": [
+        "s20501"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "051",
+      "patient_group": "LTSTDB:051",
+      "records": [
+        "s20511"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "052",
+      "patient_group": "LTSTDB:052",
+      "records": [
+        "s20521"
+      ],
+      "role": "unallocated_reserve",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "053",
+      "patient_group": "LTSTDB:053",
+      "records": [
+        "s20531"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "054",
+      "patient_group": "LTSTDB:054",
+      "records": [
+        "s20541"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "055",
+      "patient_group": "LTSTDB:055",
+      "records": [
+        "s20551"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "056",
+      "patient_group": "LTSTDB:056",
+      "records": [
+        "s20561"
+      ],
+      "role": "previously_exposed",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "057",
+      "patient_group": "LTSTDB:057",
+      "records": [
+        "s20571"
+      ],
+      "role": "previously_exposed",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "058",
+      "patient_group": "LTSTDB:058",
+      "records": [
+        "s20581"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "059",
+      "patient_group": "LTSTDB:059",
+      "records": [
+        "s20591"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "060",
+      "patient_group": "LTSTDB:060",
+      "records": [
+        "s20601"
+      ],
+      "role": "previously_exposed",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "061",
+      "patient_group": "LTSTDB:061",
+      "records": [
+        "s20611"
+      ],
+      "role": "unallocated_reserve",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "062",
+      "patient_group": "LTSTDB:062",
+      "records": [
+        "s20621"
+      ],
+      "role": "previously_exposed",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "063",
+      "patient_group": "LTSTDB:063",
+      "records": [
+        "s20631"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "064",
+      "patient_group": "LTSTDB:064",
+      "records": [
+        "s20641"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "065",
+      "patient_group": "LTSTDB:065",
+      "records": [
+        "s20651"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "066",
+      "patient_group": "LTSTDB:066",
+      "records": [
+        "s30661"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "067",
+      "patient_group": "LTSTDB:067",
+      "records": [
+        "s30671"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "068",
+      "patient_group": "LTSTDB:068",
+      "records": [
+        "s30681"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "069",
+      "patient_group": "LTSTDB:069",
+      "records": [
+        "s30691"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "070",
+      "patient_group": "LTSTDB:070",
+      "records": [
+        "s30701"
+      ],
+      "role": "unallocated_reserve",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "071",
+      "patient_group": "LTSTDB:071",
+      "records": [
+        "s30711"
+      ],
+      "role": "calibration",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "072",
+      "patient_group": "LTSTDB:072",
+      "records": [
+        "s30721"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "073",
+      "patient_group": "LTSTDB:073",
+      "records": [
+        "s30731",
+        "s30732"
+      ],
+      "role": "unallocated_reserve",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "074",
+      "patient_group": "LTSTDB:074",
+      "records": [
+        "s30741",
+        "s30742"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "075",
+      "patient_group": "LTSTDB:075",
+      "records": [
+        "s30751",
+        "s30752"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "076",
+      "patient_group": "LTSTDB:076",
+      "records": [
+        "s30761"
+      ],
+      "role": "previously_exposed",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "077",
+      "patient_group": "LTSTDB:077",
+      "records": [
+        "s30771"
+      ],
+      "role": "final",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "078",
+      "patient_group": "LTSTDB:078",
+      "records": [
+        "s30781"
+      ],
+      "role": "unallocated_reserve",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "079",
+      "patient_group": "LTSTDB:079",
+      "records": [
+        "s30791"
+      ],
+      "role": "development_pilot",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    },
+    {
+      "dataset": "LTSTDB",
+      "patient_id": "080",
+      "patient_group": "LTSTDB:080",
+      "records": [
+        "s30801"
+      ],
+      "role": "previously_exposed",
+      "cohort_id": "ltstdb-direct-qrs-pilot-20260916-v1"
+    }
+  ],
+  "scope": "Patient role reservation before downloading new waveforms or annotations. All related records and leads share the role.",
+  "sampling": {
+    "windows_per_patient": 20,
+    "duration_seconds": 10,
+    "quotas": {
+      "uniform_time": 4,
+      "source_urd_interior": 6,
+      "source_urd_boundary": 4,
+      "source_abnormal_beat": 4,
+      "relative_low_amplitude": 2
+    },
+    "low_amplitude_pool": 40,
+    "fallback": "uniform nonoverlapping time; report missing strata",
+    "record": "lexically first record per patient",
+    "lead": "channel zero",
+    "source_labels": "sampling evidence only; no assigned QRS readability labels"
+  },
+  "independent_domain": "20 final patients from a second acquisition domain still required"
+}

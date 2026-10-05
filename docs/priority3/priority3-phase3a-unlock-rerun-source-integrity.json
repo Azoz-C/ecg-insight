@@ -1,0 +1,186 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-unlock-rerun-source-integrity-v1",
+  "checked_utc": "2026-10-01T13:03:06.125907+00:00",
+  "start_freeze_id": "P3-PHASE3A-UNLOCK-RERUN-START-20261001T124659Z",
+  "current_hashes": {
+    "provider_source_sha256": "81c8da75d4d11f4ab6c30e6f0257e1a4b04a07d22bf74c717ad2e0379e868eac",
+    "config_source_sha256": "1aaf0fd1e864f798d1279aaaa41ea613782717920d9df628e102600a8b9dd4da",
+    "context_source_sha256": "109ca21ab5382419613f501936f788c1ba2e431b63c777363068883d60b7b506",
+    "assistant_route_source_sha256": "b765a6ff1f5c86c32166580e752933e20e31c8f5ea04b08e6dfbdb211de6afb1",
+    "system_prompt_sha256": "5b5ff2a74b29081fe24ee32c874738b1e6dd03d672b6286e4ae79bdb911f02ac",
+    "frozen_corpus_sha256": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+    "c03_canonical_sha256": "97bbdc8282e04ec10ce42583ba19b788f3bd039a5db574fad57ea76ec26d734a"
+  },
+  "unchanged_since_start": {
+    "provider_source_sha256": true,
+    "config_source_sha256": true,
+    "context_source_sha256": true,
+    "assistant_route_source_sha256": true,
+    "system_prompt_sha256": true,
+    "frozen_corpus_sha256": true,
+    "c03_canonical_sha256": true
+  },
+  "phase1_artifact_checks": [
+    {
+      "path": "docs/priority3/priority3-baseline-freeze.json",
+      "expected_sha256": "dbd318ce7a1333446d0e7a24bdc128ac3119fde49a3d4266a5e48829639d3482",
+      "actual_sha256": "dbd318ce7a1333446d0e7a24bdc128ac3119fde49a3d4266a5e48829639d3482",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase1-decision.json",
+      "expected_sha256": "16e86f446b04f621c4da48ff2bd6e28af951d4c6db57c96059aad0b640521b91",
+      "actual_sha256": "16e86f446b04f621c4da48ff2bd6e28af951d4c6db57c96059aad0b640521b91",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-verification-corpus.json",
+      "expected_sha256": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+      "actual_sha256": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-hard-failures.json",
+      "expected_sha256": "6668b8811938be288ac9ebea2a9debcaf3ddf73746cc2d22f2b001808be5b32a",
+      "actual_sha256": "6668b8811938be288ac9ebea2a9debcaf3ddf73746cc2d22f2b001808be5b32a",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-protected-hashes.json",
+      "expected_sha256": "65b7c78761adc61832a8035f69ab3ece3ce1f24731085da30fdb8fc37a804b43",
+      "actual_sha256": "65b7c78761adc61832a8035f69ab3ece3ce1f24731085da30fdb8fc37a804b43",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-c03-isolation-audit.json",
+      "expected_sha256": "c8841cac4b21aa978954198098c4823dd09ac762b4b5dd0258dd2c4fbfb53c57",
+      "actual_sha256": "c8841cac4b21aa978954198098c4823dd09ac762b4b5dd0258dd2c4fbfb53c57",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-response-test-results.jsonl",
+      "expected_sha256": "3ff07c77d3e58ebdbda50c352caece2206a87b64023fe41448e074926ee7e40c",
+      "actual_sha256": "3ff07c77d3e58ebdbda50c352caece2206a87b64023fe41448e074926ee7e40c",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-claim-traceability.jsonl",
+      "expected_sha256": "7f23fccd9b46888927dc0737a98551556517a64a6da0fb5c20fbd30e68e19583",
+      "actual_sha256": "7f23fccd9b46888927dc0737a98551556517a64a6da0fb5c20fbd30e68e19583",
+      "matches": true
+    }
+  ],
+  "phase1_artifact_mismatch_count": 0,
+  "previous_phase3a_and_blocked_rerun_artifact_checks": [
+    {
+      "path": "docs/priority3/priority3-phase3a-config-audit.json",
+      "expected_sha256": "92518d8f66cc5c22b3a3833486dd8c2b4fc1de2b55fc0152f7ed5ee88507d333",
+      "actual_sha256": "92518d8f66cc5c22b3a3833486dd8c2b4fc1de2b55fc0152f7ed5ee88507d333",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-final-freeze.json",
+      "expected_sha256": "db9e057e8986581c29a5f6ef0d083b4f5a9562db575c20bb1f1c34612c4e917e",
+      "actual_sha256": "db9e057e8986581c29a5f6ef0d083b4f5a9562db575c20bb1f1c34612c4e917e",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-provider-errors.json",
+      "expected_sha256": "b324569bf5379cdba0be2c13c799832874691fb4784f67f861791ed14cca0d9e",
+      "actual_sha256": "b324569bf5379cdba0be2c13c799832874691fb4784f67f861791ed14cca0d9e",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-provider-selection.json",
+      "expected_sha256": "20f74492f3038c83dc0ab28c9c94ac0d62ecd3bcaafeb3013114834944e64739",
+      "actual_sha256": "20f74492f3038c83dc0ab28c9c94ac0d62ecd3bcaafeb3013114834944e64739",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-rerun-config-audit.json",
+      "expected_sha256": "42fc5d4177c71e2e700ab0b88fa1685986ca7ff9061989c52097453397e55f3b",
+      "actual_sha256": "42fc5d4177c71e2e700ab0b88fa1685986ca7ff9061989c52097453397e55f3b",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-rerun-final-freeze.json",
+      "expected_sha256": "0d3d07eb39dfc075564e941646b9b4d0022f4244440aa550e3e949a681ff2417",
+      "actual_sha256": "0d3d07eb39dfc075564e941646b9b4d0022f4244440aa550e3e949a681ff2417",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-rerun-provider-errors.json",
+      "expected_sha256": "fbee56c89b03852eac8ca28e132d3ce8df1fb2af1e42e3b41c6e5b0cc116855b",
+      "actual_sha256": "fbee56c89b03852eac8ca28e132d3ce8df1fb2af1e42e3b41c6e5b0cc116855b",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-rerun-provider-selection.json",
+      "expected_sha256": "578fcdb400b90560b255f0521a8c546992242c232a681215a04d5dd47bef3737",
+      "actual_sha256": "578fcdb400b90560b255f0521a8c546992242c232a681215a04d5dd47bef3737",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-rerun-smoke-request.json",
+      "expected_sha256": "ac9dbc914d01be66a871a04789e5afdfefce565bef743d5f1834acb43122cfc9",
+      "actual_sha256": "ac9dbc914d01be66a871a04789e5afdfefce565bef743d5f1834acb43122cfc9",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-rerun-smoke-response.json",
+      "expected_sha256": "cf7a6d33ddc3b1d0adc1108bbe3ca08ec8a379405c9ec7894372b712e1a50f44",
+      "actual_sha256": "cf7a6d33ddc3b1d0adc1108bbe3ca08ec8a379405c9ec7894372b712e1a50f44",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-rerun-source-integrity.json",
+      "expected_sha256": "330526f21085059a92a59c7c389ae27c4f5574e08a5a6568d6b09d172faee081",
+      "actual_sha256": "330526f21085059a92a59c7c389ae27c4f5574e08a5a6568d6b09d172faee081",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-rerun-start-freeze.json",
+      "expected_sha256": "190558c9568d66b5d16b13fda8255937819d04d55d2c774d57d266d1f329a03a",
+      "actual_sha256": "190558c9568d66b5d16b13fda8255937819d04d55d2c774d57d266d1f329a03a",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-rerun-test-results.json",
+      "expected_sha256": "7e2e09ef5f8ada7a2a82ccb26934ad99b4de6061bcae8e16a67f97a4a06d2a53",
+      "actual_sha256": "7e2e09ef5f8ada7a2a82ccb26934ad99b4de6061bcae8e16a67f97a4a06d2a53",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-smoke-request.json",
+      "expected_sha256": "a60089626b511a70f299c8782be160c36a091baf95ae3f9c5b2e2d127aec14c0",
+      "actual_sha256": "a60089626b511a70f299c8782be160c36a091baf95ae3f9c5b2e2d127aec14c0",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-smoke-response.json",
+      "expected_sha256": "22ee41745267bf394ef6c597533e483d12b6754eaf52e04c7c1a6eae454d974f",
+      "actual_sha256": "22ee41745267bf394ef6c597533e483d12b6754eaf52e04c7c1a6eae454d974f",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-source-integrity.json",
+      "expected_sha256": "e1f854706371a3d53b3a5ad9a0b737edab160c2a614b3027076dd0c7c8efd77c",
+      "actual_sha256": "e1f854706371a3d53b3a5ad9a0b737edab160c2a614b3027076dd0c7c8efd77c",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-start-freeze.json",
+      "expected_sha256": "0728c668948bad3495715d90a0ed2e0ab58d80af02c983adf4034d812fc77a8e",
+      "actual_sha256": "0728c668948bad3495715d90a0ed2e0ab58d80af02c983adf4034d812fc77a8e",
+      "matches": true
+    }
+  ],
+  "previous_artifact_mismatch_count": 0,
+  "phase3b_integrity_preserved": true,
+  "c03_status": "research-only and not promoted",
+  "production_source_changes_made": false,
+  "credential_file_git_ignored": true,
+  "credential_value_recorded_in_artifacts": false,
+  "integrity_result": "PASS",
+  "external_requests_made": 1
+}

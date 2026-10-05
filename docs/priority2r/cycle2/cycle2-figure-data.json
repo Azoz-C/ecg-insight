@@ -1,0 +1,27 @@
+{
+  "figures": {
+    "threshold-energy-ratios.png": [
+      "threshold-pooled-comparator-summary.csv",
+      "below-threshold-reference-analysis.csv.gz"
+    ],
+    "record104-threshold-components.png": [
+      "record104-threshold-analysis.json",
+      "threshold-matched-reference-summary.csv",
+      "below-threshold-reference-summary.csv"
+    ],
+    "boundary-context-response.png": [
+      "boundary-context-surface.csv"
+    ],
+    "immediate-boundary-stages.png": [
+      "boundary-failure-attribution.csv",
+      "boundary-failure-summary.json"
+    ],
+    "clipped-support-changes.png": [
+      "clipped-support-statistics.csv",
+      "clipped-support-statistics-summary.json"
+    ]
+  },
+  "axes_are_untruncated": true,
+  "smoothing": false,
+  "confidence_intervals": false
+}

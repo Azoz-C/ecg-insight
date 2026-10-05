@@ -1,0 +1,33 @@
+{
+  "status": "sealed_before_scoring",
+  "architectures": [
+    {
+      "id": "frozen_current",
+      "benchmark_eligible": true,
+      "role": "frozen comparator",
+      "source_sha256": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987"
+    },
+    {
+      "id": "wfdb_xqrs_4_3_1_default",
+      "benchmark_eligible": true,
+      "potential_candidate": true,
+      "input_contract": "known calibrated physical values converted to mV; structured unsupported status for unknown/unscaled values",
+      "source_sha256": "ea01fb189275a636a39d139d3c3dbe6e21a36d606f84987b7a2f5c5fd035284a"
+    },
+    {
+      "id": "wfdb_gqrs_4_3_1_default",
+      "benchmark_eligible": true,
+      "potential_candidate": true,
+      "input_contract": "physical mV sig= path, 24-bit auto-ADC inside WFDB; generic digital input without real gain/zero is ineligible",
+      "source_sha256": "ea01fb189275a636a39d139d3c3dbe6e21a36d606f84987b7a2f5c5fd035284a"
+    },
+    {
+      "id": "architecture_c",
+      "benchmark_eligible": false,
+      "status": "NOT ELIGIBLE \u2014 IMPLEMENTATION PROVENANCE INSUFFICIENT",
+      "reason": "No third exact, version-pinned, licensed reference implementation has been established from the installed environment and sealed source audit. No third architecture will be substituted after scoring."
+    }
+  ],
+  "sealed_before_results": true,
+  "no_replacement_after_outcomes": true
+}

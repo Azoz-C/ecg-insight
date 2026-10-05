@@ -4,6 +4,7 @@ import { Sparkles, X } from 'lucide-react';
 import type { Data } from 'plotly.js';
 import { ScientificPlot } from './scientific-plot';
 import { MiniMetric } from './segment-panel';
+import { DataCoverageNotice } from './data-coverage';
 import { api, format, post } from '@/lib/api';
 import type { Recording, Region, Segment, SignalData } from '@/types/ecg';
 function ComparisonColumn({
@@ -48,19 +49,23 @@ function ComparisonColumn({
           yaxis: { title: { text: units } },
         }}
       />
+      <DataCoverageNotice value={segment.qualified} />
       <div className="metric-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
         <MiniMetric
           label="Mean HR"
+          status={segment.qualified?.measurement_status.mean_hr}
           value={format(segment.rhythm.mean_hr)}
           unit="BPM"
         />
         <MiniMetric
           label="Mean RR"
+          status={segment.qualified?.measurement_status.mean_rr}
           value={format(segment.rhythm.mean_rr, 0)}
           unit="ms"
         />
         <MiniMetric
           label="RR variability"
+          status={segment.qualified?.measurement_status.sdrr}
           value={format(segment.rhythm.sdrr)}
           unit="ms"
         />
@@ -77,14 +82,20 @@ function ComparisonColumn({
         />
         <MiniMetric
           label="Morphology correlation"
+          status={segment.qualified?.measurement_status.morphology_similarity}
           value={format(segment.morphology_similarity, 3)}
         />
         <MiniMetric
           label="R amplitude"
+          status={segment.qualified?.measurement_status.mean_r_amplitude}
           value={format(segment.mean_r_amplitude, 3)}
           unit={units}
         />
-        <MiniMetric label="Detected beats" value={String(segment.beats)} />
+        <MiniMetric
+          label="Detected beats"
+          status={segment.qualified?.measurement_status.beats}
+          value={format(segment.beats, 0)}
+        />
         <MiniMetric label="Events" value={String(segment.events.length)} />
       </div>
     </div>

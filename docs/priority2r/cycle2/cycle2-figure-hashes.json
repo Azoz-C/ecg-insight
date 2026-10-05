@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "underlying_data_sha256": {
+    "threshold-pooled-comparator-summary.csv": "2d3f12c039c16970e851126672147227a6d3e8584d09247082e005e8f41ef47d",
+    "below-threshold-reference-summary.csv": "f362bb4e4780d96cfc9a9ca6d9673e7d58462966ccc34bc9209674e40867ee45",
+    "threshold-matched-reference-summary.csv": "5dba5dbc80f33a9e99fe09e228d42f4b30e403027abe8104a8ee84a9d323e23f",
+    "record104-threshold-analysis.json": "2deae310ab670948e23834f086fb7be4706f79964411d104972a073ea3612153",
+    "boundary-context-surface.csv": "0280560596b3906132a18dfe6bff40a6081fa7aff50a19682a3bb49fceadf366",
+    "boundary-failure-attribution.csv": "49b80158b2235ad44524dffb8d7cca69fdf5ba0de62aec3501a11659f6a8346d",
+    "clipped-support-statistics.csv": "502d720e268bd29cc361280e5b16a95485674f7d6b36bf5dff6cbea7a49bdac5"
+  },
+  "figure_sha256": {
+    "threshold-energy-ratios.png": "06fc7da7e7ef7381545947bae9bfe6d3c331c632ecabcaa0f4ebdacb5ca74507",
+    "record104-threshold-components.png": "fffaee92b67157918f91fdff89c4489d2bc0794695a2afa87f6837a2913568c5",
+    "boundary-context-response.png": "5f2a6fad264cdf4184e6edc174a94f29b781d1cc8241b685213be2bea94af873",
+    "immediate-boundary-stages.png": "2969081c2a0620434330f6123482160a768f3f07c0dcc4d98690694b1445319f",
+    "clipped-support-changes.png": "fd6aef14d59be333d7e6755aed874d1d279e3cc7abe500370b6593c6cb96d0c2"
+  },
+  "axes_untruncated": true,
+  "smoothing": false,
+  "inferential_intervals": false
+}

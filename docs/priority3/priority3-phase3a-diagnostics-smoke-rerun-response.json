@@ -1,0 +1,15 @@
+{
+  "external_request_count": 0,
+  "finish_reason": null,
+  "http_status": null,
+  "latency_ms": null,
+  "parsing_attempted": false,
+  "prior_failure_reclassified": false,
+  "provider_error": null,
+  "recorded_utc": "2026-10-01T15:28:07.324553Z",
+  "request_id": null,
+  "schema": "ecg-insight-priority3-phase3a-diagnostics-smoke-rerun-response-v1",
+  "status": "NOT_DISPATCHED",
+  "upstream_response_received": false,
+  "usage": null
+}

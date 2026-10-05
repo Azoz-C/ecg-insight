@@ -1,0 +1,68 @@
+{
+  "schema": "ecg-insight-priority3-regression-gates-v1",
+  "captured_utc": "2026-09-29T20:11:58.016023+00:00",
+  "gates": [
+    {
+      "name": "backend full test suite",
+      "command": "uv run --offline pytest -q",
+      "status": "PASS",
+      "result": "553 passed",
+      "warnings": 5
+    },
+    {
+      "name": "frontend browser suite",
+      "command": "npm run test:e2e",
+      "status": "PASS_WITH_SKIP",
+      "result": "19 passed, 1 skipped, 0 failed",
+      "environment": "Local Next.js and FastAPI servers; backend used an isolated temporary database."
+    },
+    {
+      "name": "frontend typecheck",
+      "command": "npm run typecheck",
+      "status": "PASS"
+    },
+    {
+      "name": "frontend lint",
+      "command": "npm run lint",
+      "status": "PASS"
+    },
+    {
+      "name": "frontend production build",
+      "command": "npm run build",
+      "status": "PASS",
+      "result": "Next.js production build completed."
+    },
+    {
+      "name": "backend Ruff",
+      "command": "uv run --offline ruff check app tests research/priority3",
+      "status": "PASS"
+    },
+    {
+      "name": "backend compileall",
+      "command": "uv run --offline python -m compileall -q app research/priority3",
+      "status": "PASS"
+    },
+    {
+      "name": "git diff whitespace check",
+      "command": "git diff --check",
+      "status": "PASS",
+      "notes": "Only Git LF-to-CRLF informational warnings for pre-existing dirty files."
+    },
+    {
+      "name": "Priority #3 deterministic context corpus",
+      "status": "PASS",
+      "result": "25 passed, 0 failed"
+    },
+    {
+      "name": "configured model response path",
+      "status": "BLOCKED",
+      "result": "BLOCKED_FOR_LLM_VERIFICATION",
+      "reason": "Current effective provider is unconfigured; no configured model response exists to evaluate. The API path returns its explicit unconfigured response."
+    }
+  ],
+  "protected_hash_summary": {
+    "phase1_start_files": 43,
+    "matched": 43,
+    "mismatched": 0
+  }
+}

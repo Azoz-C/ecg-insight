@@ -1,0 +1,33 @@
+{
+  "status": "disclosed_outcome_independent_preflight_correction",
+  "trigger": "The context stage stopped before detector execution because the runner expected a status string that does not appear in the sealed Cycle-2 context design.",
+  "stage_state_at_failure": {
+    "context_detector_invocations": 0,
+    "context_result_artifacts_written": false,
+    "frozen_context_inputs_modified": false
+  },
+  "frozen_design_verified": {
+    "design_status": "passed",
+    "design_plan_sealed_before_outcomes": true,
+    "selected_strata": 330,
+    "pairs_per_stratum": 36,
+    "total_context_pairs": 11880,
+    "selection_sha256_matches_design": true,
+    "context_surface_sha256_matches_design": true,
+    "experiment_plan_and_seal_hashes_match": true,
+    "short_span_context_input_matches_cycle2_inventory": true
+  },
+  "correction": {
+    "file": "backend/research/priority2r_architecture/run.py",
+    "behavior": "Check the actual sealed design status and validate the design plan, selection, surface, and 11,880-row context input against their frozen SHA-256 values before detector execution.",
+    "detector_source_or_configuration_changed": false,
+    "context_design_or_sampling_changed": false,
+    "comparison_or_matching_logic_changed": false,
+    "protocol_or_eligibility_seal_changed": false
+  },
+  "verification": {
+    "regression_test": "backend/tests/test_priority2r_architecture.py::test_context_design_and_all_context_inputs_match_the_cycle2_seal",
+    "pre_detector_execution": true
+  },
+  "interpretation": "This runner preflight correction followed the committed native and gap stages but preceded every context detector invocation. It only replaces an incorrect runner expectation with checks against the exact prior sealed artifacts."
+}

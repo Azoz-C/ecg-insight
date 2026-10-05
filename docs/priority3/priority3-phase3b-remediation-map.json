@@ -1,0 +1,35 @@
+{
+  "schema": "ecg-insight-priority3-phase3b-remediation-map-v1",
+  "created_before_code_changes_utc": "2026-09-30T06:19:42.958721+00:00",
+  "baseline_hashes": {
+    "provider_source_sha256": "a54d88ea5384c5242fc565ffd2f0e652602fc92fa26c43c55e6e2974e988428a",
+    "config_source_sha256": "37834ffc4712330b43cf362f9050f170bc4f29369bce92b8d0e15f3daa8010f2",
+    "context_source_sha256": "109ca21ab5382419613f501936f788c1ba2e431b63c777363068883d60b7b506",
+    "route_source_sha256": "b765a6ff1f5c86c32166580e752933e20e31c8f5ea04b08e6dfbdb211de6afb1",
+    "provider_tests_sha256": "b514464b7e3390cbaa3a77ef7d0a6bf8ddde4058a56d45bf9f3b6397e1dd9d49",
+    ".env.example_sha256": "36c75d507d748967ebea2fbae4896988ef5ed1089d45d39ebf0fd570c19b1da0",
+    "system_prompt_sha256": "5b5ff2a74b29081fe24ee32c874738b1e6dd03d672b6286e4ae79bdb911f02ac"
+  },
+  "configuration_template_variable_names": [
+    "AI_PROVIDER",
+    "OPENAI_API_KEY",
+    "AI_MODEL",
+    "AI_BASE_URL"
+  ],
+  "current_request_builder": "OpenAICompatibleProvider.answer sends model, messages, temperature=0.2, and max_tokens=1400 through one shared JSON payload for openai and local. No reasoning parameter is sent.",
+  "current_incompatibilities": [
+    "GPT-6 Luna medium reasoning must omit temperature; current builder always sends it.",
+    "Current builder uses deprecated max_tokens rather than max_completion_tokens.",
+    "No explicit reasoning_effort setting exists."
+  ],
+  "minimal_change_plan": [
+    "Add an AI_REASONING_EFFORT setting constrained to the supported chosen value medium, defaulting to medium; document it in the non-secret .env.example template.",
+    "For exactly AI_PROVIDER=openai and AI_MODEL=gpt-6-luna, send reasoning_effort=medium and max_completion_tokens=1400; omit temperature, top_p, top_logprobs, and logprobs.",
+    "For local and every other model, preserve existing temperature=0.2 and max_tokens=1400 request behavior; do not add GPT-6-only fields.",
+    "Leave endpoint, timeout, messages, context, response parsing, prompt, DemoProvider, and scientific code unchanged.",
+    "Add mock-payload tests for the GPT-6 Luna contract, local request regression, and reasoning-setting validation."
+  ],
+  "request_builder_entrypoint": "POST /api/ecg/{record_id}/assistant -> provider(payload.demo_mode) -> OpenAICompatibleProvider.answer",
+  "local_and_openai_share_request_builder": true,
+  "external_requests_made": 0
+}

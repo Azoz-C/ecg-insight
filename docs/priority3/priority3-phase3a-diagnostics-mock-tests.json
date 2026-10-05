@@ -1,0 +1,103 @@
+{
+  "combined_focused_tests_failed": 0,
+  "combined_focused_tests_passed": 23,
+  "command": "backend/.venv/Scripts/python.exe -m pytest tests/test_priority3_diagnostics.py tests/test_provider.py -q",
+  "diagnostic_mock_tests_failed": 0,
+  "diagnostic_mock_tests_passed": 13,
+  "external_requests_made": 0,
+  "mock_scenarios": [
+    {
+      "classification": "LLM_AUTHENTICATION_FAILED",
+      "http_status": 401,
+      "sanitized_error_retained": true,
+      "scenario": "HTTP 401 authentication",
+      "secret_redaction_passed": true
+    },
+    {
+      "classification": "LLM_AUTHORIZATION_FAILED",
+      "http_status": 403,
+      "sanitized_error_retained": true,
+      "scenario": "HTTP 403 project permission",
+      "secret_redaction_passed": true
+    },
+    {
+      "classification": "LLM_MODEL_ACCESS_FAILED",
+      "http_status": 403,
+      "sanitized_error_retained": true,
+      "scenario": "HTTP 403 model permission",
+      "secret_redaction_passed": true
+    },
+    {
+      "classification": "LLM_MODEL_ACCESS_FAILED",
+      "http_status": 404,
+      "sanitized_error_retained": true,
+      "scenario": "HTTP 404 unknown model",
+      "secret_redaction_passed": true
+    },
+    {
+      "classification": "LLM_REQUEST_CONTRACT_FAILED",
+      "http_status": 400,
+      "sanitized_error_retained": true,
+      "scenario": "HTTP 400 unsupported parameter",
+      "secret_redaction_passed": true
+    },
+    {
+      "classification": "LLM_RATE_LIMITED",
+      "http_status": 429,
+      "sanitized_error_retained": true,
+      "scenario": "HTTP 429 rate limit",
+      "secret_redaction_passed": true
+    },
+    {
+      "classification": "LLM_QUOTA_OR_BILLING_BLOCKED",
+      "http_status": 429,
+      "sanitized_error_retained": true,
+      "scenario": "HTTP 429 quota/billing",
+      "secret_redaction_passed": true
+    },
+    {
+      "classification": "LLM_PROVIDER_CONNECTIVITY_FAILED",
+      "exception_class": "ConnectTimeout",
+      "http_status": null,
+      "sanitized_error_retained": true,
+      "scenario": "connect timeout",
+      "secret_redaction_passed": true
+    },
+    {
+      "classification": "UPSTREAM_RESPONSE_RECEIVED",
+      "http_status": 200,
+      "request_id_finish_reason_usage_retained": true,
+      "response_text_persisted": false,
+      "scenario": "HTTP 200 valid completion"
+    },
+    {
+      "classification": "LLM_RESPONSE_PARSING_FAILED",
+      "http_status": 200,
+      "parsing_error_class_retained": true,
+      "scenario": "HTTP 200 invalid JSON/shape"
+    }
+  ],
+  "provider_config_contract_tests": "PASS; Phase 3B Luna parameters remain unchanged.",
+  "recorded_utc": "2026-10-01T14:37:27.022533Z",
+  "ruff_command": "backend/.venv/Scripts/ruff.exe check research/priority3/diagnostics.py tests/test_priority3_diagnostics.py",
+  "ruff_status": "PASS",
+  "schema": "ecg-insight-priority3-phase3a-diagnostics-mock-tests-v1",
+  "sqlite_cleanup_tests": {
+    "actual_application_route_with_mocked_httpx": {
+      "external_network_calls": 0,
+      "provider_evidence_written_before_route_return": true,
+      "status": "PASS"
+    },
+    "injected_permission_error": {
+      "cleanup_failure_recorded_separately": true,
+      "provider_artifact_remained_readable": true,
+      "status": "PASS"
+    },
+    "normal_cleanup": {
+      "engine_disposed_before_database_delete": true,
+      "provider_artifact_readable_after_cleanup": true,
+      "status": "PASS"
+    }
+  },
+  "warnings": 2
+}

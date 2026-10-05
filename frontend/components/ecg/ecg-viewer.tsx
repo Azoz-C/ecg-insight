@@ -318,12 +318,14 @@ export function ECGViewer({
   const miniPath = useMemo(() => {
     if (!overview) return '';
     const values = overview.filtered,
-      lo = Math.min(...values),
-      span = Math.max(...values) - lo || 1;
+      finite = values.filter((v): v is number => v !== null),
+      lo = Math.min(...finite),
+      span = Math.max(...finite) - lo || 1;
     return values
-      .map(
-        (y, i) =>
-          `${(overview.times[i] / duration) * 1000},${44 - ((y - lo) / span) * 38}`,
+      .map((y, i) =>
+        y === null
+          ? ''
+          : `${i === 0 || values[i - 1] === null ? 'M' : 'L'}${(overview.times[i] / duration) * 1000},${44 - ((y - lo) / span) * 38}`,
       )
       .join(' ');
   }, [overview, duration]);
@@ -462,12 +464,7 @@ export function ECGViewer({
           preserveAspectRatio="none"
           aria-label="Full recording overview"
         >
-          <polyline
-            points={miniPath}
-            fill="none"
-            stroke="#3d6d5c"
-            strokeWidth="1"
-          />
+          <path d={miniPath} fill="none" stroke="#3d6d5c" strokeWidth="1" />
           {analysis.events
             .filter((e) => e.end_time - e.start_time < 10)
             .map((e) => (

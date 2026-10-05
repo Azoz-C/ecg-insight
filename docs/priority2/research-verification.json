@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "baseline_channels": 96,
+  "original_records": 48,
+  "gap_cases": 592,
+  "state_equivalence_cases": 48,
+  "nstdb_channels": 24,
+  "availability_descendant_totals": {
+    "excluded_references": 142,
+    "unavailable_observed_references": 64,
+    "unavailable_observed_samples": 832
+  },
+  "frozen_integrity": {
+    "files_checked": 169,
+    "unchanged_files": 168,
+    "changes": [
+      "backend/app/processing/pipeline.py"
+    ],
+    "pipeline_only_identical_import_reordering": true,
+    "protected_model_sha256": {
+      "backend/research/models/butqdb-sqi-v2-research.features.metadata.json": "24ade5fdbb3fb3974f2ecf615ad75881d80a773179c39295f78f60a595920d5e",
+      "backend/research/models/butqdb-sqi-v2-research.json": "a9d48b84d990ace0f4fb7ffed8ce46d9ab35f657baeba53d22dbbe36e80e4794",
+      "backend/research/models/challenge2011-sqi-v2-research.features.metadata.json": "e9d53f102916ee72eef764d4cded6736113476fe4a442483bb48a05b55c176c6",
+      "backend/research/models/challenge2011-sqi-v2-research.json": "0bd124699f36425d8a5fbf2847a8c3a01c7f38454b79c88df5720e9858d5d031",
+      "backend/research/models/challenge2017-noise-sqi-v1.features.metadata.json": "bf2bbe1c1ff1bef282af22be4ecfe27949e1cea966a804f4b03d118118650906",
+      "backend/research/models/challenge2017-noise-sqi-v1.json": "9545f4be65d4ed9364c5731b3229f9f38cecb4bceccc4f3436fe09dea056a82a",
+      "backend/research/models/stage7a-qrs-usability-logistic-research.json": "959d1ab3b15de391337868e3100960d9f5e6ecafdc6ca876f50cc09c6c00aabb"
+    },
+    "original_product_test_files_unchanged": true,
+    "all_quality_and_assistant_code_unchanged": true
+  },
+  "verified_utc": "2026-09-17T11:48:19.690494+00:00"
+}

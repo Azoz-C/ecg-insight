@@ -1,0 +1,8 @@
+channel,lead,records,tp,fp,fn,sensitivity,sensitivity_unavailable_reason,ppv,ppv_unavailable_reason,f1,f1_unavailable_reason,signed_offset_ms_p0,signed_offset_ms_p5,signed_offset_ms_p50,signed_offset_ms_p95,signed_offset_ms_p99,signed_offset_ms_p100,absolute_offset_ms_p0,absolute_offset_ms_p5,absolute_offset_ms_p50,absolute_offset_ms_p95,absolute_offset_ms_p99,absolute_offset_ms_p100,timing_unavailable_reason
+0,MLII,45,101352,58,1847,0.9821025397532922,,0.9994280642934622,,0.9906895591103031,,,,,,,,,,,,,,timing_offsets_not_supplied
+0,V5,3,5067,5,1228,0.8049245432883241,,0.9990141955835962,,0.8915281076801267,,,,,,,,,,,,,,timing_offsets_not_supplied
+1,MLII,1,1877,0,2,0.9989356040447046,,1.0,,0.9994675186368477,,,,,,,,,,,,,,timing_offsets_not_supplied
+1,V1,40,88187,1155,5983,0.9364659658065201,,0.9870721497168186,,0.9611033610881032,,,,,,,,,,,,,,timing_offsets_not_supplied
+1,V2,4,7788,132,247,0.9692594897324207,,0.9833333333333333,,0.9762456910059543,,,,,,,,,,,,,,timing_offsets_not_supplied
+1,V4,1,1610,0,9,0.9944410129709698,,1.0,,0.9972127593682255,,,,,,,,,,,,,,timing_offsets_not_supplied
+1,V5,2,3781,0,10,0.9973621735689792,,1.0,,0.9986793449550977,,,,,,,,,,,,,,timing_offsets_not_supplied

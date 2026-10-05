@@ -54,11 +54,17 @@ def test_quality_configuration_and_legacy_migration(client):
         path.write_text(json.dumps(legacy), encoding='utf-8')
         row.conversation = [{'role': 'assistant', 'content': 'Legacy quality is 69'}]
     migrated = client.get(f'/api/ecg/{rid}').json()['analysis']
-    assert migrated['revision'] != current['revision']
+    assert migrated['revision'] == current['revision']
+    assert migrated['quality']['provenance_status'] == 'historical_not_reassessed'
     assert migrated['summary']['quality_score'] is None
     assert migrated['quality']['motion_artifact_likelihood'] is None
     assert migrated['beats'] == current['beats']
-    assert client.get(f'/api/ecg/{rid}/conversation').json() == []
+    assert client.get(f'/api/ecg/{rid}/conversation').json() == [{'role': 'assistant', 'content': 'Legacy quality is 69'}]
+    assert json.loads(path.read_text(encoding='utf-8')) == legacy
+    reassessed = client.post(f'/api/ecg/{rid}/quality', json={}).json()['analysis']
+    assert reassessed['revision'] != current['revision']
+    assert reassessed['quality']['schema_version'] == 4
+    assert reassessed['quality']['provenance_status'] == 'current_analysis'
 
 
 def test_upload_demo_reprocessing_raw_preservation_and_report_data(client):

@@ -1,0 +1,21 @@
+{
+  "schema": "ecg-insight-priority3-phase1-decision-v1",
+  "classification": "AI ASSISTANT REMEDIATION REQUIRED",
+  "baseline_id": "P3-PHASE1-62dfe1dbc4fc84f912ef",
+  "hard_failure_count": 14,
+  "hard_failure_categories": {
+    "SCOPE_ERROR": 9,
+    "UNSUPPORTED": 5
+  },
+  "configured_llm_verification": "BLOCKED_FOR_LLM_VERIFICATION",
+  "reason": "The tested user-facing deterministic DemoProvider has hard scope and unsupported-measurement failures. The configured LLM path is independently blocked because no provider/model credential is configured; no pass is claimed for it.",
+  "likely_remediation_layers": [
+    "DemoProvider response construction",
+    "assistant evidence/scope builder exposes global evidence alongside selected evidence",
+    "configured LLM response behavior remains unverified",
+    "history evidence-payload persistence limits traceability"
+  ],
+  "remediation_performed": false,
+  "scientific_pipeline_drift": false,
+  "stop_condition": "Phase 1 ends here. Findings are frozen; no prompt, provider, assistant, frontend, detector, measurement, validity, quality threshold, or scientific algorithm remediation was made."
+}

@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "correction": "Use canonical full-record stage detector status as authoritative when reconstructing paired uninterrupted comparisons; do not allow an older detector cache status to override a timeout.",
+  "trigger": "The full-record GQRS record 200/channel 1 invocation is recorded as execution_timeout in the corrected native full-stage table, while a cache from the superseded scoring attempt can contain an empty success result.",
+  "scope": "Research runner only; no detector output or scored result is synthesized from an unavailable full-record invocation.",
+  "canonical_full_stage": {
+    "architecture": "wfdb_gqrs_4_3_1_default",
+    "record": "200",
+    "channel": 1,
+    "detector_status": "execution_timeout",
+    "metric_status": "unavailable",
+    "unavailable_observed_references": 2601,
+    "timeouts_scored_as_zero_detections": false
+  },
+  "gap_descendant_audit": {
+    "cases": 592,
+    "case_records": ["100", "106", "114", "122", "203", "213", "222", "234"],
+    "record_200_descendants": 0,
+    "gap_result_rows": 2960,
+    "unavailable_full_record_comparison_rows": 0,
+    "canonical_status_mismatches": 0,
+    "conclusion": "No gap descendant uses record 200, so the stale cache state could not contaminate any emitted gap lost/gained comparison. The completed gap results remain valid and were not rewritten by this correction."
+  },
+  "regression_test": "test_canonical_full_record_failure_overrides_stale_success_cache",
+  "paired_metric_behavior": "For any failed or timed-out canonical full-record row, native/localized lost/gained comparison fields are null and full_record_comparison_status carries the canonical detector status.",
+  "superseded_prior_gap_outputs": {
+    "archive": "docs/priority2r/architecture-cycle/superseded-timeout-gap-comparison/",
+    "archive_manifest": "docs/priority2r/architecture-cycle/superseded-timeout-gap-comparison/archive-manifest.json",
+    "reason": "Retained the pre-timeout-correction gap outputs before regenerating the canonical gap stage."
+  },
+  "production_changed": false,
+  "validation_data_added": false,
+  "candidate_lock": false
+}

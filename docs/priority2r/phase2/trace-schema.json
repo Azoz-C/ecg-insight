@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "implementation": "AST instrumentation of SHA-pinned app.processing.peaks.detect_r_peaks in a private function namespace; production modules/files are untouched",
+  "baseline_equivalence": "Every numerical operation and original branch is preserved under default config; added callbacks observe arrays/locals and return the same objects",
+  "coordinate_system": "Integer original grid; local + observed-span start = original; half-open sample intervals",
+  "array_fields": {
+    "display_filtered": "Actual display-filtered span input, mV on the exposed reference ECG",
+    "qrs": "Actual 5\u201318 Hz detector-band output (or explicitly labeled diagnostic oracle substitution)",
+    "gradient": "Actual np.gradient(qrs), per-sample derivative, not time-normalized",
+    "squared_gradient": "Actual squared gradient consumed by the integration stage",
+    "energy": "Actual 120 ms uniform_filter1d output, default reflect mode",
+    "thresholds": "Actual positive-floored threshold applied by sample",
+    "chosen": "Actual post-distance, above-threshold candidate indices"
+  },
+  "threshold_blocks": "Nominal anchor, clipped assignment/support in local and original coordinates, actual median/threshold and partial-block flag",
+  "candidate_rows": "All actual SciPy local maxima; actual retained candidates, energies, evaluated threshold, suppressed-by sample, and refinement/decision lineage when reached",
+  "suppression": "Diagnostic replay of installed SciPy distance selector logs first remover; exact retained mask is asserted against installed compiled selector every time; detector uses real find_peaks output",
+  "refinement": "Actual inclusive \u00b1100 ms search interval, \u00b1300 ms median context with upper endpoint excluded, used median, selected extremum/sign, displacement, previous-candidate/refined energies and actual decision",
+  "refinement_candidates": "Every integer sample in the stored search interval; waveform plus used median reconstructs all absolute-deviation candidates, including argmax tie behavior",
+  "decision_values": [
+    "endpoint_rejection",
+    "append",
+    "replace_previous",
+    "competition_rejected",
+    "replaced_later"
+  ],
+  "final_peaks": "Local and original coordinates with candidate lineage; experimental extrema, not validated anatomical R landmarks",
+  "unused_values": "A suppressed candidate's threshold and energy/threshold ratio are diagnostic only, marked threshold_evaluated=false; no causal threshold claim is made for that path",
+  "flat_shortcut": "Only display_filtered is present when the real flat-input shortcut skips all detector stages",
+  "availability": "Numerically unprocessable observed spans have separate insufficient_filter_context records, no fabricated detector arrays or ordinary FN",
+  "storage": "All full-span arrays exposed during execution; lossless per-array hashes and reproducible recipes for each span. Full baseline arrays, event streams and selected trace windows stay in ignored research/results/priority2r."
+}

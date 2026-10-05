@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from app.models import ProcessingConfig, QualityConfig
+from app.models import Beat, ProcessingConfig, QualityConfig
 from app.processing.pipeline import analyze
 from app.quality.bsqi import match_beats
 from app.quality.clipping import clipping_features
@@ -37,7 +37,14 @@ def test_local_rrest_regression():
     assert analysis.summary.duration == pytest.approx(210, abs=0.01)
     assert analysis.summary.beats == 105
     assert analysis.summary.mean_hr == pytest.approx(30.04, abs=0.05)
-    assert [b.model_dump() for b in analysis.beats] == baseline["beats"]
+    # Additive provenance fields default to unknown on original beats; compare
+    # every historical field exactly, without relaxing numerical tolerances.
+    assert analysis.beats == [Beat.model_validate(b) for b in baseline["beats"]]
+    assert analysis.qualified.rhythm == analysis.rhythm
+    for qualified, original_beat in zip(analysis.qualified.beats, analysis.beats):
+        assert qualified.model_dump(
+            exclude={"channel", "span_id", "measurement_status"}
+        ) == original_beat.model_dump(exclude={"channel", "span_id", "measurement_status"})
     q = analysis.quality
     assert q.features["detector_agreement_sqi"].available
     assert q.features["template_correlation_median"].available

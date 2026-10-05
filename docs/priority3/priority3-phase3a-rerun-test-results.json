@@ -1,0 +1,24 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-rerun-focused-tests-v1",
+  "recorded_utc": "2026-09-30T15:11:00Z",
+  "provider_config_focused_tests": {
+    "status": "PASS",
+    "passed": 3,
+    "failed": 0,
+    "warnings": 2,
+    "cases": [
+      "test_gpt6_luna_medium_uses_chat_completion_compatible_parameters",
+      "test_local_provider_keeps_existing_request_parameters",
+      "test_ai_reasoning_effort_rejects_values_outside_frozen_choice"
+    ],
+    "provider_forced_to_none_for_test_process": true,
+    "external_requests_made": 0
+  },
+  "git_diff_check": {
+    "status": "PASS",
+    "exit_code": 0,
+    "notes": "Informational LF-to-CRLF notices only."
+  },
+  "full_scientific_regression_rerun": "NOT_RUN; no source changes and Phase 3B deterministic freeze remains current",
+  "external_requests_made": 0
+}

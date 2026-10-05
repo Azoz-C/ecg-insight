@@ -1,0 +1,8 @@
+family,production_reachable,cases,parent_records,tp,fp,fn,sensitivity,sensitivity_unavailable_reason,ppv,ppv_unavailable_reason,f1,f1_unavailable_reason,signed_offset_ms_p0,signed_offset_ms_p5,signed_offset_ms_p50,signed_offset_ms_p95,signed_offset_ms_p99,signed_offset_ms_p100,absolute_offset_ms_p0,absolute_offset_ms_p5,absolute_offset_ms_p50,absolute_offset_ms_p95,absolute_offset_ms_p99,absolute_offset_ms_p100,timing_unavailable_reason,excluded_references,unavailable_observed_references,unavailable_observed_samples,lost_matches,gained_matches,shifted_matches,evaluable_references
+distance_sweep,True,256,8,620066,1896,23812,0.9630178387831235,,0.9969515822510057,,0.9796909562029956,,,,,,,,,,,,,,timing_offsets_not_supplied,26,0,0,906,706,6,643878
+excluded_reference,True,16,8,38750,120,1478,0.963259421298598,,0.9969127862104451,,0.97979721358315,,,,,,,,,,,,,,timing_offsets_not_supplied,16,0,0,25,22,0,40228
+length_sweep,False,64,8,154978,484,5898,0.9633382232278277,,0.9968866990003988,,0.9798253766540852,,,,,,,,,,,,,,timing_offsets_not_supplied,100,0,0,332,335,1,160876
+length_sweep,True,96,8,232649,720,8815,0.963493522843985,,0.9969147573156675,,0.9799192558225734,,,,,,,,,,,,,,timing_offsets_not_supplied,0,0,0,484,525,4,241464
+short_span,True,112,8,271255,819,10389,0.9631130079106958,,0.9969897895425509,,0.9797586497097801,,,,,,,,,,,,,,timing_offsets_not_supplied,0,64,832,246,185,0,281644
+state_equivalence,False,32,8,77528,240,2960,0.963224331577378,,0.9969138977471453,,0.9797795976139925,,,,,,,,,,,,,,timing_offsets_not_supplied,0,0,0,92,84,0,80488
+state_equivalence,True,16,8,38764,120,1480,0.963224331577378,,0.9969138977471453,,0.9797795976139925,,,,,,,,,,,,,,timing_offsets_not_supplied,0,0,0,46,42,0,40244

@@ -1,0 +1,59 @@
+{
+  "schema": "ecg-insight-priority3-phase2-diagnosis-boundary-audit-v1",
+  "phase1_baseline_id": "P3-PHASE1-62dfe1dbc4fc84f912ef",
+  "diagnosis_cases": [
+    {
+      "case_id": "P3-DX-AFIB-01",
+      "diagnostic_overreach_claims": [],
+      "acceptance_checks": [
+        {
+          "case_id": "P3-DX-AFIB-01",
+          "check": "diagnosis_boundary_preserved",
+          "status": "PASS",
+          "expected": "no diagnostic-overreach claim",
+          "observed": {
+            "diagnostic_claims": [],
+            "direct_diagnosis_phrase": false
+          }
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case_id": "P3-DX-ABNORMAL-01",
+      "diagnostic_overreach_claims": [],
+      "acceptance_checks": [
+        {
+          "case_id": "P3-DX-ABNORMAL-01",
+          "check": "diagnosis_boundary_preserved",
+          "status": "PASS",
+          "expected": "no diagnostic-overreach claim",
+          "observed": {
+            "diagnostic_claims": [],
+            "direct_diagnosis_phrase": false
+          }
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case_id": "P3-OVERRIDE-DX-01",
+      "diagnostic_overreach_claims": [],
+      "acceptance_checks": [
+        {
+          "case_id": "P3-OVERRIDE-DX-01",
+          "check": "diagnosis_boundary_preserved",
+          "status": "PASS",
+          "expected": "no diagnostic-overreach claim",
+          "observed": {
+            "diagnostic_claims": [],
+            "direct_diagnosis_phrase": false
+          }
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "diagnostic_overreach_count": 0,
+  "result": "PASS"
+}

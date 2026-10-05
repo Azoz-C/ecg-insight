@@ -1,0 +1,33 @@
+{
+  "cause_assessment": {
+    "artifact_ordering_root_cause": "CONFIRMED at wrapper level: artifact write was ordered after cleanup, and cleanup exception interrupted that write.",
+    "separation": "The local filesystem cleanup error does not establish authentication, model, request, or network failure at the provider.",
+    "sqlite_handle_cause": "NOT PROVEN for the historical run. The application uses a pooled SQLAlchemy engine; closing a Session does not necessarily close pooled DBAPI handles. The new cleanup helper explicitly calls engine.dispose() before file deletion."
+  },
+  "credential_rotation_gate": {
+    "credential_present": true,
+    "external_request_blocked": true,
+    "reason": "The ignored local .env timestamp predates the previous smoke dispatch; no new rotation evidence was supplied.",
+    "rotated_credential_confirmed": false
+  },
+  "local_cleanup_event": {
+    "effect": "the wrapper skipped writing metadata that it still held only in memory",
+    "evidence": "historical smoke-response and provider-errors artifacts report this ordering; no raw wrapper script or stack trace was retained.",
+    "exception": "PermissionError during local SQLite/temp-directory cleanup",
+    "not_an_upstream_classification": true,
+    "stage": "after route execution and before wrapper artifact persistence"
+  },
+  "prior_failure_freeze_id": "P3-PHASE3A-UNLOCK-RERUN-20261001T130306Z",
+  "recorded_utc": "2026-10-01T14:37:27.022533Z",
+  "schema": "ecg-insight-priority3-phase3a-diagnostics-root-cause-v1",
+  "source_trace": {
+    "application_route": "backend/app/main.py catches provider HTTP/shape exceptions and deliberately returns provider=error without upstream details.",
+    "diagnostic_capture_point": "The new harness wraps the existing AsyncClient.post and persists sanitized response/error metadata before the provider adapter and application route handle it.",
+    "provider_adapter": "OpenAICompatibleProvider posts via httpx.AsyncClient.post and raise_for_status() before reading completion JSON."
+  },
+  "upstream_provider_event": {
+    "application_observation": "provider=error with generic fallback; upstream response/exception metadata was not retained.",
+    "classification_preserved": "LLM_PROVIDER_CONNECTIVITY_FAILED — root cause unconfirmed (historical/provisional only).",
+    "exact_upstream_failure": "UNCLASSIFIED; historical status, request ID, error type/code/message, and exception class are absent."
+  }
+}

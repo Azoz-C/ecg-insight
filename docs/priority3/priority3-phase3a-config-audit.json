@@ -1,0 +1,55 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-config-audit-v1",
+  "captured_utc": "2026-09-29T21:44:54.362285+00:00",
+  "status": "BLOCKED_FOR_LLM_CONFIGURATION",
+  "relevant_environment_variable_names": [
+    "AI_PROVIDER",
+    "AI_MODEL",
+    "OPENAI_API_KEY",
+    "AI_BASE_URL"
+  ],
+  "environment_variable_presence": {
+    "AI_PROVIDER": false,
+    "AI_MODEL": false,
+    "OPENAI_API_KEY": false,
+    "AI_BASE_URL": false
+  },
+  "effective_value_sources": {
+    "AI_PROVIDER": "application default",
+    "AI_MODEL": "application default",
+    "OPENAI_API_KEY": "application default",
+    "AI_BASE_URL": "application default"
+  },
+  "provider": "none",
+  "adapter": "UnconfiguredProvider",
+  "model_identifier": null,
+  "credential_present": false,
+  "credential_value_recorded": false,
+  "sanitized_endpoint_base_url": "https://api.openai.com/v1",
+  "request_parameters_from_source": {
+    "temperature": 0.2,
+    "top_p": "not supplied",
+    "seed": "not supplied",
+    "max_tokens": 1400,
+    "timeout_seconds": 45
+  },
+  "configuration_loading_path": "backend/app/config.py SettingsConfigDict(env_file=(\"../.env\", \".env\"), extra=\"ignore\")",
+  "dotenv_files": {
+    "repository_root_env": false,
+    "backend_env": false
+  },
+  "dotenv_example_variable_names": [
+    "AI_PROVIDER",
+    "OPENAI_API_KEY",
+    "AI_MODEL",
+    "AI_BASE_URL"
+  ],
+  "dotenv_files_git_ignored": true,
+  "missing_configuration": [
+    "AI_PROVIDER must be intentionally configured to the intended supported provider (openai or local); current effective value is the default none.",
+    "AI_MODEL must contain the approved explicit model identifier; none is currently configured.",
+    "OPENAI_API_KEY must be supplied through an approved secure environment source for the OpenAI-compatible authenticated path; credential presence is false.",
+    "No relevant process environment configuration or supported .env file is present; all effective settings currently come from application defaults."
+  ],
+  "no_configuration_changed": true
+}

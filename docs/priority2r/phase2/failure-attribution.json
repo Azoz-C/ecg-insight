@@ -1,0 +1,32 @@
+{
+  "primary_stage_totals": {
+    "fully_observed": {
+      "matched": 209662,
+      "endpoint_rejection": 51,
+      "below_threshold": 8920,
+      "refined_peak_competition": 54,
+      "refinement_displacement": 77,
+      "returned_outside_tolerance": 223,
+      "candidate_distance_suppression": 1
+    },
+    "gap_descendant": {
+      "matched": 1433990,
+      "endpoint_rejection": 649,
+      "below_threshold": 52986,
+      "candidate_distance_suppression": 3,
+      "gap_excluded": 142,
+      "refined_peak_competition": 304,
+      "refinement_displacement": 266,
+      "returned_outside_tolerance": 624,
+      "observed_unprocessable": 64
+    }
+  },
+  "summary": "failure-attribution-summary.csv",
+  "definition": "attribution-definitions.json",
+  "complete_per_reference_evidence": "Ignored baseline and experiments/gaps/*/baseline-references.csv.gz; all opportunity IDs and trace/candidate evidence retained",
+  "variant_failure_stages": "full-ablation-stages.csv and gap-ablation-stages.csv; detailed variant reference files remain ignored",
+  "legacy_stage_label": "returned_outside_tolerance is displayed as refinement outside tolerance; it does not imply a final returned detection",
+  "causal_interpretation": "Mutually exclusive earliest blocking stage on the feasible opportunity paths, distinct from single-mechanism counterfactual recovery. Candidate physiology is not identified by annotations alone.",
+  "excluded_and_unavailable": "Separate stage/accounting categories; not ordinary false negatives",
+  "independence": "Gap descendants and channels repeat references; not independent patient observations"
+}

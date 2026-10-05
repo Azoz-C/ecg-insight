@@ -1,0 +1,347 @@
+[
+  {
+    "path": "docs/priority2r/cycle2/below-threshold-reference-analysis.csv.gz",
+    "bytes": 1108438,
+    "sha256": "5b9054b7d92d01ad9b333b6b209fcd92a30d935c7527389920547949e247719f"
+  },
+  {
+    "path": "docs/priority2r/cycle2/below-threshold-reference-summary.csv",
+    "bytes": 131850,
+    "sha256": "f362bb4e4780d96cfc9a9ca6d9673e7d58462966ccc34bc9209674e40867ee45"
+  },
+  {
+    "path": "docs/priority2r/cycle2/boundary-context-complete.json",
+    "bytes": 558,
+    "sha256": "4731bd4aa18dddbd4845536f86ce9350685efd1ab3c1d05ea50ac4134e8b4a08"
+  },
+  {
+    "path": "docs/priority2r/cycle2/boundary-context-design.json",
+    "bytes": 1746,
+    "sha256": "da0aefdc133103969f1bd214fcc9a79276a913f6fe046d0b91396f79898b3b4d"
+  },
+  {
+    "path": "docs/priority2r/cycle2/boundary-context-detector-details.csv",
+    "bytes": 2630911,
+    "sha256": "deea7b13657f55c66279dfb965c29446ebc403b5941e0d15fc65581d2fdde7b6"
+  },
+  {
+    "path": "docs/priority2r/cycle2/boundary-context-response.png",
+    "bytes": 103576,
+    "sha256": "5f2a6fad264cdf4184e6edc174a94f29b781d1cc8241b685213be2bea94af873"
+  },
+  {
+    "path": "docs/priority2r/cycle2/boundary-context-results.csv",
+    "bytes": 4457126,
+    "sha256": "f202bd4f48f280660bf3b561763f30aea3b5d7b922cf815bc5d31dee32425888"
+  },
+  {
+    "path": "docs/priority2r/cycle2/boundary-context-selection.csv",
+    "bytes": 26735,
+    "sha256": "1990cd878f595f1c5d2410d71c6e7585b7e82720c8e480d0bbb14c3e14e6b36a"
+  },
+  {
+    "path": "docs/priority2r/cycle2/boundary-context-surface.csv",
+    "bytes": 4493,
+    "sha256": "0280560596b3906132a18dfe6bff40a6081fa7aff50a19682a3bb49fceadf366"
+  },
+  {
+    "path": "docs/priority2r/cycle2/boundary-failure-attribution.csv",
+    "bytes": 79152,
+    "sha256": "49b80158b2235ad44524dffb8d7cca69fdf5ba0de62aec3501a11659f6a8346d"
+  },
+  {
+    "path": "docs/priority2r/cycle2/boundary-failure-summary.json",
+    "bytes": 1026,
+    "sha256": "f3b399332dd630cea5167324b9bc0d92b19fe0151168dbdb30e372cd77515e48"
+  },
+  {
+    "path": "docs/priority2r/cycle2/clipped-support-analysis.csv",
+    "bytes": 561625,
+    "sha256": "d8035c3693325a14e84c340773c9cb9199b44a301ff50caec70c5f05de4ff26b"
+  },
+  {
+    "path": "docs/priority2r/cycle2/clipped-support-changes.png",
+    "bytes": 83020,
+    "sha256": "fd6aef14d59be333d7e6755aed874d1d279e3cc7abe500370b6593c6cb96d0c2"
+  },
+  {
+    "path": "docs/priority2r/cycle2/clipped-support-statistics-summary.json",
+    "bytes": 1572,
+    "sha256": "188e7f81f93e051188933e0a0d7e3a739150d89636732a4c6ae92f24b0888e81"
+  },
+  {
+    "path": "docs/priority2r/cycle2/clipped-support-statistics.csv",
+    "bytes": 579019,
+    "sha256": "502d720e268bd29cc361280e5b16a95485674f7d6b36bf5dff6cbea7a49bdac5"
+  },
+  {
+    "path": "docs/priority2r/cycle2/clipped-support-summary.json",
+    "bytes": 1308,
+    "sha256": "a5d7ba6466859f37a2a6043f5a57e74619616127bf2dd73e13e0e849f0a94962"
+  },
+  {
+    "path": "docs/priority2r/cycle2/commands/cycle2-diagnostics.json",
+    "bytes": 688,
+    "sha256": "268e8526f1ca6ae00a28a25cf171485f78f17fde1167b155d3ba1821dd7552ce"
+  },
+  {
+    "path": "docs/priority2r/cycle2/commands/cycle2-evaluator.json",
+    "bytes": 686,
+    "sha256": "770ba80e3d8c6be28871384e9b07fe47a8502c5355d088645a00b5c3e38ff117"
+  },
+  {
+    "path": "docs/priority2r/cycle2/commands/cycle2-full-backend.json",
+    "bytes": 640,
+    "sha256": "fc8ea1fdc923edc874358f2932f8e90c2cfe03343a0fc9fd762761138f18b6f5"
+  },
+  {
+    "path": "docs/priority2r/cycle2/commands/cycle2-git-diff-check.json",
+    "bytes": 368,
+    "sha256": "d3f1f9c63fce754ec9fb026e9f7441e5035a2617eef84c3a857d01694981373f"
+  },
+  {
+    "path": "docs/priority2r/cycle2/commands/cycle2-priority2r-regression.json",
+    "bytes": 830,
+    "sha256": "535724e166b3ef0b5b5153342df7183c9d90890ebbb64e9e662653db280f4471"
+  },
+  {
+    "path": "docs/priority2r/cycle2/commands/cycle2-ruff.json",
+    "bytes": 482,
+    "sha256": "82cef7abc3222f8921e116de1d8dcb08a9878c19fc1fedaaa97b12530d9ae265"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-ablation-results.csv",
+    "bytes": 2710,
+    "sha256": "f4721548dfc10dbbc14bd726211d94bdc644ce38d656eda45b46f95280462635"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-candidate-full-results.csv",
+    "bytes": 57,
+    "sha256": "472d268aa250313b66849107710d48cbbd9dc8db81f019a7432048633f542951"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-candidate-gap-results.csv",
+    "bytes": 81,
+    "sha256": "88542900cee8d87fa1f6235f674546147d7fbecdd5f39daaf58001ca94b6995e"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-candidate-nstdb-results.csv",
+    "bytes": 55,
+    "sha256": "52282a828c9075f738609557f75c2435f7aac4e80eeb88ec0c7336b04b508121"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-candidate-record-results.csv",
+    "bytes": 66,
+    "sha256": "cf6299e6829a89fea8e13959d162b4ccd266e1cec954f0c49ea2284b29d37477"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-candidate-registry.json",
+    "bytes": 774,
+    "sha256": "dcab00ffdd758f81f897943e97bf308ae7d1e039afea58690463c445dd70340b"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-candidate-symbol-results.csv",
+    "bytes": 58,
+    "sha256": "7e3304b7d089c1ddc7e4cb41e39ebcd60d0b7ab604c2c5cf1542373e327c7e73"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-diagnostics-counts.json",
+    "bytes": 82,
+    "sha256": "a2c56872348090364db9094bc3199c380b8702765f5f7c355519d3849c18abc5"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-evaluator-counts.json",
+    "bytes": 82,
+    "sha256": "8a8d9179081567957151ae4e53b8ca495d659ccdefc71e61b4c632a12b622601"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-experiment-plan.json",
+    "bytes": 4008,
+    "sha256": "04c3e8e8776c015e07e28ca06867a16d68e52f25615a0ec66209f5cfc8147d43"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-experiment-seal.json",
+    "bytes": 116,
+    "sha256": "5fb4e552a0456679c231daf51c3f1771602b6afca2c477f35c4bc9e60accfd40"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-failure-stage-results.csv",
+    "bytes": 138958,
+    "sha256": "f323f84a4176e0782f6cc994d6acf3f2c104d52fb501d730ffe13227ba85c336"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-figure-data.json",
+    "bytes": 782,
+    "sha256": "2bfda3a72eadfe771a5a10585f31259b0b84a060b01691dee24e05e8edb16c86"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-figure-hashes.json",
+    "bytes": 1464,
+    "sha256": "e6665867b0258d646ba831429b7b08e47f97bfc3a31dc70fca36c342edfc856f"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-full-backend-counts.json",
+    "bytes": 84,
+    "sha256": "2795582546f879a4d88d8610cd7a4242ddf27d5c9d8fa93d6469c609de819f20"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-post-discovery-oracle-plan.json",
+    "bytes": 1288,
+    "sha256": "2b9ff5f0ba113c5d188ab64d01f7c2e7f48c7ffcc84bbfd7976c6593e95e5a2f"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-post-discovery-oracle-seal.json",
+    "bytes": 116,
+    "sha256": "68c862982465261a5ffa20fd4c6d2983ee7b0b0ede1a3c03638d358ac95c8f0e"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-priority2r-regression-counts.json",
+    "bytes": 82,
+    "sha256": "1bf7c86fcc8f7484e2df8bbc236b0d9eb41825d0aaaa6aa0a43e68425ba8dc55"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-regression-gates.json",
+    "bytes": 1488,
+    "sha256": "3da46e54b2c59f3b40bcd6fe2bbfa075a3587662637726355b4286d52eca2619"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-report.md",
+    "bytes": 11651,
+    "sha256": "18299a22ff3c8006071f8355768bfd38c4864435bd4473ce723ce153a6f6d119"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-reproducibility.json",
+    "bytes": 1920,
+    "sha256": "b6e4b372fef7fe2f532ac2a6dbd5f19d87826133c6e1fdf301bdbf16d82e3bef"
+  },
+  {
+    "path": "docs/priority2r/cycle2/cycle2-start-freeze.json",
+    "bytes": 32037,
+    "sha256": "438340a3573cfd1e9e876cd151643c86fbf99fbd190d9c45aaf0598e27a05b7c"
+  },
+  {
+    "path": "docs/priority2r/cycle2/immediate-boundary-stages.png",
+    "bytes": 53964,
+    "sha256": "2969081c2a0620434330f6123482160a768f3f07c0dcc4d98690694b1445319f"
+  },
+  {
+    "path": "docs/priority2r/cycle2/record104-threshold-analysis.json",
+    "bytes": 4725,
+    "sha256": "2deae310ab670948e23834f086fb7be4706f79964411d104972a073ea3612153"
+  },
+  {
+    "path": "docs/priority2r/cycle2/record104-threshold-components.png",
+    "bytes": 66690,
+    "sha256": "fffaee92b67157918f91fdff89c4489d2bc0794695a2afa87f6837a2913568c5"
+  },
+  {
+    "path": "docs/priority2r/cycle2/short-span-context-results.csv",
+    "bytes": 4505906,
+    "sha256": "f8dfda8d2ab936c544b4c5f6dd8a4502c274834936c151b72331352792159276"
+  },
+  {
+    "path": "docs/priority2r/cycle2/threshold-admission-oracle.json",
+    "bytes": 539,
+    "sha256": "358dfcf289a913325a4d6284c9e940c8e7a37564e54d3e2a9201ba839ca36a56"
+  },
+  {
+    "path": "docs/priority2r/cycle2/threshold-block-analysis.csv",
+    "bytes": 3042004,
+    "sha256": "821bd276f5a1387e046d54f956d7d6314dfe5eb0d4670ba3531916a764e2ec41"
+  },
+  {
+    "path": "docs/priority2r/cycle2/threshold-decomposition.csv",
+    "bytes": 2408,
+    "sha256": "3cf32a319b4ada15fbac84557b1185987318a045bff9c0a9d2c62b1a1fa4de42"
+  },
+  {
+    "path": "docs/priority2r/cycle2/threshold-decomposition.json",
+    "bytes": 499,
+    "sha256": "132a6ecc89524156b35cd973bf83b045b7a7187d0cf51ef462b9ef9cfafbad3d"
+  },
+  {
+    "path": "docs/priority2r/cycle2/threshold-energy-ratios.png",
+    "bytes": 39439,
+    "sha256": "06fc7da7e7ef7381545947bae9bfe6d3c331c632ecabcaa0f4ebdacb5ca74507"
+  },
+  {
+    "path": "docs/priority2r/cycle2/threshold-matched-reference-summary.csv",
+    "bytes": 297082,
+    "sha256": "5dba5dbc80f33a9e99fe09e228d42f4b30e403027abe8104a8ee84a9d323e23f"
+  },
+  {
+    "path": "docs/priority2r/cycle2/threshold-pooled-comparator-summary.csv",
+    "bytes": 2548,
+    "sha256": "2d3f12c039c16970e851126672147227a6d3e8584d09247082e005e8f41ef47d"
+  },
+  {
+    "path": "docs/priority2r/cycle2/threshold-stationarity.csv",
+    "bytes": 4092999,
+    "sha256": "baf2b12fe7af49e26db6fecbd1d8106344830e45ca7a0c6caee1e5d02fea24f6"
+  },
+  {
+    "path": "backend/research/results/priority2r/cycle2/below-threshold-reference-analysis.csv.gz",
+    "bytes": 1108438,
+    "sha256": "5b9054b7d92d01ad9b333b6b209fcd92a30d935c7527389920547949e247719f"
+  },
+  {
+    "path": "backend/research/results/priority2r/cycle2/input-hashes.json",
+    "bytes": 4188766,
+    "sha256": "fa46f231f5ab3a59df63a59198e9b8b443bbc212b994566e602f9bd2a227cb12"
+  },
+  {
+    "path": "backend/research/results/priority2r/cycle2/threshold-admission-oracle.csv.gz",
+    "bytes": 462770,
+    "sha256": "6adae4e1a2999177fb4647d3dc1dd7356b1e6916a9383539dfaac291eeccb207"
+  },
+  {
+    "path": "backend/research/results/priority2r/cycle2/verification/cycle2-diagnostics.log",
+    "bytes": 1006,
+    "sha256": "d3dcd252f2193ea00f2014289bf6171817654984be46f53b5b39c257d9154dd0"
+  },
+  {
+    "path": "backend/research/results/priority2r/cycle2/verification/cycle2-diagnostics.xml",
+    "bytes": 2555,
+    "sha256": "b4168de334ec5879c8946847b31d39e1233890068f1f4e4b5d86394e23e6c436"
+  },
+  {
+    "path": "backend/research/results/priority2r/cycle2/verification/cycle2-evaluator.log",
+    "bytes": 1005,
+    "sha256": "77e3070f183ebcd9d82db75fa1371d01afa98e8d453fd546ec622a7f7d17af18"
+  },
+  {
+    "path": "backend/research/results/priority2r/cycle2/verification/cycle2-evaluator.xml",
+    "bytes": 4938,
+    "sha256": "96e9239c6ab1e2bc9673f77f2dcc253fcdcc1b7db42caf788ae37ff135af107f"
+  },
+  {
+    "path": "backend/research/results/priority2r/cycle2/verification/cycle2-full-backend.log",
+    "bytes": 4699,
+    "sha256": "bbb267c4c4285bf70938c80ef97d681576f22f8ec24c79f6c163c46efa5622e7"
+  },
+  {
+    "path": "backend/research/results/priority2r/cycle2/verification/cycle2-full-backend.xml",
+    "bytes": 56888,
+    "sha256": "aa630b3a5d6113f4514aadfc93d88090981073a336242f62938b0d2273b0954b"
+  },
+  {
+    "path": "backend/research/results/priority2r/cycle2/verification/cycle2-git-diff-check.log",
+    "bytes": 2859,
+    "sha256": "6587fda025447eaa2e7643aac203b837e9fdc20a83ff41f9d93c59622d0f9fd3"
+  },
+  {
+    "path": "backend/research/results/priority2r/cycle2/verification/cycle2-priority2r-regression.log",
+    "bytes": 1086,
+    "sha256": "08c889040ff4877085a816710e8a717ee5301e600440f480bb4443ff02fa2706"
+  },
+  {
+    "path": "backend/research/results/priority2r/cycle2/verification/cycle2-priority2r-regression.xml",
+    "bytes": 11522,
+    "sha256": "817be7ce9d777c4ef8c4307587b583fc6d331a90f590203a18c0b749c86cecc5"
+  },
+  {
+    "path": "backend/research/results/priority2r/cycle2/verification/cycle2-ruff.log",
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  }
+]

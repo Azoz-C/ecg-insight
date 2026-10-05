@@ -1,0 +1,7 @@
+{
+  "decision": "REMEDIATION REQUIRED",
+  "production_behavior_changed": false,
+  "basis": "Substantial reproducible misses in observed MIT-BIH record/channel strata and paired gap-boundary losses; see measured tables. No post-hoc clinical pass/fail criterion.",
+  "guard_band_established": false,
+  "next_step": "Separately authorized controlled remediation; no tuning in this task"
+}

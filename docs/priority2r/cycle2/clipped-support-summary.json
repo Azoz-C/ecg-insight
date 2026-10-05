@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "clipped_blocks": 1810,
+  "full_context_blocks": 154286,
+  "support_samples_removed_quantiles": {
+    "n": 1810,
+    "p0": 11.0,
+    "p10": 422.0,
+    "p25": 1134.0,
+    "p50": 2151.0,
+    "p75": 3290.0,
+    "p90": 4005.0,
+    "p100": 5732.0
+  },
+  "retained_support_fraction_quantiles": {
+    "n": 1810,
+    "p0": 0.004861111111111111,
+    "p10": 0.3046875,
+    "p25": 0.4288194444444444,
+    "p50": 0.6265625,
+    "p75": 0.803125,
+    "p90": 0.9267361111111111,
+    "p100": 0.9980902777777778
+  },
+  "absolute_threshold_difference_full_context": {
+    "n": 1810,
+    "p0": 8.906615124246176e-10,
+    "p10": 1.234114566301683e-06,
+    "p25": 7.3414283458334765e-06,
+    "p50": 2.6759232351463e-05,
+    "p75": 0.00010220776812961161,
+    "p90": 0.00024800316964613975,
+    "p100": 0.0044626744036620975
+  },
+  "median_and_p98_full_values": "Not available in the frozen Phase 3 block-audit table; explicitly unreported rather than reconstructed approximately",
+  "causal_effect": "Clipping changes support exactly where a global block intersects an observed-span boundary; threshold consequences vary, no support cutoff inferred",
+  "source_sha256": "ecd20af7190f0aa4b08a3ad02b467a2c6eb781b6f8a512df28720b7c8c5a5fbf",
+  "counterfactual": "Nondeployable hidden full-record support"
+}

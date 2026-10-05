@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "fixed_boundary_reference_case_pairs": 200,
+  "category_counts": {
+    "viable_refined_opportunity_rejected_at_endpoint": 163,
+    "detector_feature_opportunity_changes_under_hidden_full_context_oracle": 19,
+    "observed_span_detector_opportunity_rejected_by_threshold": 17,
+    "candidate_separation_suppression": 1
+  },
+  "selection": "All 200 fixed eligible reference/case pairs in the frozen distance sweep with recorded new-boundary distance below 250 ms; selection uses only the pre-existing geometric criterion, not detection outcome",
+  "repeated_reference_note": "A beat may recur across gap descendants; rows are paired engineering perturbations, not independent subjects",
+  "total_matches_baseline": 0,
+  "full_record_matches": 190,
+  "endpoint_off_matches": 163,
+  "oracle_features_matches": 0,
+  "oracle_is_not_deployable": true,
+  "source_manifest_sha256": "9ae470bd9f93903ef51198802d488e025e284f6c3ad3d941c7c035a2d2b9630a",
+  "data_role": "Frozen exposed MIT-BIH development only"
+}

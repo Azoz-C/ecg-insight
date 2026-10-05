@@ -1,0 +1,20 @@
+{
+  "development_only": [
+    "existing Priority #2 MIT-BIH v1.0.0",
+    "existing Priority #2 NSTDB",
+    "frozen Priority #2 synthetic gaps and engineering signals",
+    "new purely synthetic engineering signals"
+  ],
+  "dataset_manifest_sha256": "881025226445a95c260477324de09e0d1a13ce7d774c2cc4da595b67e9d5f1dd",
+  "allowed_annotated_roots": [
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend\\research\\datasets\\priority2\\mitdb",
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend\\research\\datasets\\priority2\\nstdb"
+  ],
+  "prohibited": [
+    "opening, downloading, inspecting or scoring another annotated ECG database",
+    "searching other local folders for annotated ECG datasets",
+    "describing these development data as unseen validation"
+  ],
+  "regression_tests": "Existing required product/research regression suites may run unchanged; no new dataset exploration.",
+  "future_independent_validation": "quarantined; not opened or selected in Phases 1-2"
+}

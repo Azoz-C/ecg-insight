@@ -1,0 +1,73 @@
+{
+  "version": "priority2-frozen-v1",
+  "matching_tolerance_seconds": 0.15,
+  "primary_channel": "stored channel index 0, declared before outcomes; both channels retained",
+  "matching": "Temporal one-to-one maximum cardinality, minimum sum absolute sample offset, lexicographic pair-index tie break. Within each processable span, split at flutter intervals. Inclusive 150ms tolerance. No edge exclusions.",
+  "independence": "No confidence intervals computed. Report counts and record distributions; channels, perturbations and NSTDB derivatives are not independent subjects. MITDB 201/202 share a subject per official intro; no fabricated patient IDs.",
+  "gap_selected_records": [
+    "100",
+    "106",
+    "114",
+    "122",
+    "203",
+    "213",
+    "222",
+    "234"
+  ],
+  "gap_cases": 592,
+  "gap_subsampling": "8 evenly spaced positions in sorted 48-record inventory, both stored channels; 25/50/75% reference-index anchors. Bounds require no detector outcomes. Full records processed per case; computational subsampling limits repeated 30-minute processing and sample-level output.",
+  "gap_lengths_native_samples": [
+    1,
+    9,
+    18,
+    36,
+    180,
+    720
+  ],
+  "distance_sweep_samples": [
+    0,
+    18,
+    36,
+    90,
+    180,
+    360,
+    720,
+    1800
+  ],
+  "short_island_samples": [
+    1,
+    9,
+    15,
+    27,
+    28,
+    90,
+    180
+  ],
+  "distance_definition": "Exact samples/fs to first/last observed sample adjoining a gap; record distance to index0 or n-1. Zero is an observed endpoint. Half-open gap/spans.",
+  "report_bins_seconds": [
+    0,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    1,
+    2,
+    5,
+    10,
+    30,
+    null
+  ],
+  "report_bins_policy": "Prespecified descriptive only, last upper bound infinite; no guard or acceptance threshold",
+  "normalized_filter_difference": "signed perturbed-minus-full-record filtered mV and absolute difference; absolute/IQR of full unmodified raw channel. Zero/nonfinite IQR -> unavailable.",
+  "natural_edge_waveform": "Save exact raw and filtered waveform at both natural edges. Clean ECG/filter-output ground truth outside record is unavailable: natural-edge distortion accuracy cannot be isolated. Paired full-vs-split filter errors characterize induced edges only.",
+  "nstdb": "Full derivative filtered once, scoring intervals only (never refilter). 0-300s initial clean; alternating 120s noisy and clean thereafter, clipped to n/fs. Parent detector rescored on identical derivative references and intervals as paired comparator.",
+  "sources": [
+    "https://physionet.org/content/mitdb/1.0.0/",
+    "https://physionet.org/content/nstdb/1.0.0/",
+    "https://physionet.org/physiotools/wag/bxb-1.htm",
+    "https://physionet.org/physiotools/wag/nst-1.htm"
+  ],
+  "bxb_cross_check": "Not measured: compatible bxb executable absent from PATH",
+  "scope": "Native 360 Hz reference-beat evaluation only; engineering response at 250/360/500 Hz is not clinical detector validation at other rates. No diagnosis, universal safety, EC57 compliance or quality class claims.",
+  "exposure": "Existing project Step2 research previously used these databases; independent annotations, not a claim of unseen development data. No tuning in this study."
+}

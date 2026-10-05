@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "candidate_cases": 1376,
+  "source_sha256_verified": true,
+  "configuration_identity_verified": true,
+  "oracle_excluded": true,
+  "retained_ablation_results_reused": true,
+  "candidate_lock": false,
+  "source_result_sha256": {
+    "full-ablation-pooled.csv": "fbec79a7b9f9a285e03217a874f50cdc0564cf64dcd7d1d4b60b7875a6482d88",
+    "gap-ablation-pooled.csv": "b49b525cd9c2fdc2c2c3bb14b0993431c68847e66242265de88b5add29f602dc",
+    "full-ablation-metrics.csv": "3f8ae3206f6d637132eba0b03889a7c753feea33e6f58639d0798acb8228cdb9",
+    "gaps-ablation-metrics.csv": "030577fbf95ef7f07f6fba8f712d6ff7781c3f1888af4bcb62b366a82aeab611",
+    "full-ablation-symbols.csv": "dcb2e06c8e2dd7298e343bf412b4d03ea550faed0332aeeaa0334853bc8a113d",
+    "gap-ablation-symbols.csv": "5c8a549939f0cf3a1bc228874518b3c944237a492b293aed812d313b0f78a8e0",
+    "gap-ablation-distance.csv": "13aa5617280bdda817d0336547086afed3833590f9cea326e029d182509b527b"
+  },
+  "runtime_equivalence": "run_candidate delegates to the exact observed_traces function and DetectorConfig used by these ablations; deterministic adapter tests exercise both candidates and gap isolation"
+}

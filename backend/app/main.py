@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import select
 
-from app.ai.context import build_context
+from app.ai.context import ContextBudgetExceeded, build_context
 from app.ai.providers import provider
 from app.api_models import Health, HistoryRow, SignalPayload, UploadInspection
 from app.config import settings
@@ -31,6 +31,7 @@ from app.models import (
     ImportConfiguration,
     ImportRequest,
     ProcessingConfig,
+    QualifiedMeasurements,
     Quality,
     QualityConfig,
     Recording,
@@ -42,6 +43,8 @@ from app.models import (
 )
 from app.processing.pipeline import analyze, analyze_segment
 from app.processing.preprocessing import parse_table
+from app.processing.qualified import legacy_qualified, qualify_analysis
+from app.processing.validity import coverage, unknown_validity
 from app.quality.inference import research_model_state
 from app.quality.migration import replace_quality
 from app.quality.research_runtime import research_metadata
@@ -168,6 +171,9 @@ def configure_quality(record_id: str, payload: QualityConfig, request: Request):
         arrays = read_arrays(row)
         with processing_slots:
             analysis = replace_quality(read_analysis(row), arrays["raw"], payload)
+            analysis.qualified = (
+                qualify_analysis(analysis, arrays) if analysis.data_validity else legacy_qualified(analysis)
+            )
         arrays["quality_analysis_signal"] = arrays["raw"].copy()
         save_analysis(row, analysis, arrays)
         row.conversation = []
@@ -234,11 +240,19 @@ def new_record(
 ):
     config = ProcessingConfig(highcut=min(40, fs * 0.4))
     with processing_slots:
-        result, arrays = analyze(raw, fs, config, units == "mV")
+        result, arrays = analyze(
+            raw,
+            fs,
+            config,
+            units == "mV",
+            data_validity=import_configuration.source_validity if import_configuration else None,
+        )
     result.warnings = (import_notes or []) + result.warnings
     result.import_configuration = import_configuration
     if import_configuration:
         result.summary.duration = import_configuration.duration
+        result.qualified.summary.duration = import_configuration.duration
+        result.qualified.coverage.requested_duration = import_configuration.duration
     row = RecordRow(
         id=str(uuid4()),
         owner=owner,
@@ -321,9 +335,13 @@ def reconfigure(record_id: str, payload: ImportConfiguration, request: Request):
             config.notch_enabled = False
             notes.append("Notch disabled because its frequency reaches the new Nyquist limit.")
         with processing_slots:
-            analysis, arrays = analyze(raw, confirmed.sampling_rate, config, units == "mV", quality_config)
+            analysis, arrays = analyze(
+                raw, confirmed.sampling_rate, config, units == "mV", quality_config, confirmed.source_validity
+            )
         analysis.import_configuration = confirmed
         analysis.summary.duration = confirmed.duration
+        analysis.qualified.summary.duration = confirmed.duration
+        analysis.qualified.coverage.requested_duration = confirmed.duration
         analysis.warnings = notes + analysis.warnings
         row.units, row.source_units = units, payload.units
         # Old time/beat references are invalid under the new import configuration.
@@ -351,9 +369,12 @@ def reprocess(payload: FilterRequest, request: Request):
                 payload.config,
                 row.units == "mV",
                 prior.quality.config,
+                prior.data_validity or unknown_validity(prior.summary.samples),
             )
         analysis.import_configuration = prior.import_configuration
         analysis.summary.duration = prior.summary.duration
+        analysis.qualified.summary.duration = prior.summary.duration
+        analysis.qualified.coverage.requested_duration = prior.summary.duration
         analysis.warnings = [
             w for w in prior.warnings if w.startswith(("Source amplitude", "Manual rate", "Timestamp jitter"))
         ] + analysis.warnings
@@ -368,9 +389,16 @@ def get_record(record_id: str, request: Request):
 
 
 @app.get("/api/ecg/{record_id}/summary", response_model=Summary)
-def summary(record_id: str, request: Request):
+def summary(record_id: str, request: Request, qualified: bool = False):
     with database() as db:
-        return read_analysis(owned(db, record_id, request.state.owner)).summary
+        analysis = read_analysis(owned(db, record_id, request.state.owner))
+        return analysis.qualified.summary if qualified else analysis.summary
+
+
+@app.get("/api/ecg/{record_id}/measurements", response_model=QualifiedMeasurements)
+def measurements(record_id: str, request: Request):
+    with database() as db:
+        return read_analysis(owned(db, record_id, request.state.owner)).qualified
 
 
 @app.get("/api/ecg/{record_id}/signal", response_model=SignalPayload)
@@ -399,8 +427,33 @@ def signal_view(
                     values = arrays[stage][group]
                     selected += [int(group[np.argmin(values)]), int(group[np.argmax(values)])]
             indices = np.unique(selected)
+        # Keep excluded-span boundaries visible even when display decimation is
+        # active; otherwise a line renderer could visually reconnect the gap.
+        if analysis.data_validity:
+            edges = [
+                i
+                for v in analysis.data_validity.intervals
+                if v.state != "observed"
+                for i in (max(lo, v.start), min(hi, v.end) - 1)
+                if lo <= i < hi
+            ]
+            indices = np.unique(np.r_[indices, edges]).astype(int)
         raw = arrays["raw"][indices]
         return SignalPayload(
+            **{
+                "qualified_" + key: [
+                    float(x) if np.isfinite(x) else None
+                    for x in arrays.get("qualified_" + key, np.full(len(arrays["raw"]), np.nan))[indices]
+                ]
+                for key in ("filtered", "baseline", "bandpass")
+            },
+            data_coverage=coverage(
+                analysis.data_validity or unknown_validity(len(arrays["raw"])),
+                fs,
+                int(np.ceil(start * fs)),
+                min(len(arrays["raw"]), int(np.floor(end * fs)) + 1),
+                end - start,
+            ),
             times=(indices / fs).tolist(),
             sample_indices=indices.tolist(),
             raw=[float(x) if np.isfinite(x) else None for x in raw],
@@ -414,42 +467,68 @@ def signal_view(
 
 
 @app.get("/api/ecg/{record_id}/beats", response_model=list[Beat])
-def beats(record_id: str, request: Request):
+def beats(record_id: str, request: Request, qualified: bool = False):
     with database() as db:
-        return read_analysis(owned(db, record_id, request.state.owner)).beats
+        analysis = read_analysis(owned(db, record_id, request.state.owner))
+        return analysis.qualified.beats if qualified else analysis.beats
 
 
 @app.get("/api/ecg/{record_id}/beats/{index}")
-def beat_window(record_id: str, index: int, request: Request) -> dict:
+def beat_window(record_id: str, index: int, request: Request, qualified: bool = False) -> dict:
     with database() as db:
         row = owned(db, record_id, request.state.owner)
         analysis, arrays = read_analysis(row), read_arrays(row)
-        if not 1 <= index <= len(analysis.beats):
+        selected_beats = analysis.qualified.beats if qualified else analysis.beats
+        if not 1 <= index <= len(selected_beats):
             raise HTTPException(404, "Beat not found.")
-        beat = analysis.beats[index - 1]
+        beat = selected_beats[index - 1]
         fs = analysis.summary.sampling_rate
         lo, hi = (
             max(0, beat.sample - round(fs * 0.25)),
             min(len(arrays["raw"]), beat.sample + round(fs * 0.45) + 1),
         )
+        template_key, filtered_key = "template", "filtered"
+        if qualified:
+            span = next(s for s in analysis.qualified.spans if s.id == beat.span_id)
+            lo, hi = max(lo, span.start), min(hi, span.end)
+            template_key, filtered_key = f"qualified_template_{span.start}", "qualified_filtered"
         return {
             "beat": beat.model_dump(),
             "time": ((np.arange(lo, hi) - beat.sample) / fs * 1000).tolist(),
-            "signal": arrays["filtered"][lo:hi].tolist(),
-            "template": arrays["template"].tolist(),
+            "signal": arrays[filtered_key][lo:hi].tolist(),
+            "template": arrays.get(template_key, np.array([])).tolist(),
             "template_time": (arrays["beat_time"] * 1000).tolist(),
         }
 
 
 @app.get("/api/ecg/{record_id}/morphology")
-def morphology(record_id: str, request: Request) -> dict:
+def morphology(record_id: str, request: Request, qualified: bool = False) -> dict:
     with database() as db:
         row = owned(db, record_id, request.state.owner)
         analysis, arrays = read_analysis(row), read_arrays(row)
+        if qualified and (
+            len(analysis.qualified.spans) != 1 or analysis.qualified.spans[0].status != "complete"
+        ):
+            return {
+                "time": [],
+                "template": [],
+                "windows": [],
+                "measurement_status": analysis.qualified.measurement_status["mean_similarity"].model_dump(),
+                "display_note": "Combined morphology unavailable: disjoint segments or unknown/insufficient observed data. Individual beat templates use their own span.",
+            }
+        if qualified:
+            span = analysis.qualified.spans[0]
+            arrays = {
+                **arrays,
+                "filtered": arrays["qualified_filtered"],
+                "template": arrays[f"qualified_template_{span.start}"],
+            }
         fs, windows = analysis.summary.sampling_rate, []
-        for beat in analysis.beats[:60]:
+        for beat in (analysis.qualified.beats if qualified else analysis.beats)[:60]:
             lo, hi = beat.sample - round(fs * 0.25), beat.sample + round(fs * 0.45) + 1
-            if lo >= 0 and hi <= len(arrays["filtered"]):
+            if lo >= (span.start if qualified else 0) and hi <= (
+                span.end if qualified else len(arrays["filtered"])
+            ):
                 windows.append(arrays["filtered"][lo:hi].tolist())
         return {
             "time": (arrays["beat_time"] * 1000).tolist(),
@@ -460,9 +539,17 @@ def morphology(record_id: str, request: Request) -> dict:
 
 
 @app.get("/api/ecg/{record_id}/frequency")
-def frequency(record_id: str, request: Request) -> dict:
+def frequency(record_id: str, request: Request, qualified: bool = False) -> dict:
     with database() as db:
-        arrays = read_arrays(owned(db, record_id, request.state.owner))
+        row = owned(db, record_id, request.state.owner)
+        arrays = read_arrays(row)
+        if qualified and read_analysis(row).qualified.coverage.analysis_eligible_fraction != 1:
+            return {
+                "frequency": [],
+                "power": [],
+                "raw_power": [],
+                "measurement_status": {"status": "unavailable", "reasons": ["continuous_record_required"]},
+            }
         return {
             "frequency": arrays["psd_frequency"].tolist(),
             "power": arrays["psd_power"].tolist(),
@@ -471,9 +558,10 @@ def frequency(record_id: str, request: Request) -> dict:
 
 
 @app.get("/api/ecg/{record_id}/events", response_model=list[Event])
-def events(record_id: str, request: Request):
+def events(record_id: str, request: Request, qualified: bool = False):
     with database() as db:
-        return read_analysis(owned(db, record_id, request.state.owner)).events
+        analysis = read_analysis(owned(db, record_id, request.state.owner))
+        return analysis.qualified.events if qualified else analysis.events
 
 
 @app.post("/api/ecg/{record_id}/segment/analyze", response_model=Segment)
@@ -542,11 +630,22 @@ def conversation(record_id: str, request: Request) -> list[dict]:
 async def assistant(record_id: str, payload: AssistantRequest, request: Request):
     with database() as db:
         row = owned(db, record_id, request.state.owner)
-        context = build_context(row, payload)
+        try:
+            context = build_context(row, payload)
+        except ContextBudgetExceeded:
+            return AssistantResponse(
+                provider="unavailable",
+                context=None,
+                answer="Assistant context unavailable: selected evidence cannot fit safely. Select a smaller region.",
+                limitations=[
+                    "The 30,000-character context limit was exceeded. No provider request was made."
+                ],
+            )
         history = [
             turn
             for turn in row.conversation
             if turn.get("references", {}).get("revision") == context.revision
+            and turn.get("references", {}).get("measurement_schema_version") == 2
         ]
     # Urgent symptom guidance is available even without an AI provider.
     if re.search(
@@ -578,6 +677,7 @@ async def assistant(record_id: str, payload: AssistantRequest, request: Request)
                 "Recording configuration changed while the assistant was responding. Ask again using the current analysis.",
             )
         refs = {
+            "measurement_schema_version": 2,
             "recording_id": record_id,
             "revision": context.revision,
             "segment": {k: context.selected_segment[k] for k in ("start", "end")}

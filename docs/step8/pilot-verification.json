@@ -1,0 +1,85 @@
+{
+  "recorded_utc": "2026-09-16T13:10:14.164728+00:00",
+  "scope": "First real source-qualified development annotation packet; no human labels or replacement-model experiment.",
+  "backend_full_suite": {
+    "passed": 277,
+    "failed": 0,
+    "warnings": 3,
+    "seconds": 63.38
+  },
+  "python_lint": "passed on changed Python files",
+  "browser": {
+    "status": "passed",
+    "packet_hash": "ace3efab732865581b2d394a12f29952d0e1901cc2ccabbf934b89688ff9cbae",
+    "results": [
+      {
+        "slot": "R1",
+        "cases": 400,
+        "zoom": "passed",
+        "last_case_navigation": "passed",
+        "blank_export": "passed",
+        "network_requests": 0,
+        "javascript_errors": 0
+      },
+      {
+        "slot": "R2",
+        "cases": 400,
+        "zoom": "passed",
+        "last_case_navigation": "passed",
+        "blank_export": "passed",
+        "network_requests": 0,
+        "javascript_errors": 0
+      }
+    ]
+  },
+  "collection": {
+    "status": "passed_with_documented_sampling_gaps",
+    "cases": 400,
+    "new_patients_at_enrollment": 20,
+    "anonymous_waveform_parity": "passed",
+    "within_patient_nonoverlap": "passed",
+    "reviewer_zip_audits": "passed",
+    "retained_ranges_verified": 1160,
+    "expert_labels": 0,
+    "fitting_gate": "missing_complete_reviewer_evidence",
+    "sampling_strata": {
+      "uniform_time": 80,
+      "source_abnormal_beat": 80,
+      "relative_low_amplitude": 40,
+      "uniform_fallback": 200
+    },
+    "sampling_shortfall_count": 40,
+    "source_urd_intervals": 0,
+    "full_source_DAT_checksum_verified": false,
+    "replacement_model_promoted": false
+  },
+  "protected_historical_artifacts": {
+    "verified_unchanged": 10382,
+    "manifest": "docs/step8/protected-artifacts.json"
+  },
+  "reviewers": {
+    "R1": "unassigned",
+    "R2": "unassigned",
+    "adjudicator": "unassigned",
+    "actual_responses": 0
+  },
+  "scientific_status": {
+    "new_patient_windows_prepared": 400,
+    "new_patients_at_enrollment": 20,
+    "new_model_fits": 0,
+    "calibration": "not run",
+    "independent_evaluation": "not run",
+    "replacement_promoted": false,
+    "severe_noise_diversity": "not established; no source URD intervals in chosen leads"
+  },
+  "reservations": {
+    "final": 20,
+    "calibration": 20,
+    "development_pilot": 20,
+    "unallocated_reserve": 13,
+    "previously_exposed": 7
+  },
+  "visual_review": "Offline packet screenshot inspected; raw axes, controls and blank responses render correctly.",
+  "frontend_application": "No frontend application code changed in this continuation; previous typecheck/build/browser results remain in verification.json.",
+  "readiness_command": "Ran against the completed 400-case real packet; outputs annotation-readiness-v2.json."
+}

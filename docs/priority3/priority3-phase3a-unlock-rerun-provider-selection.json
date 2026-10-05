@@ -1,0 +1,15 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-unlock-rerun-provider-selection-v1",
+  "checked_utc": "2026-10-01T12:55:31.288315+00:00",
+  "effective_provider": "openai",
+  "effective_model": "gpt-6-luna",
+  "effective_reasoning_effort": "medium",
+  "credential_present": true,
+  "selected_adapter": "OpenAICompatibleProvider",
+  "expected_adapter": "OpenAICompatibleProvider",
+  "selected_real_adapter": true,
+  "demo_provider_selected": false,
+  "unconfigured_provider_selected": false,
+  "result": "PASS",
+  "external_requests_made": 0
+}

@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "replayed_candidate_data_reused_explicitly": true,
+  "new_nstdb_measured": true,
+  "no_new_candidate_or_parameter": true,
+  "protocol_sha256": "e2d3dee01d0f3f43e267c54d0fe17e223a35a933e633df1c5c9097b01e066b42"
+}

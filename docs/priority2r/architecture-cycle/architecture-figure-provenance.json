@@ -1,0 +1,133 @@
+{
+  "status": "passed",
+  "created_utc": "2026-09-24T16:31:24.983578+00:00",
+  "generator": "backend/research/priority2r_architecture/figures.py",
+  "generator_sha256": "e07b8f386ddcc1bf4205450a8854275d3e3cdc5cab25143a0477d8a3c0bb9ab5",
+  "matplotlib_version": "3.11.1",
+  "figures": [
+    {
+      "path": "docs/priority2r/architecture-cycle/figures/01_full_record_paired_se_ppv.png",
+      "sha256": "68591492d120c7fa46fc5539243ae9398ddda18bbea2179307a7bd958f4add15",
+      "bytes": 74037,
+      "source_artifacts": [
+        {
+          "path": "docs/priority2r/architecture-cycle/architecture-native-record-results.csv",
+          "sha256": "605d12ff6622903b6dd3d3c0eebfaf4524128fc6037f49e316fc222622ab6878"
+        }
+      ],
+      "interpretation_and_denominator": "Each point is one MIT-BIH record scored across both stored channels. Incomplete records are omitted from paired points and reported as unavailable; gray segments pair complete architectures within the same record. Axes show the full 0\u20131 scale."
+    },
+    {
+      "path": "docs/priority2r/architecture-cycle/figures/02_timing_offset_distributions.png",
+      "sha256": "13a474f87b30d466a809d83100980d40ca7f36e09c7e8dc92862773d86384b48",
+      "bytes": 97059,
+      "source_artifacts": [
+        {
+          "path": "docs/priority2r/architecture-cycle/architecture-native-timing.csv",
+          "sha256": "6d137301cda68da8e83ed4731e19e5c9ff0130dd22633e0f06155937dae0e497"
+        }
+      ],
+      "interpretation_and_denominator": "All matched events in the native timing table are streamed into 5 ms bins; unmatched detections are excluded. Each panel labels its matched-event denominator; x-axis retains the full inclusive comparator window."
+    },
+    {
+      "path": "docs/priority2r/architecture-cycle/figures/03_frozen_threshold_miss_recovery.png",
+      "sha256": "8f80a9314b2064896dceeaac13087286ee0ee2182cabf07cf8a1634f9df4aae0",
+      "bytes": 68342,
+      "source_artifacts": [
+        {
+          "path": "docs/priority2r/architecture-cycle/architecture-current-threshold-miss-recovery.csv",
+          "sha256": "c7f3e13589cabb783f6ed45bfa158642de31591fe7baa4451a7c89abdb43bb6d"
+        }
+      ],
+      "interpretation_and_denominator": "Each bar begins with the same 8,920 frozen references. The 793 GQRS references without a returned full-record result are explicitly hatched and labeled unavailable; recoveries use only scored references. All matches use the unchanged one-to-one inclusive 150 ms comparator."
+    },
+    {
+      "path": "docs/priority2r/architecture-cycle/figures/04_record104_channel0.png",
+      "sha256": "af7da9b4ad2722329e3b54592117373663804677db64d31291f7dd1f0b3dd6cc",
+      "bytes": 51731,
+      "source_artifacts": [
+        {
+          "path": "docs/priority2r/architecture-cycle/architecture-record104-results.csv",
+          "sha256": "c80d0a54e54923f9c6f64c2b0ae45fc810e0695f2b45c826dc3fd6cf6df74f6d"
+        }
+      ],
+      "interpretation_and_denominator": "Each row has 2,229 eligible references. TP, FP, and FN are shown separately; the false-detection axis has the same zero baseline and count scale."
+    },
+    {
+      "path": "docs/priority2r/architecture-cycle/figures/05_reference_symbol_sensitivity.png",
+      "sha256": "d7147616e713e9c762f5fb820f7943cbade5fb2388dbf1372dc3a3e854badaac",
+      "bytes": 120701,
+      "source_artifacts": [
+        {
+          "path": "docs/priority2r/architecture-cycle/architecture-native-symbol-results.csv",
+          "sha256": "66009a5f22f5544d286de91b1c368e082b564766483dfa50a4ab1792ac40bd16"
+        }
+      ],
+      "interpretation_and_denominator": "All reference symbols in the native symbol table are included. Sensitivity is total matched references / total eligible references per architecture and symbol; x-axis labels display the largest eligible denominator for context."
+    },
+    {
+      "path": "docs/priority2r/architecture-cycle/figures/06_boundary_tp_and_fp_rate.png",
+      "sha256": "da0831c3424d83ebb50348ffb3be7454b70d53a8c72acf2d178e28e3a183ce67",
+      "bytes": 80491,
+      "source_artifacts": [
+        {
+          "path": "docs/priority2r/architecture-cycle/architecture-boundary-summary.csv",
+          "sha256": "e47c7497676c3ea9f9e688b01038875a0f842b16510b084388dc9bfa798e16d9"
+        }
+      ],
+      "interpretation_and_denominator": "The sentinel contains 200 fixed references. False detections are aggregated across repeated gap-descendant cases over 339,426 observed seconds (94.3 hours); descendants are not independent subjects. Native and localized rows are retained separately."
+    },
+    {
+      "path": "docs/priority2r/architecture-cycle/figures/07_same_side_context_response.png",
+      "sha256": "f14d6c92b3f03d9cd3265db07f446e08d423b9bb3b2e54ad29802ee61002e216",
+      "bytes": 306243,
+      "source_artifacts": [
+        {
+          "path": "docs/priority2r/architecture-cycle/architecture-context-results.csv",
+          "sha256": "55a1bc443e21166d349eedd508c4e2641d4d43882b4c8c657121fff73042982a"
+        },
+        {
+          "path": "docs/priority2r/cycle2/short-span-context-results.csv",
+          "sha256": "f8dfda8d2ab936c544b4c5f6dd8a4502c274834936c151b72331352792159276"
+        }
+      ],
+      "interpretation_and_denominator": "Each cell uses the 330 frozen selected strata for one requested pre/post context pair. Result rows are paired to the sealed Cycle-2 input table in original order, preserving duplicate windows caused by record-edge clipping; no minimum context duration is inferred."
+    },
+    {
+      "path": "docs/priority2r/architecture-cycle/figures/08_gap_lost_and_gained_matches.png",
+      "sha256": "36c8a489bb12a3c0581ab574ddcde80216cfd603cb804fefd29367feb67e9d34",
+      "bytes": 65940,
+      "source_artifacts": [
+        {
+          "path": "docs/priority2r/architecture-cycle/architecture-gap-results.csv",
+          "sha256": "72742d3ae2ff2ff462a50c6cd98929cadc938d085785ca0a99134a8ff571aae2"
+        }
+      ],
+      "interpretation_and_denominator": "Bars sum reference matches lost/gained across 592 deterministic gap descendants relative to the same architecture's full-record output. Repeated descendants are development cases, not independent subjects."
+    },
+    {
+      "path": "docs/priority2r/architecture-cycle/figures/09_nstdb_by_snr.png",
+      "sha256": "b99c74e9c12a1a1641f2fffbc23226d15927446ebe9a2dcff1e1f2444ce357e2",
+      "bytes": 162287,
+      "source_artifacts": [
+        {
+          "path": "docs/priority2r/architecture-cycle/architecture-nstdb-results.csv",
+          "sha256": "7823c38525eca7bcdf4bc22052de91972b46d8df2c0353271548f2782b1b786e"
+        }
+      ],
+      "interpretation_and_denominator": "Counts sum over 56 repeated interval rows per SNR across two exposed parent records; they are not independent beats or subjects. Native and localized alternatives are distinguished by solid and dashed lines."
+    },
+    {
+      "path": "docs/priority2r/architecture-cycle/figures/10_native_vs_localized_timing.png",
+      "sha256": "6b7bf4e79f99f0040e0df69045e05851de2607c0862cdf59ce07746c9f456d20",
+      "bytes": 164964,
+      "source_artifacts": [
+        {
+          "path": "docs/priority2r/architecture-cycle/architecture-localization-results.csv",
+          "sha256": "3b3dea757a722031e083fc0530c5ac49ce8cfdfa9b8043a737aba883955a632b"
+        }
+      ],
+      "interpretation_and_denominator": "Each point is one of 96 record/channel pairs with timing available in both modes. Dashed diagonal marks unchanged timing; timing remains comparator agreement, not anatomical landmark validation."
+    }
+  ]
+}

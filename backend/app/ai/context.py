@@ -1,8 +1,36 @@
+import json
 import re
 
 from app.models import AssistantContext, AssistantRequest, Region
 from app.processing.pipeline import analyze_segment
 from app.storage import RecordRow, read_analysis, read_arrays
+
+
+class ContextBudgetExceeded(ValueError):
+    pass
+
+
+def enforce_context_budget(context, limit=30000):
+    """Keep selected evidence intact; fail closed if that minimum cannot fit."""
+    data = context.model_dump(mode="json")
+
+    def fits():
+        return len(json.dumps(data, allow_nan=False)) < limit
+
+    if fits():
+        return context
+    data["context_limits"] += " Recording summaries were reduced to preserve selected evidence."
+    for key in ("qdb_window_results", "severe_noise_regions"):
+        data["signal_quality"][key] = []
+        if key == "qdb_window_results":
+            data["signal_quality"]["windows_in_context"] = 0
+        if fits():
+            return AssistantContext.model_validate(data)
+    for key in ("relevant_events", "morphology_metrics", "classifier_results", "rhythm_metrics"):
+        data[key] = [] if key == "relevant_events" else {}
+        if fits():
+            return AssistantContext.model_validate(data)
+    raise ContextBudgetExceeded("Selected evidence and essential limitations exceed the context budget.")
 
 
 def quality_context(quality, origin=0):
@@ -27,14 +55,17 @@ def quality_context(quality, origin=0):
     def separate_result(value):
         return {
             **{key: value.get(key) for key in separate_keys},
-            "severe_noise_probability": value.get("challenge2017_noise_probability"),
-            "severe_noise_threshold": value.get("challenge2017_noise_threshold"),
-            "severe_noise_flag": value.get("challenge2017_noise_flag"),
-            "review_status": value.get("combined_review_status", "unavailable"),
+            "validity": value.get("validity"),
+            "assessment_status": value.get("assessment_status"),
+            "assessment_reasons": value.get("assessment_reasons", []),
         }
 
     return {
         **separate_result(q),
+        "schema_version": q.get("schema_version"),
+        "provenance_status": q.get("provenance_status"),
+        "assessment_coverage_fraction": q.get("assessment_coverage_fraction", 0),
+        "stage_a": q.get("stage_a"),
         "region_start": origin + regions[0]["start"] if len(regions) == 1 else None,
         "region_end": origin + regions[0]["end"] if len(regions) == 1 else None,
         "research_status": q.get("research_status", "Research / Experimental"),
@@ -48,12 +79,6 @@ def quality_context(quality, origin=0):
                 if w.get("severe_noise_region_start") is not None
                 else None,
                 "region_end": origin + w["severe_noise_region_end"]
-                if w.get("severe_noise_region_end") is not None
-                else None,
-                "severe_noise_region_start": origin + w["severe_noise_region_start"]
-                if w.get("severe_noise_region_start") is not None
-                else None,
-                "severe_noise_region_end": origin + w["severe_noise_region_end"]
                 if w.get("severe_noise_region_end") is not None
                 else None,
             }
@@ -74,19 +99,8 @@ def quality_context(quality, origin=0):
         "features": compact_features(q["features"]),
         "config": q["config"],
         "amplitude_check_available": q["amplitude_check_available"],
-        "window_quality": [
-            {
-                "start": origin + w["start"],
-                "end": origin + w["end"],
-                "quality_probability": w["quality_probability"],
-                "classification": w["classification"],
-                "features": compact_features(w["features"]),
-                "reasons": w["reasons"][:3],
-            }
-            for w in q["windows"][:20]
-        ],
-        "total_windows": len(q["windows"]),
-        "windows_in_context": min(20, len(q["windows"])),
+        "total_windows": len(staged_windows),
+        "windows_in_context": min(20, len(staged_windows)),
         "limitations": "Research / Experimental. QDB native class and Challenge noise probability are separate outputs. Challenge ~ is not identical to QDB Class 3; a severe-noise warning NEVER changes the QDB class. No combined probability, universal score or clinical confidence. Short-region estimates are limited/outside the primary duration domain; no flag does not guarantee quality. External severe-noise evidence came from one QDB subject, with many false warnings.",
         "model_metadata": q["model_metadata"],
     }
@@ -94,8 +108,19 @@ def quality_context(quality, origin=0):
 
 def build_context(row: RecordRow, request: AssistantRequest) -> AssistantContext:
     analysis = read_analysis(row)
+    qualified = analysis.qualified
+    # Context is a deliberate schema migration: original values never enter it.
+    analysis = analysis.model_copy(
+        update={
+            "summary": qualified.summary,
+            "rhythm": qualified.rhythm,
+            "beats": qualified.beats,
+            "events": qualified.events,
+            "morphology": qualified.morphology,
+        }
+    )
     prior = row.conversation[-1].get("references", {}) if row.conversation else {}
-    if prior.get("revision") != analysis.revision:
+    if prior.get("revision") != analysis.revision or prior.get("measurement_schema_version") != 2:
         prior = {}
     beat_match = re.search(r"\bbeat\s+(\d+)\b", request.message, re.IGNORECASE)
     index = int(beat_match.group(1)) if beat_match else request.beat_index
@@ -150,7 +175,7 @@ def build_context(row: RecordRow, request: AssistantRequest) -> AssistantContext
             "current_beat": selected_beat.model_dump(),
         }
     events = (
-        segment.events
+        segment.qualified.events
         if segment
         else [
             e
@@ -163,6 +188,21 @@ def build_context(row: RecordRow, request: AssistantRequest) -> AssistantContext
         if value is None:
             return None
         result = value.model_dump() if hasattr(value, "model_dump") else value.copy()
+        q = result.pop("qualified")
+        result.update(
+            {
+                "beats": q["summary"]["beats"],
+                "rhythm": q["rhythm"],
+                "events": q["events"],
+                "r_peaks": [b["timestamp"] for b in q["beats"]],
+                "morphology_similarity": q["morphology_similarity"],
+                "mean_r_amplitude": q["mean_r_amplitude"],
+                "interpretation": q["interpretation"],
+                "data_coverage": q["coverage"],
+                "measurement_status": q["measurement_status"],
+                "rr_exclusions": q["rr_exclusions"],
+            }
+        )
         result["r_peaks"] = result["r_peaks"][:100]
         result["events"] = result["events"][:20]
         result["quality"] = quality_context(result["quality"], origin=result["start"])
@@ -173,19 +213,24 @@ def build_context(row: RecordRow, request: AssistantRequest) -> AssistantContext
     if comparison and "a" in comparison:
         comparison = {key: bounded_segment(value) for key, value in comparison.items()}
     rhythm = analysis.rhythm.model_dump(exclude={"rr_ms", "rr_times", "rr_valid", "instantaneous_hr"})
-    return AssistantContext(
-        recording_id=row.id,
-        revision=analysis.revision,
-        recording_summary=analysis.summary,
-        units=row.units,
-        processing_config=analysis.processing_config,
-        signal_quality=quality_context(analysis.quality),
-        rhythm_metrics=rhythm,
-        selected_segment=bounded_segment(segment),
-        selected_beat=selected_beat,
-        comparison=comparison,
-        relevant_events=events[:20],
-        morphology_metrics=analysis.morphology,
-        classifier_results=analysis.classifier,
-        context_limits="At most 20 relevant events and 100 selected RR intervals/peaks. Whole-recording statistics use all eligible detections. No raw waveform, filenames, or patient identifiers are sent.",
+    return enforce_context_budget(
+        AssistantContext(
+            data_coverage=qualified.coverage,
+            measurement_status=qualified.measurement_status,
+            rr_exclusions=qualified.rr_exclusions,
+            recording_id=row.id,
+            revision=analysis.revision,
+            recording_summary=analysis.summary,
+            units=row.units,
+            processing_config=analysis.processing_config,
+            signal_quality=quality_context(analysis.quality),
+            rhythm_metrics=rhythm,
+            selected_segment=bounded_segment(segment),
+            selected_beat=selected_beat,
+            comparison=comparison,
+            relevant_events=events[:20],
+            morphology_metrics=analysis.morphology,
+            classifier_results=analysis.classifier,
+            context_limits="Only validity-qualified measurements are evidence. Null/unavailable never falls back to original values. Data coverage is sample availability, not ECG quality. RR never crosses excluded data. Disjoint variability is unavailable. At most 20 relevant events and 100 selected RR intervals/peaks. No raw waveform, filenames, or patient identifiers are sent.",
+        )
     )

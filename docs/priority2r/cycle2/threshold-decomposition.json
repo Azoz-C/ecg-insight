@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "below_threshold_misses": 8920,
+  "matched_reference_comparators": 209662,
+  "no_candidate_opportunity": 0,
+  "below_threshold_candidate_opportunity": 8920,
+  "epsilon_floor_rows": 0,
+  "continuous_measures_only": true,
+  "medical_subclasses_created": false,
+  "input_source": "Frozen baseline per-reference and candidate traces and exact saved energy/QRS arrays",
+  "detailed_rows": "backend/research/results/priority2r/cycle2/below-threshold-reference-analysis.csv.gz"
+}

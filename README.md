@@ -6,6 +6,8 @@ A working ECG analysis application for biomedical engineering research and educa
 
 ## Run locally
 
+Step 8 engineering corrections and research preparation are documented in [Step 8 status and operating guide](docs/step8/README.md). Quality schema 4 exposes original-sample validity, preserves historical revisions on reads, and bounds assistant context. Blinded reviewer packets and gated experiment tools are ready; independent labels and scientific promotion remain pending. See the [obstacle-closure matrix](docs/step8/closure-matrix.md).
+
 Uploads require explicit ECG channel selection, a valid sampling rate, and confirmation of units (default Unknown). Use **Recording Settings** to correct an existing uploaded recording. See [importer correction and remaining limits](docs/importer-fix.md).
 
 Requirements: **Node.js 22.13+**, **Python 3.11–3.14** (tested with 3.13), and [uv](https://docs.astral.sh/uv/). No AI key, model file, or external dataset is needed.

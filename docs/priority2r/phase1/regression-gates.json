@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "backend": {
+    "tests": 341,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 341
+  },
+  "evaluator": {
+    "tests": 38,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 38
+  },
+  "playwright": {
+    "startTime": "2026-09-17T16:54:32.222Z",
+    "duration": 227043.752,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "commands": {
+    "backend": {
+      "command": [
+        "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "--junitxml=C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend\\research\\results\\priority2r\\phase1\\backend.xml"
+      ],
+      "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend",
+      "exit_code": 0,
+      "seconds": 184.66659019998042,
+      "log": "backend/research/results/priority2r/phase1/backend.log",
+      "log_sha256": "5f09ef383033c92666b3b6203faed18101223c03f0ab1049b8512a40717812fa"
+    },
+    "evaluator": {
+      "command": [
+        "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_priority2_evaluation.py",
+        "--junitxml=C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend\\research\\results\\priority2r\\phase1\\evaluator.xml"
+      ],
+      "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend",
+      "exit_code": 0,
+      "seconds": 23.824280800006818,
+      "log": "backend/research/results/priority2r/phase1/evaluator.log",
+      "log_sha256": "f04554001258648cf2eb0a276767648e05306f68357de0132bcd0ae725667711"
+    },
+    "backend-lint": {
+      "command": [
+        "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend",
+      "exit_code": 0,
+      "seconds": 1.2892419999698177,
+      "log": "backend/research/results/priority2r/phase1/backend-lint.log",
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "frontend-typecheck": {
+      "command": [
+        "npm.cmd",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\frontend",
+      "exit_code": 0,
+      "seconds": 69.084760800004,
+      "log": "backend/research/results/priority2r/phase1/frontend-typecheck.log",
+      "log_sha256": "40440656a46c1d9a9e8362fd9bcdd148fcb58a4fafc307f6fba9fc3035f247ae"
+    },
+    "frontend-lint": {
+      "command": [
+        "npm.cmd",
+        "run",
+        "lint"
+      ],
+      "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\frontend",
+      "exit_code": 0,
+      "seconds": 44.78628449997632,
+      "log": "backend/research/results/priority2r/phase1/frontend-lint.log",
+      "log_sha256": "ca8031eefa10e28bbcc4def4ff8d75444b0ce84db4f2701413fde48958bbb3bd"
+    },
+    "frontend-build": {
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\frontend",
+      "exit_code": 0,
+      "seconds": 125.78999970003497,
+      "log": "backend/research/results/priority2r/phase1/frontend-build.log",
+      "log_sha256": "c1932f6f8613addd990191eaca7de20e41ec74296c3df849a04529de9ac42607"
+    },
+    "playwright": {
+      "command": [
+        "npx.cmd",
+        "playwright",
+        "test",
+        "--reporter=list,json"
+      ],
+      "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\frontend",
+      "exit_code": 0,
+      "seconds": 250.0673716000165,
+      "log": "backend/research/results/priority2r/phase1/playwright.log",
+      "log_sha256": "563386839db3d5f312f7d2691d0b696ecfb9c45264600b9858ec0e40faaccb2e"
+    },
+    "git-diff-check": {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration",
+      "exit_code": 0,
+      "seconds": 0.2355789999710396,
+      "log": "backend/research/results/priority2r/phase1/git-diff-check.log",
+      "log_sha256": "6587fda025447eaa2e7643aac203b837e9fdc20a83ff41f9d93c59622d0f9fd3"
+    }
+  },
+  "protected_sources_unchanged": true
+}

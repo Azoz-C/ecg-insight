@@ -1,0 +1,14 @@
+{
+  "external_smoke_cleanup": "NOT_RUN; external smoke was blocked before dispatch.",
+  "mock_cleanup_verification": {
+    "application_route_exercised": "PASS with mocked HTTPX response; provider metadata was persisted before the route returned.",
+    "database_type": "temporary SQLite",
+    "engine_dispose_before_delete": true,
+    "injected_permission_error": "PASS; cleanup PermissionError recorded in a separate artifact while provider evidence remained readable.",
+    "normal_cleanup": "PASS; database removed and provider evidence remained readable."
+  },
+  "provider_failure_and_local_cleanup_failure_are_separate": true,
+  "recorded_utc": "2026-10-01T14:37:27.022533Z",
+  "schema": "ecg-insight-priority3-phase3a-diagnostics-cleanup-audit-v1",
+  "sqlite_open_handle_historical_cause": "Unconfirmed; engine disposal ordering is now explicit and locally tested."
+}

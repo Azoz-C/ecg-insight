@@ -1,0 +1,119 @@
+[
+  {
+    "configuration": "250-default",
+    "fs": 250,
+    "minus_3_db_crossings_hz": [
+      0.6743206036265726,
+      36.48288725764135
+    ],
+    "effective_order": 20,
+    "magnitude_definition": "cascade product of single-pass stages, squared magnitude for forward/backward",
+    "dc_magnitude": 0.0,
+    "at_0_5_hz_db": -12.041199826605984,
+    "at_40_hz_db": -6.020600181462811
+  },
+  {
+    "configuration": "250-notch50",
+    "fs": 250,
+    "minus_3_db_crossings_hz": [
+      0.6743207162757823,
+      36.442538686754
+    ],
+    "effective_order": 24,
+    "magnitude_definition": "cascade product of single-pass stages, squared magnitude for forward/backward",
+    "dc_magnitude": 0.0,
+    "at_0_5_hz_db": -12.041201087329656,
+    "at_40_hz_db": -6.073255253592241
+  },
+  {
+    "configuration": "250-notch60",
+    "fs": 250,
+    "minus_3_db_crossings_hz": [
+      0.6743206918046182,
+      36.46532853772149
+    ],
+    "effective_order": 24,
+    "magnitude_definition": "cascade product of single-pass stages, squared magnitude for forward/backward",
+    "dc_magnitude": 0.0,
+    "at_0_5_hz_db": -12.041200813507036,
+    "at_40_hz_db": -6.038069403102994
+  },
+  {
+    "configuration": "360-default",
+    "fs": 360,
+    "minus_3_db_crossings_hz": [
+      0.6741984178220078,
+      36.19368679671079
+    ],
+    "effective_order": 20,
+    "magnitude_definition": "cascade product of single-pass stages, squared magnitude for forward/backward",
+    "dc_magnitude": 0.0,
+    "at_0_5_hz_db": -12.041199826565432,
+    "at_40_hz_db": -6.020600423766955
+  },
+  {
+    "configuration": "360-notch50",
+    "fs": 360,
+    "minus_3_db_crossings_hz": [
+      0.6741985158624533,
+      36.155438339120614
+    ],
+    "effective_order": 24,
+    "magnitude_definition": "cascade product of single-pass stages, squared magnitude for forward/backward",
+    "dc_magnitude": 0.0,
+    "at_0_5_hz_db": -12.041200923526095,
+    "at_40_hz_db": -6.0704354194855386
+  },
+  {
+    "configuration": "360-notch60",
+    "fs": 360,
+    "minus_3_db_crossings_hz": [
+      0.6741984898762641,
+      36.17786271953236
+    ],
+    "effective_order": 24,
+    "magnitude_definition": "cascade product of single-pass stages, squared magnitude for forward/backward",
+    "dc_magnitude": 0.0,
+    "at_0_5_hz_db": -12.041200632810522,
+    "at_40_hz_db": -6.036035115557244
+  },
+  {
+    "configuration": "500-default",
+    "fs": 500,
+    "minus_3_db_crossings_hz": [
+      0.6741443614397614,
+      36.061741751075616
+    ],
+    "effective_order": 20,
+    "magnitude_definition": "cascade product of single-pass stages, squared magnitude for forward/backward",
+    "dc_magnitude": 0.0,
+    "at_0_5_hz_db": -12.04119982649512,
+    "at_40_hz_db": -6.020600511582557
+  },
+  {
+    "configuration": "500-notch50",
+    "fs": 500,
+    "minus_3_db_crossings_hz": [
+      0.6741444536160621,
+      36.02443193487623
+    ],
+    "effective_order": 24,
+    "magnitude_definition": "cascade product of single-pass stages, squared magnitude for forward/backward",
+    "dc_magnitude": 0.0,
+    "at_0_5_hz_db": -12.041200857730058,
+    "at_40_hz_db": -6.069290392134546
+  },
+  {
+    "configuration": "500-notch60",
+    "fs": 500,
+    "minus_3_db_crossings_hz": [
+      0.6741444273416451,
+      36.04662471960953
+    ],
+    "effective_order": 24,
+    "magnitude_definition": "cascade product of single-pass stages, squared magnitude for forward/backward",
+    "dc_magnitude": 0.0,
+    "at_0_5_hz_db": -12.041200563818304,
+    "at_40_hz_db": -6.035253750849868
+  }
+]

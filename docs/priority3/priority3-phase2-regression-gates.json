@@ -1,0 +1,90 @@
+{
+  "schema": "ecg-insight-priority3-phase2-regression-gates-v1",
+  "phase1_baseline_id": "P3-PHASE1-62dfe1dbc4fc84f912ef",
+  "captured_utc": "2026-09-29T21:13:20+00:00",
+  "gates": [
+    {
+      "name": "backend full test suite",
+      "command": "uv run --offline pytest -q",
+      "status": "PASS",
+      "result": "558 passed, 5 warnings",
+      "warnings": 5,
+      "final_clean_run": true
+    },
+    {
+      "name": "frontend browser suite",
+      "command": "npm run test:e2e",
+      "status": "PASS_WITH_SKIP",
+      "result": "19 passed, 1 skipped, 0 failed",
+      "environment": "FastAPI and Next.js local services; backend database and data directory were isolated under %TEMP%\\ecg-priority3-phase2-e2e-20260929.",
+      "health_check": "backend /api/health returned ok; frontend returned HTTP 200"
+    },
+    {
+      "name": "frontend typecheck",
+      "command": "npm run typecheck",
+      "status": "PASS",
+      "result": "tsc --noEmit completed with exit code 0"
+    },
+    {
+      "name": "frontend lint",
+      "command": "npm run lint",
+      "status": "PASS",
+      "result": "oxlint completed with exit code 0"
+    },
+    {
+      "name": "frontend production build",
+      "command": "npm run build",
+      "status": "PASS",
+      "result": "Next.js production build completed; TypeScript and static page generation passed"
+    },
+    {
+      "name": "backend Ruff",
+      "command": "uv run --offline ruff check app tests research/priority3",
+      "status": "PASS",
+      "result": "All checks passed"
+    },
+    {
+      "name": "backend compileall",
+      "command": "uv run --offline python -m compileall -q app research/priority3",
+      "status": "PASS",
+      "result": "completed with exit code 0"
+    },
+    {
+      "name": "git diff whitespace check",
+      "command": "git diff --check",
+      "status": "PASS",
+      "result": "completed with exit code 0",
+      "notes": "Git emitted only informational LF-to-CRLF warnings for pre-existing dirty files."
+    },
+    {
+      "name": "Priority #3 frozen deterministic replay",
+      "command": "uv run --offline python -m research.priority3.phase2_replay",
+      "status": "PASS",
+      "result": "25/25 contexts passed; 25 DemoProvider responses; 19/19 response acceptance checks passed; 0 hard failures"
+    },
+    {
+      "name": "focused assistant regression tests",
+      "command": "uv run --offline pytest -q tests/test_provider.py tests/test_measurement_validity.py::test_api_persistence_context_reconfiguration_and_multichannel tests/test_priority2r_phase3.py::test_protected_source_and_models_unchanged tests/test_priority2r_phase4r2_sampler.py::test_repeated_process_samples_keep_handle_count_and_python_state_bounded",
+      "status": "PASS",
+      "result": "10 passed, 2 warnings"
+    }
+  ],
+  "configured_llm_verification": {
+    "status": "BLOCKED_FOR_LLM_VERIFICATION",
+    "effective_provider": "none",
+    "selected_adapter": "UnconfiguredProvider",
+    "model": null,
+    "credential_present": false,
+    "external_request_made": false
+  },
+  "earlier_backend_attempts": [
+    {
+      "result": "556 passed, 2 failed",
+      "resolution": "Corrected the response coverage label capitalization for an existing assertion and scoped the historical hash guard to allow only the two Phase 2-authorized files."
+    },
+    {
+      "result": "554 passed, 4 failed",
+      "resolution": "Restored the generated frontend next-env.d.ts through a production build, corrected focused assertion capitalization, and reran the transient Windows handle-count test successfully in isolation."
+    }
+  ]
+}

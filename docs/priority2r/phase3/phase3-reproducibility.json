@@ -1,0 +1,26 @@
+{
+  "source_sha256": {
+    "backend/research/priority2r_phase3/__init__.py": "e3cab3a455ad9dda9fa042cd177cfbe28d6a1924d65e1ddba24e25814aa82771",
+    "backend/research/priority2r_phase3/assess.py": "dc5addc8ef89d1fd34c4b16ebcd3c2052bc36b9d78d403ce85468820ce0196e7",
+    "backend/research/priority2r_phase3/audits.py": "08bf6bd0a5a2b2fba489ca46ee5cbe272b0e84ecdcf7f09846bd369c6cc11b7a",
+    "backend/research/priority2r_phase3/common.py": "a54b20d1554f2fae360033791b07221f82638da1353c586d89f0259a01fa8eae",
+    "backend/research/priority2r_phase3/context_checks.py": "5142e6c1583f03c552e076c18d123c5ebfce6885891b4e6a2b47b2ced42f7064",
+    "backend/research/priority2r_phase3/decision.py": "1cf958b7a043ec678dbaa30dceae4988c82d58d9817ce704449caebcda5f6d11",
+    "backend/research/priority2r_phase3/figures.py": "5b37f304f3dd6b8ded5161f695a3d43943d22d992e47a6c102c5c9c48b697664",
+    "backend/research/priority2r_phase3/integrity.py": "e0e96132dc35b1f63a4db056ac1b98420151efec6aa839319a0f92994f21441d",
+    "backend/research/priority2r_phase3/nstdb.py": "cf0ed113bb865eb3dfacf915c700ad5262829cc6537b3b226f25c988914629f5",
+    "backend/research/priority2r_phase3/protocol.py": "53c59047e29385ff14e68ae5b5961e3eed4f51f7aa57d0402b37a91f8e0cd724",
+    "backend/research/priority2r_phase3/replay.py": "f8f19e1fae6558d7c268671f3e00d53915bc479777fac56dac5f96c25512a214",
+    "backend/research/priority2r_phase3/report.py": "22c2e87657ea78e2e93a30b42fcf5709ad32885087e73e7459e917a938c0a88e",
+    "backend/research/priority2r_phase3/summarize.py": "c5c62327c19a4c218d5eca025ee641a24b71d18a2dea4843b7777fc83d279be0",
+    "backend/research/priority2r_phase3/verify.py": "5b2e683785a299c1ff8c178311e83c2b1e6e7ea6535605724211ff7529260a33",
+    "backend/tests/test_priority2r_phase3.py": "65c529b5708942a7db2331f2559ffeecca798271f5e7335607c63a3015cbf033"
+  },
+  "protocol_sha256": "e2d3dee01d0f3f43e267c54d0fe17e223a35a933e633df1c5c9097b01e066b42",
+  "environment": "phase3-input-verification.json",
+  "data_role": "Exposed development only",
+  "readme": "phase3-report.md",
+  "decision": "LOCK NEITHER \u2014 RETURN TO REMEDIATION DEVELOPMENT",
+  "candidate_code_changed": false,
+  "production_code_changed": false
+}

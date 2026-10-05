@@ -1,0 +1,53 @@
+[
+  {
+    "figure": "phase3-record-pairs.png",
+    "underlying_data": {
+      "phase3-mit-record-channel.csv": "459d4b74614903bbd427812b1fdca1de8607f29c7792b9af3d124f025f851b3b"
+    },
+    "note": "Full 0\u20131 metric axes. C01 overlaps baseline exactly; small C02 changes are tabulated. Channels are paired, not independent patients."
+  },
+  {
+    "figure": "phase3-nstdb-noisy.png",
+    "underlying_data": {
+      "phase3-nstdb-results.csv": "fc85705192373d28284bbbdf962b53852b4403a0cc05fdfc4ea1a50f94653485"
+    },
+    "note": "Two parent records only; conditions and channels are repeated derivatives. Points are observed conditions, without smoothing or confidence intervals."
+  },
+  {
+    "figure": "phase3-nstdb-initial_clean.png",
+    "underlying_data": {
+      "phase3-nstdb-results.csv": "fc85705192373d28284bbbdf962b53852b4403a0cc05fdfc4ea1a50f94653485"
+    },
+    "note": "Two parent records only; conditions and channels are repeated derivatives. Points are observed conditions, without smoothing or confidence intervals."
+  },
+  {
+    "figure": "phase3-nstdb-interleaved_clean.png",
+    "underlying_data": {
+      "phase3-nstdb-results.csv": "fc85705192373d28284bbbdf962b53852b4403a0cc05fdfc4ea1a50f94653485"
+    },
+    "note": "Two parent records only; conditions and channels are repeated derivatives. Points are observed conditions, without smoothing or confidence intervals."
+  },
+  {
+    "figure": "phase3-nstdb-paired.png",
+    "underlying_data": {
+      "phase3-nstdb-parent-channel.csv": "2e42b2085d4d4374bde7910ac480d74085525cf81e84059665dcb10b963a4bcf"
+    },
+    "note": "C01 gained/lost counts are exactly zero. Positive and negative bars show separate counts, not net benefit; two parents do not support population claims."
+  },
+  {
+    "figure": "phase3-gap-boundary.png",
+    "underlying_data": {
+      "phase3-gap-distance.csv": "d6451b318f9fda50cb07464627f749d11194a4a689af6cdd6e8d6b2e9af99359",
+      "phase3-boundary-table.csv": "05faec9017354a8972760781599abcc82ada3987de14fda92435c16d85e7331d"
+    },
+    "note": "Se uses reference-distance bins; PPV uses detection-distance bins. All candidates match 0/200 references <250 ms. No safe distance is inferred."
+  },
+  {
+    "figure": "phase3-dominant-failure.png",
+    "underlying_data": {
+      "phase3-full-failure-stages.csv": "e1acb042fb4d9c54b3381b61ac3a0493d95596c3d8c558964e60473aa1c944b3",
+      "phase3-dominant-failure-table.csv": "49ba345a22a8cf5fba5d8967b8f78c40d542fb104b40bead4f23790742d43ce6"
+    },
+    "note": "One exclusive primary stage per eligible missed reference; repeated channels are not independent patients. Absolute counts; axis begins at zero."
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-unlock-rerun-provider-errors-v1",
+  "recorded_utc": "2026-10-01T13:03:06.064046+00:00",
+  "classification": "LLM_PROVIDER_CONNECTIVITY_FAILED",
+  "request_attempted": true,
+  "external_request_count": 1,
+  "application_provider_value": "error",
+  "application_message": "The AI provider could not complete this request. Your ECG analysis is unchanged. Try again or use the demo explainer.",
+  "upstream_status_code": null,
+  "upstream_error_type": null,
+  "upstream_error_code": null,
+  "root_cause": "UNRESOLVED; app exception boundary returned generic error and transient HTTP metadata was lost after local cleanup failed.",
+  "raw_exception_or_body_recorded": false,
+  "secret_or_auth_header_logged": false,
+  "retry_performed": false
+}

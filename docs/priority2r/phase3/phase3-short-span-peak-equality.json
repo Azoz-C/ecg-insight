@@ -1,0 +1,1027 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "case_id": "gap-0030",
+      "start": 322573,
+      "end": 322574,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0031",
+      "start": 322569,
+      "end": 322578,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0032",
+      "start": 322566,
+      "end": 322581,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0033",
+      "start": 322560,
+      "end": 322587,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0034",
+      "start": 322559,
+      "end": 322587,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0035",
+      "start": 322528,
+      "end": 322618,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0036",
+      "start": 322483,
+      "end": 322663,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [
+        322573
+      ],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0067",
+      "start": 322573,
+      "end": 322574,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0068",
+      "start": 322569,
+      "end": 322578,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0069",
+      "start": 322566,
+      "end": 322581,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0070",
+      "start": 322560,
+      "end": 322587,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0071",
+      "start": 322559,
+      "end": 322587,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0072",
+      "start": 322528,
+      "end": 322618,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0073",
+      "start": 322483,
+      "end": 322663,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0104",
+      "start": 322512,
+      "end": 322513,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0105",
+      "start": 322508,
+      "end": 322517,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0106",
+      "start": 322505,
+      "end": 322520,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0107",
+      "start": 322499,
+      "end": 322526,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0108",
+      "start": 322498,
+      "end": 322526,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0109",
+      "start": 322467,
+      "end": 322557,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0110",
+      "start": 322422,
+      "end": 322602,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0141",
+      "start": 322512,
+      "end": 322513,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0142",
+      "start": 322508,
+      "end": 322517,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0143",
+      "start": 322505,
+      "end": 322520,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0144",
+      "start": 322499,
+      "end": 322526,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0145",
+      "start": 322498,
+      "end": 322526,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0146",
+      "start": 322467,
+      "end": 322557,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0147",
+      "start": 322422,
+      "end": 322602,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0178",
+      "start": 350985,
+      "end": 350986,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0179",
+      "start": 350981,
+      "end": 350990,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0180",
+      "start": 350978,
+      "end": 350993,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0181",
+      "start": 350972,
+      "end": 350999,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0182",
+      "start": 350971,
+      "end": 350999,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0183",
+      "start": 350940,
+      "end": 351030,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0184",
+      "start": 350895,
+      "end": 351075,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0215",
+      "start": 350985,
+      "end": 350986,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0216",
+      "start": 350981,
+      "end": 350990,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0217",
+      "start": 350978,
+      "end": 350993,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0218",
+      "start": 350972,
+      "end": 350999,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0219",
+      "start": 350971,
+      "end": 350999,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0220",
+      "start": 350940,
+      "end": 351030,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0221",
+      "start": 350895,
+      "end": 351075,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0252",
+      "start": 321975,
+      "end": 321976,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0253",
+      "start": 321971,
+      "end": 321980,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0254",
+      "start": 321968,
+      "end": 321983,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0255",
+      "start": 321962,
+      "end": 321989,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0256",
+      "start": 321961,
+      "end": 321989,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0257",
+      "start": 321930,
+      "end": 322020,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0258",
+      "start": 321885,
+      "end": 322065,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0289",
+      "start": 321975,
+      "end": 321976,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0290",
+      "start": 321971,
+      "end": 321980,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0291",
+      "start": 321968,
+      "end": 321983,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0292",
+      "start": 321962,
+      "end": 321989,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0293",
+      "start": 321961,
+      "end": 321989,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0294",
+      "start": 321930,
+      "end": 322020,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0295",
+      "start": 321885,
+      "end": 322065,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0326",
+      "start": 314275,
+      "end": 314276,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0327",
+      "start": 314271,
+      "end": 314280,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0328",
+      "start": 314268,
+      "end": 314283,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0329",
+      "start": 314262,
+      "end": 314289,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0330",
+      "start": 314261,
+      "end": 314289,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0331",
+      "start": 314230,
+      "end": 314320,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0332",
+      "start": 314185,
+      "end": 314365,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [
+        314275
+      ],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0363",
+      "start": 314275,
+      "end": 314276,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0364",
+      "start": 314271,
+      "end": 314280,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0365",
+      "start": 314268,
+      "end": 314283,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0366",
+      "start": 314262,
+      "end": 314289,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0367",
+      "start": 314261,
+      "end": 314289,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0368",
+      "start": 314230,
+      "end": 314320,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0369",
+      "start": 314185,
+      "end": 314365,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [
+        314275
+      ],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0400",
+      "start": 320748,
+      "end": 320749,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0401",
+      "start": 320744,
+      "end": 320753,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0402",
+      "start": 320741,
+      "end": 320756,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0403",
+      "start": 320735,
+      "end": 320762,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0404",
+      "start": 320734,
+      "end": 320762,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0405",
+      "start": 320703,
+      "end": 320793,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0406",
+      "start": 320658,
+      "end": 320838,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [
+        320748
+      ],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0437",
+      "start": 320748,
+      "end": 320749,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0438",
+      "start": 320744,
+      "end": 320753,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0439",
+      "start": 320741,
+      "end": 320756,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0440",
+      "start": 320735,
+      "end": 320762,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0441",
+      "start": 320734,
+      "end": 320762,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0442",
+      "start": 320703,
+      "end": 320793,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0443",
+      "start": 320658,
+      "end": 320838,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0474",
+      "start": 349450,
+      "end": 349451,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0475",
+      "start": 349446,
+      "end": 349455,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0476",
+      "start": 349443,
+      "end": 349458,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0477",
+      "start": 349437,
+      "end": 349464,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0478",
+      "start": 349436,
+      "end": 349464,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0479",
+      "start": 349405,
+      "end": 349495,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0480",
+      "start": 349360,
+      "end": 349540,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [
+        349450
+      ],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0511",
+      "start": 349450,
+      "end": 349451,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0512",
+      "start": 349446,
+      "end": 349455,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0513",
+      "start": 349443,
+      "end": 349458,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0514",
+      "start": 349437,
+      "end": 349464,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0515",
+      "start": 349436,
+      "end": 349464,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0516",
+      "start": 349405,
+      "end": 349495,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0517",
+      "start": 349360,
+      "end": 349540,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0548",
+      "start": 320978,
+      "end": 320979,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0549",
+      "start": 320974,
+      "end": 320983,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0550",
+      "start": 320971,
+      "end": 320986,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0551",
+      "start": 320965,
+      "end": 320992,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0552",
+      "start": 320964,
+      "end": 320992,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0553",
+      "start": 320933,
+      "end": 321023,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0554",
+      "start": 320888,
+      "end": 321068,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [
+        320978
+      ],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0585",
+      "start": 320978,
+      "end": 320979,
+      "island_samples": 1,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0586",
+      "start": 320974,
+      "end": 320983,
+      "island_samples": 9,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0587",
+      "start": 320971,
+      "end": 320986,
+      "island_samples": 15,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0588",
+      "start": 320965,
+      "end": 320992,
+      "island_samples": 27,
+      "processable": false,
+      "original_peak_samples": null,
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0589",
+      "start": 320964,
+      "end": 320992,
+      "island_samples": 28,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0590",
+      "start": 320933,
+      "end": 321023,
+      "island_samples": 90,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    },
+    {
+      "case_id": "gap-0591",
+      "start": 320888,
+      "end": 321068,
+      "island_samples": 180,
+      "processable": true,
+      "original_peak_samples": [],
+      "all_three_exactly_equal": true
+    }
+  ],
+  "source": "Frozen Phase 2 peak arrays exactly regenerated and hash-verified by Phase 3 raw replay",
+  "scientific_sufficiency": "unresolved"
+}

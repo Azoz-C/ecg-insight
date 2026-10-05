@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "status": "conservative_inventory_not_a_certificate_of_nonexposure",
+  "patients": {
+    "BUT_QDB": ["100", "103", "104", "105", "111", "113", "114", "115", "118", "121", "122", "123", "124", "125", "126"],
+    "LTSTDB": ["029", "056", "057", "060", "062", "076", "080"]
+  },
+  "patient_groups": [],
+  "rules": [
+    "BUT-QDB historical train/validation/test identities and predictions have been inspected; none is certified untouched.",
+    "LTSTDB identifiers are patient codes, not recording names. Canonical mapping is required before qualification.",
+    "Challenge2011 and ECGAssess share source waveforms; disputed leads remain excluded.",
+    "SEU patient mapping is unresolved. VitalDB local annotation review does not establish waveform alignment.",
+    "MIT-BIH/NSTDB results and corruption experiments are exposed detector evidence.",
+    "Absence from this inventory does not prove independence; source qualification must document development exposure, related recordings, leads and derivatives."
+  ],
+  "evidence": ["docs/project-review-2026-09-15/review-evidence.json", "backend/research/reports/step6-holdout-plan.json", "backend/research/reports/step6-source-lineage.csv", "backend/research/results/step7a3a-stagea-feature-redesign.json", "backend/research/results/step7a2d-ltstdb-external-evaluation.json"]
+}

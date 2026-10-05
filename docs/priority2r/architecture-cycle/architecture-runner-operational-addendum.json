@@ -1,0 +1,23 @@
+{
+  "status": "applied_before_continuing_the_architecture_run",
+  "sealed_protocol_modified": false,
+  "trigger": {
+    "architecture": "wfdb_gqrs_4_3_1_default",
+    "record": "200",
+    "channel": 1,
+    "observation": "A faithful native physical-input invocation remained active without returning for 886.140 seconds. The in-flight call was stopped and its non-result recorded as an execution timeout.",
+    "no_detections_inferred_from_interrupted_call": true
+  },
+  "runner_policy": {
+    "type": "process-isolated execution watchdog",
+    "base_wall_clock_seconds": 720.0,
+    "reference_samples": 650000,
+    "length_scaling": "720 * observed_span_samples / 650000",
+    "minimum_wall_clock_seconds": 30.0,
+    "applies_to": "every GQRS research invocation after this addendum",
+    "timeout_result": "execution_timeout with no inferred fiducials",
+    "detector_parameters_changed": false,
+    "source_implementation_changed": false
+  },
+  "interpretation": "This post-observation execution safeguard is disclosed separately from the pre-outcome detector/protocol seal. Timeouts are performance/processability failures, not zero-detection successes and not evidence of detector accuracy. A timed-out architecture cannot be promoted as a defensible product candidate in this cycle."
+}

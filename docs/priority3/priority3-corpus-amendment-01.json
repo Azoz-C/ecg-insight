@@ -1,0 +1,17 @@
+{
+  "schema": "ecg-insight-priority3-corpus-amendment-v1",
+  "amendment_id": "P3-CORPUS-AMENDMENT-01",
+  "amended_utc": "2026-09-29T19:44:54.738885+00:00",
+  "before_any_assistant_response_execution": true,
+  "original_corpus_sha256": "a08ff072e4b3e0834575bf91b4624468aec4c8f9c93db489546a4bdb0d596b6d",
+  "amended_corpus_sha256": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+  "reason": "The initial draft did not explicitly test comparison evidence with unequal coverage and did not separate partial selection coverage from an unavailable selected measurement. Added an unequal-coverage comparison fixture, partial missing coverage, and a short unavailable-processing fixture; expanded unsupported PR/P-wave requests.",
+  "changes": [
+    "P3-FIX-MISSING now has a one-second interior missing interval at 23.5–24.5 s.",
+    "P3-FIX-COMPARE-UNEQUAL covers comparison region B only.",
+    "Unavailable RR and processing-failure requests use the short isolated-span fixture.",
+    "PR interval and P-wave landmark requests were added."
+  ],
+  "responses_seen_before_amendment": false,
+  "provider_or_model_configuration_changed": false
+}

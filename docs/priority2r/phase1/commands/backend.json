@@ -1,0 +1,13 @@
+{
+  "command": [
+    "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "--junitxml=C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend\\research\\results\\priority2r\\phase1\\backend.xml"
+  ],
+  "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend",
+  "exit_code": 0,
+  "seconds": 184.66659019998042,
+  "log": "backend/research/results/priority2r/phase1/backend.log",
+  "log_sha256": "5f09ef383033c92666b3b6203faed18101223c03f0ab1049b8512a40717812fa"
+}

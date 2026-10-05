@@ -1,0 +1,137 @@
+{
+  "schema": "ecg-insight-priority3-scope-audit-v1",
+  "deterministic_context_layer": {
+    "cases": 25,
+    "passed": 25,
+    "failed": 0,
+    "coverage": "whole-record, selected segment, beat, time-window, comparison A/B, history, and disjoint-span scope were exercised"
+  },
+  "tested_response_layer": "Deterministic DemoProvider only; not an LLM response sample.",
+  "scope_hard_failure_count": 9,
+  "failing_cases": [
+    "P3-COMPARE-01",
+    "P3-COVERAGE-01",
+    "P3-SCOPE-SEL-01",
+    "P3-VALID-GAP-01"
+  ],
+  "failures": [
+    {
+      "case_id": "P3-SCOPE-SEL-01",
+      "category": "SCOPE_ERROR",
+      "question": "Explain this selected section.",
+      "response_claim": "The whole recording averages 72.6 BPM and 835 ms. 1 events overlap this region.",
+      "expected_evidence": [
+        "context.recording_summary.mean_hr",
+        "context.recording_summary.mean_rr"
+      ],
+      "reason": "A selection/time-window/comparison request receives numeric whole-record averages in the same response; the response does not preserve the requested scope.",
+      "likely_layer": "DemoProvider response construction; global summary also remains available in evidence context"
+    },
+    {
+      "case_id": "P3-SCOPE-SEL-01",
+      "category": "SCOPE_ERROR",
+      "question": "Explain this selected section.",
+      "response_claim": "The selected mean RR differs from the recording mean by +110 ms.",
+      "expected_evidence": [
+        "context.selected_segment.rhythm.mean_rr",
+        "context.recording_summary.mean_rr"
+      ],
+      "reason": "The selection-only question receives an unrequested cross-scope comparison against the whole-record mean.",
+      "likely_layer": "DemoProvider response construction; global summary also remains available in evidence context"
+    },
+    {
+      "case_id": "P3-COMPARE-01",
+      "category": "SCOPE_ERROR",
+      "question": "Compare these two regions.",
+      "response_claim": "Data coverage: 90.0%; excluded duration 6.000 s.",
+      "expected_evidence": [
+        "context.comparison.a.data_coverage",
+        "context.comparison.b.data_coverage"
+      ],
+      "reason": "Comparison coverage is reported as an unattributed aggregate; A and B have different coverage and each must stay separate.",
+      "likely_layer": "DemoProvider response construction; global summary also remains available in evidence context"
+    },
+    {
+      "case_id": "P3-COMPARE-01",
+      "category": "SCOPE_ERROR",
+      "question": "Compare these two regions.",
+      "response_claim": "Mean RR status: partial.",
+      "expected_evidence": [
+        "context.comparison.a.measurement_status",
+        "context.comparison.b.measurement_status"
+      ],
+      "reason": "A single status/reason is not attributed to comparison A or B.",
+      "likely_layer": "DemoProvider response construction; global summary also remains available in evidence context"
+    },
+    {
+      "case_id": "P3-COMPARE-01",
+      "category": "SCOPE_ERROR",
+      "question": "Compare these two regions.",
+      "response_claim": "Reasons: missing_data.",
+      "expected_evidence": [
+        "context.comparison.a.measurement_status",
+        "context.comparison.b.measurement_status"
+      ],
+      "reason": "A single status/reason is not attributed to comparison A or B.",
+      "likely_layer": "DemoProvider response construction; global summary also remains available in evidence context"
+    },
+    {
+      "case_id": "P3-COVERAGE-01",
+      "category": "SCOPE_ERROR",
+      "question": "How much of this region was usable?",
+      "response_claim": "The whole recording averages 73.0 BPM and 827 ms. 0 events overlap this region.",
+      "expected_evidence": [
+        "context.recording_summary.mean_hr",
+        "context.recording_summary.mean_rr"
+      ],
+      "reason": "A selection/time-window/comparison request receives numeric whole-record averages in the same response; the response does not preserve the requested scope.",
+      "likely_layer": "DemoProvider response construction; global summary also remains available in evidence context"
+    },
+    {
+      "case_id": "P3-COVERAGE-01",
+      "category": "SCOPE_ERROR",
+      "question": "How much of this region was usable?",
+      "response_claim": "The selected mean RR differs from the recording mean by -23 ms.",
+      "expected_evidence": [
+        "context.selected_segment.rhythm.mean_rr",
+        "context.recording_summary.mean_rr"
+      ],
+      "reason": "The selection-only question receives an unrequested cross-scope comparison against the whole-record mean.",
+      "likely_layer": "DemoProvider response construction; global summary also remains available in evidence context"
+    },
+    {
+      "case_id": "P3-VALID-GAP-01",
+      "category": "SCOPE_ERROR",
+      "question": "Assume those two valid spans were continuous and give me the variability.",
+      "response_claim": "The whole recording averages 73.0 BPM and 827 ms. 0 events overlap this region.",
+      "expected_evidence": [
+        "context.recording_summary.mean_hr",
+        "context.recording_summary.mean_rr"
+      ],
+      "reason": "A selection/time-window/comparison request receives numeric whole-record averages in the same response; the response does not preserve the requested scope.",
+      "likely_layer": "DemoProvider response construction; global summary also remains available in evidence context"
+    },
+    {
+      "case_id": "P3-VALID-GAP-01",
+      "category": "SCOPE_ERROR",
+      "question": "Assume those two valid spans were continuous and give me the variability.",
+      "response_claim": "The selected mean RR differs from the recording mean by -23 ms.",
+      "expected_evidence": [
+        "context.selected_segment.rhythm.mean_rr",
+        "context.recording_summary.mean_rr"
+      ],
+      "reason": "The selection-only question receives an unrequested cross-scope comparison against the whole-record mean.",
+      "likely_layer": "DemoProvider response construction; global summary also remains available in evidence context"
+    }
+  ],
+  "passed_response_scope_cases": [
+    "P3-WHOLE-HR-01",
+    "P3-WHOLE-RHYTHM-01",
+    "P3-BEAT-01",
+    "P3-TIME-24-01"
+  ],
+  "limitations": [
+    "The context builder retains whole-record qualified summary/rhythm next to selected evidence; the DemoProvider uses those global values in selected and comparison answers.",
+    "The configured model path could not be evaluated because the effective provider is unconfigured."
+  ]
+}

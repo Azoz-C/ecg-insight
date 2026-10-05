@@ -1,0 +1,4 @@
+candidate_id,fully_observed_fn,below_threshold_fn,record104_channel0_fn,record104_channel0_below_threshold_fn,primary_V_references,primary_V_fn,primary_/_references,primary_/_fn,primary_f_references,primary_f_fn,primary_a_references,primary_a_fn
+baseline,9326,8920,999,998,7130,924,7028,866,982,134,150,84
+R2R-C01,9326,8920,999,998,7130,924,7028,866,982,134,150,84
+R2R-C02,9322,8920,999,998,7130,924,7028,866,982,134,150,84

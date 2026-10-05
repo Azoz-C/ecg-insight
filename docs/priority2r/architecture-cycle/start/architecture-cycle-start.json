@@ -1,0 +1,137 @@
+{
+  "status": "passed",
+  "started_utc": "2026-09-24T11:39:34.709954+00:00",
+  "head": "a35f2f7ed102bf5d90efcbab28d18cbc5d98b3db",
+  "worktree_status": " M README.md\n M backend/app/ai/context.py\n M backend/app/ai/providers.py\n M backend/app/api_models.py\n M backend/app/importing.py\n M backend/app/main.py\n M backend/app/models.py\n M backend/app/processing/features.py\n M backend/app/processing/pipeline.py\n M backend/app/processing/preprocessing.py\n M backend/app/quality/features.py\n M backend/app/quality/research_runtime.py\n M backend/app/storage.py\n M backend/research/step8_integrity.py\n M backend/tests/test_api.py\n M backend/tests/test_importing.py\n M backend/tests/test_quality.py\n M backend/tests/test_staged_quality.py\n M backend/tests/test_step3_qdb_failure_analysis.py\n M backend/tests/test_step5_ecgassess_validation.py\n M frontend/app/recordings/page.tsx\n M frontend/components/ecg/analysis-tabs.tsx\n M frontend/components/ecg/compare-panel.tsx\n M frontend/components/ecg/ecg-viewer.tsx\n M frontend/components/ecg/quality-panel.tsx\n M frontend/components/ecg/segment-panel.tsx\n M frontend/components/ecg/workspace.tsx\n M frontend/components/report.tsx\n M frontend/lib/api.ts\n M frontend/tests/workspace.spec.ts\n M frontend/types/ecg.ts\n?? backend/app/processing/qualified.py\n?? backend/app/processing/validity.py\n?? backend/app/quality/validity.py\n?? backend/research/priority2/\n?? backend/research/priority2r/\n?? backend/research/priority2r_architecture/\n?? backend/research/priority2r_cycle2/\n?? backend/research/priority2r_phase3/\n?? backend/research/step8/\n?? backend/tests/test_measurement_validity.py\n?? backend/tests/test_priority2_evaluation.py\n?? backend/tests/test_priority2r_candidates.py\n?? backend/tests/test_priority2r_cycle2.py\n?? backend/tests/test_priority2r_phase3.py\n?? backend/tests/test_priority2r_summaries.py\n?? backend/tests/test_priority2r_trace.py\n?? backend/tests/test_step8_engineering.py\n?? backend/tests/test_step8_onboarding.py\n?? backend/tests/test_step8_pilot.py\n?? backend/tests/test_step8_research.py\n?? docs/priority1-signal-validity-aware-measurements.md\n?? docs/priority2/\n?? docs/priority2r/\n?? docs/step8/\n?? frontend/components/ecg/data-coverage.tsx\n?? frontend/components/ecg/validity-notice.tsx\n?? frontend/lib/qualified.ts\n?? frontend/tests/measurement-validity.spec.ts\n?? frontend/tests/step8.spec.ts\n",
+  "environment": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "wfdb": "4.3.1",
+      "pandas": "3.0.5",
+      "pytest": "9.1.1",
+      "ruff": "0.16.6",
+      "matplotlib": "3.11.1",
+      "pydantic": "2.13.5"
+    }
+  },
+  "verified_prior_evidence": {
+    "cycle2_artifacts": 69,
+    "phase3_artifacts": 780,
+    "frozen_input_files": 25529,
+    "frozen_input_manifest": "backend/research/results/priority2r/cycle2/input-hashes.json",
+    "frozen_input_manifest_sha256": "fa46f231f5ab3a59df63a59198e9b8b443bbc212b994566e602f9bd2a227cb12",
+    "priority2": {
+      "decision": "REMEDIATION REQUIRED",
+      "artifact_inventory_sha256": "b0a304d01ef4e008f02dc1a471e27d75ad7c79fadd3cec7fe884799497634041"
+    },
+    "phase1": {
+      "status": "passed",
+      "verification_sha256": "c3640bcb1f1838e26884b9270ac763ce5508cee34496c13ddce17cf2e5a50dbf"
+    },
+    "phase2": {
+      "status": "passed",
+      "verification_sha256": "3e726f4fae4362c6d0a8093a80ab1a413f5b1c59e9a9d632f9fa0c5aea095db7"
+    },
+    "phase3": {
+      "decision": "LOCK NEITHER \u2014 RETURN TO REMEDIATION DEVELOPMENT",
+      "report_sha256": "ebca93c4d98ad69a246ca69274910b33218af7b26a276d7495c435d74d1bfb0e",
+      "inventory_sha256": "dbcb97bd2e799c4ec96dc1887a1f2ed0ac8e5e3c0281188f15fd0ec298577aa5"
+    },
+    "cycle2": {
+      "classification": "ROOT CAUSES IMPROVED, BUT NO DEFENSIBLE REMEDIATION CANDIDATE YET",
+      "report_sha256": "18299a22ff3c8006071f8355768bfd38c4864435bd4473ce723ce153a6f6d119",
+      "inventory_sha256": "23c1a514d3fda69f4402c57a7c689c2b2cfc89c20949f650ec4689c8303dbf06"
+    },
+    "evaluator_sha256": "dffac7203c696a9875e0b48753b9d37925b4136282e147b0b0cc2d77b5c21e49",
+    "c01_c02_source_sha256": {
+      "backend/research/priority2r/trace.py": "b121f99eeb7e9baafa00a3be40ab39e95dcbe492caf6e7b976f2310c322d0e5c",
+      "backend/research/priority2r/data.py": "54923dbc6235b18779b6d93609370175ba53c39e61e131db56b578817b0f2fe0",
+      "backend/research/priority2r/case.py": "554f80a46c09243976dbf954b50dbe5775521983025495e7cffe83c6735e6592",
+      "backend/research/priority2r/experiments.py": "c51a813f9efa59a57fafed5297085e5634b57e440c4ca619ae9573e2b58c3a6e",
+      "backend/research/priority2r/candidates.py": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983"
+    },
+    "c01_c02_config_sha256": {
+      "R2R-C01": "5905e04ab3142dfacda69daa5550230926c28665df16a3ce064b9125b93f20b1",
+      "R2R-C02": "c4286dc60c61433c3bc4671332fcca7a0e8e27c6d93d6c230538b1146d6ef269"
+    },
+    "dataset_manifest_sha256": "881025226445a95c260477324de09e0d1a13ce7d774c2cc4da595b67e9d5f1dd",
+    "quality_model_sha256": {},
+    "prior_regression_counts": {
+      "status": "passed",
+      "full_backend": {
+        "tests": 441,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 441
+      },
+      "frozen_evaluator": {
+        "tests": 38,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 38
+      },
+      "priority2r_regression": {
+        "tests": 83,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 83
+      },
+      "cycle2": {
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 17
+      },
+      "ruff": {
+        "command": [
+          "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend\\.venv\\Scripts\\python.exe",
+          "-m",
+          "ruff",
+          "check",
+          "."
+        ],
+        "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend",
+        "exit_code": 0,
+        "seconds": 0.2111305000144057,
+        "log": "backend/research/results/priority2r/cycle2/verification/cycle2-ruff.log",
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "git_diff_check": {
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration",
+        "exit_code": 0,
+        "seconds": 0.19038830004865304,
+        "log": "backend/research/results/priority2r/cycle2/verification/cycle2-git-diff-check.log",
+        "log_sha256": "6587fda025447eaa2e7643aac203b837e9fdc20a83ff41f9d93c59622d0f9fd3"
+      },
+      "tests_or_tolerances_weakened": false,
+      "production_changed": false
+    },
+    "mismatches": []
+  },
+  "cycle2_start_freeze_sha256": "438340a3573cfd1e9e876cd151643c86fbf99fbd190d9c45aaf0598e27a05b7c",
+  "source_hashes": {
+    "backend/app/processing/peaks.py": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+    "backend/app/processing/filters.py": "a7bdb57433c7d06d98eb683cc1a3c1d372cdee26e16f962f7af8b56bc2c37a88",
+    "backend/app/processing/qualified.py": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+    "backend/app/processing/validity.py": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+    "backend/research/priority2/evaluation.py": "dffac7203c696a9875e0b48753b9d37925b4136282e147b0b0cc2d77b5c21e49",
+    "backend/research/priority2r/trace.py": "b121f99eeb7e9baafa00a3be40ab39e95dcbe492caf6e7b976f2310c322d0e5c",
+    "backend/research/priority2r/candidates.py": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983"
+  },
+  "input_hash_manifest": "backend/research/results/priority2r/cycle2/input-hashes.json",
+  "input_hash_manifest_sha256": "fa46f231f5ab3a59df63a59198e9b8b443bbc212b994566e602f9bd2a227cb12",
+  "data_role": "MIT-BIH, NSTDB, all gap descendants, short-span/context cases, and deterministic engineering signals are exposed development; independent validation is quarantined.",
+  "scope": "Research-only architecture benchmark; no candidate lock, independent validation, production change or Priority #3."
+}

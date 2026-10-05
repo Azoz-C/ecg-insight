@@ -1,0 +1,12 @@
+{
+  "command": [
+    "npm.cmd",
+    "run",
+    "typecheck"
+  ],
+  "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\frontend",
+  "exit_code": 0,
+  "seconds": 69.084760800004,
+  "log": "backend/research/results/priority2r/phase1/frontend-typecheck.log",
+  "log_sha256": "40440656a46c1d9a9e8362fd9bcdd148fcb58a4fafc307f6fba9fc3035f247ae"
+}

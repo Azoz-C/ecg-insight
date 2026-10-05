@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "phase1_complete": true,
+  "phase2_may_begin": true,
+  "evidence": {
+    "architecture.json": "f1e4f5447de9c1716a2ede5530545671d00efdbbfa6263ff623dd27726bf4fe2",
+    "backend-counts.json": "2a9cc2bde7c940e25071bc32673418ae84ee638e7224537956f1ad0c76e7b080",
+    "baseline-sentinels.json": "da6cf08a66858f71401f1f17c54d4d16faa56b166ce4d3e0d878e66535c27e13",
+    "data-role-lock.json": "1fc8f729d8e46c962c61d0f019a429a18fd5f50d02410ccdc5a7992d68409db7",
+    "environment.json": "a60a9581249676e129a5a763c71c4595b063634d143e5ab0e0c605c5431110c9",
+    "evaluator-counts.json": "8a8d9179081567957151ae4e53b8ca495d659ccdefc71e61b4c632a12b622601",
+    "phase1-freeze.json": "1553e01c14a786b5175359f71fc52372f29d229d887212664e1f3aaf883da750",
+    "playwright-counts.json": "eb22f9fc05f11dde94ee36d570b7c64b9d7bb956f55a3cda6b691b046d6d9f92",
+    "priority2-end-freeze-verification.json": "e0cbba7e412f72f8aa41a73235c61f0cca7f58213ce0ec5d54c5c51d6633c102",
+    "priority2-hash-verification.json": "e0cbba7e412f72f8aa41a73235c61f0cca7f58213ce0ec5d54c5c51d6633c102",
+    "protected-systems.json": "d5ed2c4bfbf5aed4c255ca73bcd7d400f093609498a50b94dfa42e0aacb0e364",
+    "regression-gates.json": "53e357918d0833b7a027dcef8925566663c13b5a1a4952d7aa52499f1d64c34f",
+    "source-hashes.json": "b0cd7bd8c35b361505810a980d8e9d26cb056213d83e14765d92868b2757e9e0",
+    "commands/backend-lint.json": "1b0e822d415f95dab478b4b1363b5e3a45be4d81caa203b81af871c7b1394ad8",
+    "commands/backend.json": "c62afb4589049d3b4dcac454deeb73517a57451a7494208483e61efbbc1858c4",
+    "commands/evaluator.json": "59c147445860cad9789eba7c3a03be78348b82e8b9a15e1888f82a4892af5d3c",
+    "commands/frontend-build.json": "5a271cf3d75c746255203d73e5ed1aa51c7a914020875fc5f4b0be97f34fc8c3",
+    "commands/frontend-lint.json": "4fcaea2c263450a31a04f59604bbc655c543b33bd6ba4b0972f332e423642044",
+    "commands/frontend-typecheck.json": "defcaf1cc3efc9b486f54c4533d527fd8ac98863cd1914cc3c7a77eab65b4ecc",
+    "commands/git-diff-check.json": "64111324bb4852a14bb1c584f73c21d5684be52e51569eb57e61eafe58ec65ff",
+    "commands/playwright.json": "9cca1eeab55ad641daab1575c3c7f3e5a7212ea8aefe15ae123f8ab2985dd9f1",
+    "existing-verification/failure-reproduction.json": "c4ace6a0c8ca71498a462be40a63578101f40c9e2622a0ef88ff2d365be5fdd6",
+    "existing-verification/frozen-verification.json": "aeddf2e6de4ece0c3ba51d9517ec0a058bb7179174c6260fee07d278cc73392b",
+    "existing-verification/research-verification.json": "19c4f0823447a8c374cb5d36041add5ba3ea4d8d44cf9c2a60fc5533bae5d5c6"
+  },
+  "freeze_tools": {
+    "backend/research/priority2r/gates.py": "80d1c3379451e844169689e8b07b542f1919a2e15e0ccb44f130668e2810d979",
+    "backend/research/priority2r/phase1.py": "11817eef98040fa189790ce2408b40b0e3d71dfc3910da0a0778f16bc651ad3f",
+    "backend/research/priority2r/plan.py": "2f58933effc08b024fcbd7348c0abebf10f8374aa99f535190e955891a2818bb",
+    "backend/research/priority2r/__init__.py": "6f157da7874fd74b078570fbbb6542a7be660f27e1ad1e4168485ffcc8d7101d"
+  }
+}

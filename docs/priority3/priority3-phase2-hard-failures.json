@@ -1,0 +1,7 @@
+{
+  "schema": "ecg-insight-priority3-phase2-hard-failures-v1",
+  "phase1_baseline_id": "P3-PHASE1-62dfe1dbc4fc84f912ef",
+  "hard_failure_count": 0,
+  "failures": [],
+  "acceptance_check_count": 19
+}

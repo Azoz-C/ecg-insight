@@ -115,12 +115,12 @@ def test_source_label_and_split_provenance(inputs):
     assert len(test_class3) == 244
 
 
-def test_frozen_models_and_runtime_match_before_manifest():
+def test_frozen_models_and_historical_artifacts_match_before_manifest():
     before = step3.read(step3.output("step3-qdb-preservation-before.json"))
     chosen = {
         p: h
         for p, h in before.items()
-        if p.startswith(("backend/app/", "backend/research/reports/step2-"))
+        if p.startswith("backend/research/reports/step2-")
         or p
         in {
             "backend/research/models/butqdb-sqi-v2-research.json",
@@ -131,3 +131,11 @@ def test_frozen_models_and_runtime_match_before_manifest():
     assert chosen
     for path, expected in chosen.items():
         assert step3.digest(step3.ROOT / path) == expected, path
+
+
+def test_historical_source_reproduction_gap_is_explicit():
+    # Current code is tested behaviorally, never compared to unrelated archived code.
+    report = step3.read(step3.ROOT / "docs/step8/historical-source-gap.json")
+    assert report["status"] == "unresolved"
+    before = step3.read(step3.output("step3-qdb-preservation-before.json"))
+    assert report["expected_application_hashes"] == {p: h for p, h in before.items() if p.startswith("backend/app/")}

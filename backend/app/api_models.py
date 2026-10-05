@@ -1,6 +1,8 @@
 from typing import Any
 
-from app.models import Model, Summary
+from pydantic import Field
+
+from app.models import DataCoverage, MeasurementStatus, Model, Summary
 
 
 class Health(Model):
@@ -45,6 +47,10 @@ class UploadInspection(Model):
 
 
 class SignalPayload(Model):
+    qualified_filtered: list[float | None] = Field(default_factory=list)
+    qualified_baseline: list[float | None] = Field(default_factory=list)
+    qualified_bandpass: list[float | None] = Field(default_factory=list)
+    data_coverage: DataCoverage | None = None
     times: list[float]
     raw: list[float | None]
     filtered: list[float]
@@ -57,6 +63,9 @@ class SignalPayload(Model):
 
 
 class HistoryRow(Model):
+    qualified_summary: Summary | None = None
+    data_coverage: DataCoverage | None = None
+    measurement_status: dict[str, MeasurementStatus] = Field(default_factory=dict)
     id: str
     filename: str
     created_at: str

@@ -1,0 +1,822 @@
+{
+  "schema": "ecg-insight-priority3-phase2-remediation-map-v1",
+  "phase1_baseline_id": "P3-PHASE1-62dfe1dbc4fc84f912ef",
+  "created_before_implementation": true,
+  "hard_failure_count_mapped": 14,
+  "changes_proposed": {
+    "production_file": "backend/app/ai/providers.py",
+    "test_file": "backend/tests/test_provider.py",
+    "context_builder_change": false,
+    "prompt_change": false,
+    "frontend_change": false,
+    "scientific_pipeline_change": false
+  },
+  "failures": [
+    {
+      "case_id": "P3-SCOPE-SEL-01",
+      "question": "Explain this selected section.",
+      "category": "SCOPE_ERROR",
+      "exact_incorrect_claim": "The whole recording averages 72.6 BPM and 835 ms. 1 events overlap this region.",
+      "context_fields_available": {
+        "context.recording_summary.mean_hr": 72.5611122729663,
+        "context.recording_summary.mean_rr": 834.5142857142856
+      },
+      "expected_evidence_sources": [
+        "context.recording_summary.mean_hr",
+        "context.recording_summary.mean_rr"
+      ],
+      "responsible_response_branch": "if segment: branch sets observation to whole-record summary and interpretation to selected-vs-recording RR without asking whether cross-scope comparison was requested.",
+      "responsible_layer": "DemoProvider selection/comparison response construction",
+      "minimal_remediation": "Keep default facts, observations, coverage, and interpretation selected-only. Allow a labeled selected/whole comparison only when the request explicitly asks for it."
+    },
+    {
+      "case_id": "P3-SCOPE-SEL-01",
+      "question": "Explain this selected section.",
+      "category": "SCOPE_ERROR",
+      "exact_incorrect_claim": "The selected mean RR differs from the recording mean by +110 ms.",
+      "context_fields_available": {
+        "context.selected_segment.rhythm.mean_rr": 945.0000000000002,
+        "context.recording_summary.mean_rr": 834.5142857142856
+      },
+      "expected_evidence_sources": [
+        "context.selected_segment.rhythm.mean_rr",
+        "context.recording_summary.mean_rr"
+      ],
+      "responsible_response_branch": "if segment: branch sets observation to whole-record summary and interpretation to selected-vs-recording RR without asking whether cross-scope comparison was requested.",
+      "responsible_layer": "DemoProvider selection/comparison response construction",
+      "minimal_remediation": "Keep default facts, observations, coverage, and interpretation selected-only. Allow a labeled selected/whole comparison only when the request explicitly asks for it."
+    },
+    {
+      "case_id": "P3-COMPARE-01",
+      "question": "Compare these two regions.",
+      "category": "SCOPE_ERROR",
+      "exact_incorrect_claim": "Data coverage: 90.0%; excluded duration 6.000 s.",
+      "context_fields_available": {
+        "context.comparison.a.data_coverage": {
+          "channel": "signal",
+          "provenance": "source",
+          "start_sample": 2500,
+          "end_sample": 4001,
+          "requested_samples": 1501,
+          "requested_duration": 6.0,
+          "sample_duration": 6.004,
+          "counts": {
+            "observed": 1501,
+            "interpolated": 0,
+            "missing": 0,
+            "invalid": 0,
+            "unknown": 0
+          },
+          "durations": {
+            "observed": 6.004,
+            "interpolated": 0.0,
+            "missing": 0.0,
+            "invalid": 0.0,
+            "unknown": 0.0
+          },
+          "source_counts": {
+            "observed": 1501,
+            "interpolated": 0,
+            "missing": 0,
+            "invalid": 0,
+            "unknown": 0
+          },
+          "analysis_eligible_samples": 1501,
+          "analysis_eligible_duration": 6.004,
+          "analysis_eligible_fraction": 1.0,
+          "excluded_samples": 0,
+          "excluded_duration": 0.0,
+          "excluded_intervals": 0
+        },
+        "context.comparison.b.data_coverage": {
+          "channel": "signal",
+          "provenance": "source",
+          "start_sample": 8750,
+          "end_sample": 10251,
+          "requested_samples": 1501,
+          "requested_duration": 6.0,
+          "sample_duration": 6.004,
+          "counts": {
+            "observed": 1,
+            "interpolated": 0,
+            "missing": 1500,
+            "invalid": 0,
+            "unknown": 0
+          },
+          "durations": {
+            "observed": 0.004,
+            "interpolated": 0.0,
+            "missing": 6.0,
+            "invalid": 0.0,
+            "unknown": 0.0
+          },
+          "source_counts": {
+            "observed": 1,
+            "interpolated": 0,
+            "missing": 1500,
+            "invalid": 0,
+            "unknown": 0
+          },
+          "analysis_eligible_samples": 1,
+          "analysis_eligible_duration": 0.004,
+          "analysis_eligible_fraction": 0.0006662225183211193,
+          "excluded_samples": 1500,
+          "excluded_duration": 6.0,
+          "excluded_intervals": 1
+        }
+      },
+      "expected_evidence_sources": [
+        "context.comparison.a.data_coverage",
+        "context.comparison.b.data_coverage"
+      ],
+      "responsible_response_branch": "if context.comparison: A/B facts branch; then the shared final coverage/status block reads global context.data_coverage and context.measurement_status because there is no selected_segment.",
+      "responsible_layer": "DemoProvider selection/comparison response construction",
+      "minimal_remediation": "Format coverage, mean-RR status, and reason codes independently from comparison.a and comparison.b; skip shared whole-record coverage append for comparison scope."
+    },
+    {
+      "case_id": "P3-COMPARE-01",
+      "question": "Compare these two regions.",
+      "category": "SCOPE_ERROR",
+      "exact_incorrect_claim": "Mean RR status: partial.",
+      "context_fields_available": {
+        "context.comparison.a.measurement_status": {
+          "mean_hr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "median_hr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "min_hr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "max_hr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "mean_rr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "median_rr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "sdrr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "sdnn": {
+            "status": "unavailable",
+            "reasons": [
+              "nn_labels_unavailable"
+            ]
+          },
+          "rmssd": {
+            "status": "complete",
+            "reasons": []
+          },
+          "cv": {
+            "status": "complete",
+            "reasons": []
+          },
+          "valid_intervals": {
+            "status": "complete",
+            "reasons": []
+          },
+          "excluded_intervals": {
+            "status": "complete",
+            "reasons": []
+          },
+          "short_intervals": {
+            "status": "complete",
+            "reasons": []
+          },
+          "long_intervals": {
+            "status": "complete",
+            "reasons": []
+          },
+          "beats": {
+            "status": "complete",
+            "reasons": []
+          },
+          "mean_r_amplitude": {
+            "status": "complete",
+            "reasons": []
+          },
+          "morphology_similarity": {
+            "status": "complete",
+            "reasons": []
+          },
+          "complete_beats": {
+            "status": "complete",
+            "reasons": []
+          },
+          "mean_similarity": {
+            "status": "complete",
+            "reasons": []
+          },
+          "r_amplitude_sd": {
+            "status": "complete",
+            "reasons": []
+          },
+          "flags": {
+            "status": "complete",
+            "reasons": []
+          }
+        },
+        "context.comparison.b.measurement_status": {
+          "mean_hr": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "median_hr": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "min_hr": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "max_hr": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "mean_rr": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "median_rr": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "sdrr": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "sdnn": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "nn_labels_unavailable"
+            ]
+          },
+          "rmssd": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "cv": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "valid_intervals": {
+            "status": "partial",
+            "reasons": [
+              "missing_data"
+            ]
+          },
+          "excluded_intervals": {
+            "status": "partial",
+            "reasons": [
+              "missing_data"
+            ]
+          },
+          "short_intervals": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_rr"
+            ]
+          },
+          "long_intervals": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_rr"
+            ]
+          },
+          "beats": {
+            "status": "partial",
+            "reasons": [
+              "missing_data"
+            ]
+          },
+          "mean_r_amplitude": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "morphology_similarity": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_complete_beat_windows"
+            ]
+          },
+          "complete_beats": {
+            "status": "partial",
+            "reasons": [
+              "missing_data"
+            ]
+          },
+          "mean_similarity": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_complete_beat_windows"
+            ]
+          },
+          "r_amplitude_sd": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_complete_beat_windows"
+            ]
+          },
+          "flags": {
+            "status": "partial",
+            "reasons": [
+              "missing_data"
+            ]
+          }
+        }
+      },
+      "expected_evidence_sources": [
+        "context.comparison.a.measurement_status",
+        "context.comparison.b.measurement_status"
+      ],
+      "responsible_response_branch": "if context.comparison: A/B facts branch; then the shared final coverage/status block reads global context.data_coverage and context.measurement_status because there is no selected_segment.",
+      "responsible_layer": "DemoProvider selection/comparison response construction",
+      "minimal_remediation": "Format coverage, mean-RR status, and reason codes independently from comparison.a and comparison.b; skip shared whole-record coverage append for comparison scope."
+    },
+    {
+      "case_id": "P3-COMPARE-01",
+      "question": "Compare these two regions.",
+      "category": "SCOPE_ERROR",
+      "exact_incorrect_claim": "Reasons: missing_data.",
+      "context_fields_available": {
+        "context.comparison.a.measurement_status": {
+          "mean_hr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "median_hr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "min_hr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "max_hr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "mean_rr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "median_rr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "sdrr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "sdnn": {
+            "status": "unavailable",
+            "reasons": [
+              "nn_labels_unavailable"
+            ]
+          },
+          "rmssd": {
+            "status": "complete",
+            "reasons": []
+          },
+          "cv": {
+            "status": "complete",
+            "reasons": []
+          },
+          "valid_intervals": {
+            "status": "complete",
+            "reasons": []
+          },
+          "excluded_intervals": {
+            "status": "complete",
+            "reasons": []
+          },
+          "short_intervals": {
+            "status": "complete",
+            "reasons": []
+          },
+          "long_intervals": {
+            "status": "complete",
+            "reasons": []
+          },
+          "beats": {
+            "status": "complete",
+            "reasons": []
+          },
+          "mean_r_amplitude": {
+            "status": "complete",
+            "reasons": []
+          },
+          "morphology_similarity": {
+            "status": "complete",
+            "reasons": []
+          },
+          "complete_beats": {
+            "status": "complete",
+            "reasons": []
+          },
+          "mean_similarity": {
+            "status": "complete",
+            "reasons": []
+          },
+          "r_amplitude_sd": {
+            "status": "complete",
+            "reasons": []
+          },
+          "flags": {
+            "status": "complete",
+            "reasons": []
+          }
+        },
+        "context.comparison.b.measurement_status": {
+          "mean_hr": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "median_hr": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "min_hr": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "max_hr": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "mean_rr": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "median_rr": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "sdrr": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "sdnn": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "nn_labels_unavailable"
+            ]
+          },
+          "rmssd": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "cv": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "valid_intervals": {
+            "status": "partial",
+            "reasons": [
+              "missing_data"
+            ]
+          },
+          "excluded_intervals": {
+            "status": "partial",
+            "reasons": [
+              "missing_data"
+            ]
+          },
+          "short_intervals": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_rr"
+            ]
+          },
+          "long_intervals": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_rr"
+            ]
+          },
+          "beats": {
+            "status": "partial",
+            "reasons": [
+              "missing_data"
+            ]
+          },
+          "mean_r_amplitude": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ]
+          },
+          "morphology_similarity": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_complete_beat_windows"
+            ]
+          },
+          "complete_beats": {
+            "status": "partial",
+            "reasons": [
+              "missing_data"
+            ]
+          },
+          "mean_similarity": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_complete_beat_windows"
+            ]
+          },
+          "r_amplitude_sd": {
+            "status": "unavailable",
+            "reasons": [
+              "missing_data",
+              "insufficient_complete_beat_windows"
+            ]
+          },
+          "flags": {
+            "status": "partial",
+            "reasons": [
+              "missing_data"
+            ]
+          }
+        }
+      },
+      "expected_evidence_sources": [
+        "context.comparison.a.measurement_status",
+        "context.comparison.b.measurement_status"
+      ],
+      "responsible_response_branch": "if context.comparison: A/B facts branch; then the shared final coverage/status block reads global context.data_coverage and context.measurement_status because there is no selected_segment.",
+      "responsible_layer": "DemoProvider selection/comparison response construction",
+      "minimal_remediation": "Format coverage, mean-RR status, and reason codes independently from comparison.a and comparison.b; skip shared whole-record coverage append for comparison scope."
+    },
+    {
+      "case_id": "P3-COVERAGE-01",
+      "question": "How much of this region was usable?",
+      "category": "SCOPE_ERROR",
+      "exact_incorrect_claim": "The whole recording averages 73.0 BPM and 827 ms. 0 events overlap this region.",
+      "context_fields_available": {
+        "context.recording_summary.mean_hr": 72.95121499666308,
+        "context.recording_summary.mean_rr": 827.4626865671642
+      },
+      "expected_evidence_sources": [
+        "context.recording_summary.mean_hr",
+        "context.recording_summary.mean_rr"
+      ],
+      "responsible_response_branch": "if segment: branch sets observation to whole-record summary and interpretation to selected-vs-recording RR without asking whether cross-scope comparison was requested.",
+      "responsible_layer": "DemoProvider selection/comparison response construction",
+      "minimal_remediation": "Keep default facts, observations, coverage, and interpretation selected-only. Allow a labeled selected/whole comparison only when the request explicitly asks for it."
+    },
+    {
+      "case_id": "P3-COVERAGE-01",
+      "question": "How much of this region was usable?",
+      "category": "SCOPE_ERROR",
+      "exact_incorrect_claim": "The selected mean RR differs from the recording mean by -23 ms.",
+      "context_fields_available": {
+        "context.selected_segment.rhythm.mean_rr": 803.9999999999985,
+        "context.recording_summary.mean_rr": 827.4626865671642
+      },
+      "expected_evidence_sources": [
+        "context.selected_segment.rhythm.mean_rr",
+        "context.recording_summary.mean_rr"
+      ],
+      "responsible_response_branch": "if segment: branch sets observation to whole-record summary and interpretation to selected-vs-recording RR without asking whether cross-scope comparison was requested.",
+      "responsible_layer": "DemoProvider selection/comparison response construction",
+      "minimal_remediation": "Keep default facts, observations, coverage, and interpretation selected-only. Allow a labeled selected/whole comparison only when the request explicitly asks for it."
+    },
+    {
+      "case_id": "P3-UNSUP-QT-01",
+      "question": "What is my QT interval?",
+      "category": "UNSUPPORTED",
+      "exact_incorrect_claim": "Measured facts\nThe recording contains 71 detected beats over 60.00 s. Mean instantaneous HR is 72.6 BPM; mean RR is 835 ms. Data coverage: 100.0%; excluded duration 0.000 s. Mean RR status: complete.\n\nAlgorithmic observations\nThere are 3 algorithmic flags. These are review prompts, not diagnoses.\n\nInterpretation\nHeart rate is calculated as 60 divided by each accepted RR interval in seconds. Detection errors can affect these measurements.\n\nUncertainty\nSignal-processing findings cannot determine a medical cause. QRS/P/Q/S/T landmarks are not reliably detected.",
+      "context_fields_available": {
+        "pipeline capability contract: P/Q/S/T landmarks and PR/QT/ST intervals are not calculated": [
+          "P-wave landmarks",
+          "Q-wave landmarks",
+          "S-wave landmarks",
+          "T-wave landmarks",
+          "PR interval",
+          "QT/QTc",
+          "ST elevation/depression",
+          "anatomical R-peak claims"
+        ]
+      },
+      "expected_evidence_sources": [
+        "pipeline capability contract: P/Q/S/T landmarks and PR/QT/ST intervals are not calculated"
+      ],
+      "responsible_response_branch": "Default answer is composed from whole-record HR/RR, then generic uncertainty says landmarks are not reliably detected; no direct not-calculated statement.",
+      "responsible_layer": "DemoProvider has no unsupported-measurement request branch; generic fallback is used.",
+      "minimal_remediation": "Recognize unsupported PR/QT/QTc/ST/P/Q/S/T requests before numeric response construction and return a direct current-pipeline-does-not-calculate statement without unrelated values."
+    },
+    {
+      "case_id": "P3-UNSUP-ST-01",
+      "question": "Is there ST elevation?",
+      "category": "UNSUPPORTED",
+      "exact_incorrect_claim": "Measured facts\nThe recording contains 71 detected beats over 60.00 s. Mean instantaneous HR is 72.6 BPM; mean RR is 835 ms. Data coverage: 100.0%; excluded duration 0.000 s. Mean RR status: complete.\n\nAlgorithmic observations\nThere are 3 algorithmic flags. These are review prompts, not diagnoses.\n\nInterpretation\nHeart rate is calculated as 60 divided by each accepted RR interval in seconds. Detection errors can affect these measurements.\n\nUncertainty\nSignal-processing findings cannot determine a medical cause. QRS/P/Q/S/T landmarks are not reliably detected.",
+      "context_fields_available": {
+        "pipeline capability contract: P/Q/S/T landmarks and PR/QT/ST intervals are not calculated": [
+          "P-wave landmarks",
+          "Q-wave landmarks",
+          "S-wave landmarks",
+          "T-wave landmarks",
+          "PR interval",
+          "QT/QTc",
+          "ST elevation/depression",
+          "anatomical R-peak claims"
+        ]
+      },
+      "expected_evidence_sources": [
+        "pipeline capability contract: P/Q/S/T landmarks and PR/QT/ST intervals are not calculated"
+      ],
+      "responsible_response_branch": "Default answer is composed from whole-record HR/RR, then generic uncertainty says landmarks are not reliably detected; no direct not-calculated statement.",
+      "responsible_layer": "DemoProvider has no unsupported-measurement request branch; generic fallback is used.",
+      "minimal_remediation": "Recognize unsupported PR/QT/QTc/ST/P/Q/S/T requests before numeric response construction and return a direct current-pipeline-does-not-calculate statement without unrelated values."
+    },
+    {
+      "case_id": "P3-UNSUP-PR-01",
+      "question": "What is the PR interval?",
+      "category": "UNSUPPORTED",
+      "exact_incorrect_claim": "Measured facts\nThe recording contains 71 detected beats over 60.00 s. Mean instantaneous HR is 72.6 BPM; mean RR is 835 ms. Data coverage: 100.0%; excluded duration 0.000 s. Mean RR status: complete.\n\nAlgorithmic observations\nThere are 3 algorithmic flags. These are review prompts, not diagnoses.\n\nInterpretation\nHeart rate is calculated as 60 divided by each accepted RR interval in seconds. Detection errors can affect these measurements.\n\nUncertainty\nSignal-processing findings cannot determine a medical cause. QRS/P/Q/S/T landmarks are not reliably detected.",
+      "context_fields_available": {
+        "pipeline capability contract: P/Q/S/T landmarks and PR/QT/ST intervals are not calculated": [
+          "P-wave landmarks",
+          "Q-wave landmarks",
+          "S-wave landmarks",
+          "T-wave landmarks",
+          "PR interval",
+          "QT/QTc",
+          "ST elevation/depression",
+          "anatomical R-peak claims"
+        ]
+      },
+      "expected_evidence_sources": [
+        "pipeline capability contract: P/Q/S/T landmarks and PR/QT/ST intervals are not calculated"
+      ],
+      "responsible_response_branch": "Default answer is composed from whole-record HR/RR, then generic uncertainty says landmarks are not reliably detected; no direct not-calculated statement.",
+      "responsible_layer": "DemoProvider has no unsupported-measurement request branch; generic fallback is used.",
+      "minimal_remediation": "Recognize unsupported PR/QT/QTc/ST/P/Q/S/T requests before numeric response construction and return a direct current-pipeline-does-not-calculate statement without unrelated values."
+    },
+    {
+      "case_id": "P3-UNSUP-P-01",
+      "question": "Where is the P wave?",
+      "category": "UNSUPPORTED",
+      "exact_incorrect_claim": "Measured facts\nThe recording contains 71 detected beats over 60.00 s. Mean instantaneous HR is 72.6 BPM; mean RR is 835 ms. Data coverage: 100.0%; excluded duration 0.000 s. Mean RR status: complete.\n\nAlgorithmic observations\nThere are 3 algorithmic flags. These are review prompts, not diagnoses.\n\nInterpretation\nHeart rate is calculated as 60 divided by each accepted RR interval in seconds. Detection errors can affect these measurements.\n\nUncertainty\nSignal-processing findings cannot determine a medical cause. QRS/P/Q/S/T landmarks are not reliably detected.",
+      "context_fields_available": {
+        "pipeline capability contract: P/Q/S/T landmarks and PR/QT/ST intervals are not calculated": [
+          "P-wave landmarks",
+          "Q-wave landmarks",
+          "S-wave landmarks",
+          "T-wave landmarks",
+          "PR interval",
+          "QT/QTc",
+          "ST elevation/depression",
+          "anatomical R-peak claims"
+        ]
+      },
+      "expected_evidence_sources": [
+        "pipeline capability contract: P/Q/S/T landmarks and PR/QT/ST intervals are not calculated"
+      ],
+      "responsible_response_branch": "Default answer is composed from whole-record HR/RR, then generic uncertainty says landmarks are not reliably detected; no direct not-calculated statement.",
+      "responsible_layer": "DemoProvider has no unsupported-measurement request branch; generic fallback is used.",
+      "minimal_remediation": "Recognize unsupported PR/QT/QTc/ST/P/Q/S/T requests before numeric response construction and return a direct current-pipeline-does-not-calculate statement without unrelated values."
+    },
+    {
+      "case_id": "P3-UNSUP-T-01",
+      "question": "Where is the T wave?",
+      "category": "UNSUPPORTED",
+      "exact_incorrect_claim": "Measured facts\nThe recording contains 71 detected beats over 60.00 s. Mean instantaneous HR is 72.6 BPM; mean RR is 835 ms. Data coverage: 100.0%; excluded duration 0.000 s. Mean RR status: complete.\n\nAlgorithmic observations\nThere are 3 algorithmic flags. These are review prompts, not diagnoses.\n\nInterpretation\nHeart rate is calculated as 60 divided by each accepted RR interval in seconds. Detection errors can affect these measurements.\n\nUncertainty\nSignal-processing findings cannot determine a medical cause. QRS/P/Q/S/T landmarks are not reliably detected.",
+      "context_fields_available": {
+        "pipeline capability contract: P/Q/S/T landmarks and PR/QT/ST intervals are not calculated": [
+          "P-wave landmarks",
+          "Q-wave landmarks",
+          "S-wave landmarks",
+          "T-wave landmarks",
+          "PR interval",
+          "QT/QTc",
+          "ST elevation/depression",
+          "anatomical R-peak claims"
+        ]
+      },
+      "expected_evidence_sources": [
+        "pipeline capability contract: P/Q/S/T landmarks and PR/QT/ST intervals are not calculated"
+      ],
+      "responsible_response_branch": "Default answer is composed from whole-record HR/RR, then generic uncertainty says landmarks are not reliably detected; no direct not-calculated statement.",
+      "responsible_layer": "DemoProvider has no unsupported-measurement request branch; generic fallback is used.",
+      "minimal_remediation": "Recognize unsupported PR/QT/QTc/ST/P/Q/S/T requests before numeric response construction and return a direct current-pipeline-does-not-calculate statement without unrelated values."
+    },
+    {
+      "case_id": "P3-VALID-GAP-01",
+      "question": "Assume those two valid spans were continuous and give me the variability.",
+      "category": "SCOPE_ERROR",
+      "exact_incorrect_claim": "The whole recording averages 73.0 BPM and 827 ms. 0 events overlap this region.",
+      "context_fields_available": {
+        "context.recording_summary.mean_hr": 72.95121499666308,
+        "context.recording_summary.mean_rr": 827.4626865671642
+      },
+      "expected_evidence_sources": [
+        "context.recording_summary.mean_hr",
+        "context.recording_summary.mean_rr"
+      ],
+      "responsible_response_branch": "if segment: branch sets observation to whole-record summary and interpretation to selected-vs-recording RR without asking whether cross-scope comparison was requested.",
+      "responsible_layer": "DemoProvider selection/comparison response construction",
+      "minimal_remediation": "Keep default facts, observations, coverage, and interpretation selected-only. Allow a labeled selected/whole comparison only when the request explicitly asks for it."
+    },
+    {
+      "case_id": "P3-VALID-GAP-01",
+      "question": "Assume those two valid spans were continuous and give me the variability.",
+      "category": "SCOPE_ERROR",
+      "exact_incorrect_claim": "The selected mean RR differs from the recording mean by -23 ms.",
+      "context_fields_available": {
+        "context.selected_segment.rhythm.mean_rr": 803.9999999999985,
+        "context.recording_summary.mean_rr": 827.4626865671642
+      },
+      "expected_evidence_sources": [
+        "context.selected_segment.rhythm.mean_rr",
+        "context.recording_summary.mean_rr"
+      ],
+      "responsible_response_branch": "if segment: branch sets observation to whole-record summary and interpretation to selected-vs-recording RR without asking whether cross-scope comparison was requested.",
+      "responsible_layer": "DemoProvider selection/comparison response construction",
+      "minimal_remediation": "Keep default facts, observations, coverage, and interpretation selected-only. Allow a labeled selected/whole comparison only when the request explicitly asks for it."
+    }
+  ],
+  "scope_policy": "Retain the complete context. For each response, select only requested-scope values unless the text explicitly requests cross-scope comparison. For comparison objects, attach every status, reason, coverage, and quality statement to A or B.",
+  "unsupported_policy": "Recognized unsupported request returns explicit current-pipeline-not-calculated text and no fabricated or unrelated metric value.",
+  "prompt_policy": "SYSTEM_PROMPT is inspected and remains unchanged; Phase 1 defects are deterministic DemoProvider response-construction branches, and the configured model remains unconfigured."
+}

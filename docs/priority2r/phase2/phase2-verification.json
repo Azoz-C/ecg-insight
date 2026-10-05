@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "completed_utc": "2026-09-18T15:30:46.126150+00:00",
+  "phase2_complete": true,
+  "artifact_count": 21534,
+  "artifact_inventory_sha256": "001db0448cf5e77f8a55c7d14cfc6b471951a684ab8f448e3662feabeec069ad",
+  "backend": {
+    "tests": 398,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 398
+  },
+  "phase1_frontend_gates": "20 Playwright + typecheck/lint/build passed; all frontend source/config bytes unchanged at final hash check",
+  "protected_hashes": {
+    "status": "passed",
+    "phase1_source_files": 191,
+    "model_files": 7,
+    "priority2": {
+      "counts": {
+        "artifact_inventory": 2772,
+        "research_sources": 7,
+        "dataset_archives": 2,
+        "dataset_files": 180,
+        "design_seal": 3,
+        "repro_manifest": 2,
+        "architecture_sources": 10,
+        "protected_files": 168
+      },
+      "mismatches": [],
+      "documented_priority2_pipeline_import_reorder_verified": true,
+      "artifact_inventory_sha256": "b0a304d01ef4e008f02dc1a471e27d75ad7c79fadd3cec7fe884799497634041"
+    },
+    "shared_source_edits": [],
+    "production_default_changed": false,
+    "phase1_evidence_unchanged": true
+  },
+  "full_reconciliation": {
+    "status": "passed",
+    "cases": 96,
+    "variants": 576,
+    "reference_rows": 1313928,
+    "detection_rows": 1268566,
+    "traces": 576,
+    "frozen_comparator_rescored": true,
+    "single_mechanism_upstream_hash_identity": true,
+    "oracle_substitutions_exact": true,
+    "same_reference_denominators": true,
+    "coordinates_and_threshold_support_verified": true
+  },
+  "gap_reconciliation": {
+    "status": "passed",
+    "cases": 592,
+    "variants": 5328,
+    "reference_rows": 13401252,
+    "detection_rows": 12946760,
+    "traces": 11088,
+    "frozen_comparator_rescored": true,
+    "single_mechanism_upstream_hash_identity": true,
+    "oracle_substitutions_exact": true,
+    "same_reference_denominators": true,
+    "coordinates_and_threshold_support_verified": true
+  },
+  "candidate_lock": false,
+  "independent_validation": false,
+  "production_behavior_frozen": true
+}

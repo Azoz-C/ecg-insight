@@ -1,0 +1,16 @@
+{
+  "schema": "ecg-insight-priority3-phase3b-deterministic-protection-v1",
+  "context_cases": 25,
+  "contexts_passed": 25,
+  "contexts_failed": 0,
+  "demo_responses": 25,
+  "response_acceptance_checks": 19,
+  "response_acceptance_passed": 19,
+  "response_acceptance_failed": 0,
+  "hard_failures": 0,
+  "configured_llm_status": "BLOCKED_FOR_LLM_VERIFICATION",
+  "frozen_corpus_sha256": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+  "phase2_evidence_preserved": true,
+  "replay_output": "isolated temporary directory; frozen Phase 2 artifacts were not modified",
+  "external_requests_made": 0
+}

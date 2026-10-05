@@ -1,0 +1,32 @@
+{
+  "backend": {
+    "passed": 341,
+    "warnings": 5,
+    "seconds": 95.66
+  },
+  "new_evaluator_tests": 38,
+  "playwright": {
+    "total": 20,
+    "expected": 20,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "ok": true
+  },
+  "playwright_seconds": 248.845256,
+  "backend_lint": "passed",
+  "frontend_typecheck": "passed",
+  "frontend_lint": "passed",
+  "optimized_production_build": "passed",
+  "git_diff_check": "passed",
+  "protected_hashes": "See frozen-verification.json; 168/169 files byte-identical; pipeline imports reordered only",
+  "existing_Priority1_test_files": "unchanged; included in full suites",
+  "scope": "No production filter/detector/quality/selection behavior changed",
+  "research_verification": {
+    "status": "passed",
+    "gap_cases": 592,
+    "state_equivalence_checks": 48,
+    "failure_reproductions": 4
+  },
+  "visual_review": "All eight scientific plots inspected; denominators included; sample-count axes use log scaling where necessary."
+}

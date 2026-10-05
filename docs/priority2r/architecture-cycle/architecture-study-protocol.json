@@ -1,0 +1,76 @@
+{
+  "status": "sealed_before_scoring",
+  "architectures": [
+    "frozen_current",
+    "wfdb_xqrs_4_3_1_default",
+    "wfdb_gqrs_4_3_1_default"
+  ],
+  "source_audit_sha256": "a5216a94d2b63ea66f5242b910baed8bda84e44af99ba743cb45a007c0fb997e",
+  "eligibility_sha256": "be2009eb6c8f9e923dbb2686acd0110499179177d225ff9cce3daf0220554118",
+  "source_sha256": {
+    "wfdb_processing_qrs_py": "ea01fb189275a636a39d139d3c3dbe6e21a36d606f84987b7a2f5c5fd035284a",
+    "wfdb_license": "12e06e4e62afe9a31864587484f78d511a7a3b5eb63de48b31f6997c0eeee474",
+    "backend/app/processing/peaks.py": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+    "backend/app/processing/filters.py": "a7bdb57433c7d06d98eb683cc1a3c1d372cdee26e16f962f7af8b56bc2c37a88",
+    "backend/app/processing/qualified.py": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+    "backend/app/processing/validity.py": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+    "backend/research/priority2/evaluation.py": "dffac7203c696a9875e0b48753b9d37925b4136282e147b0b0cc2d77b5c21e49",
+    "backend/research/priority2r/trace.py": "b121f99eeb7e9baafa00a3be40ab39e95dcbe492caf6e7b976f2310c322d0e5c",
+    "backend/research/priority2r/candidates.py": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983"
+  },
+  "xqrs_default_conf": {
+    "hr_init": 75,
+    "hr_max": 200,
+    "hr_min": 25,
+    "qrs_width": 0.1,
+    "qrs_thr_init": 0.13,
+    "qrs_thr_min": 0,
+    "ref_period": 0.2,
+    "t_inspect_period": 0
+  },
+  "xqrs_detect": {
+    "learn": true,
+    "verbose": false
+  },
+  "gqrs_detect": {
+    "sig": "physical_mV",
+    "fs": "record fs",
+    "all other args": "WFDB 4.3.1 defaults"
+  },
+  "native_signal": "frozen MIT-BIH p_signal calibrated physical mV at original 360 Hz; no application display filter or resampling",
+  "full_record_cases": "all 48 MIT-BIH records \u00d7 both channels (same exposed inventory)",
+  "gap_cases": "all rows in frozen docs/priority2/gap-manifest.json; derive each observed span by removing only declared missing intervals; fresh state per span",
+  "boundary_cases": "fixed Cycle 2 200 case/reference pairs with distance <250 ms, joined to paired 592-case outputs by case_id/reference_index",
+  "context_design": "all frozen 330 strata \u00d7 36 ordered pre/post context pairs; exact Cycle 2 sample selection and lengths, same-side samples only",
+  "short_spans": "same predeclared context surface and frozen observed-span/filter-availability records; no cutoff inference",
+  "nstdb": "existing frozen 118/119 derivatives at +24,+18,+12,+6,0,-6 dB, both channels, existing initial_clean/interleaved_clean/noisy interval schedule",
+  "comparator": "frozen Priority #2 evaluator source and inclusive 150 ms one-to-one matching, unchanged",
+  "localization_adapter": {
+    "applies_after_native_detection": true,
+    "source": "frozen backend/app/processing/peaks.py operation only",
+    "input": "same-span default display-filtered physical mV signal",
+    "radius": "round(0.10*fs) samples each side",
+    "baseline": "median in [candidate-round(0.30*fs), candidate+round(0.30*fs)) clipped to the same span",
+    "choice": "argmax(abs(display_filtered[search]-baseline)); first maximum on ties",
+    "other_logic_applied": false,
+    "output_name": "localized beat extremum; not validated anatomical R landmark"
+  },
+  "prohibited": [
+    "parameter tuning",
+    "ensembles",
+    "annotation/record-conditioned inference",
+    "resampling",
+    "cross-gap samples/state/RR",
+    "new annotated data",
+    "candidate lock",
+    "Phase 4",
+    "production changes"
+  ],
+  "candidate_limit": 3,
+  "candidate_ids_if_justified": [
+    "R2R-C03",
+    "R2R-C04",
+    "R2R-C05"
+  ],
+  "candidate_ids_registered_before_results": []
+}

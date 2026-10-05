@@ -5,11 +5,16 @@ from app.models import RhythmMetrics
 
 def rhythm_metrics(peak_times: np.ndarray) -> RhythmMetrics:
     rr = np.diff(peak_times)
+    return rhythm_from_intervals(rr, peak_times[1:])
+
+
+def rhythm_from_intervals(rr: np.ndarray, rr_times: np.ndarray) -> RhythmMetrics:
+    """Existing formulas on an explicitly constructed RR series (seconds)."""
     valid = (rr >= 0.25) & (rr <= 2.5)
     accepted = rr[valid]
     base = {
         "rr_ms": (rr * 1000).tolist(),
-        "rr_times": peak_times[1:].tolist(),
+        "rr_times": rr_times.tolist(),
         "rr_valid": valid.tolist(),
         "instantaneous_hr": [float(60 / r) if ok else None for r, ok in zip(rr, valid)],
         "valid_intervals": int(valid.sum()),

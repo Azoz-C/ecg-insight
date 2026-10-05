@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Validation dataset descriptor v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "dataset_identifier",
+    "version",
+    "dataset_role",
+    "dataset_root",
+    "provenance",
+    "records",
+    "files",
+    "manifest_sha256",
+    "expected_record_count",
+    "expected_record_channel_count",
+    "channel_policy",
+    "sampling_policy",
+    "unit_policy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "validation-dataset-v1"
+    },
+    "dataset_identifier": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "dataset_role": {
+      "type": "string"
+    },
+    "dataset_root": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "record",
+          "expected_files",
+          "annotation_identifier",
+          "metadata"
+        ],
+        "properties": {
+          "record": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "annotation_identifier": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]+$"
+          },
+          "expected_files": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "required": [
+              "record",
+              "fs",
+              "samples",
+              "signal_count",
+              "leads",
+              "physical_units",
+              "adc_gain_per_mV",
+              "baseline"
+            ],
+            "properties": {
+              "patient_id": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "fs": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "signal_count": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "manifest_sha256": {
+      "type": "string"
+    },
+    "expected_record_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "expected_record_channel_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "channel_policy": {
+      "const": "all_stored_channels"
+    },
+    "sampling_policy": {
+      "const": "native_no_resampling"
+    },
+    "unit_policy": {
+      "const": "frozen_calibrated_physical_units"
+    }
+  }
+}

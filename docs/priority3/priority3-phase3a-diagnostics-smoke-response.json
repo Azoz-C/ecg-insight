@@ -1,0 +1,16 @@
+{
+  "external_request_count": 0,
+  "finish_reason": null,
+  "latency_ms": null,
+  "note": "No new provider response exists for this task; the prior failed smoke evidence remains unchanged.",
+  "provider_error_category": null,
+  "provider_error_code": null,
+  "provider_http_status": null,
+  "provider_request_id": null,
+  "provider_response_received": false,
+  "recorded_utc": "2026-10-01T14:37:27.022533Z",
+  "response_parsing_attempted": false,
+  "schema": "ecg-insight-priority3-phase3a-diagnostics-smoke-response-v1",
+  "status": "NOT_DISPATCHED",
+  "usage": null
+}

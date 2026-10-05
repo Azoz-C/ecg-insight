@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "rates_hz": [
+    250,
+    360,
+    500
+  ],
+  "cases": 66,
+  "clinical_validation_claim": false
+}

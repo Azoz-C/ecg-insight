@@ -1,0 +1,77 @@
+{
+  "decision": "LOCK NEITHER \u2014 RETURN TO REMEDIATION DEVELOPMENT",
+  "gate_assessments": {
+    "R2R-C01": {
+      "A": {
+        "status": "PASS",
+        "explanation": "Registered Phase 2 source/config hashes unchanged; all 96 full and 592 gap raw replays exactly reproduce arrays, peaks, matching and timing. No new parameter, annotation input or variant."
+      },
+      "B": {
+        "status": "PASS",
+        "explanation": "Observed spans filtered independently with gaps retained; original coordinates/span identities and unavailable accounting reproduced. All Priority #1 production sources and regressions remain frozen; no RR, selection, coverage, validity or quality policy change."
+      },
+      "C": {
+        "status": "PASS",
+        "explanation": "Frozen evaluator source/inclusion hashes, 150 ms inclusive matching, flutter exclusions and denominators preserved. All candidate replays and NSTDB baseline interval results agree exactly."
+      },
+      "D": {
+        "status": "PASS",
+        "explanation": "Every global threshold block and clipped support follows the declared original-coordinate formula, with unchanged upstream arrays and exact zero-origin invariance."
+      },
+      "E": {
+        "status": "UNRESOLVED",
+        "explanation": "All development strata and regressions are explicit and mechanistically interpretable. Gap anchoring loses 1,859 baseline matches and gains 1,707 while reducing FP by 112; uninterrupted MIT-BIH/NSTDB outputs stay unchanged. These tradeoffs have no established acceptability criterion, so no post-result tolerance is invented."
+      },
+      "F": {
+        "status": "FAIL",
+        "explanation": "C01 fixes the threshold-block coordinate origin but leaves all fully observed outputs, record 104/channel 0, and the 0/200 immediate-boundary result unchanged. It establishes neither boundary-safe detection nor sufficient short-span context; it is too narrow to be THE Priority #2R remediation."
+      }
+    },
+    "R2R-C02": {
+      "A": {
+        "status": "PASS",
+        "explanation": "Registered Phase 2 source/config hashes unchanged; all 96 full and 592 gap raw replays exactly reproduce arrays, peaks, matching and timing. No new parameter, annotation input or variant."
+      },
+      "B": {
+        "status": "PASS",
+        "explanation": "Observed spans filtered independently with gaps retained; original coordinates/span identities and unavailable accounting reproduced. All Priority #1 production sources and regressions remain frozen; no RR, selection, coverage, validity or quality policy change."
+      },
+      "C": {
+        "status": "PASS",
+        "explanation": "Frozen evaluator source/inclusion hashes, 150 ms inclusive matching, flutter exclusions and denominators preserved. All candidate replays and NSTDB baseline interval results agree exactly."
+      },
+      "D": {
+        "status": "PASS",
+        "explanation": "Every refinement/competition step checked using actual energies and preceding survivors. All changed decisions and final samples trace to direct energy-coordinate divergences or their downstream survivor-state effects; no unexplained change."
+      },
+      "E": {
+        "status": "UNRESOLVED",
+        "explanation": "Full-record losses (6) and gains (10), adverse record/channel cases, repeated gap outcomes, and every noisy/clean NSTDB stratum are retained with causal lineage. Some comparisons exchange missed references and false detections. An overall acceptable tradeoff is not established; no score or degradation tolerance is invented."
+      },
+      "F": {
+        "status": "FAIL",
+        "explanation": "C02 corrects a real competition inconsistency, but fully observed FN remain 9322, including 8920 below-threshold misses. Record 104/channel 0 retains 999 FN (998 threshold) and immediate-boundary matching remains 0/200. Its narrow effect does not remediate the dominant failure or establish boundary/short-span reliability."
+      }
+    }
+  },
+  "evidence": {
+    "phase3-input-verification.json": "7cbffad5e23ba87b20d2be8f17f44b4643bb8ceafb6ba9cc14d93562fb0ae30f",
+    "phase3-candidate-replay.json": "f38df808de7b00f23e7e9af937f200736bc8139eb21a1abf0ee78a699d86135d",
+    "nstdb-complete.json": "44f6b53042bb08ea0eb803582017eb2f2ce871d3bff887d480a5ae1c0b207c61",
+    "phase3-c01-mechanism.json": "1a932134d00f1bba44badd28ca815ec8e7a31fadb67c5c213fea031c2713a905",
+    "phase3-c02-mechanism.json": "a1d73b5c64c20b96b9790178677e9c3e0c9a83aaddfc7b5f6043e02eea6bafcc",
+    "phase3-analysis-complete.json": "ec9d1089254d70e16158f9c8676539af86afa84ec8a67534bdcd5c24f5ff35c4",
+    "phase3-regression-gates.json": "9663d7981ab62ec2d38f078c39ff2a0ad3ea76ffb7ca08fe6cf8100bb4ca5134",
+    "phase3-protected-hashes.json": "436c3e93bc6e02f2a1783adcd5bb4decfa5396b535d42b0bc7de84078af15661",
+    "phase3-dominant-failure-table.csv": "49ba345a22a8cf5fba5d8967b8f78c40d542fb104b40bead4f23790742d43ce6",
+    "phase3-boundary-table.csv": "05faec9017354a8972760781599abcc82ada3987de14fda92435c16d85e7331d",
+    "phase3-nstdb-results.csv": "fc85705192373d28284bbbdf962b53852b4403a0cc05fdfc4ea1a50f94653485",
+    "phase3-nstdb-parent-channel.csv": "2e42b2085d4d4374bde7910ac480d74085525cf81e84059665dcb10b963a4bcf",
+    "phase3-nstdb-interval-results.csv": "d414716ac171124a4c9eb9df6e3e32c7157b3cc921beb22da896a42fa6c445dc",
+    "phase3-short-span.json": "f686a92fb42c9394e87f66cc8ac7bbaf721d2be65e96f3f1142563abc3116ba2"
+  },
+  "candidate_locked": false,
+  "phase4_performed": false,
+  "production_changed": false,
+  "new_development_performed": false
+}

@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "design_plan_sealed_before_outcomes": true,
+  "design": {
+    "id": "D3_boundary_same_side_context",
+    "hypothesis": "Truncating valid signal on either side of reference-centered windows changes filtering, detector features or decisions, with potentially different effects for pre- and post-beat context.",
+    "change": "Independent spans using exact original samples only; no resampling, opposite-side use, interpolation, gap closure or detector tuning.",
+    "parameters": "Context lengths 28, 90, 180, 360, 720 and 2880 samples, mapped to existing frozen numerical-support, matching/refinement, endpoint/refractory and 8-second block constants; the grid is exploratory and never a cutoff.",
+    "cases": "One beat per existing record/channel/included-symbol stratum selected by lowest SHA-256 of identity and original sample, independent of detector outcomes; all 36 ordered pre/post pairs.",
+    "expected_affected_stage": "Display filter, QRS/energy features, threshold support, candidate/refinement/endpoint and final frozen-comparator match.",
+    "prohibited_interpretation": "These exposed development windows do not establish a universal reliable minimum context or independent validation."
+  },
+  "selection_sha256": "1990cd878f595f1c5d2410d71c6e7585b7e82720c8e480d0bbb14c3e14e6b36a",
+  "selection_rows": 330,
+  "pair_count_per_stratum": 36,
+  "total_context_pairs": 11880,
+  "context_surface_sha256": "0280560596b3906132a18dfe6bff40a6081fa7aff50a19682a3bb49fceadf366",
+  "design_plan_sha256": "04c3e8e8776c015e07e28ca06867a16d68e52f25615a0ec66209f5cfc8147d43",
+  "design_plan_seal_sha256": "5fb4e552a0456679c231daf51c3f1771602b6afca2c477f35c4bc9e60accfd40",
+  "data_role": "Exposed MIT-BIH development"
+}

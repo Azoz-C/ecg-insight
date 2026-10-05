@@ -1,0 +1,4 @@
+candidate_id,references,detections,tp,fp,fn,matched_detections,lost_matches,gained_matches,shifted_matches,full_record_control_matched,timing_ms,timing_unavailable_reason,sensitivity,ppv,f1,f1_unavailable_reason,role
+baseline,200,2,0,0,200,2,0,0,0,190,,no_matched_references_in_this_reference_distance_region,0.0,1.0,,Reference and detection distance bins have distinct TP denominators,frozen_control
+R2R-C01,200,2,0,0,200,2,0,0,0,190,,no_matched_references_in_this_reference_distance_region,0.0,1.0,,Reference and detection distance bins have distinct TP denominators,registered_candidate
+R2R-C02,200,2,0,0,200,2,0,0,0,190,,no_matched_references_in_this_reference_distance_region,0.0,1.0,,Reference and detection distance bins have distinct TP denominators,registered_candidate

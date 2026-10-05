@@ -1,0 +1,25 @@
+{
+  "adapter": "OpenAICompatibleProvider",
+  "adapter_exception_class": null,
+  "cleanup_error_this_task": null,
+  "external_request_count": 0,
+  "failure_before_or_after_upstream_response": "No request dispatched in this task.",
+  "final_classification": "BLOCKED_FOR_CREDENTIAL_ROTATION",
+  "historical_failure": {
+    "classification": "LLM_PROVIDER_CONNECTIVITY_FAILED — root cause unconfirmed",
+    "freeze_id": "P3-PHASE3A-UNLOCK-RERUN-20261001T130306Z",
+    "provider_status_and_error": "not captured; not reclassified by this diagnostics task"
+  },
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "provider_error_category": null,
+  "provider_error_code": null,
+  "provider_http_status": null,
+  "provider_request_id": null,
+  "recorded_utc": "2026-10-01T14:37:27.022533Z",
+  "request_attempted": false,
+  "response_parsing_began": false,
+  "sanitized_endpoint": "https://api.openai.com/v1/chat/completions",
+  "sanitized_provider_message": null,
+  "schema": "ecg-insight-priority3-phase3a-diagnostics-provider-error-v1"
+}

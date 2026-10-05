@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "backend": {
+    "tests": 424,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 424
+  },
+  "evaluator": {
+    "tests": 38,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 38
+  },
+  "priority2r": {
+    "tests": 83,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 83
+  },
+  "frontend": "Frozen Phase 1 typecheck/lint/build and 20 Playwright passes carried forward only with unchanged final source/config hashes",
+  "tests_or_tolerances_weakened": false
+}

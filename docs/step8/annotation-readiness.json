@@ -1,0 +1,27 @@
+{
+  "status": "awaiting_qualified_new_patients_and_reviewers",
+  "qualified_new_windows": 0,
+  "qualified_new_patients": 0,
+  "reviewer_responses": 0,
+  "targets": {
+    "development_pilot": {
+      "windows": 400,
+      "patients": 20
+    },
+    "calibration": {
+      "windows": 400,
+      "patients": 20
+    },
+    "final": {
+      "windows": 800,
+      "patients": 40
+    }
+  },
+  "blocking_dependencies": [
+    "Assign two qualified independent reviewers and a third adjudicator.",
+    "Qualify additional LTSTDB patients with direct QRS labels; do not reuse exposed patients.",
+    "Acquire and verify VitalDB waveform/time alignment or qualify another independent acquisition domain.",
+    "Record related patient/recording/lead/derived-source identities before role assignment."
+  ],
+  "rule": "Diagnostic packets count as zero new-patient annotation windows; no substitute historical patients or artificial labels."
+}

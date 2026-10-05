@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "cases": 96,
+  "variants": 576,
+  "reference_rows": 1313928,
+  "detection_rows": 1268566,
+  "traces": 576,
+  "frozen_comparator_rescored": true,
+  "single_mechanism_upstream_hash_identity": true,
+  "oracle_substitutions_exact": true,
+  "same_reference_denominators": true,
+  "coordinates_and_threshold_support_verified": true
+}

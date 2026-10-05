@@ -1,0 +1,29 @@
+{
+  "schema": "ecg-insight-priority3-provider-config-v1",
+  "captured_utc": "2026-09-29",
+  "current_effective_configuration": {
+    "provider_setting": "none",
+    "model": null,
+    "credential_present": false,
+    "base_url_origin": "https://api.openai.com",
+    "selected_adapter": "UnconfiguredProvider",
+    "actual_llm_requests_available": false
+  },
+  "configured_llm_path_if_enabled": {
+    "adapter": "OpenAICompatibleProvider",
+    "endpoint_pattern": "{ai_base_url}/chat/completions",
+    "temperature": 0.2,
+    "max_tokens": 1400,
+    "timeout_seconds": 45,
+    "history_turns_max": 6,
+    "system_prompt_source": "backend/app/ai/providers.py:SYSTEM_PROMPT",
+    "sampling_configuration_changed_for_phase1": false
+  },
+  "demo_path": {
+    "adapter": "DemoProvider",
+    "selection": "demo_mode=true or ai_provider=demo",
+    "determinism": "deterministic response generation; no LLM used"
+  },
+  "verification_disposition": "Layer B configured-provider/model responses blocked because the current effective adapter is UnconfiguredProvider and no credential/model is configured. The actual deterministic demo adapter and actual unconfigured API path can be exercised without changing configuration. No remote request will be fabricated or redirected.",
+  "secret_handling": "Credential presence recorded as a boolean only; no secret value recorded."
+}

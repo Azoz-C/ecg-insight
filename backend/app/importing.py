@@ -8,6 +8,7 @@ import pandas as pd
 from app.api_models import ColumnInspection, UploadInspection
 from app.models import ConfirmedImport, ImportConfiguration
 from app.processing.preprocessing import prepare_signal, sampling_rate
+from app.processing.validity import source_validity
 
 TIME_FACTORS = {"s": 1, "ms": 0.001, "us": 0.000001}
 
@@ -45,7 +46,9 @@ def inspect_table(frame: pd.DataFrame, upload_id: str, filename: str, preview_fs
             span = float(values[-1] - values[0])
         unit = explicit_time_unit(name)
         time_named = (
-            bool(re.search(r"time|timestamp|seconds", name, re.IGNORECASE)) or name.lower() == "t" or unit is not None
+            bool(re.search(r"time|timestamp|seconds", name, re.IGNORECASE))
+            or name.lower() == "t"
+            or unit is not None
         )
         candidate = monotonic and irregularity <= 0.01
         if numeric_count < len(values):
@@ -119,6 +122,9 @@ def configure_import(frame: pd.DataFrame, payload: ImportConfiguration):
     if payload.signal_column == payload.time_column:
         raise ValueError("Select different time and ECG columns.")
     raw = pd.to_numeric(frame[payload.signal_column], errors="coerce").to_numpy(dtype=float)
+    provenance = source_validity(
+        raw, payload.signal_column, frame.attrs.get("missing_markers", {}).get(payload.signal_column)
+    )
     fs = payload.sampling_rate
     notes = []
     source = "user_entered"
@@ -167,6 +173,7 @@ def configure_import(frame: pd.DataFrame, payload: ImportConfiguration):
         units = "mV"
     notes.append(f"Source amplitude unit: {payload.units}; analysis unit: {units}.")
     confirmed = ConfirmedImport(
+        source_validity=provenance,
         selected_signal_column=payload.signal_column,
         selected_time_column=payload.time_column,
         sampling_rate=fs,

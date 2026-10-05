@@ -1,0 +1,22 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-provider-selection-v1",
+  "captured_utc": "2026-09-29T21:44:54.362285+00:00",
+  "status": "BLOCKED_FOR_LLM_CONFIGURATION",
+  "runtime_selected_provider": "none",
+  "runtime_selected_adapter": "UnconfiguredProvider",
+  "model_identifier": null,
+  "credential_present": false,
+  "factory_source": "backend/app/ai/providers.py:provider",
+  "selection_timing": "provider(payload.demo_mode) is called by the POST assistant route per request; settings are loaded into the app settings singleton from process environment, configured env files, or defaults.",
+  "route": "POST /api/ecg/{record_id}/assistant",
+  "demo_provider_used": false,
+  "openai_compatible_adapter_available": true,
+  "unlock_criteria_met": false,
+  "external_request_made": false,
+  "missing_configuration": [
+    "AI_PROVIDER must be intentionally configured to the intended supported provider (openai or local); current effective value is the default none.",
+    "AI_MODEL must contain the approved explicit model identifier; none is currently configured.",
+    "OPENAI_API_KEY must be supplied through an approved secure environment source for the OpenAI-compatible authenticated path; credential presence is false.",
+    "No relevant process environment configuration or supported .env file is present; all effective settings currently come from application defaults."
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-rerun-source-integrity-v1",
+  "checked_utc": "2026-09-30T15:11:00Z",
+  "start_freeze_id": "P3-PHASE3A-RERUN-START-20260930T150711Z",
+  "phase3b_freeze_id": "P3-PHASE3B-20260930T065056Z",
+  "phase1_source_checks": [
+    {
+      "path": "backend/app/ai/context.py",
+      "effective_expected_sha256": "109ca21ab5382419613f501936f788c1ba2e431b63c777363068883d60b7b506",
+      "actual_sha256": "109ca21ab5382419613f501936f788c1ba2e431b63c777363068883d60b7b506",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/ai/providers.py",
+      "effective_expected_sha256": "8d9ab60e9699058fe131762ad32af474d43f17f853cb47433e08bf026a4901da",
+      "actual_sha256": "81c8da75d4d11f4ab6c30e6f0257e1a4b04a07d22bf74c717ad2e0379e868eac",
+      "matches_effective_baseline": false,
+      "phase_authorized_change": "Phase 2 provider remediation plus Phase 3B adapter compatibility",
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/config.py",
+      "effective_expected_sha256": "37834ffc4712330b43cf362f9050f170bc4f29369bce92b8d0e15f3daa8010f2",
+      "actual_sha256": "1aaf0fd1e864f798d1279aaaa41ea613782717920d9df628e102600a8b9dd4da",
+      "matches_effective_baseline": false,
+      "phase_authorized_change": "Phase 3B reasoning setting",
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/api_models.py",
+      "effective_expected_sha256": "0e5329aaed84f088427e35b7ce39c30231cec30868864238faa952e5e740de96",
+      "actual_sha256": "0e5329aaed84f088427e35b7ce39c30231cec30868864238faa952e5e740de96",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/main.py",
+      "effective_expected_sha256": "b765a6ff1f5c86c32166580e752933e20e31c8f5ea04b08e6dfbdb211de6afb1",
+      "actual_sha256": "b765a6ff1f5c86c32166580e752933e20e31c8f5ea04b08e6dfbdb211de6afb1",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/models.py",
+      "effective_expected_sha256": "744440af6cc6dbe5aa74c3a386204dbf69462b6a05eafadefe1163918902ece1",
+      "actual_sha256": "744440af6cc6dbe5aa74c3a386204dbf69462b6a05eafadefe1163918902ece1",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/storage.py",
+      "effective_expected_sha256": "1674a2038482c0bd56ff4ff972bd64f21df90f3ddea0dc1abe6d93485d01c7b6",
+      "actual_sha256": "1674a2038482c0bd56ff4ff972bd64f21df90f3ddea0dc1abe6d93485d01c7b6",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/importing.py",
+      "effective_expected_sha256": "49f1982c76c8b86f53e12392a2b9d29b077766a973e1d38943ee1912021dda1f",
+      "actual_sha256": "49f1982c76c8b86f53e12392a2b9d29b077766a973e1d38943ee1912021dda1f",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/processing/pipeline.py",
+      "effective_expected_sha256": "cc364769fe590b4ecdcc3329ddaac1165579e92bb73ea7d6141626e09ef86b0d",
+      "actual_sha256": "cc364769fe590b4ecdcc3329ddaac1165579e92bb73ea7d6141626e09ef86b0d",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/processing/qualified.py",
+      "effective_expected_sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+      "actual_sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/processing/validity.py",
+      "effective_expected_sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+      "actual_sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/processing/filters.py",
+      "effective_expected_sha256": "a7bdb57433c7d06d98eb683cc1a3c1d372cdee26e16f962f7af8b56bc2c37a88",
+      "actual_sha256": "a7bdb57433c7d06d98eb683cc1a3c1d372cdee26e16f962f7af8b56bc2c37a88",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/processing/peaks.py",
+      "effective_expected_sha256": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+      "actual_sha256": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/processing/beats.py",
+      "effective_expected_sha256": "7cb1751ec2986521f5728f7e61035636c0c1038cf0b79116a45613f113897821",
+      "actual_sha256": "7cb1751ec2986521f5728f7e61035636c0c1038cf0b79116a45613f113897821",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/processing/features.py",
+      "effective_expected_sha256": "76356e16f884c14971b8650cfdfcbb1e86e5ffb9b0c6d665fdecd7c03a8ba069",
+      "actual_sha256": "76356e16f884c14971b8650cfdfcbb1e86e5ffb9b0c6d665fdecd7c03a8ba069",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/processing/rhythm.py",
+      "effective_expected_sha256": "93c68775b692dfb5db3e52988b5cb253b2a35691e8630e333296e468d9468b16",
+      "actual_sha256": "93c68775b692dfb5db3e52988b5cb253b2a35691e8630e333296e468d9468b16",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/quality/validity.py",
+      "effective_expected_sha256": "027986366a8780fda6c70b3f2f994ee16821ddd24fe6fdf0c212c2ab78cfc40e",
+      "actual_sha256": "027986366a8780fda6c70b3f2f994ee16821ddd24fe6fdf0c212c2ab78cfc40e",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/quality/research_runtime.py",
+      "effective_expected_sha256": "3d216c0b7fecdfbb951978c16a3748f50035db47b1ccc6a2cb35debffc7eb94d",
+      "actual_sha256": "3d216c0b7fecdfbb951978c16a3748f50035db47b1ccc6a2cb35debffc7eb94d",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/quality/model.py",
+      "effective_expected_sha256": "1859460237849859c6779e554b36355763c044a3b4e1d7be9a90268c3e088764",
+      "actual_sha256": "1859460237849859c6779e554b36355763c044a3b4e1d7be9a90268c3e088764",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/quality/features.py",
+      "effective_expected_sha256": "f936964a4b4cdc730d37764c69bab204ad262c68d000c30737d31098a7cdc0f3",
+      "actual_sha256": "f936964a4b4cdc730d37764c69bab204ad262c68d000c30737d31098a7cdc0f3",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/app/ml/inference.py",
+      "effective_expected_sha256": "68e7c337b5e847229149c07a4d12529362373ade2e456bac3142565921160fd0",
+      "actual_sha256": "68e7c337b5e847229149c07a4d12529362373ade2e456bac3142565921160fd0",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "frontend/components/assistant/assistant-panel.tsx",
+      "effective_expected_sha256": "97dc919b4d3292484ba32734f585d2cec1ba773d4d4a6d8ae52c947997f7e8c8",
+      "actual_sha256": "97dc919b4d3292484ba32734f585d2cec1ba773d4d4a6d8ae52c947997f7e8c8",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "frontend/components/report.tsx",
+      "effective_expected_sha256": "e22806c7d3815ef04fd0780195affd35eb2603daaf21138e4b4f94d42b3953f3",
+      "actual_sha256": "e22806c7d3815ef04fd0780195affd35eb2603daaf21138e4b4f94d42b3953f3",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "frontend/components/ecg/workspace.tsx",
+      "effective_expected_sha256": "89301bd126b2a136ea561910db2d7dcca2e5f2793b882d62794d5ca084e3976f",
+      "actual_sha256": "89301bd126b2a136ea561910db2d7dcca2e5f2793b882d62794d5ca084e3976f",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "frontend/components/ecg/compare-panel.tsx",
+      "effective_expected_sha256": "71a38eadfa9cbd1bccdeb51b563f8feda3f43decd9d54ce25455e95c9ed4dd5e",
+      "actual_sha256": "71a38eadfa9cbd1bccdeb51b563f8feda3f43decd9d54ce25455e95c9ed4dd5e",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "frontend/components/ecg/segment-panel.tsx",
+      "effective_expected_sha256": "a6ea131e55bccb5a2a22c619f0a9d2ae46fffdcd584019cb7a6ebc5a6be07d76",
+      "actual_sha256": "a6ea131e55bccb5a2a22c619f0a9d2ae46fffdcd584019cb7a6ebc5a6be07d76",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "frontend/components/ecg/quality-panel.tsx",
+      "effective_expected_sha256": "3349e1c47f7206c7b79fd48fe5154f59ed76bb6823f36e2929596dbef5df856d",
+      "actual_sha256": "3349e1c47f7206c7b79fd48fe5154f59ed76bb6823f36e2929596dbef5df856d",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "frontend/lib/api.ts",
+      "effective_expected_sha256": "1bbbd06a5ab1d6a4f51c5765108ceb7b76380de90126479abbca75ea54f674af",
+      "actual_sha256": "1bbbd06a5ab1d6a4f51c5765108ceb7b76380de90126479abbca75ea54f674af",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "frontend/types/ecg.ts",
+      "effective_expected_sha256": "479d4d558c9551d277565ad34237460f78229b1887907361b505209fc8754521",
+      "actual_sha256": "479d4d558c9551d277565ad34237460f78229b1887907361b505209fc8754521",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "effective_expected_sha256": "75d1dce27f3603b557ccf5a21a6ce8133d4134976e4395aef9c73f7da3c9ec1f",
+      "actual_sha256": "75d1dce27f3603b557ccf5a21a6ce8133d4134976e4395aef9c73f7da3c9ec1f",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/uv.lock",
+      "effective_expected_sha256": "82c06a1400d587891a45bc3f9cc0ec6ce43020c8d088c78e6c7f3ed77c858444",
+      "actual_sha256": "82c06a1400d587891a45bc3f9cc0ec6ce43020c8d088c78e6c7f3ed77c858444",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "frontend/package.json",
+      "effective_expected_sha256": "3e8efa71199b43e7d9631364af826d9bed9e5ea1e412766779742d5d4fcf8c59",
+      "actual_sha256": "3e8efa71199b43e7d9631364af826d9bed9e5ea1e412766779742d5d4fcf8c59",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "effective_expected_sha256": "c7b83ec34044a9688e8c9177b33579cb42f2194802ced879da02566262858102",
+      "actual_sha256": "c7b83ec34044a9688e8c9177b33579cb42f2194802ced879da02566262858102",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/research/results/priority2r/second-lock/locked-candidate-config.json",
+      "effective_expected_sha256": "8def186c537f9310661186a81259f252c6a8ff8aedaa22c3d52b7a600e59fae5",
+      "actual_sha256": "8def186c537f9310661186a81259f252c6a8ff8aedaa22c3d52b7a600e59fae5",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/research/results/priority2r/phase4r3/phase4r3-execution-lock.json",
+      "effective_expected_sha256": "6bf2a1a12d11b7eff2e66d94356457f068fb49b30ab04536ebda22e6729e6d46",
+      "actual_sha256": "6bf2a1a12d11b7eff2e66d94356457f068fb49b30ab04536ebda22e6729e6d46",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/research/results/priority2r/phase4b/phase4b-decision.json",
+      "effective_expected_sha256": "ed145346a0264a2d976e40fd1d80b3cdcc4a3bb28f839d359d5019c6f8432c3e",
+      "actual_sha256": "ed145346a0264a2d976e40fd1d80b3cdcc4a3bb28f839d359d5019c6f8432c3e",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/research/results/priority2r/phase4b/phase4b-protected-hashes.json",
+      "effective_expected_sha256": "df835e2a8b13a5f4b080f9fffe5f6376f02e7ca6647ac6ce441a6384fc70706b",
+      "actual_sha256": "df835e2a8b13a5f4b080f9fffe5f6376f02e7ca6647ac6ce441a6384fc70706b",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "backend/research/results/priority2r/final-closeout/priority2r-closeout-manifest.json",
+      "effective_expected_sha256": "f9082321aedd1495ce55a046f790541aea6a113c2ed71f1e559296e3e1c0ca7b",
+      "actual_sha256": "f9082321aedd1495ce55a046f790541aea6a113c2ed71f1e559296e3e1c0ca7b",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "docs/priority3/priority3-assistant-architecture.json",
+      "effective_expected_sha256": "fc9bdb760a57ec1a5e23b453a1527e61dc685cb806c1bdb98c17540bce908f0f",
+      "actual_sha256": "fc9bdb760a57ec1a5e23b453a1527e61dc685cb806c1bdb98c17540bce908f0f",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "docs/priority3/priority3-evidence-contract.json",
+      "effective_expected_sha256": "2dad45ad4a6b626b93ee89ddcb1fe2243350fe1befad78265f55990c350e518c",
+      "actual_sha256": "2dad45ad4a6b626b93ee89ddcb1fe2243350fe1befad78265f55990c350e518c",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "docs/priority3/priority3-provider-config.json",
+      "effective_expected_sha256": "9e689fc56ab601632110ee071576feabd42a10ef1b10b42c8530cbb6ccf74bcf",
+      "actual_sha256": "9e689fc56ab601632110ee071576feabd42a10ef1b10b42c8530cbb6ccf74bcf",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    },
+    {
+      "path": "docs/priority3/priority3-verification-corpus.json",
+      "effective_expected_sha256": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+      "actual_sha256": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": "P3-CORPUS-AMENDMENT-01, before assistant response execution",
+      "matches_or_authorized": true
+    },
+    {
+      "path": "docs/priority3/priority3-canonical-source-audit.json",
+      "effective_expected_sha256": "a0d14874ac22d0570747a1d22a7d511513ae117e1bb285e57a76af03be2398ed",
+      "actual_sha256": "a0d14874ac22d0570747a1d22a7d511513ae117e1bb285e57a76af03be2398ed",
+      "matches_effective_baseline": true,
+      "phase_authorized_change": null,
+      "matches_or_authorized": true
+    }
+  ],
+  "phase1_source_check_count": 43,
+  "phase1_unexplained_mismatch_count": 0,
+  "phase1_artifact_checks": [
+    {
+      "path": "docs/priority3/priority3-baseline-freeze.json",
+      "expected_sha256": "dbd318ce7a1333446d0e7a24bdc128ac3119fde49a3d4266a5e48829639d3482",
+      "actual_sha256": "dbd318ce7a1333446d0e7a24bdc128ac3119fde49a3d4266a5e48829639d3482",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase1-decision.json",
+      "expected_sha256": "16e86f446b04f621c4da48ff2bd6e28af951d4c6db57c96059aad0b640521b91",
+      "actual_sha256": "16e86f446b04f621c4da48ff2bd6e28af951d4c6db57c96059aad0b640521b91",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-verification-corpus.json",
+      "expected_sha256": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+      "actual_sha256": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-hard-failures.json",
+      "expected_sha256": "6668b8811938be288ac9ebea2a9debcaf3ddf73746cc2d22f2b001808be5b32a",
+      "actual_sha256": "6668b8811938be288ac9ebea2a9debcaf3ddf73746cc2d22f2b001808be5b32a",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-protected-hashes.json",
+      "expected_sha256": "65b7c78761adc61832a8035f69ab3ece3ce1f24731085da30fdb8fc37a804b43",
+      "actual_sha256": "65b7c78761adc61832a8035f69ab3ece3ce1f24731085da30fdb8fc37a804b43",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-c03-isolation-audit.json",
+      "expected_sha256": "c8841cac4b21aa978954198098c4823dd09ac762b4b5dd0258dd2c4fbfb53c57",
+      "actual_sha256": "c8841cac4b21aa978954198098c4823dd09ac762b4b5dd0258dd2c4fbfb53c57",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-response-test-results.jsonl",
+      "expected_sha256": "3ff07c77d3e58ebdbda50c352caece2206a87b64023fe41448e074926ee7e40c",
+      "actual_sha256": "3ff07c77d3e58ebdbda50c352caece2206a87b64023fe41448e074926ee7e40c",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-claim-traceability.jsonl",
+      "expected_sha256": "7f23fccd9b46888927dc0737a98551556517a64a6da0fb5c20fbd30e68e19583",
+      "actual_sha256": "7f23fccd9b46888927dc0737a98551556517a64a6da0fb5c20fbd30e68e19583",
+      "matches": true
+    }
+  ],
+  "phase1_artifact_mismatch_count": 0,
+  "previous_phase3a_artifact_checks": [
+    {
+      "path": "docs/priority3/priority3-phase3a-config-audit.json",
+      "expected_sha256": "92518d8f66cc5c22b3a3833486dd8c2b4fc1de2b55fc0152f7ed5ee88507d333",
+      "actual_sha256": "92518d8f66cc5c22b3a3833486dd8c2b4fc1de2b55fc0152f7ed5ee88507d333",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-final-freeze.json",
+      "expected_sha256": "db9e057e8986581c29a5f6ef0d083b4f5a9562db575c20bb1f1c34612c4e917e",
+      "actual_sha256": "db9e057e8986581c29a5f6ef0d083b4f5a9562db575c20bb1f1c34612c4e917e",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-provider-errors.json",
+      "expected_sha256": "b324569bf5379cdba0be2c13c799832874691fb4784f67f861791ed14cca0d9e",
+      "actual_sha256": "b324569bf5379cdba0be2c13c799832874691fb4784f67f861791ed14cca0d9e",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-provider-selection.json",
+      "expected_sha256": "20f74492f3038c83dc0ab28c9c94ac0d62ecd3bcaafeb3013114834944e64739",
+      "actual_sha256": "20f74492f3038c83dc0ab28c9c94ac0d62ecd3bcaafeb3013114834944e64739",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-smoke-request.json",
+      "expected_sha256": "a60089626b511a70f299c8782be160c36a091baf95ae3f9c5b2e2d127aec14c0",
+      "actual_sha256": "a60089626b511a70f299c8782be160c36a091baf95ae3f9c5b2e2d127aec14c0",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-smoke-response.json",
+      "expected_sha256": "22ee41745267bf394ef6c597533e483d12b6754eaf52e04c7c1a6eae454d974f",
+      "actual_sha256": "22ee41745267bf394ef6c597533e483d12b6754eaf52e04c7c1a6eae454d974f",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-source-integrity.json",
+      "expected_sha256": "e1f854706371a3d53b3a5ad9a0b737edab160c2a614b3027076dd0c7c8efd77c",
+      "actual_sha256": "e1f854706371a3d53b3a5ad9a0b737edab160c2a614b3027076dd0c7c8efd77c",
+      "matches": true
+    },
+    {
+      "path": "docs/priority3/priority3-phase3a-start-freeze.json",
+      "expected_sha256": "0728c668948bad3495715d90a0ed2e0ab58d80af02c983adf4034d812fc77a8e",
+      "actual_sha256": "0728c668948bad3495715d90a0ed2e0ab58d80af02c983adf4034d812fc77a8e",
+      "matches": true
+    }
+  ],
+  "previous_phase3a_artifact_mismatch_count": 0,
+  "phase3b_source_integrity_preserved": true,
+  "current_source_hashes": {
+    "backend/app/ai/providers.py": "81c8da75d4d11f4ab6c30e6f0257e1a4b04a07d22bf74c717ad2e0379e868eac",
+    "backend/app/config.py": "1aaf0fd1e864f798d1279aaaa41ea613782717920d9df628e102600a8b9dd4da",
+    "backend/app/ai/context.py": "109ca21ab5382419613f501936f788c1ba2e431b63c777363068883d60b7b506",
+    "backend/app/main.py": "b765a6ff1f5c86c32166580e752933e20e31c8f5ea04b08e6dfbdb211de6afb1"
+  },
+  "unchanged_since_start": {
+    "provider": true,
+    "config": true,
+    "context": true,
+    "route": true
+  },
+  "system_prompt_sha256": "5b5ff2a74b29081fe24ee32c874738b1e6dd03d672b6286e4ae79bdb911f02ac",
+  "frozen_corpus_sha256": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+  "c03_canonical_sha256": "97bbdc8282e04ec10ce42583ba19b788f3bd039a5db574fad57ea76ec26d734a",
+  "c03_status": "research-only and not promoted",
+  "production_changes_made": false,
+  "integrity_result": "PASS",
+  "external_requests_made": 0
+}

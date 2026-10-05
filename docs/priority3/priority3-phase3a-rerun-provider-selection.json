@@ -1,0 +1,15 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-rerun-provider-selection-v1",
+  "checked_utc": "2026-09-30T15:11:00Z",
+  "effective_provider": "none",
+  "effective_model": null,
+  "effective_reasoning_effort": "medium",
+  "credential_present": false,
+  "selected_adapter": "UnconfiguredProvider",
+  "selected_real_adapter": false,
+  "demo_provider_selected": false,
+  "unconfigured_provider_selected": true,
+  "expected_adapter": "OpenAICompatibleProvider",
+  "selection_result": "BLOCKED_FOR_LLM_CONFIGURATION",
+  "external_requests_made": 0
+}

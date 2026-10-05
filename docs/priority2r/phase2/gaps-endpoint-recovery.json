@@ -1,0 +1,547 @@
+{
+  "recovered": 649,
+  "strata": [
+    {
+      "channel": "0",
+      "symbol": "all",
+      "recovered": 285,
+      "actual_frozen_endpoint_rejected": 285,
+      "timing_signed_ms": {
+        "finite": 285,
+        "unavailable": 0,
+        "p0": -38.888888888888886,
+        "p5": -27.77777777777778,
+        "p50": 0.0,
+        "p95": 16.111111111111143,
+        "p100": 36.111111111111114
+      },
+      "timing_absolute_ms": {
+        "finite": 285,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 0.0,
+        "p50": 0.0,
+        "p95": 27.77777777777778,
+        "p100": 38.888888888888886
+      },
+      "display_filter_abs_difference_mV": {
+        "finite": 285,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 0.0,
+        "p50": 4.640732242933154e-14,
+        "p95": 0.45273639955198897,
+        "p100": 2.466943570175168
+      },
+      "frozen_primary_stages": {
+        "endpoint_rejection": 285
+      }
+    },
+    {
+      "channel": "0",
+      "symbol": "A",
+      "recovered": 1,
+      "actual_frozen_endpoint_rejected": 1,
+      "timing_signed_ms": {
+        "finite": 1,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p100": 0.0
+      },
+      "timing_absolute_ms": {
+        "finite": 1,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p100": 0.0
+      },
+      "display_filter_abs_difference_mV": {
+        "finite": 1,
+        "unavailable": 0,
+        "p0": 0.0120261772784671,
+        "p5": 0.0120261772784671,
+        "p50": 0.0120261772784671,
+        "p95": 0.0120261772784671,
+        "p100": 0.0120261772784671
+      },
+      "frozen_primary_stages": {
+        "endpoint_rejection": 1
+      }
+    },
+    {
+      "channel": "0",
+      "symbol": "F",
+      "recovered": 1,
+      "actual_frozen_endpoint_rejected": 1,
+      "timing_signed_ms": {
+        "finite": 1,
+        "unavailable": 0,
+        "p0": 2.7777777777777777,
+        "p5": 2.7777777777777777,
+        "p50": 2.7777777777777777,
+        "p95": 2.7777777777777777,
+        "p100": 2.7777777777777777
+      },
+      "timing_absolute_ms": {
+        "finite": 1,
+        "unavailable": 0,
+        "p0": 2.7777777777777777,
+        "p5": 2.7777777777777777,
+        "p50": 2.7777777777777777,
+        "p95": 2.7777777777777777,
+        "p100": 2.7777777777777777
+      },
+      "display_filter_abs_difference_mV": {
+        "finite": 1,
+        "unavailable": 0,
+        "p0": 0.0714631718306835,
+        "p5": 0.0714631718306835,
+        "p50": 0.0714631718306835,
+        "p95": 0.0714631718306835,
+        "p100": 0.0714631718306835
+      },
+      "frozen_primary_stages": {
+        "endpoint_rejection": 1
+      }
+    },
+    {
+      "channel": "0",
+      "symbol": "N",
+      "recovered": 278,
+      "actual_frozen_endpoint_rejected": 278,
+      "timing_signed_ms": {
+        "finite": 278,
+        "unavailable": 0,
+        "p0": -38.888888888888886,
+        "p5": -27.77777777777778,
+        "p50": 0.0,
+        "p95": 17.08333333333327,
+        "p100": 36.111111111111114
+      },
+      "timing_absolute_ms": {
+        "finite": 278,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 0.0,
+        "p50": 0.0,
+        "p95": 27.77777777777778,
+        "p100": 38.888888888888886
+      },
+      "display_filter_abs_difference_mV": {
+        "finite": 278,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 0.0,
+        "p50": 3.907985046680551e-14,
+        "p95": 0.4543132650212261,
+        "p100": 2.466943570175168
+      },
+      "frozen_primary_stages": {
+        "endpoint_rejection": 278
+      }
+    },
+    {
+      "channel": "0",
+      "symbol": "V",
+      "recovered": 5,
+      "actual_frozen_endpoint_rejected": 5,
+      "timing_signed_ms": {
+        "finite": 5,
+        "unavailable": 0,
+        "p0": -38.888888888888886,
+        "p5": -31.666666666666664,
+        "p50": -2.7777777777777777,
+        "p95": -0.555555555555556,
+        "p100": 0.0
+      },
+      "timing_absolute_ms": {
+        "finite": 5,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 0.5555555555555556,
+        "p50": 2.7777777777777777,
+        "p95": 31.666666666666657,
+        "p100": 38.888888888888886
+      },
+      "display_filter_abs_difference_mV": {
+        "finite": 5,
+        "unavailable": 0,
+        "p0": 0.0369983555062272,
+        "p5": 0.04092103659555716,
+        "p50": 0.0992597023868183,
+        "p95": 0.18242325766830783,
+        "p100": 0.1943565005421265
+      },
+      "frozen_primary_stages": {
+        "endpoint_rejection": 5
+      }
+    },
+    {
+      "channel": "1",
+      "symbol": "all",
+      "recovered": 364,
+      "actual_frozen_endpoint_rejected": 364,
+      "timing_signed_ms": {
+        "finite": 364,
+        "unavailable": 0,
+        "p0": -44.44444444444444,
+        "p5": -38.888888888888886,
+        "p50": -8.333333333333334,
+        "p95": 13.88888888888889,
+        "p100": 36.111111111111114
+      },
+      "timing_absolute_ms": {
+        "finite": 364,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 2.7777777777777777,
+        "p50": 8.333333333333334,
+        "p95": 38.888888888888886,
+        "p100": 44.44444444444444
+      },
+      "display_filter_abs_difference_mV": {
+        "finite": 364,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 0.0,
+        "p50": 3.61932706027801e-14,
+        "p95": 0.21995173129945678,
+        "p100": 2.456834150036145
+      },
+      "frozen_primary_stages": {
+        "endpoint_rejection": 364
+      }
+    },
+    {
+      "channel": "1",
+      "symbol": "A",
+      "recovered": 1,
+      "actual_frozen_endpoint_rejected": 1,
+      "timing_signed_ms": {
+        "finite": 1,
+        "unavailable": 0,
+        "p0": -8.333333333333334,
+        "p5": -8.333333333333334,
+        "p50": -8.333333333333334,
+        "p95": -8.333333333333334,
+        "p100": -8.333333333333334
+      },
+      "timing_absolute_ms": {
+        "finite": 1,
+        "unavailable": 0,
+        "p0": 8.333333333333334,
+        "p5": 8.333333333333334,
+        "p50": 8.333333333333334,
+        "p95": 8.333333333333334,
+        "p100": 8.333333333333334
+      },
+      "display_filter_abs_difference_mV": {
+        "finite": 1,
+        "unavailable": 0,
+        "p0": 0.0347910491951576,
+        "p5": 0.0347910491951576,
+        "p50": 0.0347910491951576,
+        "p95": 0.0347910491951576,
+        "p100": 0.0347910491951576
+      },
+      "frozen_primary_stages": {
+        "endpoint_rejection": 1
+      }
+    },
+    {
+      "channel": "1",
+      "symbol": "F",
+      "recovered": 2,
+      "actual_frozen_endpoint_rejected": 2,
+      "timing_signed_ms": {
+        "finite": 2,
+        "unavailable": 0,
+        "p0": -13.88888888888889,
+        "p5": -13.333333333333334,
+        "p50": -8.333333333333332,
+        "p95": -3.333333333333334,
+        "p100": -2.7777777777777777
+      },
+      "timing_absolute_ms": {
+        "finite": 2,
+        "unavailable": 0,
+        "p0": 2.7777777777777777,
+        "p5": 3.333333333333333,
+        "p50": 8.333333333333334,
+        "p95": 13.333333333333334,
+        "p100": 13.88888888888889
+      },
+      "display_filter_abs_difference_mV": {
+        "finite": 2,
+        "unavailable": 0,
+        "p0": 0.0163819740211157,
+        "p5": 0.019100754840550252,
+        "p50": 0.0435697822154612,
+        "p95": 0.06803880959037215,
+        "p100": 0.0707575904098067
+      },
+      "frozen_primary_stages": {
+        "endpoint_rejection": 2
+      }
+    },
+    {
+      "channel": "1",
+      "symbol": "N",
+      "recovered": 353,
+      "actual_frozen_endpoint_rejected": 353,
+      "timing_signed_ms": {
+        "finite": 353,
+        "unavailable": 0,
+        "p0": -44.44444444444444,
+        "p5": -38.888888888888886,
+        "p50": -8.333333333333334,
+        "p95": 13.88888888888889,
+        "p100": 36.111111111111114
+      },
+      "timing_absolute_ms": {
+        "finite": 353,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 2.7777777777777777,
+        "p50": 8.333333333333334,
+        "p95": 38.888888888888886,
+        "p100": 44.44444444444444
+      },
+      "display_filter_abs_difference_mV": {
+        "finite": 353,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 0.0,
+        "p50": 3.61932706027801e-14,
+        "p95": 0.21813480761610252,
+        "p100": 2.456834150036145
+      },
+      "frozen_primary_stages": {
+        "endpoint_rejection": 353
+      }
+    },
+    {
+      "channel": "1",
+      "symbol": "V",
+      "recovered": 8,
+      "actual_frozen_endpoint_rejected": 8,
+      "timing_signed_ms": {
+        "finite": 8,
+        "unavailable": 0,
+        "p0": 2.7777777777777777,
+        "p5": 3.75,
+        "p50": 30.555555555555557,
+        "p95": 30.555555555555557,
+        "p100": 30.555555555555557
+      },
+      "timing_absolute_ms": {
+        "finite": 8,
+        "unavailable": 0,
+        "p0": 2.7777777777777777,
+        "p5": 3.75,
+        "p50": 30.555555555555557,
+        "p95": 30.555555555555557,
+        "p100": 30.555555555555557
+      },
+      "display_filter_abs_difference_mV": {
+        "finite": 8,
+        "unavailable": 0,
+        "p0": 0.0231028963269317,
+        "p5": 0.0231028963269317,
+        "p50": 0.0231028963269317,
+        "p95": 0.1976659268152312,
+        "p100": 0.2717794829099713
+      },
+      "frozen_primary_stages": {
+        "endpoint_rejection": 8
+      }
+    },
+    {
+      "channel": "both",
+      "symbol": "all",
+      "recovered": 649,
+      "actual_frozen_endpoint_rejected": 649,
+      "timing_signed_ms": {
+        "finite": 649,
+        "unavailable": 0,
+        "p0": -44.44444444444444,
+        "p5": -38.888888888888886,
+        "p50": 0.0,
+        "p95": 13.88888888888889,
+        "p100": 36.111111111111114
+      },
+      "timing_absolute_ms": {
+        "finite": 649,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 0.0,
+        "p50": 8.333333333333334,
+        "p95": 38.888888888888886,
+        "p100": 44.44444444444444
+      },
+      "display_filter_abs_difference_mV": {
+        "finite": 649,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 0.0,
+        "p50": 4.5297099404706393e-14,
+        "p95": 0.35439973668684066,
+        "p100": 2.466943570175168
+      },
+      "frozen_primary_stages": {
+        "endpoint_rejection": 649
+      }
+    },
+    {
+      "channel": "both",
+      "symbol": "A",
+      "recovered": 2,
+      "actual_frozen_endpoint_rejected": 2,
+      "timing_signed_ms": {
+        "finite": 2,
+        "unavailable": 0,
+        "p0": -8.333333333333334,
+        "p5": -7.916666666666667,
+        "p50": -4.166666666666667,
+        "p95": -0.4166666666666671,
+        "p100": 0.0
+      },
+      "timing_absolute_ms": {
+        "finite": 2,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 0.41666666666666674,
+        "p50": 4.166666666666667,
+        "p95": 7.916666666666667,
+        "p100": 8.333333333333334
+      },
+      "display_filter_abs_difference_mV": {
+        "finite": 2,
+        "unavailable": 0,
+        "p0": 0.0120261772784671,
+        "p5": 0.013164420874301625,
+        "p50": 0.023408613236812353,
+        "p95": 0.03365280559932308,
+        "p100": 0.0347910491951576
+      },
+      "frozen_primary_stages": {
+        "endpoint_rejection": 2
+      }
+    },
+    {
+      "channel": "both",
+      "symbol": "F",
+      "recovered": 3,
+      "actual_frozen_endpoint_rejected": 3,
+      "timing_signed_ms": {
+        "finite": 3,
+        "unavailable": 0,
+        "p0": -13.88888888888889,
+        "p5": -12.777777777777779,
+        "p50": -2.7777777777777777,
+        "p95": 2.2222222222222214,
+        "p100": 2.7777777777777777
+      },
+      "timing_absolute_ms": {
+        "finite": 3,
+        "unavailable": 0,
+        "p0": 2.7777777777777777,
+        "p5": 2.7777777777777777,
+        "p50": 2.7777777777777777,
+        "p95": 12.777777777777777,
+        "p100": 13.88888888888889
+      },
+      "display_filter_abs_difference_mV": {
+        "finite": 3,
+        "unavailable": 0,
+        "p0": 0.0163819740211157,
+        "p5": 0.0218195356599848,
+        "p50": 0.0707575904098067,
+        "p95": 0.07139261368859581,
+        "p100": 0.0714631718306835
+      },
+      "frozen_primary_stages": {
+        "endpoint_rejection": 3
+      }
+    },
+    {
+      "channel": "both",
+      "symbol": "N",
+      "recovered": 631,
+      "actual_frozen_endpoint_rejected": 631,
+      "timing_signed_ms": {
+        "finite": 631,
+        "unavailable": 0,
+        "p0": -44.44444444444444,
+        "p5": -38.888888888888886,
+        "p50": 0.0,
+        "p95": 13.88888888888889,
+        "p100": 36.111111111111114
+      },
+      "timing_absolute_ms": {
+        "finite": 631,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 0.0,
+        "p50": 8.333333333333334,
+        "p95": 38.888888888888886,
+        "p100": 44.44444444444444
+      },
+      "display_filter_abs_difference_mV": {
+        "finite": 631,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 0.0,
+        "p50": 3.61932706027801e-14,
+        "p95": 0.3552905149677916,
+        "p100": 2.466943570175168
+      },
+      "frozen_primary_stages": {
+        "endpoint_rejection": 631
+      }
+    },
+    {
+      "channel": "both",
+      "symbol": "V",
+      "recovered": 13,
+      "actual_frozen_endpoint_rejected": 13,
+      "timing_signed_ms": {
+        "finite": 13,
+        "unavailable": 0,
+        "p0": -38.888888888888886,
+        "p5": -17.222222222222218,
+        "p50": 5.555555555555555,
+        "p95": 30.555555555555557,
+        "p100": 30.555555555555557
+      },
+      "timing_absolute_ms": {
+        "finite": 13,
+        "unavailable": 0,
+        "p0": 0.0,
+        "p5": 1.666666666666667,
+        "p50": 5.555555555555555,
+        "p95": 33.88888888888888,
+        "p100": 38.888888888888886
+      },
+      "display_filter_abs_difference_mV": {
+        "finite": 13,
+        "unavailable": 0,
+        "p0": 0.0231028963269317,
+        "p5": 0.0231028963269317,
+        "p50": 0.0369983555062272,
+        "p95": 0.2253256934892643,
+        "p100": 0.2717794829099713
+      },
+      "frozen_primary_stages": {
+        "endpoint_rejection": 13
+      }
+    }
+  ],
+  "false_positives": "gaps-paired-outcomes.csv",
+  "interpretation": "Paired recovery is distinct from primary attribution. Filter error is real-span minus full-context filtered value at the recovered detection, not error against a physiological truth."
+}

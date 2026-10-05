@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "channels": 24,
+  "candidate_runs": 48,
+  "interval_rows": 1008,
+  "parents": [
+    "118",
+    "119"
+  ],
+  "c01_exact_invariance": true,
+  "c02_audit_counts": {
+    "audited_refinements": 52981,
+    "final_survival_changed_by_later_competition": 27,
+    "changed_decisions": 27,
+    "changed_final_survivor_events": 54,
+    "direct_energy_coordinate_comparison": 27,
+    "propagated_previous_survivor": 27,
+    "removed_final_samples": 27,
+    "added_final_samples": 27
+  },
+  "start_sha256": "2927ba40afeb1d3849cf0e66dba4bf919a927367be58945825ca457d81274177",
+  "all_results_development_exposed": true
+}

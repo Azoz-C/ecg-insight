@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "examples": [
+    {
+      "stage": "full",
+      "case_id": "104-0",
+      "variant": "baseline",
+      "status": "passed",
+      "exact_arrays_blocks_peaks_metrics": true,
+      "oracle_warning": null
+    },
+    {
+      "stage": "full",
+      "case_id": "104-0",
+      "variant": "consistent_competition_energy",
+      "status": "passed",
+      "exact_arrays_blocks_peaks_metrics": true,
+      "oracle_warning": null
+    },
+    {
+      "stage": "gaps",
+      "case_id": "gap-0000",
+      "variant": "global_threshold_origin",
+      "status": "passed",
+      "exact_arrays_blocks_peaks_metrics": true,
+      "oracle_warning": null
+    },
+    {
+      "stage": "gaps",
+      "case_id": "gap-0591",
+      "variant": "consistent_competition_energy",
+      "status": "passed",
+      "exact_arrays_blocks_peaks_metrics": true,
+      "oracle_warning": null
+    },
+    {
+      "stage": "gaps",
+      "case_id": "gap-0000",
+      "variant": "oracle_features",
+      "status": "passed",
+      "exact_arrays_blocks_peaks_metrics": true,
+      "oracle_warning": "DIAGNOSTIC ORACLE \u2014 NOT A DEPLOYABLE CANDIDATE"
+    },
+    {
+      "stage": "gaps",
+      "case_id": "gap-0591",
+      "variant": "endpoint_off",
+      "status": "passed",
+      "exact_arrays_blocks_peaks_metrics": true,
+      "oracle_warning": null
+    }
+  ],
+  "rule": "104 sentinel and first/last frozen gap cases; existing variants only; read-only exact regeneration"
+}

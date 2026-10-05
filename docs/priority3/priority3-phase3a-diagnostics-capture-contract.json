@@ -1,0 +1,83 @@
+{
+  "capture_order": [
+    "Intercept the application adapter HTTPX post invocation without changing its arguments.",
+    "Observe the response or HTTPX transport exception.",
+    "Extract and sanitize status, safe request ID/rate-limit headers, error type/code/message, response shape, finish reason, usage, exception class, and latency.",
+    "Atomically fsync and replace the JSON artifact inside the HTTPX wrapper before returning or raising to the provider/route.",
+    "After route completion, dispose the SQLAlchemy engine, then delete the temporary SQLite database; record cleanup result separately."
+  ],
+  "cleanup_is_separate_from_provider_result": true,
+  "external_request_count_for_local_verification": 0,
+  "failure_classes": [
+    "LLM_AUTHENTICATION_FAILED",
+    "LLM_AUTHORIZATION_FAILED",
+    "LLM_MODEL_ACCESS_FAILED",
+    "LLM_RATE_LIMITED",
+    "LLM_QUOTA_OR_BILLING_BLOCKED",
+    "LLM_REQUEST_CONTRACT_FAILED",
+    "LLM_PROVIDER_CONNECTIVITY_FAILED",
+    "LLM_RESPONSE_PARSING_FAILED"
+  ],
+  "implementation": "backend/research/priority3/diagnostics.py; no production provider/route edits.",
+  "recorded_utc": "2026-10-01T14:37:27.022533Z",
+  "request_contract": {
+    "authorization_header": "not captured; no credential supplied or used by compatibility tests",
+    "body_sample": "omitted; mock tests use synthetic fixture context and no request body is persisted",
+    "endpoint_suffix": "/chat/completions",
+    "fields": {
+      "logprobs": {
+        "present": false
+      },
+      "max_completion_tokens": {
+        "present": true,
+        "value": 1400
+      },
+      "max_tokens": {
+        "present": false
+      },
+      "messages": {
+        "content_description": "existing system prompt plus synthetic/user conversation and serialized assistant context; no patient content recorded",
+        "present": true
+      },
+      "model": {
+        "present": true,
+        "value": "gpt-6-luna"
+      },
+      "reasoning_effort": {
+        "present": true,
+        "value": "medium"
+      },
+      "temperature": {
+        "present": false
+      },
+      "top_logprobs": {
+        "present": false
+      },
+      "top_p": {
+        "present": false
+      }
+    },
+    "method": "POST",
+    "timeout_seconds": 45
+  },
+  "safe_headers_allowlist": [
+    "x-request-id",
+    "request-id",
+    "openai-request-id",
+    "retry-after",
+    "x-ratelimit-limit-requests",
+    "x-ratelimit-remaining-requests",
+    "x-ratelimit-reset-requests",
+    "x-ratelimit-limit-tokens",
+    "x-ratelimit-remaining-tokens",
+    "x-ratelimit-reset-tokens"
+  ],
+  "sanitization": {
+    "authorization_cookie_project_secret_headers": "never persisted.",
+    "endpoint": "scheme/host/path only; userinfo/query/fragment dropped.",
+    "provider_message": "bounded string with bearer credentials, API-key forms, cookies, and credential URLs redacted.",
+    "request_body": "never persisted; only frozen contract fields observed.",
+    "response_body": "never persisted; only named error fields and normal-response metadata are retained."
+  },
+  "schema": "ecg-insight-priority3-phase3a-diagnostics-capture-contract-v1"
+}

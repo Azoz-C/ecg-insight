@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "wfdb_version": "4.3.1",
+  "package_license": "MIT License",
+  "package_license_sha256": "12e06e4e62afe9a31864587484f78d511a7a3b5eb63de48b31f6997c0eeee474",
+  "implementation_language": "Python",
+  "implementation_module": "backend/.venv/Lib/site-packages/wfdb/processing/qrs.py",
+  "implementation_bytes": 60070,
+  "implementation_sha256": "ea01fb189275a636a39d139d3c3dbe6e21a36d606f84987b7a2f5c5fd035284a",
+  "reference_release": "MIT-LCP/wfdb-python v4.3.1 (tag commit 7c9cd42); evaluation executes locally installed source only",
+  "official_release_url": "https://github.com/MIT-LCP/wfdb-python/releases/tag/v4.3.1",
+  "official_source_url": "https://github.com/MIT-LCP/wfdb-python/blob/v4.3.1/wfdb/processing/qrs.py",
+  "official_docs_url": "https://wfdb.readthedocs.io/en/4.3.1/processing.html",
+  "xqrs": {
+    "class": "wfdb.processing.XQRS",
+    "signature": "(sig, fs, conf=None)",
+    "conf_signature": "(hr_init=75, hr_max=200, hr_min=25, qrs_width=0.1, qrs_thr_init=0.13, qrs_thr_min=0, ref_period=0.2, t_inspect_period=0)",
+    "default_conf": {
+      "hr_init": 75,
+      "hr_max": 200,
+      "hr_min": 25,
+      "qrs_width": 0.1,
+      "qrs_thr_init": 0.13,
+      "qrs_thr_min": 0,
+      "ref_period": 0.2,
+      "t_inspect_period": 0
+    },
+    "native_input": "one-dimensional calibrated physical ECG in mV and fs; no application display filter applied",
+    "preprocessing": "order-2 Butterworth 5\u201320 Hz bandpass, forward-backward; Ricker/Mexican-hat MWI with width qrs_width; square; local maxima",
+    "adaptive_logic": "optional default learn=True scans 8 calibration beats using filtered-waveform/Ricker correlation >0.6; fallback to default initialization if learning fails; adaptive QRS/noise amplitudes and RR; threshold 0.25*QRS + 0.75*noise; refractory; optional T-wave test is disabled by default; RR-based 1.66 backsearch at half threshold",
+    "output_fiducial": "local maximum of squared integrated Ricker response; detector-native QRS fiducial, not a validated anatomical R landmark",
+    "state_reset": "new XQRS instance per observed span; no cross-gap state carry",
+    "instrumentation": "Research subclass observes calls and threshold state; installed source is not patched"
+  },
+  "gqrs": {
+    "function": "wfdb.processing.gqrs_detect",
+    "signature": "(sig=None, fs=None, d_sig=None, adc_gain=None, adc_zero=None, threshold=1.0, hr=75, RRdelta=0.2, RRmin=0.28, RRmax=2.4, QS=0.07, QT=0.35, RTmin=0.25, RTmax=0.33, QRSa=750, QRSamin=130)",
+    "native_input": "one-dimensional calibrated physical ECG in mV via sig=, fs; this path auto-converts to 24-bit digital with derived gain/zero; do not supply MIT-BIH ADC metadata",
+    "documented_digital_input": "d_sig requires actual adc_gain and adc_zero; not used in the native physical-input benchmark",
+    "default_parameters": {
+      "threshold": 1.0,
+      "hr": 75,
+      "RRdelta": 0.2,
+      "RRmin": 0.28,
+      "RRmax": 2.4,
+      "QS": 0.07,
+      "QT": 0.35,
+      "RTmin": 0.25,
+      "RTmax": 0.33,
+      "QRSa": 750,
+      "QRSamin": 130
+    },
+    "preprocessing": "trapezoid low-pass filter, QRS matched-filter convolution, learned adaptive interval/peak/QRS thresholds, refractory/RR checks, primary/secondary peak and T-wave behavior, backsearch",
+    "adaptive_logic": "new function invocation and new GQRS object for every independent span; no cross-gap state carry",
+    "reference_fiducial": "sample coordinate of returned GQRS annotation, treated as detected QRS fiducial; no anatomical landmark claim",
+    "source_status": "local 4.3.1 docstring states this direct WFDB port is not being developed/supported and documents known issues; retained as a comparator"
+  },
+  "pan_tompkins_or_hamilton": {
+    "status": "NOT ELIGIBLE \u2014 IMPLEMENTATION PROVENANCE INSUFFICIENT",
+    "reason": "No third exact, version-pinned, licensed reference implementation has been established from the installed environment and sealed source audit. No third architecture will be substituted after scoring."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "backend": {
+    "passed": 303,
+    "warnings": 5,
+    "seconds": 61.7
+  },
+  "playwright": {
+    "total": 20,
+    "expected": 20,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "ok": true
+  },
+  "backend_lint": {
+    "status": "failed",
+    "issue": "pre-existing I001 import ordering in app/processing/pipeline.py"
+  },
+  "frontend_typecheck": "passed",
+  "frontend_lint": "passed",
+  "production_build": "passed",
+  "diff_check": "passed"
+}

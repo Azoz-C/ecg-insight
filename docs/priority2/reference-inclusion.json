@@ -1,0 +1,1285 @@
+[
+  {
+    "database": "mitdb",
+    "record": "100",
+    "annotations": 2274,
+    "symbols": {
+      "+": 1,
+      "N": 2239,
+      "A": 33,
+      "V": 1
+    },
+    "beat_symbols": {
+      "N": 2239,
+      "A": 33,
+      "V": 1
+    },
+    "beat_references": 2273,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "101",
+    "annotations": 1874,
+    "symbols": {
+      "+": 1,
+      "N": 1860,
+      "~": 4,
+      "|": 4,
+      "Q": 2,
+      "A": 3
+    },
+    "beat_symbols": {
+      "N": 1860,
+      "Q": 2,
+      "A": 3
+    },
+    "beat_references": 1865,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "102",
+    "annotations": 2192,
+    "symbols": {
+      "+": 5,
+      "/": 2028,
+      "f": 56,
+      "N": 99,
+      "V": 4
+    },
+    "beat_symbols": {
+      "/": 2028,
+      "f": 56,
+      "N": 99,
+      "V": 4
+    },
+    "beat_references": 2187,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "103",
+    "annotations": 2091,
+    "symbols": {
+      "+": 1,
+      "N": 2082,
+      "~": 6,
+      "A": 2
+    },
+    "beat_symbols": {
+      "N": 2082,
+      "A": 2
+    },
+    "beat_references": 2084,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "104",
+    "annotations": 2311,
+    "symbols": {
+      "+": 45,
+      "/": 1380,
+      "f": 666,
+      "~": 37,
+      "Q": 18,
+      "N": 163,
+      "V": 2
+    },
+    "beat_symbols": {
+      "/": 1380,
+      "f": 666,
+      "Q": 18,
+      "N": 163,
+      "V": 2
+    },
+    "beat_references": 2229,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "105",
+    "annotations": 2691,
+    "symbols": {
+      "+": 1,
+      "N": 2526,
+      "V": 41,
+      "~": 88,
+      "|": 30,
+      "Q": 5
+    },
+    "beat_symbols": {
+      "N": 2526,
+      "V": 41,
+      "Q": 5
+    },
+    "beat_references": 2572,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "106",
+    "annotations": 2098,
+    "symbols": {
+      "~": 30,
+      "+": 41,
+      "N": 1507,
+      "V": 520
+    },
+    "beat_symbols": {
+      "N": 1507,
+      "V": 520
+    },
+    "beat_references": 2027,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "107",
+    "annotations": 2140,
+    "symbols": {
+      "+": 1,
+      "/": 2078,
+      "V": 59,
+      "~": 2
+    },
+    "beat_symbols": {
+      "/": 2078,
+      "V": 59
+    },
+    "beat_references": 2137,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "108",
+    "annotations": 1824,
+    "symbols": {
+      "+": 1,
+      "N": 1739,
+      "V": 17,
+      "x": 11,
+      "~": 41,
+      "|": 8,
+      "F": 2,
+      "A": 4,
+      "j": 1
+    },
+    "beat_symbols": {
+      "N": 1739,
+      "V": 17,
+      "F": 2,
+      "A": 4,
+      "j": 1
+    },
+    "beat_references": 1763,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "109",
+    "annotations": 2535,
+    "symbols": {
+      "+": 1,
+      "L": 2492,
+      "F": 2,
+      "V": 38,
+      "~": 2
+    },
+    "beat_symbols": {
+      "L": 2492,
+      "F": 2,
+      "V": 38
+    },
+    "beat_references": 2532,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "111",
+    "annotations": 2133,
+    "symbols": {
+      "+": 1,
+      "L": 2123,
+      "~": 8,
+      "V": 1
+    },
+    "beat_symbols": {
+      "L": 2123,
+      "V": 1
+    },
+    "beat_references": 2124,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "112",
+    "annotations": 2550,
+    "symbols": {
+      "+": 1,
+      "N": 2537,
+      "~": 10,
+      "A": 2
+    },
+    "beat_symbols": {
+      "N": 2537,
+      "A": 2
+    },
+    "beat_references": 2539,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "113",
+    "annotations": 1796,
+    "symbols": {
+      "+": 1,
+      "N": 1789,
+      "a": 6
+    },
+    "beat_symbols": {
+      "N": 1789,
+      "a": 6
+    },
+    "beat_references": 1795,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "114",
+    "annotations": 1890,
+    "symbols": {
+      "+": 3,
+      "N": 1820,
+      "V": 43,
+      "J": 2,
+      "F": 4,
+      "|": 1,
+      "~": 7,
+      "A": 10
+    },
+    "beat_symbols": {
+      "N": 1820,
+      "V": 43,
+      "J": 2,
+      "F": 4,
+      "A": 10
+    },
+    "beat_references": 1879,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "115",
+    "annotations": 1962,
+    "symbols": {
+      "+": 1,
+      "N": 1953,
+      "~": 2,
+      "|": 6
+    },
+    "beat_symbols": {
+      "N": 1953
+    },
+    "beat_references": 1953,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "116",
+    "annotations": 2421,
+    "symbols": {
+      "+": 1,
+      "N": 2302,
+      "V": 109,
+      "A": 1,
+      "~": 8
+    },
+    "beat_symbols": {
+      "N": 2302,
+      "V": 109,
+      "A": 1
+    },
+    "beat_references": 2412,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "117",
+    "annotations": 1539,
+    "symbols": {
+      "+": 1,
+      "N": 1534,
+      "~": 3,
+      "A": 1
+    },
+    "beat_symbols": {
+      "N": 1534,
+      "A": 1
+    },
+    "beat_references": 1535,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "118",
+    "annotations": 2301,
+    "symbols": {
+      "+": 1,
+      "R": 2166,
+      "V": 16,
+      "A": 96,
+      "x": 10,
+      "~": 12
+    },
+    "beat_symbols": {
+      "R": 2166,
+      "V": 16,
+      "A": 96
+    },
+    "beat_references": 2278,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "119",
+    "annotations": 2094,
+    "symbols": {
+      "+": 103,
+      "N": 1543,
+      "V": 444,
+      "~": 4
+    },
+    "beat_symbols": {
+      "N": 1543,
+      "V": 444
+    },
+    "beat_references": 1987,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "121",
+    "annotations": 1876,
+    "symbols": {
+      "+": 1,
+      "N": 1861,
+      "~": 12,
+      "A": 1,
+      "V": 1
+    },
+    "beat_symbols": {
+      "N": 1861,
+      "A": 1,
+      "V": 1
+    },
+    "beat_references": 1863,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "122",
+    "annotations": 2479,
+    "symbols": {
+      "+": 1,
+      "N": 2476,
+      "|": 2
+    },
+    "beat_symbols": {
+      "N": 2476
+    },
+    "beat_references": 2476,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "123",
+    "annotations": 1519,
+    "symbols": {
+      "+": 1,
+      "N": 1515,
+      "V": 3
+    },
+    "beat_symbols": {
+      "N": 1515,
+      "V": 3
+    },
+    "beat_references": 1518,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "124",
+    "annotations": 1634,
+    "symbols": {
+      "+": 13,
+      "R": 1531,
+      "J": 29,
+      "V": 47,
+      "F": 5,
+      "A": 2,
+      "~": 2,
+      "j": 5
+    },
+    "beat_symbols": {
+      "R": 1531,
+      "J": 29,
+      "V": 47,
+      "F": 5,
+      "A": 2,
+      "j": 5
+    },
+    "beat_references": 1619,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "200",
+    "annotations": 2792,
+    "symbols": {
+      "+": 148,
+      "V": 826,
+      "N": 1743,
+      "A": 30,
+      "~": 43,
+      "F": 2
+    },
+    "beat_symbols": {
+      "V": 826,
+      "N": 1743,
+      "A": 30,
+      "F": 2
+    },
+    "beat_references": 2601,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "201",
+    "annotations": 2039,
+    "symbols": {
+      "+": 35,
+      "N": 1625,
+      "a": 97,
+      "j": 10,
+      "V": 198,
+      "x": 37,
+      "A": 30,
+      "J": 1,
+      "~": 4,
+      "F": 2
+    },
+    "beat_symbols": {
+      "N": 1625,
+      "a": 97,
+      "j": 10,
+      "V": 198,
+      "A": 30,
+      "J": 1,
+      "F": 2
+    },
+    "beat_references": 1963,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "202",
+    "annotations": 2146,
+    "symbols": {
+      "+": 8,
+      "N": 2061,
+      "V": 19,
+      "A": 36,
+      "|": 2,
+      "a": 19,
+      "F": 1
+    },
+    "beat_symbols": {
+      "N": 2061,
+      "V": 19,
+      "A": 36,
+      "a": 19,
+      "F": 1
+    },
+    "beat_references": 2136,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "203",
+    "annotations": 3108,
+    "symbols": {
+      "+": 45,
+      "~": 57,
+      "N": 2529,
+      "V": 444,
+      "a": 2,
+      "|": 26,
+      "Q": 4,
+      "F": 1
+    },
+    "beat_symbols": {
+      "N": 2529,
+      "V": 444,
+      "a": 2,
+      "Q": 4,
+      "F": 1
+    },
+    "beat_references": 2980,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "205",
+    "annotations": 2672,
+    "symbols": {
+      "+": 13,
+      "N": 2571,
+      "V": 71,
+      "A": 3,
+      "F": 11,
+      "~": 2,
+      "|": 1
+    },
+    "beat_symbols": {
+      "N": 2571,
+      "V": 71,
+      "A": 3,
+      "F": 11
+    },
+    "beat_references": 2656,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "207",
+    "annotations": 2385,
+    "symbols": {
+      "+": 24,
+      "R": 86,
+      "V": 105,
+      "L": 1457,
+      "[": 6,
+      "!": 472,
+      "]": 6,
+      "~": 15,
+      "|": 2,
+      "E": 105,
+      "A": 107
+    },
+    "beat_symbols": {
+      "R": 86,
+      "V": 105,
+      "L": 1457,
+      "E": 105,
+      "A": 107
+    },
+    "beat_references": 1860,
+    "flutter_intervals": [
+      [
+        14665,
+        18351
+      ],
+      [
+        19715,
+        21732
+      ],
+      [
+        87172,
+        88717
+      ],
+      [
+        89242,
+        94123
+      ],
+      [
+        97008,
+        101127
+      ],
+      [
+        554682,
+        589927
+      ]
+    ],
+    "flutter_seconds": 143.0361111111111
+  },
+  {
+    "database": "mitdb",
+    "record": "208",
+    "annotations": 3040,
+    "symbols": {
+      "+": 53,
+      "F": 373,
+      "V": 992,
+      "N": 1586,
+      "~": 24,
+      "|": 8,
+      "S": 2,
+      "Q": 2
+    },
+    "beat_symbols": {
+      "F": 373,
+      "V": 992,
+      "N": 1586,
+      "S": 2,
+      "Q": 2
+    },
+    "beat_references": 2955,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "209",
+    "annotations": 3052,
+    "symbols": {
+      "+": 21,
+      "N": 2621,
+      "A": 383,
+      "|": 7,
+      "~": 19,
+      "V": 1
+    },
+    "beat_symbols": {
+      "N": 2621,
+      "A": 383,
+      "V": 1
+    },
+    "beat_references": 3005,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "210",
+    "annotations": 2685,
+    "symbols": {
+      "+": 17,
+      "N": 2423,
+      "V": 194,
+      "F": 10,
+      "~": 17,
+      "a": 22,
+      "|": 1,
+      "E": 1
+    },
+    "beat_symbols": {
+      "N": 2423,
+      "V": 194,
+      "F": 10,
+      "a": 22,
+      "E": 1
+    },
+    "beat_references": 2650,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "212",
+    "annotations": 2763,
+    "symbols": {
+      "+": 1,
+      "R": 1825,
+      "N": 923,
+      "~": 13,
+      "|": 1
+    },
+    "beat_symbols": {
+      "R": 1825,
+      "N": 923
+    },
+    "beat_references": 2748,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "213",
+    "annotations": 3294,
+    "symbols": {
+      "+": 43,
+      "N": 2641,
+      "F": 362,
+      "A": 25,
+      "V": 220,
+      "a": 3
+    },
+    "beat_symbols": {
+      "N": 2641,
+      "F": 362,
+      "A": 25,
+      "V": 220,
+      "a": 3
+    },
+    "beat_references": 3251,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "214",
+    "annotations": 2297,
+    "symbols": {
+      "+": 25,
+      "L": 2003,
+      "V": 256,
+      "~": 4,
+      "|": 5,
+      "Q": 2,
+      "\"": 1,
+      "F": 1
+    },
+    "beat_symbols": {
+      "L": 2003,
+      "V": 256,
+      "Q": 2,
+      "F": 1
+    },
+    "beat_references": 2262,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "215",
+    "annotations": 3400,
+    "symbols": {
+      "+": 5,
+      "N": 3195,
+      "V": 164,
+      "~": 30,
+      "A": 3,
+      "\"": 2,
+      "F": 1
+    },
+    "beat_symbols": {
+      "N": 3195,
+      "V": 164,
+      "A": 3,
+      "F": 1
+    },
+    "beat_references": 3363,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "217",
+    "annotations": 2280,
+    "symbols": {
+      "+": 67,
+      "/": 1542,
+      "f": 260,
+      "V": 162,
+      "N": 244,
+      "~": 4,
+      "|": 1
+    },
+    "beat_symbols": {
+      "/": 1542,
+      "f": 260,
+      "V": 162,
+      "N": 244
+    },
+    "beat_references": 2208,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "219",
+    "annotations": 2312,
+    "symbols": {
+      "+": 21,
+      "N": 2082,
+      "V": 64,
+      "F": 1,
+      "\"": 4,
+      "A": 7,
+      "x": 133
+    },
+    "beat_symbols": {
+      "N": 2082,
+      "V": 64,
+      "F": 1,
+      "A": 7
+    },
+    "beat_references": 2154,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "220",
+    "annotations": 2069,
+    "symbols": {
+      "+": 17,
+      "N": 1954,
+      "A": 94,
+      "~": 4
+    },
+    "beat_symbols": {
+      "N": 1954,
+      "A": 94
+    },
+    "beat_references": 2048,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "221",
+    "annotations": 2462,
+    "symbols": {
+      "+": 23,
+      "N": 2031,
+      "V": 396,
+      "~": 12
+    },
+    "beat_symbols": {
+      "N": 2031,
+      "V": 396
+    },
+    "beat_references": 2427,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "222",
+    "annotations": 2634,
+    "symbols": {
+      "+": 136,
+      "N": 2062,
+      "~": 15,
+      "A": 208,
+      "j": 212,
+      "J": 1
+    },
+    "beat_symbols": {
+      "N": 2062,
+      "A": 208,
+      "j": 212,
+      "J": 1
+    },
+    "beat_references": 2483,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "223",
+    "annotations": 2643,
+    "symbols": {
+      "+": 28,
+      "N": 2029,
+      "V": 473,
+      "A": 72,
+      "e": 16,
+      "F": 14,
+      "~": 10,
+      "a": 1
+    },
+    "beat_symbols": {
+      "N": 2029,
+      "V": 473,
+      "A": 72,
+      "e": 16,
+      "F": 14,
+      "a": 1
+    },
+    "beat_references": 2605,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "228",
+    "annotations": 2141,
+    "symbols": {
+      "+": 41,
+      "N": 1688,
+      "|": 24,
+      "V": 362,
+      "~": 20,
+      "A": 3,
+      "\"": 3
+    },
+    "beat_symbols": {
+      "N": 1688,
+      "V": 362,
+      "A": 3
+    },
+    "beat_references": 2053,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "230",
+    "annotations": 2466,
+    "symbols": {
+      "+": 207,
+      "N": 2255,
+      "~": 2,
+      "|": 1,
+      "V": 1
+    },
+    "beat_symbols": {
+      "N": 2255,
+      "V": 1
+    },
+    "beat_references": 2256,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "231",
+    "annotations": 2011,
+    "symbols": {
+      "+": 11,
+      "R": 1254,
+      "\"": 427,
+      "N": 314,
+      "x": 2,
+      "A": 1,
+      "V": 2
+    },
+    "beat_symbols": {
+      "R": 1254,
+      "N": 314,
+      "A": 1,
+      "V": 2
+    },
+    "beat_references": 1571,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "232",
+    "annotations": 1816,
+    "symbols": {
+      "+": 1,
+      "R": 397,
+      "A": 1382,
+      "~": 35,
+      "j": 1
+    },
+    "beat_symbols": {
+      "R": 397,
+      "A": 1382,
+      "j": 1
+    },
+    "beat_references": 1780,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "233",
+    "annotations": 3152,
+    "symbols": {
+      "+": 71,
+      "V": 831,
+      "N": 2230,
+      "A": 7,
+      "F": 11,
+      "|": 2
+    },
+    "beat_symbols": {
+      "V": 831,
+      "N": 2230,
+      "A": 7,
+      "F": 11
+    },
+    "beat_references": 3079,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "mitdb",
+    "record": "234",
+    "annotations": 2764,
+    "symbols": {
+      "+": 3,
+      "N": 2700,
+      "~": 8,
+      "J": 50,
+      "V": 3
+    },
+    "beat_symbols": {
+      "N": 2700,
+      "J": 50,
+      "V": 3
+    },
+    "beat_references": 2753,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "nstdb",
+    "record": "118e00",
+    "annotations": 2301,
+    "symbols": {
+      "+": 1,
+      "R": 2166,
+      "V": 16,
+      "A": 96,
+      "x": 10,
+      "~": 12
+    },
+    "beat_symbols": {
+      "R": 2166,
+      "V": 16,
+      "A": 96
+    },
+    "beat_references": 2278,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "nstdb",
+    "record": "118e06",
+    "annotations": 2301,
+    "symbols": {
+      "+": 1,
+      "R": 2166,
+      "V": 16,
+      "A": 96,
+      "x": 10,
+      "~": 12
+    },
+    "beat_symbols": {
+      "R": 2166,
+      "V": 16,
+      "A": 96
+    },
+    "beat_references": 2278,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "nstdb",
+    "record": "118e12",
+    "annotations": 2301,
+    "symbols": {
+      "+": 1,
+      "R": 2166,
+      "V": 16,
+      "A": 96,
+      "x": 10,
+      "~": 12
+    },
+    "beat_symbols": {
+      "R": 2166,
+      "V": 16,
+      "A": 96
+    },
+    "beat_references": 2278,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "nstdb",
+    "record": "118e18",
+    "annotations": 2301,
+    "symbols": {
+      "+": 1,
+      "R": 2166,
+      "V": 16,
+      "A": 96,
+      "x": 10,
+      "~": 12
+    },
+    "beat_symbols": {
+      "R": 2166,
+      "V": 16,
+      "A": 96
+    },
+    "beat_references": 2278,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "nstdb",
+    "record": "118e24",
+    "annotations": 2301,
+    "symbols": {
+      "+": 1,
+      "R": 2166,
+      "V": 16,
+      "A": 96,
+      "x": 10,
+      "~": 12
+    },
+    "beat_symbols": {
+      "R": 2166,
+      "V": 16,
+      "A": 96
+    },
+    "beat_references": 2278,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "nstdb",
+    "record": "118e_6",
+    "annotations": 2301,
+    "symbols": {
+      "+": 1,
+      "R": 2166,
+      "V": 16,
+      "A": 96,
+      "x": 10,
+      "~": 12
+    },
+    "beat_symbols": {
+      "R": 2166,
+      "V": 16,
+      "A": 96
+    },
+    "beat_references": 2278,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "nstdb",
+    "record": "119e00",
+    "annotations": 2094,
+    "symbols": {
+      "+": 103,
+      "N": 1543,
+      "V": 444,
+      "~": 4
+    },
+    "beat_symbols": {
+      "N": 1543,
+      "V": 444
+    },
+    "beat_references": 1987,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "nstdb",
+    "record": "119e06",
+    "annotations": 2094,
+    "symbols": {
+      "+": 103,
+      "N": 1543,
+      "V": 444,
+      "~": 4
+    },
+    "beat_symbols": {
+      "N": 1543,
+      "V": 444
+    },
+    "beat_references": 1987,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "nstdb",
+    "record": "119e12",
+    "annotations": 2094,
+    "symbols": {
+      "+": 103,
+      "N": 1543,
+      "V": 444,
+      "~": 4
+    },
+    "beat_symbols": {
+      "N": 1543,
+      "V": 444
+    },
+    "beat_references": 1987,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "nstdb",
+    "record": "119e18",
+    "annotations": 2094,
+    "symbols": {
+      "+": 103,
+      "N": 1543,
+      "V": 444,
+      "~": 4
+    },
+    "beat_symbols": {
+      "N": 1543,
+      "V": 444
+    },
+    "beat_references": 1987,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "nstdb",
+    "record": "119e24",
+    "annotations": 2094,
+    "symbols": {
+      "+": 103,
+      "N": 1543,
+      "V": 444,
+      "~": 4
+    },
+    "beat_symbols": {
+      "N": 1543,
+      "V": 444
+    },
+    "beat_references": 1987,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  },
+  {
+    "database": "nstdb",
+    "record": "119e_6",
+    "annotations": 2094,
+    "symbols": {
+      "+": 103,
+      "N": 1543,
+      "V": 444,
+      "~": 4
+    },
+    "beat_symbols": {
+      "N": 1543,
+      "V": 444
+    },
+    "beat_references": 1987,
+    "flutter_intervals": [],
+    "flutter_seconds": 0.0
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "scope": "Step 8 generated preparation artifacts, not protected historical baseline artifacts",
+  "files": {
+    "backend/research/step8-output/historical-measurement-extension.json": {
+      "bytes": 4979321,
+      "sha256": "c5707b186ac401536334715391685aad8f90272ad34f203cf2015dd2f4af7640"
+    },
+    "backend/research/step8-output/development-diagnostic-v1/R1.zip": {
+      "bytes": 245598,
+      "sha256": "45b00ad4a5a6c2bd8bd34cc49b08e66c3784a7a44d760690aa15c54d8bd7b9da"
+    },
+    "backend/research/step8-output/development-diagnostic-v1/R2.zip": {
+      "bytes": 245599,
+      "sha256": "229c805a2a65fb04b7d0ae042d6d904a89145d93a053d7a9fbcd64cfe48b2f97"
+    },
+    "backend/research/step8-output/development-diagnostic-v1/custodian/diagnostics.json": {
+      "bytes": 26414,
+      "sha256": "92249cca2878e2becac6df11eddb97b2c8e03f4adf0f1b0186d54cc027b83629"
+    },
+    "backend/research/step8-output/development-diagnostic-v1/custodian/manifest.json": {
+      "bytes": 8470,
+      "sha256": "556c35fc18aeb6631ec6e76032fd3180e303b9f187a4ac570fb3f5de7def3ba8"
+    },
+    "backend/research/step8-output/development-diagnostic-v1/custodian/reviewer-registry.template.json": {
+      "bytes": 278,
+      "sha256": "b6cefccb3f9bf505190bfebe8cdcb74ecb6781cb78f02f326022456daebc19a6"
+    },
+    "backend/research/step8-output/development-diagnostic-v1/R1/index.html": {
+      "bytes": 1702356,
+      "sha256": "ea7d126ca00d5ae07b69533d2c97f1a330ebabf7c7bc767eff2b090fff99dec3"
+    },
+    "backend/research/step8-output/development-diagnostic-v1/R2/index.html": {
+      "bytes": 1702356,
+      "sha256": "a152b2bcb1c5bb2015f49c11ab67cb8f7778542b784f1cab3dc1a716521ca67c"
+    }
+  }
+}

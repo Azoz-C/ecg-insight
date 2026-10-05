@@ -1,0 +1,27 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-unlock-rerun-config-audit-v1",
+  "audited_utc": "2026-10-01T12:55:31.288315+00:00",
+  "expected": {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "credential_present": true,
+    "adapter": "OpenAICompatibleProvider"
+  },
+  "effective_sanitized": {
+    "provider": "openai",
+    "adapter": "OpenAICompatibleProvider",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "credential_present": true,
+    "sanitized_endpoint": "https://api.openai.com/v1",
+    "timeout_seconds": 45,
+    "max_completion_tokens": 1400
+  },
+  "configuration_source": "Application Settings resolved from runtime environment and ignored root .env",
+  "credential_value_recorded": false,
+  "credential_logged": false,
+  "configuration_ready": true,
+  "classification": "READY_FOR_SINGLE_SMOKE_REQUEST",
+  "external_requests_made": 0
+}

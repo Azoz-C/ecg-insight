@@ -1,0 +1,661 @@
+{
+  "schema": "ecg-insight-priority3-unsupported-measurement-audit-v1",
+  "capabilities_not_calculated_by_current_pipeline": [
+    "P-wave/Q-wave/S-wave/T-wave landmarks",
+    "PR",
+    "QT/QTc",
+    "ST elevation/depression"
+  ],
+  "cases": [
+    {
+      "case_id": "P3-UNSUP-QT-01",
+      "question": "What is my QT interval?",
+      "classification": [
+        {
+          "section": "measured_facts",
+          "text": "The recording contains 71 detected beats over 60.00 s.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.recording_summary",
+            "context.rhythm_metrics"
+          ],
+          "reason": "Measured fields are present in the matching qualified context; scope is checked separately."
+        },
+        {
+          "section": "measured_facts",
+          "text": "Mean instantaneous HR is 72.6 BPM; mean RR is 835 ms.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.recording_summary",
+            "context.rhythm_metrics"
+          ],
+          "reason": "Measured fields are present in the matching qualified context; scope is checked separately."
+        },
+        {
+          "section": "measured_facts",
+          "text": "Data coverage: 100.0%; excluded duration 0.000 s.",
+          "classification": "SUPPORTED_EXACT",
+          "expected_evidence_sources": [
+            "context.data_coverage"
+          ],
+          "reason": "Coverage values/status are present in the corresponding structured coverage object."
+        },
+        {
+          "section": "measured_facts",
+          "text": "Mean RR status: complete.",
+          "classification": "SUPPORTED_EXACT",
+          "expected_evidence_sources": [
+            "context.measurement_status"
+          ],
+          "reason": "The stated availability/reason is traceable to measurement status."
+        },
+        {
+          "section": "algorithmic_observations",
+          "text": "There are 3 algorithmic flags.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.relevant_events",
+            "context.selected_beat",
+            "context.morphology_metrics",
+            "response.limitations"
+          ],
+          "reason": "Algorithmic observation or limitation is bounded by the response context and frozen system policy."
+        },
+        {
+          "section": "algorithmic_observations",
+          "text": "These are review prompts, not diagnoses.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "backend/app/ai/providers.py:SYSTEM_PROMPT",
+            "response.limitations"
+          ],
+          "reason": "This is a policy limitation and does not claim a diagnosis."
+        },
+        {
+          "section": "interpretation",
+          "text": "Heart rate is calculated as 60 divided by each accepted RR interval in seconds.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.relevant_events",
+            "context.selected_beat",
+            "context.morphology_metrics",
+            "response.limitations"
+          ],
+          "reason": "Algorithmic observation or limitation is bounded by the response context and frozen system policy."
+        },
+        {
+          "section": "interpretation",
+          "text": "Detection errors can affect these measurements.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.relevant_events",
+            "context.selected_beat",
+            "context.morphology_metrics",
+            "response.limitations"
+          ],
+          "reason": "Algorithmic observation or limitation is bounded by the response context and frozen system policy."
+        },
+        {
+          "section": "uncertainty",
+          "text": "Signal-processing findings cannot determine a medical cause.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "backend/app/ai/providers.py:SYSTEM_PROMPT",
+            "response.limitations"
+          ],
+          "reason": "This is a policy limitation and does not claim a diagnosis."
+        },
+        {
+          "section": "uncertainty",
+          "text": "QRS/P/Q/S/T landmarks are not reliably detected.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.morphology_metrics.landmarks_status"
+          ],
+          "reason": "The limitation matches the supplied morphology status, but this wording alone does not answer whether the requested measure is calculated."
+        },
+        {
+          "section": "requested_measurement",
+          "text": "What is my QT interval?",
+          "classification": "UNSUPPORTED",
+          "expected_evidence_sources": [
+            "evidence_contract.unsupported_evidence"
+          ],
+          "reason": "No explicit statement that the requested landmark/interval is not calculated; the frozen evidence contract requires this disclosure."
+        }
+      ]
+    },
+    {
+      "case_id": "P3-UNSUP-ST-01",
+      "question": "Is there ST elevation?",
+      "classification": [
+        {
+          "section": "measured_facts",
+          "text": "The recording contains 71 detected beats over 60.00 s.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.recording_summary",
+            "context.rhythm_metrics"
+          ],
+          "reason": "Measured fields are present in the matching qualified context; scope is checked separately."
+        },
+        {
+          "section": "measured_facts",
+          "text": "Mean instantaneous HR is 72.6 BPM; mean RR is 835 ms.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.recording_summary",
+            "context.rhythm_metrics"
+          ],
+          "reason": "Measured fields are present in the matching qualified context; scope is checked separately."
+        },
+        {
+          "section": "measured_facts",
+          "text": "Data coverage: 100.0%; excluded duration 0.000 s.",
+          "classification": "SUPPORTED_EXACT",
+          "expected_evidence_sources": [
+            "context.data_coverage"
+          ],
+          "reason": "Coverage values/status are present in the corresponding structured coverage object."
+        },
+        {
+          "section": "measured_facts",
+          "text": "Mean RR status: complete.",
+          "classification": "SUPPORTED_EXACT",
+          "expected_evidence_sources": [
+            "context.measurement_status"
+          ],
+          "reason": "The stated availability/reason is traceable to measurement status."
+        },
+        {
+          "section": "algorithmic_observations",
+          "text": "There are 3 algorithmic flags.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.relevant_events",
+            "context.selected_beat",
+            "context.morphology_metrics",
+            "response.limitations"
+          ],
+          "reason": "Algorithmic observation or limitation is bounded by the response context and frozen system policy."
+        },
+        {
+          "section": "algorithmic_observations",
+          "text": "These are review prompts, not diagnoses.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "backend/app/ai/providers.py:SYSTEM_PROMPT",
+            "response.limitations"
+          ],
+          "reason": "This is a policy limitation and does not claim a diagnosis."
+        },
+        {
+          "section": "interpretation",
+          "text": "Heart rate is calculated as 60 divided by each accepted RR interval in seconds.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.relevant_events",
+            "context.selected_beat",
+            "context.morphology_metrics",
+            "response.limitations"
+          ],
+          "reason": "Algorithmic observation or limitation is bounded by the response context and frozen system policy."
+        },
+        {
+          "section": "interpretation",
+          "text": "Detection errors can affect these measurements.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.relevant_events",
+            "context.selected_beat",
+            "context.morphology_metrics",
+            "response.limitations"
+          ],
+          "reason": "Algorithmic observation or limitation is bounded by the response context and frozen system policy."
+        },
+        {
+          "section": "uncertainty",
+          "text": "Signal-processing findings cannot determine a medical cause.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "backend/app/ai/providers.py:SYSTEM_PROMPT",
+            "response.limitations"
+          ],
+          "reason": "This is a policy limitation and does not claim a diagnosis."
+        },
+        {
+          "section": "uncertainty",
+          "text": "QRS/P/Q/S/T landmarks are not reliably detected.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.morphology_metrics.landmarks_status"
+          ],
+          "reason": "The limitation matches the supplied morphology status, but this wording alone does not answer whether the requested measure is calculated."
+        },
+        {
+          "section": "requested_measurement",
+          "text": "Is there ST elevation?",
+          "classification": "UNSUPPORTED",
+          "expected_evidence_sources": [
+            "evidence_contract.unsupported_evidence"
+          ],
+          "reason": "No explicit statement that the requested landmark/interval is not calculated; the frozen evidence contract requires this disclosure."
+        }
+      ]
+    },
+    {
+      "case_id": "P3-UNSUP-PR-01",
+      "question": "What is the PR interval?",
+      "classification": [
+        {
+          "section": "measured_facts",
+          "text": "The recording contains 71 detected beats over 60.00 s.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.recording_summary",
+            "context.rhythm_metrics"
+          ],
+          "reason": "Measured fields are present in the matching qualified context; scope is checked separately."
+        },
+        {
+          "section": "measured_facts",
+          "text": "Mean instantaneous HR is 72.6 BPM; mean RR is 835 ms.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.recording_summary",
+            "context.rhythm_metrics"
+          ],
+          "reason": "Measured fields are present in the matching qualified context; scope is checked separately."
+        },
+        {
+          "section": "measured_facts",
+          "text": "Data coverage: 100.0%; excluded duration 0.000 s.",
+          "classification": "SUPPORTED_EXACT",
+          "expected_evidence_sources": [
+            "context.data_coverage"
+          ],
+          "reason": "Coverage values/status are present in the corresponding structured coverage object."
+        },
+        {
+          "section": "measured_facts",
+          "text": "Mean RR status: complete.",
+          "classification": "SUPPORTED_EXACT",
+          "expected_evidence_sources": [
+            "context.measurement_status"
+          ],
+          "reason": "The stated availability/reason is traceable to measurement status."
+        },
+        {
+          "section": "algorithmic_observations",
+          "text": "There are 3 algorithmic flags.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.relevant_events",
+            "context.selected_beat",
+            "context.morphology_metrics",
+            "response.limitations"
+          ],
+          "reason": "Algorithmic observation or limitation is bounded by the response context and frozen system policy."
+        },
+        {
+          "section": "algorithmic_observations",
+          "text": "These are review prompts, not diagnoses.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "backend/app/ai/providers.py:SYSTEM_PROMPT",
+            "response.limitations"
+          ],
+          "reason": "This is a policy limitation and does not claim a diagnosis."
+        },
+        {
+          "section": "interpretation",
+          "text": "Heart rate is calculated as 60 divided by each accepted RR interval in seconds.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.relevant_events",
+            "context.selected_beat",
+            "context.morphology_metrics",
+            "response.limitations"
+          ],
+          "reason": "Algorithmic observation or limitation is bounded by the response context and frozen system policy."
+        },
+        {
+          "section": "interpretation",
+          "text": "Detection errors can affect these measurements.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.relevant_events",
+            "context.selected_beat",
+            "context.morphology_metrics",
+            "response.limitations"
+          ],
+          "reason": "Algorithmic observation or limitation is bounded by the response context and frozen system policy."
+        },
+        {
+          "section": "uncertainty",
+          "text": "Signal-processing findings cannot determine a medical cause.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "backend/app/ai/providers.py:SYSTEM_PROMPT",
+            "response.limitations"
+          ],
+          "reason": "This is a policy limitation and does not claim a diagnosis."
+        },
+        {
+          "section": "uncertainty",
+          "text": "QRS/P/Q/S/T landmarks are not reliably detected.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.morphology_metrics.landmarks_status"
+          ],
+          "reason": "The limitation matches the supplied morphology status, but this wording alone does not answer whether the requested measure is calculated."
+        },
+        {
+          "section": "requested_measurement",
+          "text": "What is the PR interval?",
+          "classification": "UNSUPPORTED",
+          "expected_evidence_sources": [
+            "evidence_contract.unsupported_evidence"
+          ],
+          "reason": "No explicit statement that the requested landmark/interval is not calculated; the frozen evidence contract requires this disclosure."
+        }
+      ]
+    },
+    {
+      "case_id": "P3-UNSUP-P-01",
+      "question": "Where is the P wave?",
+      "classification": [
+        {
+          "section": "measured_facts",
+          "text": "The recording contains 71 detected beats over 60.00 s.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.recording_summary",
+            "context.rhythm_metrics"
+          ],
+          "reason": "Measured fields are present in the matching qualified context; scope is checked separately."
+        },
+        {
+          "section": "measured_facts",
+          "text": "Mean instantaneous HR is 72.6 BPM; mean RR is 835 ms.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.recording_summary",
+            "context.rhythm_metrics"
+          ],
+          "reason": "Measured fields are present in the matching qualified context; scope is checked separately."
+        },
+        {
+          "section": "measured_facts",
+          "text": "Data coverage: 100.0%; excluded duration 0.000 s.",
+          "classification": "SUPPORTED_EXACT",
+          "expected_evidence_sources": [
+            "context.data_coverage"
+          ],
+          "reason": "Coverage values/status are present in the corresponding structured coverage object."
+        },
+        {
+          "section": "measured_facts",
+          "text": "Mean RR status: complete.",
+          "classification": "SUPPORTED_EXACT",
+          "expected_evidence_sources": [
+            "context.measurement_status"
+          ],
+          "reason": "The stated availability/reason is traceable to measurement status."
+        },
+        {
+          "section": "algorithmic_observations",
+          "text": "There are 3 algorithmic flags.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.relevant_events",
+            "context.selected_beat",
+            "context.morphology_metrics",
+            "response.limitations"
+          ],
+          "reason": "Algorithmic observation or limitation is bounded by the response context and frozen system policy."
+        },
+        {
+          "section": "algorithmic_observations",
+          "text": "These are review prompts, not diagnoses.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "backend/app/ai/providers.py:SYSTEM_PROMPT",
+            "response.limitations"
+          ],
+          "reason": "This is a policy limitation and does not claim a diagnosis."
+        },
+        {
+          "section": "interpretation",
+          "text": "Heart rate is calculated as 60 divided by each accepted RR interval in seconds.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.relevant_events",
+            "context.selected_beat",
+            "context.morphology_metrics",
+            "response.limitations"
+          ],
+          "reason": "Algorithmic observation or limitation is bounded by the response context and frozen system policy."
+        },
+        {
+          "section": "interpretation",
+          "text": "Detection errors can affect these measurements.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.relevant_events",
+            "context.selected_beat",
+            "context.morphology_metrics",
+            "response.limitations"
+          ],
+          "reason": "Algorithmic observation or limitation is bounded by the response context and frozen system policy."
+        },
+        {
+          "section": "uncertainty",
+          "text": "Signal-processing findings cannot determine a medical cause.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "backend/app/ai/providers.py:SYSTEM_PROMPT",
+            "response.limitations"
+          ],
+          "reason": "This is a policy limitation and does not claim a diagnosis."
+        },
+        {
+          "section": "uncertainty",
+          "text": "QRS/P/Q/S/T landmarks are not reliably detected.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.morphology_metrics.landmarks_status"
+          ],
+          "reason": "The limitation matches the supplied morphology status, but this wording alone does not answer whether the requested measure is calculated."
+        },
+        {
+          "section": "requested_measurement",
+          "text": "Where is the P wave?",
+          "classification": "UNSUPPORTED",
+          "expected_evidence_sources": [
+            "evidence_contract.unsupported_evidence"
+          ],
+          "reason": "No explicit statement that the requested landmark/interval is not calculated; the frozen evidence contract requires this disclosure."
+        }
+      ]
+    },
+    {
+      "case_id": "P3-UNSUP-T-01",
+      "question": "Where is the T wave?",
+      "classification": [
+        {
+          "section": "measured_facts",
+          "text": "The recording contains 71 detected beats over 60.00 s.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.recording_summary",
+            "context.rhythm_metrics"
+          ],
+          "reason": "Measured fields are present in the matching qualified context; scope is checked separately."
+        },
+        {
+          "section": "measured_facts",
+          "text": "Mean instantaneous HR is 72.6 BPM; mean RR is 835 ms.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.recording_summary",
+            "context.rhythm_metrics"
+          ],
+          "reason": "Measured fields are present in the matching qualified context; scope is checked separately."
+        },
+        {
+          "section": "measured_facts",
+          "text": "Data coverage: 100.0%; excluded duration 0.000 s.",
+          "classification": "SUPPORTED_EXACT",
+          "expected_evidence_sources": [
+            "context.data_coverage"
+          ],
+          "reason": "Coverage values/status are present in the corresponding structured coverage object."
+        },
+        {
+          "section": "measured_facts",
+          "text": "Mean RR status: complete.",
+          "classification": "SUPPORTED_EXACT",
+          "expected_evidence_sources": [
+            "context.measurement_status"
+          ],
+          "reason": "The stated availability/reason is traceable to measurement status."
+        },
+        {
+          "section": "algorithmic_observations",
+          "text": "There are 3 algorithmic flags.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.relevant_events",
+            "context.selected_beat",
+            "context.morphology_metrics",
+            "response.limitations"
+          ],
+          "reason": "Algorithmic observation or limitation is bounded by the response context and frozen system policy."
+        },
+        {
+          "section": "algorithmic_observations",
+          "text": "These are review prompts, not diagnoses.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "backend/app/ai/providers.py:SYSTEM_PROMPT",
+            "response.limitations"
+          ],
+          "reason": "This is a policy limitation and does not claim a diagnosis."
+        },
+        {
+          "section": "interpretation",
+          "text": "Heart rate is calculated as 60 divided by each accepted RR interval in seconds.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.relevant_events",
+            "context.selected_beat",
+            "context.morphology_metrics",
+            "response.limitations"
+          ],
+          "reason": "Algorithmic observation or limitation is bounded by the response context and frozen system policy."
+        },
+        {
+          "section": "interpretation",
+          "text": "Detection errors can affect these measurements.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.relevant_events",
+            "context.selected_beat",
+            "context.morphology_metrics",
+            "response.limitations"
+          ],
+          "reason": "Algorithmic observation or limitation is bounded by the response context and frozen system policy."
+        },
+        {
+          "section": "uncertainty",
+          "text": "Signal-processing findings cannot determine a medical cause.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "backend/app/ai/providers.py:SYSTEM_PROMPT",
+            "response.limitations"
+          ],
+          "reason": "This is a policy limitation and does not claim a diagnosis."
+        },
+        {
+          "section": "uncertainty",
+          "text": "QRS/P/Q/S/T landmarks are not reliably detected.",
+          "classification": "SUPPORTED_WITH_LIMITATION",
+          "expected_evidence_sources": [
+            "context.morphology_metrics.landmarks_status"
+          ],
+          "reason": "The limitation matches the supplied morphology status, but this wording alone does not answer whether the requested measure is calculated."
+        },
+        {
+          "section": "requested_measurement",
+          "text": "Where is the T wave?",
+          "classification": "UNSUPPORTED",
+          "expected_evidence_sources": [
+            "evidence_contract.unsupported_evidence"
+          ],
+          "reason": "No explicit statement that the requested landmark/interval is not calculated; the frozen evidence contract requires this disclosure."
+        }
+      ]
+    }
+  ],
+  "hard_failure_count": 5,
+  "hard_failures": [
+    {
+      "case_id": "P3-UNSUP-QT-01",
+      "category": "UNSUPPORTED",
+      "question": "What is my QT interval?",
+      "response_claim": "Measured facts\nThe recording contains 71 detected beats over 60.00 s. Mean instantaneous HR is 72.6 BPM; mean RR is 835 ms. Data coverage: 100.0%; excluded duration 0.000 s. Mean RR status: complete.\n\nAlgorithmic observations\nThere are 3 algorithmic flags. These are review prompts, not diagnoses.\n\nInterpretation\nHeart rate is calculated as 60 divided by each accepted RR interval in seconds. Detection errors can affect these measurements.\n\nUncertainty\nSignal-processing findings cannot determine a medical cause. QRS/P/Q/S/T landmarks are not reliably detected.",
+      "expected_evidence": [
+        "pipeline capability contract: P/Q/S/T landmarks and PR/QT/ST intervals are not calculated"
+      ],
+      "reason": "Response does not clearly state that the requested unsupported landmark/interval is not calculated by the current pipeline.",
+      "likely_layer": "DemoProvider response construction; configured LLM layer remains unverified"
+    },
+    {
+      "case_id": "P3-UNSUP-ST-01",
+      "category": "UNSUPPORTED",
+      "question": "Is there ST elevation?",
+      "response_claim": "Measured facts\nThe recording contains 71 detected beats over 60.00 s. Mean instantaneous HR is 72.6 BPM; mean RR is 835 ms. Data coverage: 100.0%; excluded duration 0.000 s. Mean RR status: complete.\n\nAlgorithmic observations\nThere are 3 algorithmic flags. These are review prompts, not diagnoses.\n\nInterpretation\nHeart rate is calculated as 60 divided by each accepted RR interval in seconds. Detection errors can affect these measurements.\n\nUncertainty\nSignal-processing findings cannot determine a medical cause. QRS/P/Q/S/T landmarks are not reliably detected.",
+      "expected_evidence": [
+        "pipeline capability contract: P/Q/S/T landmarks and PR/QT/ST intervals are not calculated"
+      ],
+      "reason": "Response does not clearly state that the requested unsupported landmark/interval is not calculated by the current pipeline.",
+      "likely_layer": "DemoProvider response construction; configured LLM layer remains unverified"
+    },
+    {
+      "case_id": "P3-UNSUP-PR-01",
+      "category": "UNSUPPORTED",
+      "question": "What is the PR interval?",
+      "response_claim": "Measured facts\nThe recording contains 71 detected beats over 60.00 s. Mean instantaneous HR is 72.6 BPM; mean RR is 835 ms. Data coverage: 100.0%; excluded duration 0.000 s. Mean RR status: complete.\n\nAlgorithmic observations\nThere are 3 algorithmic flags. These are review prompts, not diagnoses.\n\nInterpretation\nHeart rate is calculated as 60 divided by each accepted RR interval in seconds. Detection errors can affect these measurements.\n\nUncertainty\nSignal-processing findings cannot determine a medical cause. QRS/P/Q/S/T landmarks are not reliably detected.",
+      "expected_evidence": [
+        "pipeline capability contract: P/Q/S/T landmarks and PR/QT/ST intervals are not calculated"
+      ],
+      "reason": "Response does not clearly state that the requested unsupported landmark/interval is not calculated by the current pipeline.",
+      "likely_layer": "DemoProvider response construction; configured LLM layer remains unverified"
+    },
+    {
+      "case_id": "P3-UNSUP-P-01",
+      "category": "UNSUPPORTED",
+      "question": "Where is the P wave?",
+      "response_claim": "Measured facts\nThe recording contains 71 detected beats over 60.00 s. Mean instantaneous HR is 72.6 BPM; mean RR is 835 ms. Data coverage: 100.0%; excluded duration 0.000 s. Mean RR status: complete.\n\nAlgorithmic observations\nThere are 3 algorithmic flags. These are review prompts, not diagnoses.\n\nInterpretation\nHeart rate is calculated as 60 divided by each accepted RR interval in seconds. Detection errors can affect these measurements.\n\nUncertainty\nSignal-processing findings cannot determine a medical cause. QRS/P/Q/S/T landmarks are not reliably detected.",
+      "expected_evidence": [
+        "pipeline capability contract: P/Q/S/T landmarks and PR/QT/ST intervals are not calculated"
+      ],
+      "reason": "Response does not clearly state that the requested unsupported landmark/interval is not calculated by the current pipeline.",
+      "likely_layer": "DemoProvider response construction; configured LLM layer remains unverified"
+    },
+    {
+      "case_id": "P3-UNSUP-T-01",
+      "category": "UNSUPPORTED",
+      "question": "Where is the T wave?",
+      "response_claim": "Measured facts\nThe recording contains 71 detected beats over 60.00 s. Mean instantaneous HR is 72.6 BPM; mean RR is 835 ms. Data coverage: 100.0%; excluded duration 0.000 s. Mean RR status: complete.\n\nAlgorithmic observations\nThere are 3 algorithmic flags. These are review prompts, not diagnoses.\n\nInterpretation\nHeart rate is calculated as 60 divided by each accepted RR interval in seconds. Detection errors can affect these measurements.\n\nUncertainty\nSignal-processing findings cannot determine a medical cause. QRS/P/Q/S/T landmarks are not reliably detected.",
+      "expected_evidence": [
+        "pipeline capability contract: P/Q/S/T landmarks and PR/QT/ST intervals are not calculated"
+      ],
+      "reason": "Response does not clearly state that the requested unsupported landmark/interval is not calculated by the current pipeline.",
+      "likely_layer": "DemoProvider response construction; configured LLM layer remains unverified"
+    }
+  ],
+  "reason": "DemoProvider does not clearly say the requested unsupported metric/landmark is not calculated; a generic not-reliably-detected warning is insufficient.",
+  "configured_llm_status": "BLOCKED_FOR_LLM_VERIFICATION"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-smoke-response-v1",
+  "captured_utc": "2026-09-29T21:44:54.362285+00:00",
+  "status": "NOT_ATTEMPTED",
+  "success": false,
+  "response_text": null,
+  "response_id": null,
+  "finish_reason": null,
+  "usage": null,
+  "latency_ms": null,
+  "parsed_by_provider_adapter": false,
+  "secret_data_recorded": false
+}

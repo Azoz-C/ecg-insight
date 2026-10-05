@@ -1,0 +1,140 @@
+{
+  "status": "sealed_before_new_outcome_comparisons",
+  "start_freeze_sha256": "d9cb32f38e4384484214fd3d80b0b19d51f50db294f20a910581ba828406f473",
+  "source_audit_sha256": "302ce821c9c5ba86c437dcf537a55fe32448495fd19f31f48a35f9ed7a1a71b9",
+  "unit_contract_sha256": "002ef0cee434fd62e98d164c81ec4f5ef1d584604d2be8e3eb8acb8d6fe24ef8",
+  "evaluator": {
+    "path": "backend/research/priority2/evaluation.py",
+    "sha256": "dffac7203c696a9875e0b48753b9d37925b4136282e147b0b0cc2d77b5c21e49",
+    "tolerance_seconds": 0.15,
+    "matching": "existing inclusive 150 ms one-to-one evaluator; unchanged"
+  },
+  "variants": [
+    {
+      "id": "XQRS-431-default-learn-true",
+      "kind": "faithful_baseline",
+      "learn": true,
+      "config": "exact installed default XQRS.Conf; no overrides",
+      "core_mutations": [],
+      "reference": "reuse verified immutable architecture-cycle baseline outputs and trace evidence; regenerate only if a provenance/hash assertion fails"
+    },
+    {
+      "id": "XQRS-431-default-learn-false-diagnostic",
+      "kind": "isolated_diagnostic_ablation",
+      "learn": false,
+      "config": "exact installed default XQRS.Conf; no overrides",
+      "core_mutations": [],
+      "combination_with_other_ablations": false,
+      "candidate_eligible": false
+    },
+    {
+      "id": "xqrs_initial_state_ablation",
+      "kind": "conditional_isolated_research_ablation",
+      "learn": true,
+      "condition": "Run only if boundary trace proves a frozen boundary miss is caused solely by an artificial initial last_qrs_ind before any accepted same-span detector QRS, with no same-span accepted QRS preceding the rejected peak.",
+      "exact_change": "For the first detector decision while last_qrs_peak_num is None, evaluate the unchanged MWI threshold and normal QRS checks without applying the artificial initial refractory comparison. After the first accepted QRS, use upstream refractory logic unchanged. No threshold, RR, learning, filter, wavelet, backsearch, or parameter changes.",
+      "candidate_eligible": "only after complete isolated full-matrix tradeoff and explicit justified registration"
+    }
+  ],
+  "other_diagnostics": [
+    {
+      "id": "detector_false_positive_mechanistic_audit",
+      "kind": "observational_no_algorithm_change",
+      "scope": "every unmatched XQRS output in full MIT-BIH, each 592 gap descendant, each same-side context span and NSTDB intervals where attribution is available",
+      "fields": [
+        "span and coordinates",
+        "boundary distances",
+        "learned/default initialization",
+        "normal/backsearch origin",
+        "MWI amplitude",
+        "threshold and margin/ratio",
+        "RR state",
+        "previous/next accepted QRS",
+        "nearest eligible reference distance",
+        "NSTDB condition"
+      ]
+    },
+    {
+      "id": "backsearch_contribution_audit",
+      "kind": "observational_no_algorithm_change",
+      "scope": "classify accepted XQRS outputs as normal or backsearch; no backsearch ablation is planned"
+    },
+    {
+      "id": "unit_scale_engineering_diagnostic",
+      "kind": "synthetic_only",
+      "rates_hz": [
+        250,
+        360,
+        500
+      ],
+      "base_signal": "predeclared 20 s deterministic QRS-like pulse train in mV from the frozen architecture engineering construction",
+      "multipliers": [
+        0.01,
+        0.1,
+        1,
+        10,
+        100
+      ],
+      "learn_values": [
+        true,
+        false
+      ],
+      "purpose": "learning/fallback and threshold scale behavior only; cannot authorize Unknown units"
+    },
+    {
+      "id": "native_vs_localized_and_measurement_integration",
+      "kind": "fixed_semantic_comparison",
+      "localization": "unchanged frozen display-filtered same-span ±100 ms local absolute extremum against ±300 ms median",
+      "coordinates": {
+        "native": "event identity, detection timing, RR and HR",
+        "localized": "optional descriptive local-amplitude anchor and alternative fixed-window center only"
+      },
+      "beat_window_samples": "existing fixed 250 ms before / 450 ms after (rounding unchanged)",
+      "anatomical_claim": false
+    }
+  ],
+  "fixed_matrix": {
+    "mit_bih": "48 records × both channels; per-record/channel and symbol metrics; timing/runtime/status",
+    "below_threshold_sentinel": "exact frozen 8,920 reference rows",
+    "record_104": "record 104 channel 0, all references plus 998 frozen below-threshold references; sentinel only",
+    "immediate_boundary": "exact 200 frozen boundary/reference pairs plus paired uninterrupted controls",
+    "gaps": "all 592 exact manifest descendants; fresh state per observed span; exclusions unchanged",
+    "context": "exact 330 strata × 36 ordered same-side pre/post contexts",
+    "short_spans": "all fixed short-span cases in gap descendants and context grid; no cutoff inference",
+    "nstdb": "records 118/119, all existing channels/SNR/clean-noisy intervals from frozen schedule",
+    "engineering": "250/360/500 Hz; calibrated mV, exact conversions, Unknown rejection, flat, near-flat, low/high finite and short inputs"
+  },
+  "unit_experiments": {
+    "mV": "direct; compare exact convertible-input equivalence",
+    "microvolt": "same physical waveform expressed in µV and converted to mV",
+    "volt": "same physical waveform expressed in V and converted to mV",
+    "adc": "only explicit supplied calibration metadata",
+    "unknown": "must return structured unavailable status before native XQRS invocation"
+  },
+  "production_inference_inputs": [
+    "samples",
+    "sampling frequency",
+    "valid unit/calibration metadata",
+    "Priority #1 span boundaries/provenance"
+  ],
+  "forbidden": [
+    "parameter search",
+    "learn=False candidate selection by score",
+    "record/channel/symbol conditioned inference",
+    "reference labels at inference",
+    "quality-model gating",
+    "detector ensemble/fallback",
+    "cross-gap samples or state",
+    "new annotated datasets",
+    "candidate lock",
+    "Phase 4",
+    "Priority #3",
+    "production edits"
+  ],
+  "candidate_limit": 2,
+  "candidate_ids": [
+    "R2R-C03",
+    "R2R-C04"
+  ],
+  "candidate_registration_timing": "only after all permitted isolated experiments finish; no candidate is pre-registered or locked"
+}

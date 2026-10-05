@@ -1,23 +1,35 @@
 'use client';
 import { useState } from 'react';
+import { ValidityNotice } from '@/components/ecg/validity-notice';
+import { DataCoverageNotice } from './data-coverage';
 import { ScanLine, Sparkles, X, Plus, ArrowRightLeft } from 'lucide-react';
 import { format } from '@/lib/api';
-import type { Region, Segment } from '@/types/ecg';
+import type { MeasurementStatus, Region, Segment } from '@/types/ecg';
 export function MiniMetric({
   label,
   value,
   unit = '',
+  status,
 }: {
   label: string;
   value: string;
   unit?: string;
+  status?: MeasurementStatus;
 }) {
   return (
     <div className="mini-metric">
       <span>{label}</span>
       <strong>
-        {value} {unit}
+        {status?.status === 'unavailable' || value === '—' || value === 'null'
+          ? 'Unavailable'
+          : `${value} ${unit}`}
+        {status?.status === 'partial' && ' · Partial'}
       </strong>
+      {status?.status === 'unavailable' && (
+        <small style={{ display: 'block', marginTop: 4 }}>
+          {status.reasons.join(', ').replaceAll('_', ' ')}
+        </small>
+      )}
     </div>
   );
 }
@@ -85,20 +97,24 @@ export function SegmentPanel({
               />
               <MiniMetric
                 label="Detected beats"
-                value={String(segment.beats)}
+                status={segment.qualified?.measurement_status.beats}
+                value={format(segment.beats, 0)}
               />
               <MiniMetric
                 label="Mean HR"
+                status={segment.qualified?.measurement_status.mean_hr}
                 value={format(segment.rhythm.mean_hr)}
                 unit="BPM"
               />
               <MiniMetric
                 label="Mean RR"
+                status={segment.qualified?.measurement_status.mean_rr}
                 value={format(segment.rhythm.mean_rr, 0)}
                 unit="ms"
               />
               <MiniMetric
                 label="RR variability"
+                status={segment.qualified?.measurement_status.sdrr}
                 value={format(segment.rhythm.sdrr)}
                 unit="ms"
               />
@@ -115,6 +131,9 @@ export function SegmentPanel({
               />
               <MiniMetric
                 label="Morphology correlation"
+                status={
+                  segment.qualified?.measurement_status.morphology_similarity
+                }
                 value={format(segment.morphology_similarity, 3)}
               />
               <MiniMetric
@@ -130,6 +149,8 @@ export function SegmentPanel({
             </p>
           )}
           <div className="selection-actions">
+            {segment && <DataCoverageNotice value={segment.qualified} />}
+            {segment && <ValidityNotice quality={segment.quality} />}
             <button
               className="button small"
               onClick={onAnalyze}

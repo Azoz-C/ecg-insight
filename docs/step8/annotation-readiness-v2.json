@@ -1,0 +1,279 @@
+{
+  "status": "pilot_source_windows_prepared_awaiting_reviewers_and_target_labels",
+  "qualified_new_windows": 400,
+  "qualified_new_patients": 20,
+  "reviewer_responses": 0,
+  "targets": {
+    "development_pilot": {
+      "windows": 400,
+      "patients": 20
+    },
+    "calibration": {
+      "windows": 400,
+      "patients": 20
+    },
+    "final": {
+      "windows": 800,
+      "patients": 40
+    }
+  },
+  "blocking_dependencies": [
+    "Assign two qualified independent reviewers and a third adjudicator.",
+    "Obtain direct QRS labels and verify readable/unreadable patient support; source URD enrichment was unavailable.",
+    "Complete qualified failure-mechanism review before fitting.",
+    "Collect prediction-independent calibration and final annotations from reserved patients.",
+    "Qualify an independent second acquisition domain for final evaluation."
+  ],
+  "rule": "Diagnostic packets count as zero new-patient annotation windows; no substitute historical patients or artificial labels.",
+  "qualification_level": "Source identity, intervals, lead and retained waveform provenance; no expert labels yet.",
+  "pilot_packet_hash": "ace3efab732865581b2d394a12f29952d0e1901cc2ccabbf934b89688ff9cbae",
+  "sampling_strata": {
+    "uniform_time": 80,
+    "source_abnormal_beat": 80,
+    "relative_low_amplitude": 40,
+    "uniform_fallback": 200
+  },
+  "sampling_shortfalls": [
+    {
+      "patient_id": "003",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "003",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "004",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "004",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "010",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "010",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "012",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "012",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "022",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "022",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "026",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "026",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "027",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "027",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "035",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "035",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "039",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "039",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "045",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "045",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "046",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "046",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "047",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "047",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "053",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "053",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "059",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "059",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "065",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "065",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "067",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "067",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "068",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "068",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "069",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "069",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "075",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "075",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "079",
+      "stratum": "source_urd_interior",
+      "requested": 6,
+      "available_selected": 0
+    },
+    {
+      "patient_id": "079",
+      "stratum": "source_urd_boundary",
+      "requested": 4,
+      "available_selected": 0
+    }
+  ],
+  "model_fitting_permitted": false
+}

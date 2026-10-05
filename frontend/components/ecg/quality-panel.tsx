@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { ValidityNotice } from '@/components/ecg/validity-notice';
 import { Choice } from '@/components/controls';
 import { format, post, timeLabel } from '@/lib/api';
 import type {
@@ -33,7 +34,8 @@ const classText: Record<number, string> = {
 const reviewText: Record<string, string> = {
   poor_quality: 'Research model indicates poor quality',
   requires_review: 'Requires review',
-  no_additional_warning: 'No additional severe-noise warning detected.',
+  no_additional_warning:
+    'No automatic warning. This does not establish readability.',
   unavailable: 'Staged review assessment unavailable',
 };
 function FeatureGrid({
@@ -83,6 +85,7 @@ export function QualityPanel({
     setError('');
     try {
       await post(`/ecg/${recording.id}/quality`, config);
+      setSelected(null);
       onRefresh();
     } catch (e) {
       setError((e as Error).message);
@@ -106,6 +109,8 @@ export function QualityPanel({
         </div>
       </div>
       <h3>Primary Quality</h3>
+      <ValidityNotice quality={q} />
+      {selected && <ValidityNotice quality={selected} />}
       {primary?.qdb_quality_class ? (
         <>
           <p>
@@ -142,9 +147,13 @@ export function QualityPanel({
         <>
           <p>
             {q.severe_noise_flagged_regions > 0 ? (
-              <strong>Severe-noise warning detected — review recommended.</strong>
+              <strong>
+                Severe-noise warning detected — review recommended.
+              </strong>
+            ) : q.assessment_status === 'available' ? (
+              'No automatic warning. This does not establish readability.'
             ) : (
-              'No additional severe-noise warning detected.'
+              'Review required: incomplete assessment coverage.'
             )}
           </p>
           {q.severe_noise_regions.length > 1 && (

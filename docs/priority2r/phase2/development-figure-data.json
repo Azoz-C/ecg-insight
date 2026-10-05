@@ -1,0 +1,8 @@
+{
+  "boundary-endpoint.png": "gap-ablation-distance.csv: endpoint_off, distance_sweep",
+  "boundary-threshold-origin.png": "gap-ablation-distance.csv: global_threshold_origin, distance_sweep",
+  "oracle-stages.png": "filter-oracle-analysis.csv: distance_sweep, sequential controls",
+  "candidate-record-tradeoffs.png": "full-ablation-metrics.csv, candidate-registry.json",
+  "candidate-boundary-tradeoffs.png": "gap-ablation-distance.csv, candidate-registry.json: distance_sweep",
+  "timing-offset-quantiles.png": "full-ablation-pooled.csv: both individual channels; signed p5/p50/p95"
+}

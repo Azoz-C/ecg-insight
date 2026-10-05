@@ -1,0 +1,1514 @@
+[
+  {
+    "record": "118e00",
+    "parent_record": "118",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 0,
+    "end": 108000,
+    "condition": "initial_clean"
+  },
+  {
+    "record": "118e00",
+    "parent_record": "118",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 108000,
+    "end": 151200,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e00",
+    "parent_record": "118",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 151200,
+    "end": 194400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e00",
+    "parent_record": "118",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 194400,
+    "end": 237600,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e00",
+    "parent_record": "118",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 237600,
+    "end": 280800,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e00",
+    "parent_record": "118",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 280800,
+    "end": 324000,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e00",
+    "parent_record": "118",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 324000,
+    "end": 367200,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e00",
+    "parent_record": "118",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 367200,
+    "end": 410400,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e00",
+    "parent_record": "118",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 410400,
+    "end": 453600,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e00",
+    "parent_record": "118",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 453600,
+    "end": 496800,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e00",
+    "parent_record": "118",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 496800,
+    "end": 540000,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e00",
+    "parent_record": "118",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 540000,
+    "end": 583200,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e00",
+    "parent_record": "118",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 583200,
+    "end": 626400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e00",
+    "parent_record": "118",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 626400,
+    "end": 650000,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e06",
+    "parent_record": "118",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 0,
+    "end": 108000,
+    "condition": "initial_clean"
+  },
+  {
+    "record": "118e06",
+    "parent_record": "118",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 108000,
+    "end": 151200,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e06",
+    "parent_record": "118",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 151200,
+    "end": 194400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e06",
+    "parent_record": "118",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 194400,
+    "end": 237600,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e06",
+    "parent_record": "118",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 237600,
+    "end": 280800,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e06",
+    "parent_record": "118",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 280800,
+    "end": 324000,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e06",
+    "parent_record": "118",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 324000,
+    "end": 367200,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e06",
+    "parent_record": "118",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 367200,
+    "end": 410400,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e06",
+    "parent_record": "118",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 410400,
+    "end": 453600,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e06",
+    "parent_record": "118",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 453600,
+    "end": 496800,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e06",
+    "parent_record": "118",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 496800,
+    "end": 540000,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e06",
+    "parent_record": "118",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 540000,
+    "end": 583200,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e06",
+    "parent_record": "118",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 583200,
+    "end": 626400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e06",
+    "parent_record": "118",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 626400,
+    "end": 650000,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e12",
+    "parent_record": "118",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 0,
+    "end": 108000,
+    "condition": "initial_clean"
+  },
+  {
+    "record": "118e12",
+    "parent_record": "118",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 108000,
+    "end": 151200,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e12",
+    "parent_record": "118",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 151200,
+    "end": 194400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e12",
+    "parent_record": "118",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 194400,
+    "end": 237600,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e12",
+    "parent_record": "118",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 237600,
+    "end": 280800,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e12",
+    "parent_record": "118",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 280800,
+    "end": 324000,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e12",
+    "parent_record": "118",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 324000,
+    "end": 367200,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e12",
+    "parent_record": "118",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 367200,
+    "end": 410400,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e12",
+    "parent_record": "118",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 410400,
+    "end": 453600,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e12",
+    "parent_record": "118",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 453600,
+    "end": 496800,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e12",
+    "parent_record": "118",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 496800,
+    "end": 540000,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e12",
+    "parent_record": "118",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 540000,
+    "end": 583200,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e12",
+    "parent_record": "118",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 583200,
+    "end": 626400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e12",
+    "parent_record": "118",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 626400,
+    "end": 650000,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e18",
+    "parent_record": "118",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 0,
+    "end": 108000,
+    "condition": "initial_clean"
+  },
+  {
+    "record": "118e18",
+    "parent_record": "118",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 108000,
+    "end": 151200,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e18",
+    "parent_record": "118",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 151200,
+    "end": 194400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e18",
+    "parent_record": "118",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 194400,
+    "end": 237600,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e18",
+    "parent_record": "118",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 237600,
+    "end": 280800,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e18",
+    "parent_record": "118",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 280800,
+    "end": 324000,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e18",
+    "parent_record": "118",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 324000,
+    "end": 367200,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e18",
+    "parent_record": "118",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 367200,
+    "end": 410400,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e18",
+    "parent_record": "118",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 410400,
+    "end": 453600,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e18",
+    "parent_record": "118",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 453600,
+    "end": 496800,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e18",
+    "parent_record": "118",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 496800,
+    "end": 540000,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e18",
+    "parent_record": "118",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 540000,
+    "end": 583200,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e18",
+    "parent_record": "118",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 583200,
+    "end": 626400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e18",
+    "parent_record": "118",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 626400,
+    "end": 650000,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e24",
+    "parent_record": "118",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 0,
+    "end": 108000,
+    "condition": "initial_clean"
+  },
+  {
+    "record": "118e24",
+    "parent_record": "118",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 108000,
+    "end": 151200,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e24",
+    "parent_record": "118",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 151200,
+    "end": 194400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e24",
+    "parent_record": "118",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 194400,
+    "end": 237600,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e24",
+    "parent_record": "118",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 237600,
+    "end": 280800,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e24",
+    "parent_record": "118",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 280800,
+    "end": 324000,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e24",
+    "parent_record": "118",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 324000,
+    "end": 367200,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e24",
+    "parent_record": "118",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 367200,
+    "end": 410400,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e24",
+    "parent_record": "118",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 410400,
+    "end": 453600,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e24",
+    "parent_record": "118",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 453600,
+    "end": 496800,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e24",
+    "parent_record": "118",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 496800,
+    "end": 540000,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e24",
+    "parent_record": "118",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 540000,
+    "end": 583200,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e24",
+    "parent_record": "118",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 583200,
+    "end": 626400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e24",
+    "parent_record": "118",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 626400,
+    "end": 650000,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e_6",
+    "parent_record": "118",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 0,
+    "end": 108000,
+    "condition": "initial_clean"
+  },
+  {
+    "record": "118e_6",
+    "parent_record": "118",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 108000,
+    "end": 151200,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e_6",
+    "parent_record": "118",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 151200,
+    "end": 194400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e_6",
+    "parent_record": "118",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 194400,
+    "end": 237600,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e_6",
+    "parent_record": "118",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 237600,
+    "end": 280800,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e_6",
+    "parent_record": "118",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 280800,
+    "end": 324000,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e_6",
+    "parent_record": "118",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 324000,
+    "end": 367200,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e_6",
+    "parent_record": "118",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 367200,
+    "end": 410400,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e_6",
+    "parent_record": "118",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 410400,
+    "end": 453600,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e_6",
+    "parent_record": "118",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 453600,
+    "end": 496800,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e_6",
+    "parent_record": "118",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 496800,
+    "end": 540000,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e_6",
+    "parent_record": "118",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 540000,
+    "end": 583200,
+    "condition": "noisy"
+  },
+  {
+    "record": "118e_6",
+    "parent_record": "118",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 583200,
+    "end": 626400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "118e_6",
+    "parent_record": "118",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 626400,
+    "end": 650000,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e00",
+    "parent_record": "119",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 0,
+    "end": 108000,
+    "condition": "initial_clean"
+  },
+  {
+    "record": "119e00",
+    "parent_record": "119",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 108000,
+    "end": 151200,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e00",
+    "parent_record": "119",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 151200,
+    "end": 194400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e00",
+    "parent_record": "119",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 194400,
+    "end": 237600,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e00",
+    "parent_record": "119",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 237600,
+    "end": 280800,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e00",
+    "parent_record": "119",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 280800,
+    "end": 324000,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e00",
+    "parent_record": "119",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 324000,
+    "end": 367200,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e00",
+    "parent_record": "119",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 367200,
+    "end": 410400,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e00",
+    "parent_record": "119",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 410400,
+    "end": 453600,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e00",
+    "parent_record": "119",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 453600,
+    "end": 496800,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e00",
+    "parent_record": "119",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 496800,
+    "end": 540000,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e00",
+    "parent_record": "119",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 540000,
+    "end": 583200,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e00",
+    "parent_record": "119",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 583200,
+    "end": 626400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e00",
+    "parent_record": "119",
+    "snr_db": 0,
+    "fs": 360,
+    "start": 626400,
+    "end": 650000,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e06",
+    "parent_record": "119",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 0,
+    "end": 108000,
+    "condition": "initial_clean"
+  },
+  {
+    "record": "119e06",
+    "parent_record": "119",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 108000,
+    "end": 151200,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e06",
+    "parent_record": "119",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 151200,
+    "end": 194400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e06",
+    "parent_record": "119",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 194400,
+    "end": 237600,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e06",
+    "parent_record": "119",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 237600,
+    "end": 280800,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e06",
+    "parent_record": "119",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 280800,
+    "end": 324000,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e06",
+    "parent_record": "119",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 324000,
+    "end": 367200,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e06",
+    "parent_record": "119",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 367200,
+    "end": 410400,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e06",
+    "parent_record": "119",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 410400,
+    "end": 453600,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e06",
+    "parent_record": "119",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 453600,
+    "end": 496800,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e06",
+    "parent_record": "119",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 496800,
+    "end": 540000,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e06",
+    "parent_record": "119",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 540000,
+    "end": 583200,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e06",
+    "parent_record": "119",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 583200,
+    "end": 626400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e06",
+    "parent_record": "119",
+    "snr_db": 6,
+    "fs": 360,
+    "start": 626400,
+    "end": 650000,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e12",
+    "parent_record": "119",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 0,
+    "end": 108000,
+    "condition": "initial_clean"
+  },
+  {
+    "record": "119e12",
+    "parent_record": "119",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 108000,
+    "end": 151200,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e12",
+    "parent_record": "119",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 151200,
+    "end": 194400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e12",
+    "parent_record": "119",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 194400,
+    "end": 237600,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e12",
+    "parent_record": "119",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 237600,
+    "end": 280800,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e12",
+    "parent_record": "119",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 280800,
+    "end": 324000,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e12",
+    "parent_record": "119",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 324000,
+    "end": 367200,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e12",
+    "parent_record": "119",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 367200,
+    "end": 410400,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e12",
+    "parent_record": "119",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 410400,
+    "end": 453600,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e12",
+    "parent_record": "119",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 453600,
+    "end": 496800,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e12",
+    "parent_record": "119",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 496800,
+    "end": 540000,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e12",
+    "parent_record": "119",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 540000,
+    "end": 583200,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e12",
+    "parent_record": "119",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 583200,
+    "end": 626400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e12",
+    "parent_record": "119",
+    "snr_db": 12,
+    "fs": 360,
+    "start": 626400,
+    "end": 650000,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e18",
+    "parent_record": "119",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 0,
+    "end": 108000,
+    "condition": "initial_clean"
+  },
+  {
+    "record": "119e18",
+    "parent_record": "119",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 108000,
+    "end": 151200,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e18",
+    "parent_record": "119",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 151200,
+    "end": 194400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e18",
+    "parent_record": "119",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 194400,
+    "end": 237600,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e18",
+    "parent_record": "119",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 237600,
+    "end": 280800,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e18",
+    "parent_record": "119",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 280800,
+    "end": 324000,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e18",
+    "parent_record": "119",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 324000,
+    "end": 367200,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e18",
+    "parent_record": "119",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 367200,
+    "end": 410400,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e18",
+    "parent_record": "119",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 410400,
+    "end": 453600,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e18",
+    "parent_record": "119",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 453600,
+    "end": 496800,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e18",
+    "parent_record": "119",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 496800,
+    "end": 540000,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e18",
+    "parent_record": "119",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 540000,
+    "end": 583200,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e18",
+    "parent_record": "119",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 583200,
+    "end": 626400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e18",
+    "parent_record": "119",
+    "snr_db": 18,
+    "fs": 360,
+    "start": 626400,
+    "end": 650000,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e24",
+    "parent_record": "119",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 0,
+    "end": 108000,
+    "condition": "initial_clean"
+  },
+  {
+    "record": "119e24",
+    "parent_record": "119",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 108000,
+    "end": 151200,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e24",
+    "parent_record": "119",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 151200,
+    "end": 194400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e24",
+    "parent_record": "119",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 194400,
+    "end": 237600,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e24",
+    "parent_record": "119",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 237600,
+    "end": 280800,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e24",
+    "parent_record": "119",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 280800,
+    "end": 324000,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e24",
+    "parent_record": "119",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 324000,
+    "end": 367200,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e24",
+    "parent_record": "119",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 367200,
+    "end": 410400,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e24",
+    "parent_record": "119",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 410400,
+    "end": 453600,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e24",
+    "parent_record": "119",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 453600,
+    "end": 496800,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e24",
+    "parent_record": "119",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 496800,
+    "end": 540000,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e24",
+    "parent_record": "119",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 540000,
+    "end": 583200,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e24",
+    "parent_record": "119",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 583200,
+    "end": 626400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e24",
+    "parent_record": "119",
+    "snr_db": 24,
+    "fs": 360,
+    "start": 626400,
+    "end": 650000,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e_6",
+    "parent_record": "119",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 0,
+    "end": 108000,
+    "condition": "initial_clean"
+  },
+  {
+    "record": "119e_6",
+    "parent_record": "119",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 108000,
+    "end": 151200,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e_6",
+    "parent_record": "119",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 151200,
+    "end": 194400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e_6",
+    "parent_record": "119",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 194400,
+    "end": 237600,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e_6",
+    "parent_record": "119",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 237600,
+    "end": 280800,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e_6",
+    "parent_record": "119",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 280800,
+    "end": 324000,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e_6",
+    "parent_record": "119",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 324000,
+    "end": 367200,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e_6",
+    "parent_record": "119",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 367200,
+    "end": 410400,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e_6",
+    "parent_record": "119",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 410400,
+    "end": 453600,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e_6",
+    "parent_record": "119",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 453600,
+    "end": 496800,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e_6",
+    "parent_record": "119",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 496800,
+    "end": 540000,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e_6",
+    "parent_record": "119",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 540000,
+    "end": 583200,
+    "condition": "noisy"
+  },
+  {
+    "record": "119e_6",
+    "parent_record": "119",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 583200,
+    "end": 626400,
+    "condition": "interleaved_clean"
+  },
+  {
+    "record": "119e_6",
+    "parent_record": "119",
+    "snr_db": -6,
+    "fs": 360,
+    "start": 626400,
+    "end": 650000,
+    "condition": "noisy"
+  }
+]

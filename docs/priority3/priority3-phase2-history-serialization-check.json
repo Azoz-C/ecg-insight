@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "turn_count": 4,
+  "first_turn_response_has_context": false,
+  "first_turn_references": {
+    "measurement_schema_version": 2,
+    "recording_id": "e8b293c7-8f56-43c1-8ade-98221169ef01",
+    "revision": "790cd463-a3cf-400b-bda8-a72b6ac0af4d",
+    "segment": {
+      "start": 10,
+      "end": 16
+    },
+    "beat_index": null,
+    "event_ids": []
+  },
+  "interpretation": "Persisted response omits full evidence context; revision/schema/segment/beat/event references survive serialization.",
+  "phase1_baseline_id": "P3-PHASE1-62dfe1dbc4fc84f912ef",
+  "schema": "ecg-insight-priority3-phase2-history-check-v1"
+}

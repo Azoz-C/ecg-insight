@@ -39,7 +39,7 @@ def controlled_predictions(monkeypatch, native_class, noise_probabilities):
 
 
 def run(seconds, values, fs=100):
-    return runtime.attach_research_quality(Quality(features=values), np.zeros(round(seconds * fs)), fs)
+    return runtime.attach_research_quality(Quality(features=values), np.sin(np.arange(round(seconds * fs)) / fs * 7), fs)
 
 
 @pytest.mark.parametrize(
@@ -145,7 +145,7 @@ def test_long_recording_has_contextual_regions_not_average(monkeypatch, cheap_sq
     context = quality_context(q, origin=12)
     assert context["qdb_window_results"][3]["qdb_quality_class"] == 2
     assert context["qdb_window_results"][3]["challenge2017_noise_probability"] == 0.7
-    assert context["qdb_window_results"][3]["severe_noise_region_start"] == 42
+    assert context["qdb_window_results"][3]["region_start"] == 42
     assert context["severe_noise_regions"][0]["start"] == 42
     assert context["challenge2017_noise_threshold"] == THRESHOLD
     assert "NEVER changes" in context["limitations"]
@@ -209,9 +209,9 @@ def test_explicit_outputs_and_context_round_trip(monkeypatch, cheap_sqi):
     for value in [context, context["qdb_window_results"][0]]:
         assert value["qdb_quality_class"] == 2
         assert value["qdb_class_probabilities"] == q.qdb_class_probabilities
-        assert value["severe_noise_probability"] == 0.7
-        assert value["severe_noise_threshold"] == THRESHOLD and value["severe_noise_flag"] is True
-        assert value["review_status"] == "requires_review"
+        assert value["challenge2017_noise_probability"] == 0.7
+        assert value["challenge2017_noise_threshold"] == THRESHOLD and value["challenge2017_noise_flag"] is True
+        assert value["combined_review_status"] == "requires_review"
         assert (value["region_start"], value["region_end"]) == (42, 52)
         assert "detector_agreement_sqi" in value["features"]
 

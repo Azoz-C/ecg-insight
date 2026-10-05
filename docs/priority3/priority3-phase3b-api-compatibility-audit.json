@@ -1,0 +1,73 @@
+{
+  "schema": "ecg-insight-priority3-phase3b-api-compatibility-audit-v1",
+  "audited_utc": "2026-09-30T06:19:42.958721+00:00",
+  "target_model": "gpt-6-luna",
+  "target_reasoning_effort": "medium",
+  "api_path": "Chat Completions /v1/chat/completions",
+  "official_documentation": [
+    {
+      "title": "GPT-6 Luna Model",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "verified_facts": [
+        "model identifier gpt-6-luna",
+        "Chat Completions endpoint supported",
+        "reasoning effort supports medium; medium is default",
+        "plain text is supported; this app does not use tools/functions"
+      ]
+    },
+    {
+      "title": "Reasoning models",
+      "url": "https://developers.openai.com/api/docs/guides/reasoning",
+      "verified_facts": [
+        "Chat Completions uses reasoning_effort",
+        "GPT-6 Luna supports medium",
+        "non-none reasoning requires omission of sampling parameters per GPT-6 model guidance"
+      ]
+    },
+    {
+      "title": "API deployment checklist",
+      "url": "https://developers.openai.com/api/docs/guides/deployment-checklist",
+      "verified_facts": [
+        "when reasoning effort is not none, omit temperature, top_p, top_logprobs",
+        "for Chat Completions also omit logprobs"
+      ]
+    },
+    {
+      "title": "Create chat completion API reference",
+      "url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create",
+      "verified_facts": [
+        "max_completion_tokens is the current output cap",
+        "max_tokens is deprecated",
+        "max_completion_tokens includes visible output and reasoning tokens",
+        "reasoning_effort is a Chat Completions field"
+      ]
+    },
+    {
+      "title": "Counting tokens",
+      "url": "https://developers.openai.com/api/docs/guides/token-counting",
+      "verified_facts": [
+        "max_completion_tokens limits visible and non-visible generated tokens"
+      ]
+    },
+    {
+      "title": "GPT-6 model launch changelog",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "verified_facts": [
+        "GPT-6 Luna released for text generation through Chat Completions and Responses"
+      ]
+    }
+  ],
+  "compatibility_conclusion": "Official docs support the requested plain-text Chat Completions path. No Responses API migration is required.",
+  "request_rules": {
+    "reasoning_effort": "medium",
+    "temperature": "omit",
+    "top_p": "omit",
+    "top_logprobs": "omit",
+    "logprobs": "omit",
+    "token_parameter": "max_completion_tokens",
+    "token_limit": 1400,
+    "token_limit_semantics": "includes visible output and reasoning tokens; answer-visible budget can therefore be lower than 1400",
+    "timeout_seconds": 45
+  },
+  "official_docs_discrepancies": []
+}

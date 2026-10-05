@@ -15,6 +15,7 @@ import { UploadWizard } from '@/components/upload-wizard';
 import { ProcessingControls } from './processing-controls';
 import { ECGViewer } from './ecg-viewer';
 import { SegmentPanel } from './segment-panel';
+import { DataCoverageNotice } from './data-coverage';
 import { AnalysisTabs } from './analysis-tabs';
 import { AnnotationDialog } from './annotation-dialog';
 import { ComparePanel } from './compare-panel';
@@ -237,6 +238,12 @@ export function Workspace({ id }: { id: string }) {
       </>
     );
   const s = recording.analysis.summary;
+  const measurement = (key: string, value: string) => {
+    const status = recording.analysis.qualified?.measurement_status[key];
+    return !status || status.status === 'unavailable'
+      ? 'Unavailable'
+      : value + (status.status === 'partial' ? ' · Partial' : '');
+  };
   const stats = [
     [
       'Duration',
@@ -250,17 +257,27 @@ export function Workspace({ id }: { id: string }) {
       'Hz',
       recording.units + ' amplitude',
     ],
-    ['Detected beats', format(s.beats, 0), '', 'QRS-energy detector'],
-    ['Average HR', format(s.mean_hr), 'BPM', 'Mean instantaneous HR'],
+    [
+      'Detected beats',
+      measurement('beats', format(s.beats, 0)),
+      '',
+      'QRS-energy detector',
+    ],
+    [
+      'Average HR',
+      measurement('mean_hr', format(s.mean_hr)),
+      'BPM',
+      'Mean instantaneous HR',
+    ],
     [
       'HR range',
-      `${format(s.min_hr, 0)}–${format(s.max_hr, 0)}`,
+      measurement('min_hr', `${format(s.min_hr, 0)}–${format(s.max_hr, 0)}`),
       'BPM',
       'Min / max accepted',
     ],
     [
       'Mean RR',
-      format(s.mean_rr, 0),
+      measurement('mean_rr', format(s.mean_rr, 0)),
       'ms',
       `${recording.analysis.rhythm.valid_intervals} intervals`,
     ],
@@ -274,7 +291,12 @@ export function Workspace({ id }: { id: string }) {
       '',
       'Research / Experimental · see Quality panel',
     ],
-    ['Review flags', format(s.flags, 0), '', 'Algorithmic observations'],
+    [
+      'Review flags',
+      measurement('flags', format(s.flags, 0)),
+      '',
+      'Algorithmic observations',
+    ],
   ];
   return (
     <>
@@ -343,6 +365,7 @@ export function Workspace({ id }: { id: string }) {
             </Link>
           </div>
         </div>
+        <DataCoverageNotice value={recording.analysis.qualified} />
         <div className="summary-strip">
           {stats.map(([label, value, unit, note], i) => (
             <div

@@ -1,0 +1,14 @@
+{
+  "population": "256 distance-sweep cases; recovered references <90 samples (<250 ms) from new boundary",
+  "fs": 360,
+  "references": 163,
+  "actual_frozen_endpoint_rejected": 163,
+  "absolute_timing_ms_p50": 2.7777777777777777,
+  "absolute_timing_ms_p95": 33.05555555555557,
+  "absolute_timing_ms_max": 44.44444444444444,
+  "absolute_filter_difference_mV_p50": 0.0712854664736073,
+  "absolute_filter_difference_mV_p95": 1.030471039007868,
+  "absolute_filter_difference_mV_max": 2.466943570175168,
+  "source": "backend/research/results/priority2r/phase2/mechanisms/gaps-endpoint-recovered.csv.gz",
+  "interpretation": "Actual endpoint ablation recovery; filter difference is against a full-context oracle, not an anatomical truth"
+}

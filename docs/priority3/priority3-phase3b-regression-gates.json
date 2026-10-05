@@ -1,0 +1,65 @@
+{
+  "schema": "ecg-insight-priority3-phase3b-regression-gates-v1",
+  "evaluated_utc": "2026-09-30T06:50:56Z",
+  "gates": [
+    {
+      "gate": "focused provider payload tests",
+      "status": "PASS",
+      "evidence": "11 passed; model/effort/token cap/omitted fields/timeout and local legacy payload asserted"
+    },
+    {
+      "gate": "full backend suite",
+      "status": "PASS",
+      "evidence": "561 passed, 0 failed, 5 warnings"
+    },
+    {
+      "gate": "browser and E2E",
+      "status": "PASS",
+      "evidence": "valid isolated local-server run: 19 passed, 1 skipped, 0 failed"
+    },
+    {
+      "gate": "frontend typecheck",
+      "status": "PASS"
+    },
+    {
+      "gate": "frontend lint",
+      "status": "PASS"
+    },
+    {
+      "gate": "frontend production build",
+      "status": "PASS"
+    },
+    {
+      "gate": "Ruff",
+      "status": "PASS"
+    },
+    {
+      "gate": "compileall",
+      "status": "PASS"
+    },
+    {
+      "gate": "git diff --check",
+      "status": "PASS"
+    },
+    {
+      "gate": "frozen deterministic assistant replay",
+      "status": "PASS",
+      "evidence": "25/25 contexts and 19/19 acceptance checks; zero hard failures"
+    },
+    {
+      "gate": "source and scientific integrity",
+      "status": "PASS"
+    },
+    {
+      "gate": "external provider requests",
+      "status": "PASS",
+      "evidence": "0 requests"
+    }
+  ],
+  "phase3_and_phase3a_status": {
+    "phase3": "BLOCKED_FOR_LLM_VERIFICATION",
+    "phase3a": "BLOCKED_FOR_LLM_CONFIGURATION"
+  },
+  "priority3_complete": false,
+  "external_requests_made": 0
+}

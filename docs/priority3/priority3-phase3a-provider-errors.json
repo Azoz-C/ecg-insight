@@ -1,0 +1,14 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-provider-errors-v1",
+  "captured_utc": "2026-09-29T21:44:54.362285+00:00",
+  "request_attempted": false,
+  "provider_errors": [],
+  "classification": "configuration_block",
+  "configuration_blockers": [
+    "AI_PROVIDER must be intentionally configured to the intended supported provider (openai or local); current effective value is the default none.",
+    "AI_MODEL must contain the approved explicit model identifier; none is currently configured.",
+    "OPENAI_API_KEY must be supplied through an approved secure environment source for the OpenAI-compatible authenticated path; credential presence is false.",
+    "No relevant process environment configuration or supported .env file is present; all effective settings currently come from application defaults."
+  ],
+  "infrastructure_status": "NOT_TESTED; no provider request was attempted."
+}

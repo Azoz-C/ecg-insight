@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-09-17T17:10:32.185346+00:00",
+  "phase2_plan_sha256": "25e18aa553cbc4b2f394adf7879f3c92ed8c6d473f93fbb0a3a25bf568e4a530",
+  "source_sha256": {
+    "backend/research/priority2r/attribution.py": "dee28cc099de0059a0260d653dd766fd7dee0223e161b0e00c3b4dcb09373b52",
+    "backend/research/priority2r/baseline.py": "e8cf20c4de73f892c90e96bcefd17aa36d2a42e7b7f8c381af65d523559bf370",
+    "backend/research/priority2r/data.py": "54923dbc6235b18779b6d93609370175ba53c39e61e131db56b578817b0f2fe0",
+    "backend/research/priority2r/gates.py": "80d1c3379451e844169689e8b07b542f1919a2e15e0ccb44f130668e2810d979",
+    "backend/research/priority2r/io.py": "31af0698e756efa2f9cc4e0206f491a0b84b5fd907ce05a2d93118091b2bcb58",
+    "backend/research/priority2r/phase1.py": "11817eef98040fa189790ce2408b40b0e3d71dfc3910da0a0778f16bc651ad3f",
+    "backend/research/priority2r/plan.py": "2f58933effc08b024fcbd7348c0abebf10f8374aa99f535190e955891a2818bb",
+    "backend/research/priority2r/trace.py": "b121f99eeb7e9baafa00a3be40ab39e95dcbe492caf6e7b976f2310c322d0e5c",
+    "backend/research/priority2r/__init__.py": "6f157da7874fd74b078570fbbb6542a7be660f27e1ad1e4168485ffcc8d7101d"
+  },
+  "tooling_tests": "44 passed, tests/test_priority2r_trace.py; ordinary and controlled-stage fixtures",
+  "scope": "Trace frozen baseline only; no remediation variant outcomes have been inspected"
+}

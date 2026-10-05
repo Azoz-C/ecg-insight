@@ -1,0 +1,340 @@
+{
+  "summaries": [
+    {
+      "candidate_id": "R2R-C01",
+      "island_samples": 1,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 0,
+      "eligible_references": 0,
+      "matched": 0,
+      "returned_island_peaks": null,
+      "detection_unavailable_reason": "insufficient_filter_context",
+      "primary_stages": {
+        "observed_unprocessable": 16
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "R2R-C01",
+      "island_samples": 9,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 0,
+      "eligible_references": 0,
+      "matched": 0,
+      "returned_island_peaks": null,
+      "detection_unavailable_reason": "insufficient_filter_context",
+      "primary_stages": {
+        "observed_unprocessable": 16
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "R2R-C01",
+      "island_samples": 15,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 0,
+      "eligible_references": 0,
+      "matched": 0,
+      "returned_island_peaks": null,
+      "detection_unavailable_reason": "insufficient_filter_context",
+      "primary_stages": {
+        "observed_unprocessable": 16
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "R2R-C01",
+      "island_samples": 27,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 0,
+      "eligible_references": 0,
+      "matched": 0,
+      "returned_island_peaks": null,
+      "detection_unavailable_reason": "insufficient_filter_context",
+      "primary_stages": {
+        "observed_unprocessable": 16
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "R2R-C01",
+      "island_samples": 28,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 16,
+      "eligible_references": 16,
+      "matched": 0,
+      "returned_island_peaks": 0,
+      "detection_unavailable_reason": null,
+      "primary_stages": {
+        "below_threshold": 6,
+        "endpoint_rejection": 10
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "R2R-C01",
+      "island_samples": 90,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 16,
+      "eligible_references": 16,
+      "matched": 0,
+      "returned_island_peaks": 0,
+      "detection_unavailable_reason": null,
+      "primary_stages": {
+        "endpoint_rejection": 16
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "R2R-C01",
+      "island_samples": 180,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 16,
+      "eligible_references": 16,
+      "matched": 6,
+      "returned_island_peaks": 6,
+      "detection_unavailable_reason": null,
+      "primary_stages": {
+        "matched": 6,
+        "endpoint_rejection": 10
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "R2R-C02",
+      "island_samples": 1,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 0,
+      "eligible_references": 0,
+      "matched": 0,
+      "returned_island_peaks": null,
+      "detection_unavailable_reason": "insufficient_filter_context",
+      "primary_stages": {
+        "observed_unprocessable": 16
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "R2R-C02",
+      "island_samples": 9,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 0,
+      "eligible_references": 0,
+      "matched": 0,
+      "returned_island_peaks": null,
+      "detection_unavailable_reason": "insufficient_filter_context",
+      "primary_stages": {
+        "observed_unprocessable": 16
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "R2R-C02",
+      "island_samples": 15,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 0,
+      "eligible_references": 0,
+      "matched": 0,
+      "returned_island_peaks": null,
+      "detection_unavailable_reason": "insufficient_filter_context",
+      "primary_stages": {
+        "observed_unprocessable": 16
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "R2R-C02",
+      "island_samples": 27,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 0,
+      "eligible_references": 0,
+      "matched": 0,
+      "returned_island_peaks": null,
+      "detection_unavailable_reason": "insufficient_filter_context",
+      "primary_stages": {
+        "observed_unprocessable": 16
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "R2R-C02",
+      "island_samples": 28,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 16,
+      "eligible_references": 16,
+      "matched": 0,
+      "returned_island_peaks": 0,
+      "detection_unavailable_reason": null,
+      "primary_stages": {
+        "below_threshold": 6,
+        "endpoint_rejection": 10
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "R2R-C02",
+      "island_samples": 90,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 16,
+      "eligible_references": 16,
+      "matched": 0,
+      "returned_island_peaks": 0,
+      "detection_unavailable_reason": null,
+      "primary_stages": {
+        "endpoint_rejection": 16
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "R2R-C02",
+      "island_samples": 180,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 16,
+      "eligible_references": 16,
+      "matched": 6,
+      "returned_island_peaks": 6,
+      "detection_unavailable_reason": null,
+      "primary_stages": {
+        "matched": 6,
+        "endpoint_rejection": 10
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "baseline",
+      "island_samples": 1,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 0,
+      "eligible_references": 0,
+      "matched": 0,
+      "returned_island_peaks": null,
+      "detection_unavailable_reason": "insufficient_filter_context",
+      "primary_stages": {
+        "observed_unprocessable": 16
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "baseline",
+      "island_samples": 9,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 0,
+      "eligible_references": 0,
+      "matched": 0,
+      "returned_island_peaks": null,
+      "detection_unavailable_reason": "insufficient_filter_context",
+      "primary_stages": {
+        "observed_unprocessable": 16
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "baseline",
+      "island_samples": 15,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 0,
+      "eligible_references": 0,
+      "matched": 0,
+      "returned_island_peaks": null,
+      "detection_unavailable_reason": "insufficient_filter_context",
+      "primary_stages": {
+        "observed_unprocessable": 16
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "baseline",
+      "island_samples": 27,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 0,
+      "eligible_references": 0,
+      "matched": 0,
+      "returned_island_peaks": null,
+      "detection_unavailable_reason": "insufficient_filter_context",
+      "primary_stages": {
+        "observed_unprocessable": 16
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "baseline",
+      "island_samples": 28,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 16,
+      "eligible_references": 16,
+      "matched": 0,
+      "returned_island_peaks": 0,
+      "detection_unavailable_reason": null,
+      "primary_stages": {
+        "below_threshold": 6,
+        "endpoint_rejection": 10
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "baseline",
+      "island_samples": 90,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 16,
+      "eligible_references": 16,
+      "matched": 0,
+      "returned_island_peaks": 0,
+      "detection_unavailable_reason": null,
+      "primary_stages": {
+        "endpoint_rejection": 16
+      },
+      "scientifically_sufficient_context": "unresolved"
+    },
+    {
+      "candidate_id": "baseline",
+      "island_samples": 180,
+      "cases": 16,
+      "structurally_observed_cases": 16,
+      "numerically_processable_cases": 16,
+      "eligible_references": 16,
+      "matched": 6,
+      "returned_island_peaks": 6,
+      "detection_unavailable_reason": null,
+      "primary_stages": {
+        "matched": 6,
+        "endpoint_rejection": 10
+      },
+      "scientifically_sufficient_context": "unresolved"
+    }
+  ],
+  "paired_equalities": {
+    "R2R-C01": {
+      "all_observation_processability_eligibility_equal": true,
+      "changed_matched_case_ids": [],
+      "changed_peak_count_case_ids": []
+    },
+    "R2R-C02": {
+      "all_observation_processability_eligibility_equal": true,
+      "changed_matched_case_ids": [],
+      "changed_peak_count_case_ids": []
+    }
+  },
+  "scope": "112 existing short islands; whole-gap replay also verifies every island's arrays/peaks and unavailable-span accounting",
+  "new_minimum_policy": false,
+  "scientific_sufficiency": "unresolved"
+}

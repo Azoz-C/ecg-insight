@@ -1,0 +1,76 @@
+{
+  "schema": "ecg-insight-priority3-phase3-provider-config-v1",
+  "captured_utc": "2026-09-29T21:29:41.632241+00:00",
+  "status": "BLOCKED_FOR_LLM_VERIFICATION",
+  "effective_provider": "none",
+  "adapter_class": "UnconfiguredProvider",
+  "model_identifier": null,
+  "credential_present": false,
+  "credential_value_recorded": false,
+  "endpoint_base_url_sanitized": "https://api.openai.com/v1",
+  "configuration_source": {
+    "effective_value_sources": {
+      "AI_PROVIDER": "application default",
+      "AI_MODEL": "application default",
+      "OPENAI_API_KEY": "application default",
+      "AI_BASE_URL": "application default"
+    },
+    "environment_variable_presence": {
+      "AI_PROVIDER": false,
+      "AI_MODEL": false,
+      "OPENAI_API_KEY": false,
+      "AI_BASE_URL": false
+    },
+    "environment_file_key_presence": {
+      "../.env": {
+        "AI_PROVIDER": false,
+        "AI_MODEL": false,
+        "OPENAI_API_KEY": false,
+        "AI_BASE_URL": false
+      },
+      ".env": {
+        "AI_PROVIDER": false,
+        "AI_MODEL": false,
+        "OPENAI_API_KEY": false,
+        "AI_BASE_URL": false
+      }
+    }
+  },
+  "request_path": "POST /api/ecg/{record_id}/assistant",
+  "provider_request_assembly": {
+    "source": "backend/app/ai/providers.py:OpenAICompatibleProvider.answer",
+    "endpoint_suffix": "/chat/completions",
+    "message_roles_in_order": [
+      "system",
+      "up to six prior user/assistant turns",
+      "user question plus structured ECG context JSON"
+    ],
+    "system_prompt_first_in_request_builder": true,
+    "system_prompt_hash_sha256": "5b5ff2a74b29081fe24ee32c874738b1e6dd03d672b6286e4ae79bdb911f02ac",
+    "sampling_parameters_from_source": {
+      "temperature": 0.2,
+      "top_p": "not supplied",
+      "seed": "not supplied",
+      "max_tokens": 1400,
+      "timeout_seconds": 45
+    },
+    "actual_request_assembled_or_sent": false,
+    "actual_system_prompt_sent": false
+  },
+  "prompt_files_sha256": {
+    "backend/app/ai/providers.py:SYSTEM_PROMPT": "5b5ff2a74b29081fe24ee32c874738b1e6dd03d672b6286e4ae79bdb911f02ac"
+  },
+  "assistant_provider_source_sha256": {
+    "backend/app/ai/providers.py": "a54d88ea5384c5242fc565ffd2f0e652602fc92fa26c43c55e6e2974e988428a",
+    "backend/app/ai/context.py": "109ca21ab5382419613f501936f788c1ba2e431b63c777363068883d60b7b506",
+    "backend/app/config.py": "37834ffc4712330b43cf362f9050f170bc4f29369bce92b8d0e15f3daa8010f2",
+    "backend/app/main.py": "b765a6ff1f5c86c32166580e752933e20e31c8f5ea04b08e6dfbdb211de6afb1",
+    "backend/app/models.py": "744440af6cc6dbe5aa74c3a386204dbf69462b6a05eafadefe1163918902ece1",
+    "backend/app/api_models.py": "0e5329aaed84f088427e35b7ce39c30231cec30868864238faa952e5e740de96",
+    "frontend/components/assistant/assistant-panel.tsx": "97dc919b4d3292484ba32734f585d2cec1ba773d4d4a6d8ae52c947997f7e8c8"
+  },
+  "frozen_corpus_sha256": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+  "context_constructed_or_sent": false,
+  "provider_selected_for_runtime": "UnconfiguredProvider",
+  "external_request_made": false
+}

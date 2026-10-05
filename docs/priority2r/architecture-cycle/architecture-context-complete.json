@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "context_pairs": 11880,
+  "strata": 330,
+  "architecture_mode_rows": 47520,
+  "short_span_context_rows": 0,
+  "no_minimum_context_inferred": true
+}

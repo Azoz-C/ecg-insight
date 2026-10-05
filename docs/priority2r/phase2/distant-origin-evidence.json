@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "population": "256 fixed distance-sweep cases; repeated exposed reference observations",
+  "fs": 360,
+  "boundary_rule": "Exact integer sample distances from frozen P2 boundary_distance",
+  "threshold_parse": "float_precision=round_trip; count also exactly matches the existing >=30s summary",
+  "rows": [
+    {
+      "comparison": "strictly_greater_than_30s",
+      "references": 621642,
+      "frozen_matches": 599211,
+      "anchored_matches": 599137,
+      "full_matches": 599137,
+      "frozen_lost_vs_full": 588,
+      "frozen_gained_vs_full": 662,
+      "anchored_lost_vs_full": 0,
+      "anchored_gained_vs_full": 0,
+      "anchored_shifted_vs_full": 0,
+      "anchored_lost_vs_frozen": 662,
+      "anchored_gained_vs_frozen": 588,
+      "threshold_changed": 301337
+    },
+    {
+      "comparison": "at_least_30s",
+      "references": 621642,
+      "frozen_matches": 599211,
+      "anchored_matches": 599137,
+      "full_matches": 599137,
+      "frozen_lost_vs_full": 588,
+      "frozen_gained_vs_full": 662,
+      "anchored_lost_vs_full": 0,
+      "anchored_gained_vs_full": 0,
+      "anchored_shifted_vs_full": 0,
+      "anchored_lost_vs_frozen": 662,
+      "anchored_gained_vs_frozen": 588,
+      "threshold_changed": 301337
+    }
+  ]
+}

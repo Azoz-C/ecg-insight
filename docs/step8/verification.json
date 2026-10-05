@@ -1,0 +1,79 @@
+{
+  "recorded_utc": "2026-09-16T11:06:30.881449+00:00",
+  "source_baseline_commit": "a35f2f7",
+  "scope": "Implemented engineering and prepared research tooling; no real new-patient experiment or model promotion.",
+  "backend_full_suite": {
+    "command": ".venv/Scripts/python.exe -m pytest -q",
+    "passed": 269,
+    "failed": 0,
+    "warnings": 3,
+    "seconds": 106.67,
+    "note": "Existing dependency deprecations and historical CSV dtype warning."
+  },
+  "subsequent_targeted_verification": {
+    "engineering": {
+      "passed": 16,
+      "failed": 0
+    },
+    "research_contracts_and_synthetic_workflow": {
+      "passed": 11,
+      "failed": 0
+    },
+    "reason": "Final context bookkeeping and stricter independent-response / cross-filename final-patient reuse checks."
+  },
+  "frontend": {
+    "typecheck": "passed",
+    "production_build": "passed",
+    "lint": "passed",
+    "browser_suite": {
+      "passed": 16,
+      "failed": 0,
+      "seconds": 126
+    },
+    "final_step8_browser_rerun": {
+      "passed": 3,
+      "failed": 0,
+      "seconds": 18
+    },
+    "environment": "isolated localhost ports 3001/8001 and backend/.runtime/step8-e2e; no external AI provider"
+  },
+  "protected_artifacts": {
+    "count": 10382,
+    "verification": "all SHA-256 hashes unchanged",
+    "manifest": "docs/step8/protected-artifacts.json"
+  },
+  "review_packet": {
+    "cases": 8,
+    "patients": [
+      "100",
+      "114",
+      "124"
+    ],
+    "kind": "development diagnostic",
+    "new_patient_quota_count": 0,
+    "R1_blinding_audit": "passed",
+    "R2_blinding_audit": "passed",
+    "offline_zoom_and_blank_export": "passed",
+    "actual_reviewer_responses": 0
+  },
+  "historical_measurement_extension": {
+    "rows": 2736,
+    "original_cached_f1_parity": "passed at 1e-12 tolerance",
+    "readable_retention": "unavailable without direct interval readability labels"
+  },
+  "scientific_status": {
+    "new_patients_qualified": 0,
+    "new_patient_model_fits": 0,
+    "real_calibration": "not run",
+    "independent_final_evaluation": "not run",
+    "replacement_stage_a_promoted": false,
+    "shadow_integration": "awaiting scientific and utility gates"
+  },
+  "closure_counts": {
+    "verified fixed": 6,
+    "contained": 9,
+    "unresolved": 8
+  },
+  "python_lint": "passed on changed runtime files and Step 8 tooling/tests",
+  "handoff": "Test-only servers stopped. Baseline committed; Step 8 implementation changes remain available in the working tree for review."
+}

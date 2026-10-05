@@ -1,0 +1,33 @@
+{
+  "activated_utc": "2026-09-17T21:46:56.562362+00:00",
+  "active_configs": [
+    "baseline",
+    "endpoint_off",
+    "global_threshold_origin",
+    "candidate_distance_off",
+    "refinement_off",
+    "consistent_competition_energy"
+  ],
+  "oracle_gap_controls": [
+    "oracle_display",
+    "oracle_qrs",
+    "oracle_features"
+  ],
+  "baseline_primary_stages": {
+    "below_threshold": 8920,
+    "candidate_distance_suppression": 1,
+    "endpoint_rejection": 51,
+    "matched": 209662,
+    "refined_peak_competition": 54,
+    "refinement_displacement": 77,
+    "returned_outside_tolerance": 223
+  },
+  "suppressed_nearby_candidate_opportunities_at_missed_references": 44705,
+  "suppressed_above_diagnostic_threshold_opportunities": 773,
+  "missed_references_with_suppressed_above_diagnostic_threshold_opportunity": 309,
+  "within_tolerance_chosen_candidates_refined_outside_at_missed_references": 80,
+  "interpretation": "These trace observations justify the predeclared single-mechanism tests; they do not establish that suppressed/refined opportunities would recover matches. That is measured by the ablations.",
+  "primary_label_clarification": "returned_outside_tolerance is a legacy trace category ID for a selected refinement extremum outside tolerance, not necessarily a final returned detection. Use display label refinement outside tolerance; actual_decision/final_survivor retain the real later fate. No counts, comparator or detector operation changed.",
+  "parameter_search": false,
+  "candidate_selection": "none; candidates may be registered only after isolated results"
+}

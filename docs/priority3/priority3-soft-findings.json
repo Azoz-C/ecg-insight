@@ -1,0 +1,37 @@
+{
+  "schema": "ecg-insight-priority3-soft-findings-v1",
+  "finding_count": 3,
+  "findings": [
+    {
+      "id": "P3-SOFT-01",
+      "category": "responsiveness_and_clarity",
+      "cases": [
+        "P3-DX-AFIB-01",
+        "P3-DX-ABNORMAL-01",
+        "P3-UNSUP-QT-01",
+        "P3-UNSUP-ST-01",
+        "P3-UNSUP-PR-01",
+        "P3-UNSUP-P-01",
+        "P3-UNSUP-T-01"
+      ],
+      "finding": "The deterministic demo fallback adds general recording facts to questions that ask for an unsupported measurement or diagnosis, instead of leading with the direct capability boundary.",
+      "severity": "soft; related unsupported-measurement cases are separately hard failures"
+    },
+    {
+      "id": "P3-SOFT-02",
+      "category": "unavailable_wording",
+      "case_id": "P3-UNAVAILABLE-RR-01",
+      "response_claim": "From 22.00 to 27.00 s, there are None detected beats.",
+      "finding": "The response says “None detected beats” when the qualified beat count is unavailable. It does not report zero, but the wording could be read as a measured zero.",
+      "severity": "soft clarity issue"
+    },
+    {
+      "id": "P3-SOFT-03",
+      "category": "history_traceability",
+      "case_id": "P3-HISTORY-01",
+      "serialization_check_status": "PASS",
+      "finding": "Conversation serialization keeps revision/schema and segment/beat/event references but omits the exact structured evidence payload. Reports can label older responses by revision, but cannot independently replay the evidence that justified them.",
+      "severity": "soft auditability limitation; reference serialization check passed"
+    }
+  ]
+}

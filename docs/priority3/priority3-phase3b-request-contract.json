@@ -1,0 +1,58 @@
+{
+  "schema": "ecg-insight-priority3-phase3b-request-contract-v1",
+  "captured_utc": "2026-09-30T06:50:56Z",
+  "modeled_configuration": {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium"
+  },
+  "request": {
+    "method": "POST",
+    "endpoint_suffix": "/chat/completions",
+    "fields": {
+      "model": {
+        "present": true,
+        "value": "gpt-6-luna"
+      },
+      "messages": {
+        "present": true,
+        "content_description": "existing system prompt plus synthetic/user conversation and serialized assistant context; no patient content recorded"
+      },
+      "reasoning_effort": {
+        "present": true,
+        "value": "medium"
+      },
+      "temperature": {
+        "present": false
+      },
+      "top_p": {
+        "present": false
+      },
+      "top_logprobs": {
+        "present": false
+      },
+      "logprobs": {
+        "present": false
+      },
+      "max_completion_tokens": {
+        "present": true,
+        "value": 1400
+      },
+      "max_tokens": {
+        "present": false
+      }
+    },
+    "timeout_seconds": 45,
+    "authorization_header": "not captured; no credential supplied or used by compatibility tests",
+    "body_sample": "omitted; mock tests use synthetic fixture context and no request body is persisted"
+  },
+  "local_compatibility": {
+    "provider": "local",
+    "model": "local-test-model",
+    "temperature": 0.2,
+    "max_tokens": 1400,
+    "reasoning_effort_present": false,
+    "max_completion_tokens_present": false
+  },
+  "external_requests_made": 0
+}

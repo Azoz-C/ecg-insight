@@ -1,0 +1,36 @@
+{
+  "status": "complete",
+  "candidate_count": 0,
+  "candidate_limit": 3,
+  "candidates": [],
+  "architecture_decisions": {
+    "wfdb_xqrs_4_3_1_default": "NOT REGISTERED — recovers many frozen misses but adds false detections; the 200-reference boundary sentinel matches 98/200 with 46.8 false detections/hour across repeated cases; same-side context remains inadequate/variable at short spans.",
+    "wfdb_gqrs_4_3_1_default": "NOT REGISTERED — recovers many frozen misses but adds more false detections in NSTDB and gap descendants; boundary sentinel matches 76/200 with 50.2 false detections/hour; 1 full-record channel timed out with 2,601 references unscored; 3 high-finite-amplitude engineering exceptions.",
+    "architecture_c": "NOT ELIGIBLE — IMPLEMENTATION PROVENANCE INSUFFICIENT before outcome testing."
+  },
+  "full_record_rows": 288,
+  "gap_rows": 2960,
+  "boundary_rows": 4,
+  "nstdb_rows": 1680,
+  "engineering_rows": 66,
+  "candidate_lock": false,
+  "phase4": false,
+  "production": false,
+  "no_architecture_added_after_scoring": true,
+  "classification": "ARCHITECTURE STUDY COMPLETE — NO DEFENSIBLE CANDIDATE",
+  "reviewed_after_all_stages": true,
+  "scoring_availability": {
+    "wfdb_xqrs_4_3_1_default": {
+      "full_record_channels_scored": 96,
+      "full_record_channels_total": 96,
+      "unavailable_observed_references": 0
+    },
+    "wfdb_gqrs_4_3_1_default": {
+      "full_record_channels_scored": 95,
+      "full_record_channels_total": 96,
+      "unavailable_observed_references": 2601,
+      "reason": "execution_timeout on mitdb record 200/channel 1; excluded from metrics"
+    }
+  },
+  "candidate_ids_registered": []
+}

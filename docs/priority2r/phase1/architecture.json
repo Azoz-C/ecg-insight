@@ -1,0 +1,705 @@
+{
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "scipy": "1.18.1",
+  "numpy": "2.5.3",
+  "wfdb": "4.3.1",
+  "bxb_executable": null,
+  "production_default": {
+    "bandpass_enabled": true,
+    "lowcut": 0.5,
+    "highcut": 40,
+    "filter_order": 4,
+    "notch_enabled": false,
+    "notch_frequency": 50,
+    "baseline_removal": true,
+    "r_peak_algorithm": "pan_tompkins"
+  },
+  "engineering_configurations": {
+    "250-default": {
+      "sampling_rate": 250,
+      "configuration": {
+        "bandpass_enabled": true,
+        "lowcut": 0.5,
+        "highcut": 40,
+        "filter_order": 4,
+        "notch_enabled": false,
+        "notch_frequency": 50,
+        "baseline_removal": true,
+        "r_peak_algorithm": "pan_tompkins"
+      },
+      "coefficients": {
+        "baseline_sos": [
+          [
+            0.991153595101663,
+            -1.982307190203326,
+            0.991153595101663,
+            1.0,
+            -1.9822289297925284,
+            0.9823854506141251
+          ]
+        ],
+        "bandpass_sos": [
+          [
+            0.02196126343374193,
+            0.04392252686748386,
+            0.02196126343374193,
+            1.0,
+            -0.6215552807265685,
+            0.1305843533436152
+          ],
+          [
+            1.0,
+            2.0,
+            1.0,
+            1.0,
+            -0.8176588707461863,
+            0.5194597165945805
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.976514489017057,
+            0.9766768504796793
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.9904258738606502,
+            0.990584060251276
+          ]
+        ]
+      },
+      "pad_lengths": {
+        "baseline_sos": 9,
+        "bandpass_sos": 27
+      }
+    },
+    "250-notch50": {
+      "sampling_rate": 250,
+      "configuration": {
+        "bandpass_enabled": true,
+        "lowcut": 0.5,
+        "highcut": 40,
+        "filter_order": 4,
+        "notch_enabled": true,
+        "notch_frequency": 50,
+        "baseline_removal": true,
+        "r_peak_algorithm": "pan_tompkins"
+      },
+      "coefficients": {
+        "baseline_sos": [
+          [
+            0.991153595101663,
+            -1.982307190203326,
+            0.991153595101663,
+            1.0,
+            -1.9822289297925284,
+            0.9823854506141251
+          ]
+        ],
+        "bandpass_sos": [
+          [
+            0.02196126343374193,
+            0.04392252686748386,
+            0.02196126343374193,
+            1.0,
+            -0.6215552807265685,
+            0.1305843533436152
+          ],
+          [
+            1.0,
+            2.0,
+            1.0,
+            1.0,
+            -0.8176588707461863,
+            0.5194597165945805
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.976514489017057,
+            0.9766768504796793
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.9904258738606502,
+            0.990584060251276
+          ]
+        ],
+        "notch_b": [
+          0.9794827609814495,
+          -0.6053536376811252,
+          0.9794827609814495
+        ],
+        "notch_a": [
+          1.0,
+          -0.6053536376811252,
+          0.958965521962899
+        ]
+      },
+      "pad_lengths": {
+        "baseline_sos": 9,
+        "bandpass_sos": 27,
+        "notch_ba": 9
+      }
+    },
+    "250-notch60": {
+      "sampling_rate": 250,
+      "configuration": {
+        "bandpass_enabled": true,
+        "lowcut": 0.5,
+        "highcut": 40,
+        "filter_order": 4,
+        "notch_enabled": true,
+        "notch_frequency": 60,
+        "baseline_removal": true,
+        "r_peak_algorithm": "pan_tompkins"
+      },
+      "coefficients": {
+        "baseline_sos": [
+          [
+            0.991153595101663,
+            -1.982307190203326,
+            0.991153595101663,
+            1.0,
+            -1.9822289297925284,
+            0.9823854506141251
+          ]
+        ],
+        "bandpass_sos": [
+          [
+            0.02196126343374193,
+            0.04392252686748386,
+            0.02196126343374193,
+            1.0,
+            -0.6215552807265685,
+            0.1305843533436152
+          ],
+          [
+            1.0,
+            2.0,
+            1.0,
+            1.0,
+            -0.8176588707461863,
+            0.5194597165945805
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.976514489017057,
+            0.9766768504796793
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.9904258738606502,
+            0.990584060251276
+          ]
+        ],
+        "notch_b": [
+          0.975478390750534,
+          -0.12250158988968947,
+          0.975478390750534
+        ],
+        "notch_a": [
+          1.0,
+          -0.12250158988968947,
+          0.950956781501068
+        ]
+      },
+      "pad_lengths": {
+        "baseline_sos": 9,
+        "bandpass_sos": 27,
+        "notch_ba": 9
+      }
+    },
+    "360-default": {
+      "sampling_rate": 360,
+      "configuration": {
+        "bandpass_enabled": true,
+        "lowcut": 0.5,
+        "highcut": 40,
+        "filter_order": 4,
+        "notch_enabled": false,
+        "notch_frequency": 50,
+        "baseline_removal": true,
+        "r_peak_algorithm": "pan_tompkins"
+      },
+      "coefficients": {
+        "baseline_sos": [
+          [
+            0.9938483285621093,
+            -1.9876966571242185,
+            0.9938483285621093,
+            1.0,
+            -1.987658813704708,
+            0.9877345005437297
+          ]
+        ],
+        "bandpass_sos": [
+          [
+            0.006604875671311084,
+            0.013209751342622167,
+            0.006604875671311084,
+            1.0,
+            -0.9789490692400146,
+            0.26401065276475083
+          ],
+          [
+            1.0,
+            2.0,
+            1.0,
+            1.0,
+            -1.2374771035208822,
+            0.6124788199281044
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.9836536734559507,
+            0.9837324068997566
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.9933805831040043,
+            0.9934570028223977
+          ]
+        ]
+      },
+      "pad_lengths": {
+        "baseline_sos": 9,
+        "bandpass_sos": 27
+      }
+    },
+    "360-notch50": {
+      "sampling_rate": 360,
+      "configuration": {
+        "bandpass_enabled": true,
+        "lowcut": 0.5,
+        "highcut": 40,
+        "filter_order": 4,
+        "notch_enabled": true,
+        "notch_frequency": 50,
+        "baseline_removal": true,
+        "r_peak_algorithm": "pan_tompkins"
+      },
+      "coefficients": {
+        "baseline_sos": [
+          [
+            0.9938483285621093,
+            -1.9876966571242185,
+            0.9938483285621093,
+            1.0,
+            -1.987658813704708,
+            0.9877345005437297
+          ]
+        ],
+        "bandpass_sos": [
+          [
+            0.006604875671311084,
+            0.013209751342622167,
+            0.006604875671311084,
+            1.0,
+            -0.9789490692400146,
+            0.26401065276475083
+          ],
+          [
+            1.0,
+            2.0,
+            1.0,
+            1.0,
+            -1.2374771035208822,
+            0.6124788199281044
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.9836536734559507,
+            0.9837324068997566
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.9933805831040043,
+            0.9934570028223977
+          ]
+        ],
+        "notch_b": [
+          0.9856631003631311,
+          -1.2671440564772811,
+          0.9856631003631311
+        ],
+        "notch_a": [
+          1.0,
+          -1.2671440564772811,
+          0.9713262007262622
+        ]
+      },
+      "pad_lengths": {
+        "baseline_sos": 9,
+        "bandpass_sos": 27,
+        "notch_ba": 9
+      }
+    },
+    "360-notch60": {
+      "sampling_rate": 360,
+      "configuration": {
+        "bandpass_enabled": true,
+        "lowcut": 0.5,
+        "highcut": 40,
+        "filter_order": 4,
+        "notch_enabled": true,
+        "notch_frequency": 60,
+        "baseline_removal": true,
+        "r_peak_algorithm": "pan_tompkins"
+      },
+      "coefficients": {
+        "baseline_sos": [
+          [
+            0.9938483285621093,
+            -1.9876966571242185,
+            0.9938483285621093,
+            1.0,
+            -1.987658813704708,
+            0.9877345005437297
+          ]
+        ],
+        "bandpass_sos": [
+          [
+            0.006604875671311084,
+            0.013209751342622167,
+            0.006604875671311084,
+            1.0,
+            -0.9789490692400146,
+            0.26401065276475083
+          ],
+          [
+            1.0,
+            2.0,
+            1.0,
+            1.0,
+            -1.2374771035208822,
+            0.6124788199281044
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.9836536734559507,
+            0.9837324068997566
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.9933805831040043,
+            0.9934570028223977
+          ]
+        ],
+        "notch_b": [
+          0.982844387403537,
+          -0.9828443874035372,
+          0.982844387403537
+        ],
+        "notch_a": [
+          1.0,
+          -0.9828443874035372,
+          0.9656887748070739
+        ]
+      },
+      "pad_lengths": {
+        "baseline_sos": 9,
+        "bandpass_sos": 27,
+        "notch_ba": 9
+      }
+    },
+    "500-default": {
+      "sampling_rate": 500,
+      "configuration": {
+        "bandpass_enabled": true,
+        "lowcut": 0.5,
+        "highcut": 40,
+        "filter_order": 4,
+        "notch_enabled": false,
+        "notch_frequency": 50,
+        "baseline_removal": true,
+        "r_peak_algorithm": "pan_tompkins"
+      },
+      "coefficients": {
+        "baseline_sos": [
+          [
+            0.995566972017647,
+            -1.991133944035294,
+            0.995566972017647,
+            1.0,
+            -1.9911142922016536,
+            0.9911535958689355
+          ]
+        ],
+        "bandpass_sos": [
+          [
+            0.0021387987326912015,
+            0.004277597465382403,
+            0.0021387987326912015,
+            1.0,
+            -1.22787587909828,
+            0.39352306024517103
+          ],
+          [
+            1.0,
+            2.0,
+            1.0,
+            1.0,
+            -1.486663673168146,
+            0.6949675580253452
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.9882154714982394,
+            0.9882564156624591
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.995246749028118,
+            0.9952864068099667
+          ]
+        ]
+      },
+      "pad_lengths": {
+        "baseline_sos": 9,
+        "bandpass_sos": 27
+      }
+    },
+    "500-notch50": {
+      "sampling_rate": 500,
+      "configuration": {
+        "bandpass_enabled": true,
+        "lowcut": 0.5,
+        "highcut": 40,
+        "filter_order": 4,
+        "notch_enabled": true,
+        "notch_frequency": 50,
+        "baseline_removal": true,
+        "r_peak_algorithm": "pan_tompkins"
+      },
+      "coefficients": {
+        "baseline_sos": [
+          [
+            0.995566972017647,
+            -1.991133944035294,
+            0.995566972017647,
+            1.0,
+            -1.9911142922016536,
+            0.9911535958689355
+          ]
+        ],
+        "bandpass_sos": [
+          [
+            0.0021387987326912015,
+            0.004277597465382403,
+            0.0021387987326912015,
+            1.0,
+            -1.22787587909828,
+            0.39352306024517103
+          ],
+          [
+            1.0,
+            2.0,
+            1.0,
+            1.0,
+            -1.486663673168146,
+            0.6949675580253452
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.9882154714982394,
+            0.9882564156624591
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.995246749028118,
+            0.9952864068099667
+          ]
+        ],
+        "notch_b": [
+          0.9896361753628921,
+          -1.6012649682336106,
+          0.9896361753628921
+        ],
+        "notch_a": [
+          1.0,
+          -1.6012649682336106,
+          0.9792723507257841
+        ]
+      },
+      "pad_lengths": {
+        "baseline_sos": 9,
+        "bandpass_sos": 27,
+        "notch_ba": 9
+      }
+    },
+    "500-notch60": {
+      "sampling_rate": 500,
+      "configuration": {
+        "bandpass_enabled": true,
+        "lowcut": 0.5,
+        "highcut": 40,
+        "filter_order": 4,
+        "notch_enabled": true,
+        "notch_frequency": 60,
+        "baseline_removal": true,
+        "r_peak_algorithm": "pan_tompkins"
+      },
+      "coefficients": {
+        "baseline_sos": [
+          [
+            0.995566972017647,
+            -1.991133944035294,
+            0.995566972017647,
+            1.0,
+            -1.9911142922016536,
+            0.9911535958689355
+          ]
+        ],
+        "bandpass_sos": [
+          [
+            0.0021387987326912015,
+            0.004277597465382403,
+            0.0021387987326912015,
+            1.0,
+            -1.22787587909828,
+            0.39352306024517103
+          ],
+          [
+            1.0,
+            2.0,
+            1.0,
+            1.0,
+            -1.486663673168146,
+            0.6949675580253452
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.9882154714982394,
+            0.9882564156624591
+          ],
+          [
+            1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -1.995246749028118,
+            0.9952864068099667
+          ]
+        ],
+        "notch_b": [
+          0.9875889380903247,
+          -1.4398427053125467,
+          0.9875889380903247
+        ],
+        "notch_a": [
+          1.0,
+          -1.4398427053125467,
+          0.9751778761806493
+        ]
+      },
+      "pad_lengths": {
+        "baseline_sos": 9,
+        "bandpass_sos": 27,
+        "notch_ba": 9
+      }
+    }
+  },
+  "engineering_sampling_rate_basis": "250 Hz processing tests; 360 Hz native MIT-BIH/NSTDB; 500 Hz import/private regression",
+  "filter": {
+    "baseline": "Butterworth highpass order 2 at 0.5 Hz, SOS, sosfiltfilt; forward-backward effective order 4",
+    "bandpass": "Butterworth prototype order 4 at 0.5-40 Hz, 8 poles SOS, sosfiltfilt; effective order 16",
+    "notch": "Disabled by default; optional 50 or 60 Hz iirnotch Q=30, BA, filtfilt; effective order 4",
+    "default_cascade_effective_order": 20,
+    "padding": "Default odd reflection; no explicit padlen. SOS ntaps=2*n_sections+1-min(zeros b2,zeros a2); edge=3*ntaps. BA edge=3*max(len(a),len(b)). Input length must exceed edge.",
+    "default_minimum_samples": 28,
+    "detector_qrs_padlen": 15,
+    "filter_signatures": [
+      "(sos, x, axis=-1, padtype='odd', padlen=None)",
+      "(b, a, x, axis=-1, padtype='odd', padlen=None, method='pad', irlen=None)"
+    ],
+    "installed_validate_pad_source": "def _validate_pad(padtype, padlen, x, axis, ntaps):\n    \"\"\"Helper to validate padding for filtfilt\"\"\"\n    if padtype not in ['even', 'odd', 'constant', None]:\n        raise ValueError(f\"Unknown value '{padtype}' given to padtype. \"\n                         \"padtype must be 'even', 'odd', 'constant', or None.\")\n\n    if padtype is None:\n        padlen = 0\n\n    if padlen is None:\n        # Original padding; preserved for backwards compatibility.\n        edge = ntaps * 3\n    else:\n        edge = padlen\n\n    # x's 'axis' dimension must be bigger than edge.\n    if x.shape[axis] <= edge:\n        raise ValueError(\n            f\"The length of the input vector x must be greater than padlen, \"\n            f\"which is {edge}.\"\n        )\n\n    if padtype is not None and edge > 0:\n        # Make an extension of length `edge` at each\n        # end of the input array.\n        if padtype == 'even':\n            ext = even_ext(x, edge, axis=axis)\n        elif padtype == 'odd':\n            ext = odd_ext(x, edge, axis=axis)\n        else:\n            ext = const_ext(x, edge, axis=axis)\n    else:\n        ext = x\n    return edge, ext\n",
+    "normalization": "None",
+    "exceptions": "Nyquist violation raises; padding ValueError caught only by qualified path and recorded unavailable"
+  },
+  "detector": {
+    "implementation": "app.processing.peaks.detect_r_peaks; Pan-Tompkins-inspired experimental",
+    "flat_shortcut": "np.ptp(ecg)<1e-10 returns no peaks before detector filtering",
+    "qrs_filter": "Butterworth order-2 prototype [5,min(18,fs*0.4)] Hz SOS (4 poles), sosfiltfilt default odd padding",
+    "energy": "np.gradient(qrs)**2 (per sample); uniform_filter1d size=max(3,round(.12*fs))",
+    "integration_signature": "(input, size, axis=-1, output=None, mode='reflect', cval=0.0, origin=0)",
+    "candidate_distance": "max(1,round(.25*fs)) samples via scipy.signal.find_peaks",
+    "threshold": "8-second blocks; local support extends half a block on each side, clipped to span; median + .25*(98th percentile-median), floored at float epsilon; candidate energy strictly greater",
+    "refinement": "max abs(display-filtered ECG minus local median) in inclusive +/-round(.1*fs) sample window; median context +/-round(.3*fs), upper end exclusive",
+    "returned_peak": "Integer position of refined absolute extremum, not independently established R landmark",
+    "edge_rejection": "peak < fs*.25 or peak > len(ecg)-fs*.25 rejected; unchanged existing behavior",
+    "refractory": "If refined peak-prev < fs*.25, replace previous only if energy[candidate] > energy[previous refined peak]; else append",
+    "polarity": "absolute deviation supports positive and negative deflections; no amplitude normalization",
+    "state": "No carried state across calls. Threshold block origin restarts at each span.",
+    "nonlinear": "gradient squaring, moving integration, quantiles, thresholding, peak selection/refinement: not represented by the linear filter transfer response"
+  },
+  "preparation": "At least 3 seconds; nonfinite fraction <=2%; each run <=fs*.1 samples, no nonfinite at record edges; np.interp on original index; max amplitude <=1e12",
+  "qualified": "Only contiguous observed intervals. Each independently filtered/detected; no concatenate; original coordinates/channel/span retained. Numerical padlen failures unavailable. No 3-second import minimum applied per span.",
+  "selections": "Restrict parent detections using ceil(start*fs), floor(end*fs)+1; never refilter or add a guard",
+  "rhythm": "Only same-span same-channel consecutive peaks; existing 0.25-2.5 s RR acceptance; mean instantaneous HR; no across-gap RR; disjoint SDRR/RMSSD/CV unavailable",
+  "segmentation": "Complete windows -round(.25fs) to +round(.45fs), mean template, Pearson correlation if >=3 complete beats and nondegenerate template; no P/Q/S/T landmarks",
+  "adapter": "Research calls actual prepare_signal/filter_signal/detect_r_peaks. For exclusions actual qualify_analysis with typed Analysis shell and empty Quality; quality models are not run or used for eligibility. Adapter equivalence tested against full analyze.",
+  "source_hashes": {
+    "backend/app/processing/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/app/processing/beats.py": "7cb1751ec2986521f5728f7e61035636c0c1038cf0b79116a45613f113897821",
+    "backend/app/processing/features.py": "76356e16f884c14971b8650cfdfcbb1e86e5ffb9b0c6d665fdecd7c03a8ba069",
+    "backend/app/processing/filters.py": "a7bdb57433c7d06d98eb683cc1a3c1d372cdee26e16f962f7af8b56bc2c37a88",
+    "backend/app/processing/peaks.py": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+    "backend/app/processing/pipeline.py": "cc364769fe590b4ecdcc3329ddaac1165579e92bb73ea7d6141626e09ef86b0d",
+    "backend/app/processing/preprocessing.py": "b60a97f03508e00a9e0302d0f758be8d6651b48d761798665d8c1e4f8fec3dbe",
+    "backend/app/processing/qualified.py": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+    "backend/app/processing/quality.py": "294c38803ab78412c74e5c575e0117a70408ef3a9d2ec54641e0943f84c38353",
+    "backend/app/processing/rhythm.py": "93c68775b692dfb5db3e52988b5cb253b2a35691e8630e333296e468d9468b16",
+    "backend/app/processing/validity.py": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db"
+  }
+}

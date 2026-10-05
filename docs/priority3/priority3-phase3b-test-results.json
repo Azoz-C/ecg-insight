@@ -1,0 +1,51 @@
+{
+  "schema": "ecg-insight-priority3-phase3b-test-results-v1",
+  "recorded_utc": "2026-09-30T06:50:56Z",
+  "focused_provider_and_guard_tests": {
+    "status": "PASS",
+    "passed": 11,
+    "failed": 0,
+    "warnings": 2
+  },
+  "full_backend_suite": {
+    "status": "PASS",
+    "passed": 561,
+    "failed": 0,
+    "warnings": 5,
+    "duration_seconds": 98.21
+  },
+  "deterministic_priority3_replay": {
+    "status": "PASS",
+    "contexts_passed": 25,
+    "contexts_failed": 0,
+    "demo_responses": 25,
+    "response_acceptance_passed": 19,
+    "response_acceptance_failed": 0,
+    "hard_failures": 0
+  },
+  "browser_e2e_valid_local_setup": {
+    "status": "PASS",
+    "passed": 19,
+    "skipped": 1,
+    "failed": 0,
+    "duration_minutes": 2.8,
+    "provider_forced_to_none": true,
+    "isolated_temporary_database": true,
+    "initial_invalid_harness_attempt": "corrected before qualification; missing allowed origin produced 403 and was not treated as an application regression"
+  },
+  "frontend": {
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "production_build": "PASS"
+  },
+  "backend_static": {
+    "ruff": "PASS",
+    "compileall": "PASS",
+    "git_diff_check": "PASS; informational LF-to-CRLF notices only"
+  },
+  "execution_safety": {
+    "real_provider_enabled": false,
+    "external_requests_made": 0,
+    "patient_data_in_request_artifacts": false
+  }
+}

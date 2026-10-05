@@ -1,0 +1,16 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-rerun-smoke-response-v1",
+  "recorded_utc": "2026-09-30T15:11:00Z",
+  "status": "NOT_RECEIVED",
+  "attempt_count": 0,
+  "external_request_count": 0,
+  "provider_request_id": null,
+  "model": null,
+  "finish_reason": null,
+  "usage": null,
+  "latency_ms": null,
+  "success": false,
+  "response_text": null,
+  "parsing_result": "NOT_TESTED; no provider response",
+  "classification": "BLOCKED_FOR_LLM_CONFIGURATION"
+}

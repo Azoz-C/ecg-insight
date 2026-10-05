@@ -1,0 +1,9 @@
+{
+  "created_utc": "2026-09-17T11:14:05.610940+00:00",
+  "before_evaluation": true,
+  "sha256": {
+    "gap-manifest.json": "9ae470bd9f93903ef51198802d488e025e284f6c3ad3d941c7c035a2d2b9630a",
+    "methodology.json": "a2d3f8bc2602e3dec6fd12458f3177f66408e5715a36d2378fc24bdf605e99a3",
+    "dataset-manifest.json": "881025226445a95c260477324de09e0d1a13ce7d774c2cc4da595b67e9d5f1dd"
+  }
+}

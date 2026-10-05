@@ -1,0 +1,343 @@
+{
+  "artifact_count": 54,
+  "artifacts": [
+    {
+      "bytes": 19854,
+      "path": "backend/research/priority2r_architecture/detectors.py",
+      "role": "research_code_test_or_output_manifest",
+      "sha256": "f36d7fe6b88c602ae6820ba007e5b219be4f6656776b183a9f48a686f8790438"
+    },
+    {
+      "bytes": 25759,
+      "path": "backend/research/priority2r_architecture/figures.py",
+      "role": "research_code_test_or_output_manifest",
+      "sha256": "e07b8f386ddcc1bf4205450a8854275d3e3cdc5cab25143a0477d8a3c0bb9ab5"
+    },
+    {
+      "bytes": 17896,
+      "path": "backend/research/priority2r_architecture/freeze.py",
+      "role": "research_code_test_or_output_manifest",
+      "sha256": "9793153eb0748ce2cf833d08749a5fdb0783c7e1009e225a5490822785301988"
+    },
+    {
+      "bytes": 79993,
+      "path": "backend/research/priority2r_architecture/run.py",
+      "role": "research_code_test_or_output_manifest",
+      "sha256": "ffc05ec6c12df164235752e36be77e571ec0f7f8b967e0cbbd79b267264c60a8"
+    },
+    {
+      "bytes": 1530306,
+      "path": "backend/research/results/priority2r/architecture-cycle/architecture-output-manifest.json",
+      "role": "research_code_test_or_output_manifest",
+      "sha256": "daec5a170ed27269e6df7432bbd1c51376767b9ab15ddea332564e4d6e8e9f3b"
+    },
+    {
+      "bytes": 12221,
+      "path": "backend/tests/test_priority2r_architecture.py",
+      "role": "research_code_test_or_output_manifest",
+      "sha256": "62015414434a8f670d728d4c6211e79b12580c3d7d695bae72c10294b850d796"
+    },
+    {
+      "bytes": 174496,
+      "path": "docs/priority2r/architecture-cycle/architecture-boundary-results.csv",
+      "role": "study_document_or_data",
+      "sha256": "19b46e0936ebf74b7925788df8c2df1804605ebafd8519873e5500aeaf34b73b"
+    },
+    {
+      "bytes": 1277,
+      "path": "docs/priority2r/architecture-cycle/architecture-boundary-summary.csv",
+      "role": "study_document_or_data",
+      "sha256": "e47c7497676c3ea9f9e688b01038875a0f842b16510b084388dc9bfa798e16d9"
+    },
+    {
+      "bytes": 1666,
+      "path": "docs/priority2r/architecture-cycle/architecture-candidate-registry.json",
+      "role": "study_document_or_data",
+      "sha256": "07847b05a74c762bebfc9992968c0ee5c5a44ff6a354201b985cf4b43249e754"
+    },
+    {
+      "bytes": 174,
+      "path": "docs/priority2r/architecture-cycle/architecture-context-complete.json",
+      "role": "study_document_or_data",
+      "sha256": "7abb69416f183fb7d3985146ce349980e786236d772c61dad28397b7b76e73ef"
+    },
+    {
+      "bytes": 14508586,
+      "path": "docs/priority2r/architecture-cycle/architecture-context-results.csv",
+      "role": "study_document_or_data",
+      "sha256": "55a1bc443e21166d349eedd508c4e2641d4d43882b4c8c657121fff73042982a"
+    },
+    {
+      "bytes": 2555480,
+      "path": "docs/priority2r/architecture-cycle/architecture-current-threshold-miss-recovery.csv",
+      "role": "study_document_or_data",
+      "sha256": "c7f3e13589cabb783f6ed45bfa158642de31591fe7baa4451a7c89abdb43bb6d"
+    },
+    {
+      "bytes": 21817,
+      "path": "docs/priority2r/architecture-cycle/architecture-cycle-report.md",
+      "role": "final_report",
+      "sha256": "c123b65ae6a7c65caae97c9122fd36c4add5e3e7c21310f6fb7a13639ae46d34"
+    },
+    {
+      "bytes": 1410,
+      "path": "docs/priority2r/architecture-cycle/architecture-eligibility.json",
+      "role": "study_document_or_data",
+      "sha256": "be2009eb6c8f9e923dbb2686acd0110499179177d225ff9cce3daf0220554118"
+    },
+    {
+      "bytes": 125,
+      "path": "docs/priority2r/architecture-cycle/architecture-engineering-complete.json",
+      "role": "study_document_or_data",
+      "sha256": "e2f6c5b8f35e1e987ca6cccc084b9a044eae2a143554536817ac1652d4f5196a"
+    },
+    {
+      "bytes": 14395,
+      "path": "docs/priority2r/architecture-cycle/architecture-engineering-results.csv",
+      "role": "study_document_or_data",
+      "sha256": "a7e36b0ec3cfc8ab64cf6eed49190a36027d19f68a2b1ba2d786b536c7caa00d"
+    },
+    {
+      "bytes": 7601,
+      "path": "docs/priority2r/architecture-cycle/architecture-figure-provenance.json",
+      "role": "study_document_or_data",
+      "sha256": "a4506f3053c92a69c496fc77d28feacf5ddbc63486127bece65419ae19e0a256"
+    },
+    {
+      "bytes": 166,
+      "path": "docs/priority2r/architecture-cycle/architecture-gap-complete.json",
+      "role": "study_document_or_data",
+      "sha256": "abf35510a63c5c31b60e751a8b68270b2bf9c1ed6dd27533aea529757099e9d5"
+    },
+    {
+      "bytes": 6558997,
+      "path": "docs/priority2r/architecture-cycle/architecture-gap-results.csv",
+      "role": "study_document_or_data",
+      "sha256": "72742d3ae2ff2ff462a50c6cd98929cadc938d085785ca0a99134a8ff571aae2"
+    },
+    {
+      "bytes": 358351,
+      "path": "docs/priority2r/architecture-cycle/architecture-localization-results.csv",
+      "role": "study_document_or_data",
+      "sha256": "3b3dea757a722031e083fc0530c5ac49ce8cfdfa9b8043a737aba883955a632b"
+    },
+    {
+      "bytes": 698,
+      "path": "docs/priority2r/architecture-cycle/architecture-native-complete.json",
+      "role": "study_document_or_data",
+      "sha256": "911f1e40b773401b9ac130373ff5f5dcb531e2ffcc33ea3b57e979619fefa095"
+    },
+    {
+      "bytes": 210784,
+      "path": "docs/priority2r/architecture-cycle/architecture-native-full-results.csv",
+      "role": "study_document_or_data",
+      "sha256": "b9a6f28de51bf4109e1a15320ba58ffcf4484b67e547ffbb302ce4168c4fdd2a"
+    },
+    {
+      "bytes": 19432,
+      "path": "docs/priority2r/architecture-cycle/architecture-native-record-results.csv",
+      "role": "study_document_or_data",
+      "sha256": "605d12ff6622903b6dd3d3c0eebfaf4524128fc6037f49e316fc222622ab6878"
+    },
+    {
+      "bytes": 191238,
+      "path": "docs/priority2r/architecture-cycle/architecture-native-symbol-results.csv",
+      "role": "study_document_or_data",
+      "sha256": "66009a5f22f5544d286de91b1c368e082b564766483dfa50a4ab1792ac40bd16"
+    },
+    {
+      "bytes": 138893893,
+      "path": "docs/priority2r/architecture-cycle/architecture-native-timing.csv",
+      "role": "study_document_or_data",
+      "sha256": "6d137301cda68da8e83ed4731e19e5c9ff0130dd22633e0f06155937dae0e497"
+    },
+    {
+      "bytes": 137,
+      "path": "docs/priority2r/architecture-cycle/architecture-nstdb-complete.json",
+      "role": "study_document_or_data",
+      "sha256": "a4c450ffd8b41b9812f7a633a0bc5c13dcbc19ddf9662f706b765523cc36335f"
+    },
+    {
+      "bytes": 800965,
+      "path": "docs/priority2r/architecture-cycle/architecture-nstdb-results.csv",
+      "role": "study_document_or_data",
+      "sha256": "7823c38525eca7bcdf4bc22052de91972b46d8df2c0353271548f2782b1b786e"
+    },
+    {
+      "bytes": 4695,
+      "path": "docs/priority2r/architecture-cycle/architecture-record104-results.csv",
+      "role": "study_document_or_data",
+      "sha256": "c80d0a54e54923f9c6f64c2b0ae45fc810e0695f2b45c826dc3fd6cf6df74f6d"
+    },
+    {
+      "bytes": 1317,
+      "path": "docs/priority2r/architecture-cycle/architecture-runner-correction-01.json",
+      "role": "study_document_or_data",
+      "sha256": "b5cbf64458ea41e4d7cb75727fb8505a00896c4c427743c8ec5fc724aa17e6e3"
+    },
+    {
+      "bytes": 1759,
+      "path": "docs/priority2r/architecture-cycle/architecture-runner-correction-02.json",
+      "role": "study_document_or_data",
+      "sha256": "3eacc68e19b5785c02d1ccf707ac859e9aaa70985a50a71621ca41ab0201a1e6"
+    },
+    {
+      "bytes": 3578,
+      "path": "docs/priority2r/architecture-cycle/architecture-runner-correction-03.json",
+      "role": "study_document_or_data",
+      "sha256": "d2f149b5413f6a549d00a51680523f1766784e3bd2e5e68bfccef3a84d0115b9"
+    },
+    {
+      "bytes": 2139,
+      "path": "docs/priority2r/architecture-cycle/architecture-runner-correction-04.json",
+      "role": "study_document_or_data",
+      "sha256": "9edb929cf908fe1778c4a16b3b41a093f239f3ce270f07e0567ae13e1b4c39ab"
+    },
+    {
+      "bytes": 1292,
+      "path": "docs/priority2r/architecture-cycle/architecture-runner-operational-addendum.json",
+      "role": "study_document_or_data",
+      "sha256": "e294f431e06e09c0eb655081e4cf08c562ac00f98143a91f8b40a00058adb31b"
+    },
+    {
+      "bytes": 58373,
+      "path": "docs/priority2r/architecture-cycle/architecture-short-span-results.csv",
+      "role": "study_document_or_data",
+      "sha256": "719f927157d12b4ea5c6a54ee4a3e5105f315df0396229b116379b37f63872c4"
+    },
+    {
+      "bytes": 4046,
+      "path": "docs/priority2r/architecture-cycle/architecture-source-audit.json",
+      "role": "study_document_or_data",
+      "sha256": "a5216a94d2b63ea66f5242b910baed8bda84e44af99ba743cb45a007c0fb997e"
+    },
+    {
+      "bytes": 3780,
+      "path": "docs/priority2r/architecture-cycle/architecture-study-protocol.json",
+      "role": "study_document_or_data",
+      "sha256": "e472a6568fbb78b3d449908c5c0bfaf1e8983e80d1b1a7062a633d867bd940f9"
+    },
+    {
+      "bytes": 496,
+      "path": "docs/priority2r/architecture-cycle/architecture-study-seal.json",
+      "role": "study_document_or_data",
+      "sha256": "fea3fab5f7ddf33c28c06fce0a3f3727d0ca21c5a3af8f06875bd5fc0cab8fcc"
+    },
+    {
+      "bytes": 74037,
+      "path": "docs/priority2r/architecture-cycle/figures/01_full_record_paired_se_ppv.png",
+      "role": "generated_figure",
+      "sha256": "68591492d120c7fa46fc5539243ae9398ddda18bbea2179307a7bd958f4add15"
+    },
+    {
+      "bytes": 97059,
+      "path": "docs/priority2r/architecture-cycle/figures/02_timing_offset_distributions.png",
+      "role": "generated_figure",
+      "sha256": "13a474f87b30d466a809d83100980d40ca7f36e09c7e8dc92862773d86384b48"
+    },
+    {
+      "bytes": 68342,
+      "path": "docs/priority2r/architecture-cycle/figures/03_frozen_threshold_miss_recovery.png",
+      "role": "generated_figure",
+      "sha256": "8f80a9314b2064896dceeaac13087286ee0ee2182cabf07cf8a1634f9df4aae0"
+    },
+    {
+      "bytes": 51731,
+      "path": "docs/priority2r/architecture-cycle/figures/04_record104_channel0.png",
+      "role": "generated_figure",
+      "sha256": "af7da9b4ad2722329e3b54592117373663804677db64d31291f7dd1f0b3dd6cc"
+    },
+    {
+      "bytes": 120701,
+      "path": "docs/priority2r/architecture-cycle/figures/05_reference_symbol_sensitivity.png",
+      "role": "generated_figure",
+      "sha256": "d7147616e713e9c762f5fb820f7943cbade5fb2388dbf1372dc3a3e854badaac"
+    },
+    {
+      "bytes": 80491,
+      "path": "docs/priority2r/architecture-cycle/figures/06_boundary_tp_and_fp_rate.png",
+      "role": "generated_figure",
+      "sha256": "da0831c3424d83ebb50348ffb3be7454b70d53a8c72acf2d178e28e3a183ce67"
+    },
+    {
+      "bytes": 306243,
+      "path": "docs/priority2r/architecture-cycle/figures/07_same_side_context_response.png",
+      "role": "generated_figure",
+      "sha256": "f14d6c92b3f03d9cd3265db07f446e08d423b9bb3b2e54ad29802ee61002e216"
+    },
+    {
+      "bytes": 65940,
+      "path": "docs/priority2r/architecture-cycle/figures/08_gap_lost_and_gained_matches.png",
+      "role": "generated_figure",
+      "sha256": "36c8a489bb12a3c0581ab574ddcde80216cfd603cb804fefd29367feb67e9d34"
+    },
+    {
+      "bytes": 162287,
+      "path": "docs/priority2r/architecture-cycle/figures/09_nstdb_by_snr.png",
+      "role": "generated_figure",
+      "sha256": "b99c74e9c12a1a1641f2fffbc23226d15927446ebe9a2dcff1e1f2444ce357e2"
+    },
+    {
+      "bytes": 164964,
+      "path": "docs/priority2r/architecture-cycle/figures/10_native_vs_localized_timing.png",
+      "role": "generated_figure",
+      "sha256": "6b7bf4e79f99f0040e0df69045e05851de2607c0862cdf59ce07746c9f456d20"
+    },
+    {
+      "bytes": 8413,
+      "path": "docs/priority2r/architecture-cycle/start/architecture-cycle-start.json",
+      "role": "study_document_or_data",
+      "sha256": "7a5fb6aa169f85ce0426363d5310af50ad05454dac727d518fd9b245291ebdba"
+    },
+    {
+      "bytes": 174496,
+      "path": "docs/priority2r/architecture-cycle/superseded-timeout-gap-comparison/architecture-boundary-results.csv",
+      "role": "superseded_archived_evidence",
+      "sha256": "19b46e0936ebf74b7925788df8c2df1804605ebafd8519873e5500aeaf34b73b"
+    },
+    {
+      "bytes": 1277,
+      "path": "docs/priority2r/architecture-cycle/superseded-timeout-gap-comparison/architecture-boundary-summary.csv",
+      "role": "superseded_archived_evidence",
+      "sha256": "e47c7497676c3ea9f9e688b01038875a0f842b16510b084388dc9bfa798e16d9"
+    },
+    {
+      "bytes": 166,
+      "path": "docs/priority2r/architecture-cycle/superseded-timeout-gap-comparison/architecture-gap-complete.json",
+      "role": "superseded_archived_evidence",
+      "sha256": "abf35510a63c5c31b60e751a8b68270b2bf9c1ed6dd27533aea529757099e9d5"
+    },
+    {
+      "bytes": 6534695,
+      "path": "docs/priority2r/architecture-cycle/superseded-timeout-gap-comparison/architecture-gap-results.csv",
+      "role": "superseded_archived_evidence",
+      "sha256": "7722b19ce2eea27d22a901d9ccf03bc9b7668cdee9cffe4565a34e82e1a38c45"
+    },
+    {
+      "bytes": 58373,
+      "path": "docs/priority2r/architecture-cycle/superseded-timeout-gap-comparison/architecture-short-span-results.csv",
+      "role": "superseded_archived_evidence",
+      "sha256": "719f927157d12b4ea5c6a54ee4a3e5105f315df0396229b116379b37f63872c4"
+    },
+    {
+      "bytes": 1173,
+      "path": "docs/priority2r/architecture-cycle/superseded-timeout-gap-comparison/archive-manifest.json",
+      "role": "superseded_archived_evidence",
+      "sha256": "fc35a27b99554802571386581368bec7846c6d27157e3b774e6ba3bb1dfcdef6"
+    }
+  ],
+  "cached_output_manifest": {
+    "artifact_count": 6440,
+    "path": "backend/research/results/priority2r/architecture-cycle/architecture-output-manifest.json",
+    "sha256": "daec5a170ed27269e6df7432bbd1c51376767b9ab15ddea332564e4d6e8e9f3b",
+    "total_bytes": 450981342
+  },
+  "excluded_self_and_bootstrap_manifests": [
+    "architecture-artifact-inventory.json",
+    "architecture-reproducibility.json",
+    "architecture-verification.json"
+  ],
+  "root": "docs/priority2r/architecture-cycle plus sealed research source/test modules and cached-output manifest",
+  "schema": "priority2r-architecture-artifact-inventory-v1",
+  "status": "complete"
+}

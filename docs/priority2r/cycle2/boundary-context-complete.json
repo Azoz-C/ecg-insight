@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "selected_reference_strata": 330,
+  "context_pairs_per_stratum": 36,
+  "rows": 11880,
+  "context_lengths_samples": [
+    28,
+    90,
+    180,
+    360,
+    720,
+    2880
+  ],
+  "sampling": "Lowest SHA-256 of record/channel/symbol/original sample per eligible stratum",
+  "outcome_blind_selection": true,
+  "annotation_labels_not_passed_to_filter_or_detector": true,
+  "same_side_only": true,
+  "opposite_side_oracle_used": false,
+  "parameters_tuned": false,
+  "data_role": "Exposed development; no population or safety inference"
+}

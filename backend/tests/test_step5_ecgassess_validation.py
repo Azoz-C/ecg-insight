@@ -136,6 +136,14 @@ def test_native_runtime_window_parity_on_original_waveforms():
             assert len(result.qdb_windows) == 1
             window = result.qdb_windows[0]
             assert window.start == 0 and window.end == 10
+            if np.all(raw[:, row.channel_index] == raw[0, row.channel_index]):
+                # Preserve the historical false reassurance as evidence; current validity blocks it.
+                assert row.qdb_class == 1
+                assert window.qdb_quality_class is None
+                assert window.qdb_class_probabilities is None
+                assert window.validity.status == "no_signal_information"
+                assert window.combined_review_status == "requires_review"
+                continue
             assert window.qdb_quality_class == row.qdb_class
             np.testing.assert_allclose(
                 [window.qdb_class_probabilities[f"class_{c}"] for c in (1, 2, 3)],

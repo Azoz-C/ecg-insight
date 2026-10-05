@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "sealed_utc": "2026-09-24T18:11:28.771767+00:00",
+  "sealed_before_new_outcome_comparisons": true,
+  "start_freeze_sha256": "d9cb32f38e4384484214fd3d80b0b19d51f50db294f20a910581ba828406f473",
+  "source_audit_sha256": "302ce821c9c5ba86c437dcf537a55fe32448495fd19f31f48a35f9ed7a1a71b9",
+  "unit_contract_sha256": "002ef0cee434fd62e98d164c81ec4f5ef1d584604d2be8e3eb8acb8d6fe24ef8",
+  "experiment_plan_sha256": "1eefa230509d552864870bc78d1495b2f10556d9507f97e6773a5f4239013d4e",
+  "variants": [
+    "XQRS-431-default-learn-true",
+    "XQRS-431-default-learn-false-diagnostic",
+    "xqrs_initial_state_ablation"
+  ],
+  "candidate_count_at_seal": 0,
+  "candidate_lock": false,
+  "phase4": false,
+  "production": false
+}

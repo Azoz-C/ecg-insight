@@ -1,0 +1,525 @@
+{
+  "version": 1,
+  "allowed_states": [
+    "verified fixed",
+    "contained",
+    "unresolved"
+  ],
+  "obstacles": [
+    {
+      "id": "O01",
+      "obstacle": "No source-control baseline",
+      "status": "verified fixed",
+      "evidence": [
+        "Repository had no commits.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Source baseline a35f2f7; large artifacts excluded and hashed.",
+      "dependencies": [
+        "8.1"
+      ],
+      "verification": "Git baseline and protected-artifact verification",
+      "remaining_limitations": "No historical Step 3 source is implied.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Implemented engineering remedy",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not applicable to engineering-only closure",
+        "remaining_limitations": "No historical Step 3 source is implied."
+      }
+    },
+    {
+      "id": "O02",
+      "obstacle": "Historical model/report integrity",
+      "status": "verified fixed",
+      "evidence": [
+        "Old snapshots, predictions and partitions must remain unchanged.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Exclusive artifact manifest and verifier; pinned model hashes remain strict.",
+      "dependencies": [
+        "8.1"
+      ],
+      "verification": "10,382 local artifact hashes and frozen model tests",
+      "remaining_limitations": "Artifacts remain local; reproduce from corresponding data versions.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Implemented engineering remedy",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not applicable to engineering-only closure",
+        "remaining_limitations": "Artifacts remain local; reproduce from corresponding data versions."
+      }
+    },
+    {
+      "id": "O03",
+      "obstacle": "Previously inspected holdouts",
+      "status": "contained",
+      "evidence": [
+        "Native QDB holdouts and seven LTSTDB patients influenced development.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Exposure ledger, frozen new-patient reservations, role qualification and cross-role patient/lineage/duplicate checks.",
+      "dependencies": [
+        "8.4",
+        "8.5"
+      ],
+      "verification": "test_step8_research.py::test_source_qualification_and_overlap_fail_closed",
+      "remaining_limitations": "New patient roles are reserved; final waveforms and labels remain uncollected.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "New patient roles are reserved; final waveforms and labels remain uncollected."
+      }
+    },
+    {
+      "id": "O04",
+      "obstacle": "Assistant context exceeded 30,000 characters",
+      "status": "verified fixed",
+      "evidence": [
+        "Latest review serialized context had 30,078 characters.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Deduplicate payload; trim recording summaries first; structured unavailable when essential context cannot fit.",
+      "dependencies": [
+        "8.2"
+      ],
+      "verification": "test_step8_engineering.py::test_context_budget_preserves_selection_and_fails_closed",
+      "remaining_limitations": "Existing documented per-selection caps remain.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Implemented engineering remedy",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not applicable to engineering-only closure",
+        "remaining_limitations": "Existing documented per-selection caps remain."
+      }
+    },
+    {
+      "id": "O05",
+      "obstacle": "Historical application checksum compared to current source",
+      "status": "contained",
+      "evidence": [
+        "Four application files legitimately changed after the old manifest.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Current behavioral tests separated from frozen artifact integrity; old expected source hashes preserved.",
+      "dependencies": [
+        "8.2"
+      ],
+      "verification": "test_step3_qdb_failure_analysis.py",
+      "remaining_limitations": "Corresponding old source snapshot not recovered; provenance gap unresolved.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "Corresponding old source snapshot not recovered; provenance gap unresolved."
+      }
+    },
+    {
+      "id": "O06",
+      "obstacle": "Flat signal classified as Class 1 with no warning",
+      "status": "verified fixed",
+      "evidence": [
+        "Full pipeline probe and 614 flat ECGAssess leads showed false reassurance.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Exact original-sample constant checks; null learned probabilities; explicit review across API/UI/report/assistant.",
+      "dependencies": [
+        "8.3"
+      ],
+      "verification": "test_step8_engineering.py; step8.spec.ts; historical ECGAssess correction regression",
+      "remaining_limitations": "Engineering fix only; variable corrupted signals can pass validity.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Implemented engineering remedy",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not applicable to engineering-only closure",
+        "remaining_limitations": "Engineering fix only; variable corrupted signals can pass validity."
+      }
+    },
+    {
+      "id": "O07",
+      "obstacle": "Incomplete/invalid/unsupported window handling",
+      "status": "verified fixed",
+      "evidence": [
+        "Missingness and short windows were inconsistent with whole-recording evidence.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Separate validity and support; original samples retained; invalid constituent regions blocked; coverage reported.",
+      "dependencies": [
+        "8.3"
+      ],
+      "verification": "test_step8_engineering.py; existing import/browser timestamp tests",
+      "remaining_limitations": "Legacy research limited-duration estimates remain explicitly labeled.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Implemented engineering remedy",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not applicable to engineering-only closure",
+        "remaining_limitations": "Legacy research limited-duration estimates remain explicitly labeled."
+      }
+    },
+    {
+      "id": "O08",
+      "obstacle": "Automatic reanalysis on schema reads",
+      "status": "verified fixed",
+      "evidence": [
+        "Storage reprocessed any schema other than 3 and cleared conversations.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Read-only historical adapter; explicit reanalysis alone creates a new revision.",
+      "dependencies": [
+        "8.3"
+      ],
+      "verification": "test_api.py; step8.spec.ts historical workflow",
+      "remaining_limitations": "Historical quality is not reassessed or presented as current evidence.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Implemented engineering remedy",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not applicable to engineering-only closure",
+        "remaining_limitations": "Historical quality is not reassessed or presented as current evidence."
+      }
+    },
+    {
+      "id": "O09",
+      "obstacle": "QRS/morphology/detector label conflation",
+      "status": "contained",
+      "evidence": [
+        "Dataset labels refer to different target tasks.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Separate target contracts; Stage A requires direct interval labels; Stage B conditional on reference QRS usability.",
+      "dependencies": [
+        "8.4"
+      ],
+      "verification": "Dataset qualification rejection tests",
+      "remaining_limitations": "Separate task validity does not establish transportability.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "Separate task validity does not establish transportability."
+      }
+    },
+    {
+      "id": "O10",
+      "obstacle": "VitalDB severe-Noise boundary ambiguity",
+      "status": "unresolved",
+      "evidence": [
+        "Local annotations lack qualified waveform/time-aligned severe-noise truth.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Require waveform/time alignment evidence and new direct QRS annotation.",
+      "dependencies": [
+        "8.4",
+        "8.5"
+      ],
+      "verification": "Qualification contract and readiness report",
+      "remaining_limitations": "Raw qualified waveform cohort not yet available.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "Raw qualified waveform cohort not yet available."
+      }
+    },
+    {
+      "id": "O11",
+      "obstacle": "SEU episode-to-patient mapping missing",
+      "status": "contained",
+      "evidence": [
+        "Release-level patient identity has not been established.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Exclude patient-independent supervision until authoritative linkage documented.",
+      "dependencies": [
+        "8.4"
+      ],
+      "verification": "Qualification rule missing_authoritative_episode_patient_linkage",
+      "remaining_limitations": "Mapping is still unresolved.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "Mapping is still unresolved."
+      }
+    },
+    {
+      "id": "O12",
+      "obstacle": "ECGAssess disputed lead-label association",
+      "status": "contained",
+      "evidence": [
+        "900 aVR/aVF lead associations across 450 records were disputed.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Excluded disputed associations; original labels preserved; new labels require separate provenance.",
+      "dependencies": [
+        "8.4"
+      ],
+      "verification": "Qualification contract and existing Step 5 tests",
+      "remaining_limitations": "No silent lead/label swaps.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "No silent lead/label swaps."
+      }
+    },
+    {
+      "id": "O13",
+      "obstacle": "Insufficient independently labeled severe-noise diversity",
+      "status": "unresolved",
+      "evidence": [
+        "Native development C3 evidence is concentrated in one subject; independent new reviewer labels remain absent.",
+        "The first 400-window, 20-patient LTSTDB pilot has no channel-zero source URD intervals; documented uniform fallback replaced those sampling slots.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Blinded independent review, disagreement/adjudication workflow, 400/400/800 initial window targets.",
+      "dependencies": [
+        "8.5"
+      ],
+      "verification": "Packet blinding/import tests and readiness report",
+      "remaining_limitations": "400 source-qualified new-patient windows are prepared, but expert labels and severe-noise class support are absent. Eight diagnostic windows remain separate.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "400 source-qualified new-patient windows are prepared, but expert labels and severe-noise class support are absent. Eight diagnostic windows remain separate."
+      }
+    },
+    {
+      "id": "O14",
+      "obstacle": "Detector agreement and retained templates can mislead",
+      "status": "unresolved",
+      "evidence": [
+        "Shared detector error and excluded contamination can evade summary SQIs.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Custodian diagnostic counts/candidates/exclusions/correlation distributions; qualified mechanism review precedes redesign.",
+      "dependencies": [
+        "8.6",
+        "8.7"
+      ],
+      "verification": "Synthetic feature checks plus prepared development diagnostic packet",
+      "remaining_limitations": "No expert cause assignments exist yet; C features remain hypotheses.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "No expert cause assignments exist yet; C features remain hypotheses."
+      }
+    },
+    {
+      "id": "O15",
+      "obstacle": "Acquisition, gain, sampling and preprocessing differences",
+      "status": "unresolved",
+      "evidence": [
+        "External transport failed; resampling alone cannot establish device equivalence.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Verified source conversion, interval lineage, native-rate diagnostics and synthetic rate/polarity checks.",
+      "dependencies": [
+        "8.4",
+        "8.6"
+      ],
+      "verification": "Rate/polarity tests and packet waveform hashes",
+      "remaining_limitations": "Cross-device validity still requires new independent labels.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "Cross-device validity still requires new independent labels."
+      }
+    },
+    {
+      "id": "O16",
+      "obstacle": "Stage-A generalization failure",
+      "status": "unresolved",
+      "evidence": [
+        "960/1306 LTSTDB proxy positives missed; latest B has no independent confirmation.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "One gated B/C experiment with fixed logistic, fold-only preprocessing, patient/class weighting and explicit missingness.",
+      "dependencies": [
+        "8.5",
+        "8.6",
+        "8.7"
+      ],
+      "verification": "Synthetic full workflow and frozen numerical parity tests",
+      "remaining_limitations": "No new patient fit or replacement clinical claim performed.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "No new patient fit or replacement clinical claim performed."
+      }
+    },
+    {
+      "id": "O17",
+      "obstacle": "Uncalibrated confidence and warning thresholds",
+      "status": "unresolved",
+      "evidence": [
+        "Confidently wrong predictions and inappropriate target interpretation occurred.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Separate fixed sigmoid calibration cohort and threshold feasibility gate; explicit review/coverage reporting.",
+      "dependencies": [
+        "8.7",
+        "8.8"
+      ],
+      "verification": "Synthetic calibration workflow test",
+      "remaining_limitations": "Real calibration cohort and operating point are absent.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "Real calibration cohort and operating point are absent."
+      }
+    },
+    {
+      "id": "O18",
+      "obstacle": "Insufficient independent evaluation precision",
+      "status": "unresolved",
+      "evidence": [
+        "Few positive patients and reused holdouts cannot establish generalization.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Frozen candidate/code/dependency/manifest, two domains, patient-cluster bounds, sparse/degenerate inconclusive states.",
+      "dependencies": [
+        "8.9"
+      ],
+      "verification": "Synthetic freeze/evaluation single-use and uncertainty tests",
+      "remaining_limitations": "95%/70% point estimates alone are preliminary.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "95%/70% point estimates alone are preliminary."
+      }
+    },
+    {
+      "id": "O19",
+      "obstacle": "Quality improvement may not improve measurements",
+      "status": "unresolved",
+      "evidence": [
+        "Better SQI accuracy need not improve actual R peaks, timing or heart rate.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Original plus routed detector/HR/timing metrics; readable retention; restricted RR never bridges gaps.",
+      "dependencies": [
+        "8.10"
+      ],
+      "verification": "Historical cached F1 parity and synthetic measurement/gap tests",
+      "remaining_limitations": "Independent utility and arrhythmia-stratified review pending; readable retention unknown on old cache.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "Independent utility and arrhythmia-stratified review pending; readable retention unknown on old cache."
+      }
+    },
+    {
+      "id": "O20",
+      "obstacle": "Research/application divergence and downstream propagation",
+      "status": "contained",
+      "evidence": [
+        "Research Stage A is not validated for application integration.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Stage-A production field stays null; no candidate registration; promotion requires science, utility and shadow checks.",
+      "dependencies": [
+        "8.11"
+      ],
+      "verification": "Schema/UI/browser checks; no candidate loaded in production",
+      "remaining_limitations": "Shadow parity/latency evaluation awaits a qualifying candidate.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "Shadow parity/latency evaluation awaits a qualifying candidate."
+      }
+    },
+    {
+      "id": "O21",
+      "obstacle": "Stage B, delineation, diagnosis and streaming unsupported",
+      "status": "contained",
+      "evidence": [
+        "Later milestones lack appropriate reference validation; filters are offline zero-phase.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Defer until task-specific gates; reference-QRS-usable Stage B; landmark delineation validation; new causal streaming design.",
+      "dependencies": [
+        "8.11"
+      ],
+      "verification": "Current explicit model/landmark/live limitations",
+      "remaining_limitations": "These later milestones remain unimplemented research work.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "These later milestones remain unimplemented research work."
+      }
+    },
+    {
+      "id": "O22",
+      "obstacle": "Stronger filtering may distort morphology",
+      "status": "contained",
+      "evidence": [
+        "Electrode motion and true physiology can be confounded; denoising may erase useful information.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Keep current filtering; evaluate measurement benefit and waveform distortion before adopting changes.",
+      "dependencies": [
+        "8.10"
+      ],
+      "verification": "Existing filter regressions and measurement utility workflow",
+      "remaining_limitations": "No stronger filter is claimed to recover unreadable ECG.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "No stronger filter is claimed to recover unreadable ECG."
+      }
+    },
+    {
+      "id": "O23",
+      "obstacle": "Actual external assistant-provider behavior unvalidated",
+      "status": "contained",
+      "evidence": [
+        "Only deterministic demo/provider-unavailable paths are exercised without a configured service.",
+        "docs/project-review-and-continuation-plan-2026-09-15.md"
+      ],
+      "remedy": "Bounded structured evidence, validity-first system instructions, reference checks and safe unavailable response.",
+      "dependencies": [
+        "8.2",
+        "8.11"
+      ],
+      "verification": "Backend provider/reference tests and browser assistant tests",
+      "remaining_limitations": "No external provider was contacted; provider-specific prospective evaluation remains required.",
+      "closure_review": {
+        "failure_documented": true,
+        "cause_addressed": "Restriction or tested workflow; substantive evidence pending",
+        "regression_test": "See verification.json",
+        "independent_scientific_evaluation": "Not passed / still required",
+        "remaining_limitations": "No external provider was contacted; provider-specific prospective evaluation remains required."
+      }
+    }
+  ]
+}

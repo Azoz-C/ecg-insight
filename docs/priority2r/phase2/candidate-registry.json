@@ -1,0 +1,135 @@
+{
+  "registered_utc": "2026-09-18T08:28:01.630832+00:00",
+  "candidate_count": 2,
+  "candidates": [
+    {
+      "candidate_id": "R2R-C01",
+      "name": "Original-coordinate threshold anchoring",
+      "ablation_config": "global_threshold_origin",
+      "changed_mechanism": "Anchor existing 8-second threshold blocks to original sample zero; clip each assignment and existing half-block support to the current observed span",
+      "rationale": "The isolated origin change leaves full-record outputs exactly unchanged and measurably alters distant gap detections while all upstream arrays remain identical. It targets dependence on where a disconnected span begins, not aggregate score improvement.",
+      "addressed": "Threshold-origin-dependent distant detection changes",
+      "unaddressed": "Dominant fully observed threshold misses, endpoint rejection, filter transients, refinement and competition, short-span scientific sufficiency",
+      "risks": "Partial blocks still have reduced support. All-gap TP decreases by 152 while FP decreases by 112; incidental gains from local restarts are lost. Global anchoring is not presumed correct or clinically reliable.",
+      "research_functions": [
+        "trace.DetectorTrace.first_block",
+        "trace.Observe",
+        "data.observed_traces",
+        "candidates.run_candidate"
+      ],
+      "configuration": {
+        "endpoint_rejection": true,
+        "threshold_origin": "original",
+        "candidate_separation": true,
+        "refinement": true,
+        "competition_energy": "refined"
+      },
+      "parameters": {
+        "new_numeric_parameters": [],
+        "retained_detector_constants": {
+          "qrs_band_hz": [
+            5,
+            18
+          ],
+          "qrs_prototype_order": 2,
+          "integration_seconds": 0.12,
+          "initial_separation_seconds": 0.25,
+          "threshold_block_seconds": 8,
+          "threshold_support_extension_fraction": 0.5,
+          "threshold_quantile": 0.98,
+          "threshold_scale": 0.25,
+          "refinement_radius_seconds": 0.1,
+          "median_radius_seconds": 0.3,
+          "endpoint_rejection_seconds": 0.25,
+          "refined_competition_seconds": 0.25
+        },
+        "origin": "Every numeric value is retained from the frozen production function; original-coordinate anchoring uses the existing grid, with no new duration",
+        "exact_rounding_and_endpoint_semantics": "Inherited by AST from SHA-pinned production source; see phase1/architecture.json and trace.py",
+        "display_filter": "Unchanged frozen default coefficients and padding"
+      }
+    },
+    {
+      "candidate_id": "R2R-C02",
+      "name": "Consistent competition-energy coordinates",
+      "ablation_config": "consistent_competition_energy",
+      "changed_mechanism": "In existing refined-peak competition, compare current entering-candidate energy with previous entering-candidate energy, instead of previous refined-location energy",
+      "rationale": "Trace evidence identifies unequal coordinates in the existing comparison. The isolated change uses the same already-computed energy signal and frozen 250 ms condition; no replacement duration or fitted threshold is introduced.",
+      "addressed": "Coordinate-dependent winner selection in refined-peak competition",
+      "unaddressed": "Most threshold misses, endpoint losses, initial separation, filter boundaries, refinement anatomy and reliable short-span context",
+      "risks": "Full records lose 6 and gain 10 matches, with FP -3 overall. Record 105/channel 1 loses 3 and gains 1 with FP +3; record 209/channel 1 loses 1 with FP +1 and a timing shift. Gap gains are 37 repetitions of one parent/channel improvement, not 37 independent successes.",
+      "research_functions": [
+        "trace.DetectorTrace.previous_energy",
+        "trace.DetectorTrace.survivors",
+        "data.observed_traces",
+        "candidates.run_candidate"
+      ],
+      "configuration": {
+        "endpoint_rejection": true,
+        "threshold_origin": "local",
+        "candidate_separation": true,
+        "refinement": true,
+        "competition_energy": "candidate"
+      },
+      "parameters": {
+        "new_numeric_parameters": [],
+        "retained_detector_constants": {
+          "qrs_band_hz": [
+            5,
+            18
+          ],
+          "qrs_prototype_order": 2,
+          "integration_seconds": 0.12,
+          "initial_separation_seconds": 0.25,
+          "threshold_block_seconds": 8,
+          "threshold_support_extension_fraction": 0.5,
+          "threshold_quantile": 0.98,
+          "threshold_scale": 0.25,
+          "refinement_radius_seconds": 0.1,
+          "median_radius_seconds": 0.3,
+          "endpoint_rejection_seconds": 0.25,
+          "refined_competition_seconds": 0.25
+        },
+        "origin": "Every numeric value is retained from the frozen production function; original-coordinate anchoring uses the existing grid, with no new duration",
+        "exact_rounding_and_endpoint_semantics": "Inherited by AST from SHA-pinned production source; see phase1/architecture.json and trace.py",
+        "display_filter": "Unchanged frozen default coefficients and padding"
+      }
+    }
+  ],
+  "candidate_lock": false,
+  "data_role": "development/exposed",
+  "isolated_experiments_complete": {
+    "full": {
+      "cases": 96,
+      "status": "passed",
+      "completed_utc": "2026-09-17T22:10:47.743473+00:00",
+      "start_manifest_sha256": "e93de745badcf944e4dc5a826018d2422dd198024ec99dda7eb4637a9a16966b",
+      "metrics_sha256": "3f8ae3206f6d637132eba0b03889a7c753feea33e6f58639d0798acb8228cdb9"
+    },
+    "gaps": {
+      "cases": 592,
+      "status": "passed",
+      "completed_utc": "2026-09-18T08:24:56.406008+00:00",
+      "start_manifest_sha256": "f9fcea6750899790d1b1351e692e11bf24ebfcc4affeb281c64c722067d1c4eb",
+      "metrics_sha256": "030577fbf95ef7f07f6fba8f712d6ff7781c3f1888af4bcb62b366a82aeab611"
+    }
+  },
+  "evaluation_policy": "Reuse exact matching ablation configurations and retained paired results, explicitly already exposed; verify source/config identity before candidate comparison. No fresh statistical independence is claimed.",
+  "source_sha256": {
+    "backend/research/priority2r/trace.py": "b121f99eeb7e9baafa00a3be40ab39e95dcbe492caf6e7b976f2310c322d0e5c",
+    "backend/research/priority2r/data.py": "54923dbc6235b18779b6d93609370175ba53c39e61e131db56b578817b0f2fe0",
+    "backend/research/priority2r/case.py": "554f80a46c09243976dbf954b50dbe5775521983025495e7cffe83c6735e6592",
+    "backend/research/priority2r/experiments.py": "c51a813f9efa59a57fafed5297085e5634b57e440c4ca619ae9573e2b58c3a6e",
+    "backend/research/priority2r/candidates.py": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983"
+  },
+  "not_developed": {
+    "endpoint_off": "649 gap-descendant recoveries with 117 additional FP and unresolved edge reliability/filter context; no non-arbitrary reliable replacement guard established",
+    "candidate_distance_off": "Mixed 52 lost / 49 gained full-record matches and changed competition/timing; no justified replacement duration",
+    "refinement_off": "145 lost / 135 gained full-record matches, 210 additional FP and extensive timing changes; anatomical target unresolved",
+    "filter_oracles": "Use unavailable full context; diagnostic only, scientifically invalid as deployable candidates",
+    "new_threshold_or_filter": "No non-arbitrary replacement established for dominant threshold failures; no parameter fishing"
+  },
+  "phase2_decision": "READY FOR CANDIDATE-LOCK PHASE",
+  "decision_rationale": "Two narrow, scientifically coherent detector candidates address measured origin/competition mechanisms with frozen constants and explicit adverse strata. This permits designing Phase 3 without exploratory tuning for those mechanisms; it does not resolve the broader threshold/edge-reliability problems, select a winner, or authorize locking either candidate. Phase 3 may reject both.",
+  "independent_validation": false,
+  "production_rollout": false
+}

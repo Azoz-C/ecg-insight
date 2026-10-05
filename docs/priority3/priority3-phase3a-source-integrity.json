@@ -1,0 +1,52 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-source-integrity-v1",
+  "captured_utc": "2026-09-29T21:44:54.362285+00:00",
+  "system_prompt_sha256": "5b5ff2a74b29081fe24ee32c874738b1e6dd03d672b6286e4ae79bdb911f02ac",
+  "system_prompt_matches_blocked_phase3": true,
+  "assistant_provider_context_and_route_hashes": {
+    "backend/app/ai/providers.py": {
+      "sha256": "a54d88ea5384c5242fc565ffd2f0e652602fc92fa26c43c55e6e2974e988428a",
+      "matches_blocked_phase3": true
+    },
+    "backend/app/ai/context.py": {
+      "sha256": "109ca21ab5382419613f501936f788c1ba2e431b63c777363068883d60b7b506",
+      "matches_blocked_phase3": true
+    },
+    "backend/app/config.py": {
+      "sha256": "37834ffc4712330b43cf362f9050f170bc4f29369bce92b8d0e15f3daa8010f2",
+      "matches_blocked_phase3": true
+    },
+    "backend/app/main.py": {
+      "sha256": "b765a6ff1f5c86c32166580e752933e20e31c8f5ea04b08e6dfbdb211de6afb1",
+      "matches_blocked_phase3": true
+    },
+    "backend/app/models.py": {
+      "sha256": "744440af6cc6dbe5aa74c3a386204dbf69462b6a05eafadefe1163918902ece1",
+      "matches_blocked_phase3": true
+    },
+    "backend/app/api_models.py": {
+      "sha256": "0e5329aaed84f088427e35b7ce39c30231cec30868864238faa952e5e740de96",
+      "matches_blocked_phase3": true
+    },
+    "frontend/components/assistant/assistant-panel.tsx": {
+      "sha256": "97dc919b4d3292484ba32734f585d2cec1ba773d4d4a6d8ae52c947997f7e8c8",
+      "matches_blocked_phase3": true
+    }
+  },
+  "phase2_frozen_source_checks": {
+    "count": 43,
+    "mismatches": []
+  },
+  "phase1_artifact_checks": {
+    "count": 8,
+    "mismatches": []
+  },
+  "frozen_corpus_sha256": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+  "frozen_corpus_matches": true,
+  "c03_canonical_configuration_sha256": "97bbdc8282e04ec10ce42583ba19b788f3bd039a5db574fad57ea76ec26d734a",
+  "c03_matches": true,
+  "c03_status": "research-only and not promoted",
+  "production_source_changed_by_phase3a": false,
+  "assistant_behavior_changed": false,
+  "configuration_changed": false
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "ecg-insight-priority3-phase2-c03-isolation-audit-v1",
+  "candidate_id": "R2R-C03",
+  "candidate_configuration_path": "backend\\research\\results\\priority2r\\second-lock\\locked-candidate-config.json",
+  "candidate_configuration_sha256": "97bbdc8282e04ec10ce42583ba19b788f3bd039a5db574fad57ea76ec26d734a",
+  "expected_sha256": "97bbdc8282e04ec10ce42583ba19b788f3bd039a5db574fad57ea76ec26d734a",
+  "hash_matches": true,
+  "candidate_status": "RESEARCH-ONLY LOCKED CANDIDATE — NOT PROMOTED",
+  "context_c03_isolation_check": "PASS",
+  "demo_response_c03_isolation_check": "PASS",
+  "active_classifier_status": "Not configured",
+  "application_detector_replacement_authorized": false,
+  "promotion_status": "NOT PROMOTED",
+  "result": "PASS"
+}

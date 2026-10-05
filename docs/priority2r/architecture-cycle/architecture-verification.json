@@ -1,0 +1,111 @@
+{
+  "architecture_artifact_count": 54,
+  "architecture_artifact_inventory_sha256": "956133129e868957829ec3665934c1f83eb8f6efb763dd1d9f7377bf114e4191",
+  "architecture_output_manifest_sha256": "daec5a170ed27269e6df7432bbd1c51376767b9ab15ddea332564e4d6e8e9f3b",
+  "architecture_reproducibility_sha256": "871721d062b387f7a279306936b85b8fa3b27ea8bd4c9ca47d9d54183f4e240c",
+  "candidate_count": 0,
+  "candidate_lock": false,
+  "classification": "ARCHITECTURE STUDY COMPLETE — NO DEFENSIBLE CANDIDATE",
+  "figure_provenance_sha256": "a4506f3053c92a69c496fc77d28feacf5ddbc63486127bece65419ae19e0a256",
+  "figures_generated": 10,
+  "full_stage_timeout_count": 1,
+  "gap_full_record_status_mismatches": 0,
+  "new_annotated_data_accessed": false,
+  "phase4_performed": false,
+  "prior_evidence_status": "passed",
+  "priority3_performed": false,
+  "production_changed": false,
+  "protected_frontend_files_checked": 113,
+  "protected_input_files": 25529,
+  "protected_input_mismatches": 0,
+  "protected_source_comparison": {
+    "backend/app/processing/filters.py": {
+      "actual_sha256": "a7bdb57433c7d06d98eb683cc1a3c1d372cdee26e16f962f7af8b56bc2c37a88",
+      "expected_sha256": "a7bdb57433c7d06d98eb683cc1a3c1d372cdee26e16f962f7af8b56bc2c37a88",
+      "match": true
+    },
+    "backend/app/processing/peaks.py": {
+      "actual_sha256": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+      "expected_sha256": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+      "match": true
+    },
+    "backend/app/processing/qualified.py": {
+      "actual_sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+      "expected_sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+      "match": true
+    },
+    "backend/app/processing/validity.py": {
+      "actual_sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+      "expected_sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+      "match": true
+    },
+    "backend/research/priority2/evaluation.py": {
+      "actual_sha256": "dffac7203c696a9875e0b48753b9d37925b4136282e147b0b0cc2d77b5c21e49",
+      "expected_sha256": "dffac7203c696a9875e0b48753b9d37925b4136282e147b0b0cc2d77b5c21e49",
+      "match": true
+    },
+    "backend/research/priority2r/candidates.py": {
+      "actual_sha256": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983",
+      "expected_sha256": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983",
+      "match": true
+    },
+    "backend/research/priority2r/trace.py": {
+      "actual_sha256": "b121f99eeb7e9baafa00a3be40ab39e95dcbe492caf6e7b976f2310c322d0e5c",
+      "expected_sha256": "b121f99eeb7e9baafa00a3be40ab39e95dcbe492caf6e7b976f2310c322d0e5c",
+      "match": true
+    }
+  },
+  "protected_source_hashes_match_start_freeze": true,
+  "regression_gates": {
+    "architecture_compileall": "passed",
+    "architecture_cycle": {
+      "failed": 0,
+      "passed": 16,
+      "tests": 16
+    },
+    "cycle2": {
+      "failed": 0,
+      "passed": 17,
+      "tests": 17
+    },
+    "frozen_evaluator": {
+      "failed": 0,
+      "passed": 38,
+      "tests": 38
+    },
+    "full_backend": {
+      "failed": 0,
+      "passed": 457,
+      "tests": 457
+    },
+    "git_diff_check": "passed",
+    "priority2r_regression": {
+      "failed": 0,
+      "passed": 83,
+      "tests": 83
+    },
+    "ruff_check_all_backend": "passed"
+  },
+  "schema": "priority2r-architecture-verification-v1",
+  "stage_row_counts": {
+    "architecture-boundary-results.csv": 800,
+    "architecture-boundary-summary.csv": 4,
+    "architecture-context-results.csv": 47520,
+    "architecture-current-threshold-miss-recovery.csv": 17840,
+    "architecture-engineering-results.csv": 66,
+    "architecture-gap-results.csv": 2960,
+    "architecture-localization-results.csv": 192,
+    "architecture-native-full-results.csv": 288,
+    "architecture-native-record-results.csv": 144,
+    "architecture-native-symbol-results.csv": 1650,
+    "architecture-native-timing.csv": 1081030,
+    "architecture-nstdb-results.csv": 1680,
+    "architecture-record104-results.csv": 5,
+    "architecture-short-span-results.csv": 336
+  },
+  "status": "passed",
+  "timeout_unavailable_observed_references": 2601,
+  "timeouts_scored_as_zero_detections": false,
+  "verified_utc": "2026-09-24T16:53:58.941338+00:00",
+  "warnings": "Five non-failing full-backend warnings: two deprecations, two NumPy runtime warnings in nonfinite-statistic tests, and one pandas mixed-type warning."
+}

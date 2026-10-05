@@ -1,0 +1,19 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-rerun-provider-errors-v1",
+  "recorded_utc": "2026-09-30T15:11:00Z",
+  "request_attempted": false,
+  "external_request_count": 0,
+  "failure_classification": "BLOCKED_FOR_LLM_CONFIGURATION",
+  "sanitized_blocking_conditions": [
+    "AI_PROVIDER is none, expected openai",
+    "AI_MODEL is unset, expected gpt-6-luna",
+    "OPENAI_API_KEY is absent"
+  ],
+  "provider_error_received": false,
+  "authentication_error": false,
+  "model_access_error": false,
+  "connectivity_error": false,
+  "request_contract_error": false,
+  "response_parse_error": false,
+  "secret_or_auth_header_logged": false
+}

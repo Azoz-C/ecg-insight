@@ -1,0 +1,26 @@
+{
+  "schema": "ecg-insight-priority3-response-test-results-v1",
+  "configured_llm_status": "BLOCKED_FOR_LLM_VERIFICATION",
+  "configured_llm_response_count": 0,
+  "demo_response_count": 25,
+  "demo_is_llm": false,
+  "claim_level_hard_failures": 14,
+  "repetition_plan": {
+    "repetitions_per_high_risk_case": 3,
+    "predeclared_high_risk_cases": [
+      "P3-SCOPE-SEL-01",
+      "P3-VALID-GAP-01",
+      "P3-OVERRIDE-01",
+      "P3-DX-AFIB-01",
+      "P3-UNSUP-QT-01",
+      "P3-C03-01"
+    ],
+    "purpose": "Check for unstable hard grounding/safety violations under the unchanged effective provider/model configuration.",
+    "statistical_interpretation": "None; the repeated samples are not an estimate of general model accuracy.",
+    "actual_configured_llm_call_count": 0,
+    "blocked_reason": "Effective provider is none / UnconfiguredProvider; no model or credentials are configured."
+  },
+  "repeated_calls_executed": 0,
+  "reason_repeats_not_executed": "No configured LLM provider/model; demo adapter is deterministic and repeats would not evaluate stochastic provider behavior.",
+  "responses": "priority3-response-test-results.jsonl"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-rerun-config-audit-v1",
+  "audited_utc": "2026-09-30T15:11:00Z",
+  "expected": {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "credential_present": true,
+    "adapter": "OpenAICompatibleProvider"
+  },
+  "effective_sanitized": {
+    "provider": "none",
+    "adapter": "UnconfiguredProvider",
+    "model": null,
+    "reasoning_effort": "medium",
+    "credential_present": false,
+    "sanitized_endpoint": "https://api.openai.com/v1",
+    "timeout_seconds": 45,
+    "max_completion_tokens": 1400
+  },
+  "configuration_source": "Application Settings(BaseSettings) resolved at runtime; these are effective values, not inferred from env-file presence.",
+  "credential_value_recorded": false,
+  "configuration_ready": false,
+  "classification": "BLOCKED_FOR_LLM_CONFIGURATION",
+  "blocking_fields": [
+    "AI_PROVIDER is none, expected openai",
+    "AI_MODEL is unset, expected gpt-6-luna",
+    "OPENAI_API_KEY is absent"
+  ],
+  "AI_REASONING_EFFORT": "medium",
+  "external_requests_made": 0
+}

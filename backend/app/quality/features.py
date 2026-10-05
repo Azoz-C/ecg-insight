@@ -10,6 +10,7 @@ from app.quality.common import feature
 from app.quality.flatline import flatline_features
 from app.quality.morphology import morphology_features
 from app.quality.spectral import spectral_features
+from app.quality.validity import model_support, signal_validity
 
 FEATURE_NAMES = [
     "detector_agreement_sqi",
@@ -82,10 +83,34 @@ def observations(features):
 
 def recording_quality(raw, fs, calibrated=False, similarities=None, config=None):
     config = config or QualityConfig()
+    validity = signal_validity(raw, fs)
+    if validity.status == "invalid_input" or validity.samples < 4:
+        return Quality(
+            config=config,
+            validity=validity,
+            assessment_status="review_required",
+            assessment_reasons=validity.reasons,
+            combined_review_status="requires_review",
+            review_status="requires_review",
+            classification="requires_review",
+            label="Quality assessment unavailable; review required.",
+            features={k: feature(None, "Input validity check") for k in FEATURE_NAMES},
+        )
     raw = np.asarray(raw, dtype=float)
-    if fs <= 0 or len(raw) < 4:
-        raise ValueError("Quality assessment requires at least four samples and a positive sampling rate.")
     from app.quality.research_runtime import attach_research_quality
+
+    if not 50 <= fs <= 10000:
+        return Quality(
+            config=config,
+            validity=validity,
+            assessment_status="unsupported",
+            assessment_reasons=["unsupported_sampling_rate"],
+            combined_review_status="requires_review",
+            review_status="requires_review",
+            classification="requires_review",
+            label="Unsupported sampling rate; review required.",
+            features={k: feature(None, "Model support check") for k in FEATURE_NAMES},
+        )
 
     status, metadata = "research_experimental", {}
     windows = []
@@ -93,12 +118,17 @@ def recording_quality(raw, fs, calibrated=False, similarities=None, config=None)
     for start in range(0, len(raw), width):
         end = min(start + width, len(raw))
         values = extract_features(raw[start:end], fs, config)
+        local_validity = signal_validity(raw[start:end], fs)
+        support, support_reasons = model_support(local_validity, fs, end - start)
         windows.append(
             QualityWindow(
                 start=start / fs,
                 end=end / fs,
                 samples=end - start,
                 features=values,
+                validity=local_validity,
+                assessment_status=support,
+                assessment_reasons=support_reasons,
                 reasons=observations(values),
                 model_status=status,
                 label="Descriptive SQIs; native model outputs are reported separately.",
@@ -124,6 +154,7 @@ def recording_quality(raw, fs, calibrated=False, similarities=None, config=None)
             )
         )
     quality = Quality(
+        validity=validity,
         config=config,
         features=aggregate,
         windows=windows,

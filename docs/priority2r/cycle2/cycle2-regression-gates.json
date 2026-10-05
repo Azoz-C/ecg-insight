@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "full_backend": {
+    "tests": 441,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 441
+  },
+  "frozen_evaluator": {
+    "tests": 38,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 38
+  },
+  "priority2r_regression": {
+    "tests": 83,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 83
+  },
+  "cycle2": {
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 17
+  },
+  "ruff": {
+    "command": [
+      "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend\\.venv\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "check",
+      "."
+    ],
+    "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration\\backend",
+    "exit_code": 0,
+    "seconds": 0.2111305000144057,
+    "log": "backend/research/results/priority2r/cycle2/verification/cycle2-ruff.log",
+    "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "git_diff_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "C:\\Users\\ASUS\\Documents\\ChatGPT\\AI-integrated ECG filtration",
+    "exit_code": 0,
+    "seconds": 0.19038830004865304,
+    "log": "backend/research/results/priority2r/cycle2/verification/cycle2-git-diff-check.log",
+    "log_sha256": "6587fda025447eaa2e7643aac203b837e9fdc20a83ff41f9d93c59622d0f9fd3"
+  },
+  "tests_or_tolerances_weakened": false,
+  "production_changed": false
+}

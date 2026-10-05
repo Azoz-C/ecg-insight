@@ -36,7 +36,7 @@ test('research quality, input SQIs, configuration and timeline selection', async
   ).toBeVisible();
   await expect(
     page
-      .getByText('No additional severe-noise warning detected.', {
+      .getByText('No automatic warning. This does not establish readability.', {
         exact: true,
       })
       .first(),

@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "cycle": "Priority #2R XQRS Product-Integration Remediation Cycle",
+  "started_utc": "2026-09-24T18:11:28.426180+00:00",
+  "workspace_head": "a35f2f7ed102bf5d90efcbab28d18cbc5d98b3db",
+  "worktree_status_at_start": " M README.md\n M backend/app/ai/context.py\n M backend/app/ai/providers.py\n M backend/app/api_models.py\n M backend/app/importing.py\n M backend/app/main.py\n M backend/app/models.py\n M backend/app/processing/features.py\n M backend/app/processing/pipeline.py\n M backend/app/processing/preprocessing.py\n M backend/app/quality/features.py\n M backend/app/quality/research_runtime.py\n M backend/app/storage.py\n M backend/research/step8_integrity.py\n M backend/tests/test_api.py\n M backend/tests/test_importing.py\n M backend/tests/test_quality.py\n M backend/tests/test_staged_quality.py\n M backend/tests/test_step3_qdb_failure_analysis.py\n M backend/tests/test_step5_ecgassess_validation.py\n M frontend/app/recordings/page.tsx\n M frontend/components/ecg/analysis-tabs.tsx\n M frontend/components/ecg/compare-panel.tsx\n M frontend/components/ecg/ecg-viewer.tsx\n M frontend/components/ecg/quality-panel.tsx\n M frontend/components/ecg/segment-panel.tsx\n M frontend/components/ecg/workspace.tsx\n M frontend/components/report.tsx\n M frontend/lib/api.ts\n M frontend/tests/workspace.spec.ts\n M frontend/types/ecg.ts\n?? backend/app/processing/qualified.py\n?? backend/app/processing/validity.py\n?? backend/app/quality/validity.py\n?? backend/research/priority2/\n?? backend/research/priority2r/\n?? backend/research/priority2r_architecture/\n?? backend/research/priority2r_cycle2/\n?? backend/research/priority2r_phase3/\n?? backend/research/step8/\n?? backend/tests/test_measurement_validity.py\n?? backend/tests/test_priority2_evaluation.py\n?? backend/tests/test_priority2r_architecture.py\n?? backend/tests/test_priority2r_candidates.py\n?? backend/tests/test_priority2r_cycle2.py\n?? backend/tests/test_priority2r_phase3.py\n?? backend/tests/test_priority2r_summaries.py\n?? backend/tests/test_priority2r_trace.py\n?? backend/tests/test_step8_engineering.py\n?? backend/tests/test_step8_onboarding.py\n?? backend/tests/test_step8_pilot.py\n?? backend/tests/test_step8_research.py\n?? docs/priority1-signal-validity-aware-measurements.md\n?? docs/priority2/\n?? docs/priority2r/\n?? docs/step8/\n?? frontend/components/ecg/data-coverage.tsx\n?? frontend/components/ecg/validity-notice.tsx\n?? frontend/lib/qualified.ts\n?? frontend/tests/measurement-validity.spec.ts\n?? frontend/tests/step8.spec.ts\n",
+  "environment": {
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "wfdb": "4.3.1",
+      "pandas": "3.0.5",
+      "pytest": "9.1.1",
+      "ruff": "0.16.6",
+      "matplotlib": "3.11.1",
+      "pydantic": "2.13.5"
+    }
+  },
+  "prior_integrity": {
+    "priority2_cycle2_input_files": 25529,
+    "priority2_cycle2_manifest_sha256": "fa46f231f5ab3a59df63a59198e9b8b443bbc212b994566e602f9bd2a227cb12",
+    "cycle2_verification_sha256": "dac40349679f4f7f39168dea804d7d7674ba8c16d3e1ee95afd374a10877da12",
+    "phase3_report_sha256": "ebca93c4d98ad69a246ca69274910b33218af7b26a276d7495c435d74d1bfb0e",
+    "phase3_inventory_sha256": "dbcb97bd2e799c4ec96dc1887a1f2ed0ac8e5e3c0281188f15fd0ec298577aa5",
+    "architecture_report_sha256": "c123b65ae6a7c65caae97c9122fd36c4add5e3e7c21310f6fb7a13639ae46d34",
+    "architecture_verification_sha256": "5b9060939c553d8f35e1c29fe448970dd77d652e9af04102d424ccd7093f8154",
+    "architecture_inventory_sha256": "956133129e868957829ec3665934c1f83eb8f6efb763dd1d9f7377bf114e4191",
+    "architecture_artifacts_verified": 54,
+    "architecture_cached_outputs_verified": 6440,
+    "architecture_cached_output_bytes": 450981342,
+    "input_mismatches": 0,
+    "verification_result": "passed: 25,529 frozen paths; 69 Cycle 2 artifacts; 780 Phase 3 artifacts; 54 architecture source/docs; and 6,440 cached outputs/traces verified"
+  },
+  "baseline": {
+    "backend_pytest": "457 passed, 0 failed, 5 warnings",
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "production_changed_by_this_cycle": false
+  },
+  "source_hashes": {
+    "backend/app/importing.py": "49f1982c76c8b86f53e12392a2b9d29b077766a973e1d38943ee1912021dda1f",
+    "backend/app/processing/peaks.py": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+    "backend/app/processing/filters.py": "a7bdb57433c7d06d98eb683cc1a3c1d372cdee26e16f962f7af8b56bc2c37a88",
+    "backend/app/processing/beats.py": "7cb1751ec2986521f5728f7e61035636c0c1038cf0b79116a45613f113897821",
+    "backend/app/processing/qualified.py": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+    "backend/app/processing/validity.py": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+    "backend/research/priority2/evaluation.py": "dffac7203c696a9875e0b48753b9d37925b4136282e147b0b0cc2d77b5c21e49",
+    "backend/research/priority2r_architecture/detectors.py": "f36d7fe6b88c602ae6820ba007e5b219be4f6656776b183a9f48a686f8790438",
+    "backend/research/priority2r_architecture/run.py": "ffc05ec6c12df164235752e36be77e571ec0f7f8b967e0cbbd79b267264c60a8",
+    "installed_wfdb_processing_qrs_py": "ea01fb189275a636a39d139d3c3dbe6e21a36d606f84987b7a2f5c5fd035284a",
+    "installed_wfdb_license": "12e06e4e62afe9a31864587484f78d511a7a3b5eb63de48b31f6997c0eeee474"
+  },
+  "datasets": {
+    "existing_exposed_development_only": true,
+    "mit_bih": "48 records × both channels (96 channels), frozen annotations and 8,920 below-threshold references",
+    "gaps": "all 592 descendants in docs/priority2/gap-manifest.json; independent spans, no state carry",
+    "boundary": "200 frozen boundary/reference pairs in docs/priority2r/cycle2/boundary-failure-attribution.csv",
+    "context": "330 strata × 36 ordered same-side context pairs (11,880) from Cycle 2",
+    "nstdb": "records 118/119, frozen 24-channel inventory and existing interval schedule",
+    "engineering": "deterministic synthetic cases at 250, 360, 500 Hz; no new annotated inputs",
+    "dataset_manifest_sha256": "881025226445a95c260477324de09e0d1a13ce7d774c2cc4da595b67e9d5f1dd",
+    "gap_manifest_sha256": "9ae470bd9f93903ef51198802d488e025e284f6c3ad3d941c7c035a2d2b9630a",
+    "context_selection_sha256": "f8dfda8d2ab936c544b4c5f6dd8a4502c274834936c151b72331352792159276",
+    "boundary_attribution_sha256": "49b80158b2235ad44524dffb8d7cca69fdf5ba0de62aec3501a11659f6a8346d"
+  },
+  "scope": "Research only. Production remains unchanged. No candidate lock, no Phase 4, no independent validation, no Priority #3."
+}

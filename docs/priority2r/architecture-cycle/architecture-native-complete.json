@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "record_channel_architecture_rows": 288,
+  "unique_record_channels": 96,
+  "architectures": [
+    "frozen_current",
+    "wfdb_xqrs_4_3_1_default",
+    "wfdb_gqrs_4_3_1_default"
+  ],
+  "baseline_reconciled_to_priority2": true,
+  "below_threshold_reference_rows_per_architecture": 8920,
+  "detector_execution_timeouts": 1,
+  "timeout_observed_references_unscored": 2601,
+  "timeouts_scored_as_zero_detections": false,
+  "xqrs_full_internal_traces": "backend/research/results/priority2r/architecture-cycle/detector-cache/wfdb_xqrs_4_3_1_default/*.trace.json.gz",
+  "gqrs_traceability": "official wrapper returns output coordinates only; no internal decision trace exposed"
+}

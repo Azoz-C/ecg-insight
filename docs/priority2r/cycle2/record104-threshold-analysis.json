@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "record": "104",
+  "channel": 0,
+  "lead": "V5",
+  "eligible_references": 2229,
+  "tp": 1230,
+  "fp": 2,
+  "fn": 999,
+  "below_threshold_misses": 998,
+  "below_threshold_by_symbol": {
+    "/": 863,
+    "f": 133,
+    "Q": 1,
+    "V": 1
+  },
+  "missed_reference_continuous_quantiles_by_symbol": {
+    "/": {
+      "energy_threshold_ratio_p10": 0.6484636922803952,
+      "energy_threshold_ratio_p50": 0.8291366653828657,
+      "energy_threshold_ratio_p90": 0.9568397877579295,
+      "block_median_p50": 1.119664010272781e-05,
+      "block_p98_p50": 0.0041392939305186,
+      "block_threshold_p50": 0.0010430958172497
+    },
+    "f": {
+      "energy_threshold_ratio_p10": 0.5896803285643533,
+      "energy_threshold_ratio_p50": 0.7604064340539892,
+      "energy_threshold_ratio_p90": 0.8938468784144226,
+      "block_median_p50": 1.1644404472793495e-05,
+      "block_p98_p50": 0.0041500625181188,
+      "block_threshold_p50": 0.0010482595647283
+    },
+    "Q": {
+      "energy_threshold_ratio_p10": 0.7168248753548522,
+      "energy_threshold_ratio_p50": 0.7168248753548522,
+      "energy_threshold_ratio_p90": 0.7168248753548522,
+      "block_median_p50": 5.074288066622241e-05,
+      "block_p98_p50": 0.0035432082737782,
+      "block_threshold_p50": 0.0009238592289442
+    },
+    "V": {
+      "energy_threshold_ratio_p10": 0.8954382948511658,
+      "energy_threshold_ratio_p50": 0.8954382948511658,
+      "energy_threshold_ratio_p90": 0.8954382948511658,
+      "block_median_p50": 1.2689434099324968e-05,
+      "block_p98_p50": 0.0056050583581867,
+      "block_threshold_p50": 0.0014107816651211
+    }
+  },
+  "matched_reference_continuous_quantiles_by_symbol": {
+    "/": {
+      "candidate_energy_p10": 0.0007870274029458,
+      "candidate_energy_p50": 0.0009159360564391,
+      "candidate_energy_p90": 0.0010866058576666,
+      "threshold_p10": 0.0003628606403094,
+      "threshold_p50": 0.0007618364303167,
+      "threshold_p90": 0.0009068227776303,
+      "median_p50": 1.1089404601304276e-05,
+      "p98_p50": 0.0029891862845528,
+      "ratio_p50": 1.1959262709489562
+    },
+    "f": {
+      "candidate_energy_p10": 0.0015468864355589,
+      "candidate_energy_p50": 0.0044770338702191,
+      "candidate_energy_p90": 0.0072901995928739,
+      "threshold_p10": 0.000666295175496,
+      "threshold_p50": 0.0009640927417943,
+      "threshold_p90": 0.001427109942511,
+      "median_p50": 1.119664010272781e-05,
+      "p98_p50": 0.0038249220020642,
+      "ratio_p50": 4.312621503365001
+    },
+    "Q": {
+      "candidate_energy_p10": 0.0020229175452817,
+      "candidate_energy_p50": 0.0045424466854081,
+      "candidate_energy_p90": 0.0073024195080001,
+      "threshold_p10": 0.0008677646404058,
+      "threshold_p50": 0.0015700392047663,
+      "threshold_p90": 0.0017123377032481,
+      "median_p50": 0.0002066340322814,
+      "p98_p50": 0.0056602547222208,
+      "ratio_p50": 3.199819484642341
+    },
+    "N": {
+      "candidate_energy_p10": 0.0046179937125868,
+      "candidate_energy_p50": 0.0051483561697392,
+      "candidate_energy_p90": 0.0058356093578751,
+      "threshold_p10": 0.0008524958140305,
+      "threshold_p50": 0.0011761012009209,
+      "threshold_p90": 0.0014328384288686,
+      "median_p50": 1.2903561741625284e-05,
+      "p98_p50": 0.0046296656891725,
+      "ratio_p50": 4.468732078410087
+    },
+    "V": {
+      "candidate_energy_p10": 0.0037050325399637,
+      "candidate_energy_p50": 0.0037050325399637,
+      "candidate_energy_p90": 0.0037050325399637,
+      "threshold_p10": 0.001078060009191,
+      "threshold_p50": 0.001078060009191,
+      "threshold_p90": 0.001078060009191,
+      "median_p50": 1.176706298257822e-05,
+      "p98_p50": 0.0042769388478165,
+      "ratio_p50": 3.4367590935348558
+    }
+  },
+  "isolated_threshold_admission_oracle": {
+    "status": "passed",
+    "isolated_reference_oracles": 8920,
+    "downstream_decisions": {
+      "append": 998
+    },
+    "local_matches_after_isolated_admission": 8669,
+    "nondeployable": true,
+    "no_threshold_coefficient_fitted": true,
+    "interpretation": "This oracle isolates the consequence of admitting each observed opportunity one at a time; it does not quantify joint false positives, interacting threshold admissions or a candidate-wide score.",
+    "record104_channel0_misses": 998,
+    "local_matches": 998
+  },
+  "interpretation": "Channel-0 failures are quantitatively associated with candidate energy below its actual block threshold; within the dominant paced '/' and 'f' strata, missed candidates have lower energy/threshold ratios and the miss blocks' p98/threshold distributions are higher than matched controls. These are detector-energy mechanics, not inferred anatomical or medical classes."
+}

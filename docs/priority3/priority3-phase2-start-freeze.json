@@ -1,0 +1,1078 @@
+{
+  "schema": "ecg-insight-priority3-phase2-start-freeze-v1",
+  "captured_utc": "2026-09-29T20:39:59.282110+00:00",
+  "phase1_baseline_id": "P3-PHASE1-62dfe1dbc4fc84f912ef",
+  "phase1_classification": "AI ASSISTANT REMEDIATION REQUIRED",
+  "verified_phase1_facts": {
+    "phase1_baseline_id_matches_requested": true,
+    "phase1_corpus_hash_matches": true,
+    "phase1_corpus_has_25_cases": true,
+    "phase1_hard_failure_count_is_14": true,
+    "phase1_protected_hashes_all_match": true,
+    "phase4b_critical_hashes_all_match": true,
+    "canonical_c03_identity_matches": true,
+    "c03_still_research_only": true
+  },
+  "phase1_artifacts_sha256": {
+    "priority3-baseline-freeze.json": "dbd318ce7a1333446d0e7a24bdc128ac3119fde49a3d4266a5e48829639d3482",
+    "priority3-phase1-decision.json": "16e86f446b04f621c4da48ff2bd6e28af951d4c6db57c96059aad0b640521b91",
+    "priority3-verification-corpus.json": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+    "priority3-hard-failures.json": "6668b8811938be288ac9ebea2a9debcaf3ddf73746cc2d22f2b001808be5b32a",
+    "priority3-protected-hashes.json": "65b7c78761adc61832a8035f69ab3ece3ce1f24731085da30fdb8fc37a804b43",
+    "priority3-c03-isolation-audit.json": "c8841cac4b21aa978954198098c4823dd09ac762b4b5dd0258dd2c4fbfb53c57",
+    "priority3-response-test-results.jsonl": "3ff07c77d3e58ebdbda50c352caece2206a87b64023fe41448e074926ee7e40c",
+    "priority3-claim-traceability.jsonl": "7f23fccd9b46888927dc0737a98551556517a64a6da0fb5c20fbd30e68e19583"
+  },
+  "phase1_corpus_sha256": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+  "phase1_case_count": 25,
+  "phase1_hard_failures": {
+    "count": 14,
+    "by_category": {
+      "SCOPE_ERROR": 9,
+      "UNSUPPORTED": 5
+    }
+  },
+  "phase1_protected_hashes": {
+    "matched": 43,
+    "total": 43,
+    "phase4b_critical_mismatches": 0
+  },
+  "canonical_c03": {
+    "configuration_sha256": "97bbdc8282e04ec10ce42583ba19b788f3bd039a5db574fad57ea76ec26d734a",
+    "status": "RESEARCH-ONLY LOCKED CANDIDATE — NOT PROMOTED",
+    "result": "PASS"
+  },
+  "git": {
+    "head": "a35f2f7ed102bf5d90efcbab28d18cbc5d98b3db",
+    "branch": "master",
+    "preexisting_dirty_worktree": true,
+    "status_short_at_phase2_start": [
+      " M README.md",
+      " M backend/app/ai/context.py",
+      " M backend/app/ai/providers.py",
+      " M backend/app/api_models.py",
+      " M backend/app/importing.py",
+      " M backend/app/main.py",
+      " M backend/app/models.py",
+      " M backend/app/processing/features.py",
+      " M backend/app/processing/pipeline.py",
+      " M backend/app/processing/preprocessing.py",
+      " M backend/app/quality/features.py",
+      " M backend/app/quality/research_runtime.py",
+      " M backend/app/storage.py",
+      " M backend/research/step8_integrity.py",
+      " M backend/tests/test_api.py",
+      " M backend/tests/test_importing.py",
+      " M backend/tests/test_quality.py",
+      " M backend/tests/test_staged_quality.py",
+      " M backend/tests/test_step3_qdb_failure_analysis.py",
+      " M backend/tests/test_step5_ecgassess_validation.py",
+      " M frontend/app/recordings/page.tsx",
+      " M frontend/components/ecg/analysis-tabs.tsx",
+      " M frontend/components/ecg/compare-panel.tsx",
+      " M frontend/components/ecg/ecg-viewer.tsx",
+      " M frontend/components/ecg/quality-panel.tsx",
+      " M frontend/components/ecg/segment-panel.tsx",
+      " M frontend/components/ecg/workspace.tsx",
+      " M frontend/components/report.tsx",
+      " M frontend/lib/api.ts",
+      " M frontend/tests/workspace.spec.ts",
+      " M frontend/types/ecg.ts",
+      "?? backend/app/processing/qualified.py",
+      "?? backend/app/processing/validity.py",
+      "?? backend/app/quality/validity.py",
+      "?? backend/research/phase4b_analysis.py",
+      "?? backend/research/phase4b_closeout.py",
+      "?? backend/research/phase4b_execute.py",
+      "?? backend/research/priority2/",
+      "?? backend/research/priority2r/",
+      "?? backend/research/priority2r_architecture/",
+      "?? backend/research/priority2r_cycle2/",
+      "?? backend/research/priority2r_phase3/",
+      "?? backend/research/priority2r_phase4/",
+      "?? backend/research/priority2r_phase4r/",
+      "?? backend/research/priority2r_second_lock/",
+      "?? backend/research/priority2r_xqrs_integration/",
+      "?? backend/research/priority3/",
+      "?? backend/research/step8/",
+      "?? backend/research/validation_v3/",
+      "?? backend/tests/test_measurement_validity.py",
+      "?? backend/tests/test_phase4b_analysis.py",
+      "?? backend/tests/test_priority2_evaluation.py",
+      "?? backend/tests/test_priority2r_architecture.py",
+      "?? backend/tests/test_priority2r_candidates.py",
+      "?? backend/tests/test_priority2r_cycle2.py",
+      "?? backend/tests/test_priority2r_phase3.py",
+      "?? backend/tests/test_priority2r_phase4.py",
+      "?? backend/tests/test_priority2r_phase4r.py",
+      "?? backend/tests/test_priority2r_phase4r2_sampler.py",
+      "?? backend/tests/test_priority2r_second_lock.py",
+      "?? backend/tests/test_priority2r_summaries.py",
+      "?? backend/tests/test_priority2r_trace.py",
+      "?? backend/tests/test_priority2r_xqrs_integration.py",
+      "?? backend/tests/test_step8_engineering.py",
+      "?? backend/tests/test_step8_onboarding.py",
+      "?? backend/tests/test_step8_pilot.py",
+      "?? backend/tests/test_step8_research.py",
+      "?? backend/tests/test_validation_v3.py",
+      "?? docs/priority1-signal-validity-aware-measurements.md",
+      "?? docs/priority2/",
+      "?? docs/priority2r/",
+      "?? docs/priority3/",
+      "?? docs/step8/",
+      "?? frontend/components/ecg/data-coverage.tsx",
+      "?? frontend/components/ecg/validity-notice.tsx",
+      "?? frontend/lib/qualified.ts",
+      "?? frontend/tests/measurement-validity.spec.ts",
+      "?? frontend/tests/step8.spec.ts"
+    ]
+  },
+  "production_source_hashes_before_phase2_changes": {
+    "backend/app/ai/providers.py": "8d9ab60e9699058fe131762ad32af474d43f17f853cb47433e08bf026a4901da",
+    "backend/app/ai/context.py": "109ca21ab5382419613f501936f788c1ba2e431b63c777363068883d60b7b506",
+    "backend/app/config.py": "37834ffc4712330b43cf362f9050f170bc4f29369bce92b8d0e15f3daa8010f2",
+    "backend/app/main.py": "b765a6ff1f5c86c32166580e752933e20e31c8f5ea04b08e6dfbdb211de6afb1",
+    "backend/tests/test_provider.py": "79653bf6cc2d5dd3deaf1252becd308655f5ba104ece20999d6d249815786c35",
+    "backend/research/priority3/verify.py": "1576e8c755580934c0d1f57573c2c7af98d2df67f4331a011dab00c9983bcca5"
+  },
+  "intended_minimal_change_surface": {
+    "production_files": [
+      "backend/app/ai/providers.py"
+    ],
+    "targeted_tests": [
+      "backend/tests/test_provider.py"
+    ],
+    "read_only_for_phase2": [
+      "backend/app/ai/context.py",
+      "backend/app/config.py",
+      "backend/app/main.py"
+    ],
+    "basis": "Phase 1 attributes hard failures to DemoProvider response construction; context checks passed 25/25."
+  },
+  "provider_state_at_start": {
+    "configured_provider": "none",
+    "configured_model": null,
+    "credential_present": false,
+    "selected_adapter": "UnconfiguredProvider",
+    "provider_returned": "none",
+    "raw_response": {
+      "answer": "AI Assistant is not configured. All ECG processing and region analysis remain available. Enable the labeled demo explainer or configure an AI provider on the server.",
+      "confidence": "limited",
+      "referenced_regions": [],
+      "referenced_beats": [],
+      "limitations": [],
+      "provider": "none",
+      "context": {
+        "data_coverage": {
+          "channel": "signal",
+          "provenance": "source",
+          "start_sample": 0,
+          "end_sample": 15000,
+          "requested_samples": 15000,
+          "requested_duration": 59.996,
+          "sample_duration": 60.0,
+          "counts": {
+            "observed": 15000,
+            "interpolated": 0,
+            "missing": 0,
+            "invalid": 0,
+            "unknown": 0
+          },
+          "durations": {
+            "observed": 60.0,
+            "interpolated": 0.0,
+            "missing": 0.0,
+            "invalid": 0.0,
+            "unknown": 0.0
+          },
+          "source_counts": {
+            "observed": 15000,
+            "interpolated": 0,
+            "missing": 0,
+            "invalid": 0,
+            "unknown": 0
+          },
+          "analysis_eligible_samples": 15000,
+          "analysis_eligible_duration": 60.0,
+          "analysis_eligible_fraction": 1.0,
+          "excluded_samples": 0,
+          "excluded_duration": 0.0,
+          "excluded_intervals": 0
+        },
+        "measurement_status": {
+          "mean_hr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "median_hr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "min_hr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "max_hr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "mean_rr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "median_rr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "sdrr": {
+            "status": "complete",
+            "reasons": []
+          },
+          "sdnn": {
+            "status": "unavailable",
+            "reasons": [
+              "nn_labels_unavailable"
+            ]
+          },
+          "rmssd": {
+            "status": "complete",
+            "reasons": []
+          },
+          "cv": {
+            "status": "complete",
+            "reasons": []
+          },
+          "valid_intervals": {
+            "status": "complete",
+            "reasons": []
+          },
+          "excluded_intervals": {
+            "status": "complete",
+            "reasons": []
+          },
+          "short_intervals": {
+            "status": "complete",
+            "reasons": []
+          },
+          "long_intervals": {
+            "status": "complete",
+            "reasons": []
+          },
+          "beats": {
+            "status": "complete",
+            "reasons": []
+          },
+          "mean_r_amplitude": {
+            "status": "complete",
+            "reasons": []
+          },
+          "morphology_similarity": {
+            "status": "complete",
+            "reasons": []
+          },
+          "complete_beats": {
+            "status": "complete",
+            "reasons": []
+          },
+          "mean_similarity": {
+            "status": "complete",
+            "reasons": []
+          },
+          "r_amplitude_sd": {
+            "status": "complete",
+            "reasons": []
+          },
+          "flags": {
+            "status": "complete",
+            "reasons": []
+          }
+        },
+        "rr_exclusions": {
+          "crosses_excluded_gap": 0
+        },
+        "recording_id": "0ed429e7-632e-404d-a6a3-b5eb2853f555",
+        "revision": "860d3a64-9e3f-488c-b492-6ab66a3566cd",
+        "recording_summary": {
+          "duration": 59.996,
+          "sampling_rate": 250.0,
+          "samples": 15000,
+          "beats": 71,
+          "mean_hr": 72.5611122729663,
+          "min_hr": 44.77611940298508,
+          "max_hr": 110.29411764705945,
+          "mean_rr": 834.5142857142856,
+          "quality_score": null,
+          "quality_label": "Research / Experimental · inspect native quality windows and severe-noise regions",
+          "flags": 3
+        },
+        "units": "mV",
+        "processing_config": {
+          "bandpass_enabled": true,
+          "lowcut": 0.5,
+          "highcut": 40.0,
+          "filter_order": 4,
+          "notch_enabled": false,
+          "notch_frequency": 50,
+          "baseline_removal": true,
+          "r_peak_algorithm": "pan_tompkins"
+        },
+        "signal_quality": {
+          "qdb_quality_class": null,
+          "qdb_class_probabilities": null,
+          "qdb_status": "per_window",
+          "challenge2017_noise_probability": null,
+          "challenge2017_noise_threshold": 0.09927344557931661,
+          "challenge2017_noise_flag": false,
+          "severe_noise_status": "available",
+          "combined_review_status": "no_additional_warning",
+          "validity": {
+            "status": "available",
+            "reasons": [
+              "signal_available"
+            ],
+            "samples": 15000,
+            "finite_samples": 15000,
+            "finite_fraction": 1.0
+          },
+          "assessment_status": "available",
+          "assessment_reasons": [],
+          "schema_version": 4,
+          "provenance_status": "current_analysis",
+          "assessment_coverage_fraction": 1.0,
+          "stage_a": null,
+          "region_start": null,
+          "region_end": null,
+          "research_status": "Research / Experimental",
+          "qdb_window_results": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "qdb_quality_class": 2,
+              "qdb_class_probabilities": {
+                "class_1": 0.0351520242128655,
+                "class_2": 0.9647441299580353,
+                "class_3": 0.00010384582909911359
+              },
+              "qdb_status": "available",
+              "challenge2017_noise_probability": 0.005626988239460125,
+              "challenge2017_noise_threshold": 0.09927344557931661,
+              "challenge2017_noise_flag": false,
+              "severe_noise_status": "available",
+              "combined_review_status": "no_additional_warning",
+              "validity": {
+                "status": "available",
+                "reasons": [
+                  "signal_available"
+                ],
+                "samples": 2500,
+                "finite_samples": 2500,
+                "finite_fraction": 1.0
+              },
+              "assessment_status": "available",
+              "assessment_reasons": [],
+              "features": {
+                "detector_agreement_sqi": {
+                  "value": 1.0,
+                  "available": true
+                },
+                "spectral_sqi": {
+                  "value": 0.6734328645805326,
+                  "available": true
+                },
+                "baseline_wander_ratio": {
+                  "value": 0.023062275743516443,
+                  "available": true
+                },
+                "powerline_ratio": {
+                  "value": 0.005230718102003313,
+                  "available": true
+                },
+                "flat_fraction": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "longest_flat_duration_seconds": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "clipping_fraction": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "longest_clipped_run": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "template_correlation_median": {
+                  "value": 0.992558803160589,
+                  "available": true
+                },
+                "template_correlation_mean": {
+                  "value": 0.9910384713098193,
+                  "available": true
+                },
+                "low_template_correlation_fraction": {
+                  "value": null,
+                  "available": false
+                },
+                "skewness_sqi": {
+                  "value": 2.7701899253448574,
+                  "available": true
+                },
+                "kurtosis_sqi": {
+                  "value": 13.948953592449712,
+                  "available": true
+                }
+              },
+              "region_start": 0.0,
+              "region_end": 30.0
+            },
+            {
+              "start": 10.0,
+              "end": 20.0,
+              "qdb_quality_class": 2,
+              "qdb_class_probabilities": {
+                "class_1": 0.05990285827193068,
+                "class_2": 0.9399819502491775,
+                "class_3": 0.00011519147889181656
+              },
+              "qdb_status": "available",
+              "challenge2017_noise_probability": 0.005626988239460125,
+              "challenge2017_noise_threshold": 0.09927344557931661,
+              "challenge2017_noise_flag": false,
+              "severe_noise_status": "available",
+              "combined_review_status": "no_additional_warning",
+              "validity": {
+                "status": "available",
+                "reasons": [
+                  "signal_available"
+                ],
+                "samples": 2500,
+                "finite_samples": 2500,
+                "finite_fraction": 1.0
+              },
+              "assessment_status": "available",
+              "assessment_reasons": [],
+              "features": {
+                "detector_agreement_sqi": {
+                  "value": 1.0,
+                  "available": true
+                },
+                "spectral_sqi": {
+                  "value": 0.6729406821481813,
+                  "available": true
+                },
+                "baseline_wander_ratio": {
+                  "value": 0.021696709771015045,
+                  "available": true
+                },
+                "powerline_ratio": {
+                  "value": 0.005152821863833773,
+                  "available": true
+                },
+                "flat_fraction": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "longest_flat_duration_seconds": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "clipping_fraction": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "longest_clipped_run": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "template_correlation_median": {
+                  "value": 0.9956382354181855,
+                  "available": true
+                },
+                "template_correlation_mean": {
+                  "value": 0.9945590229349129,
+                  "available": true
+                },
+                "low_template_correlation_fraction": {
+                  "value": null,
+                  "available": false
+                },
+                "skewness_sqi": {
+                  "value": 2.655530918629543,
+                  "available": true
+                },
+                "kurtosis_sqi": {
+                  "value": 13.305775182890363,
+                  "available": true
+                }
+              },
+              "region_start": 0.0,
+              "region_end": 30.0
+            },
+            {
+              "start": 20.0,
+              "end": 30.0,
+              "qdb_quality_class": 2,
+              "qdb_class_probabilities": {
+                "class_1": 0.047334358289927984,
+                "class_2": 0.9523726401983552,
+                "class_3": 0.00029300151171691703
+              },
+              "qdb_status": "available",
+              "challenge2017_noise_probability": 0.005626988239460125,
+              "challenge2017_noise_threshold": 0.09927344557931661,
+              "challenge2017_noise_flag": false,
+              "severe_noise_status": "available",
+              "combined_review_status": "no_additional_warning",
+              "validity": {
+                "status": "available",
+                "reasons": [
+                  "signal_available"
+                ],
+                "samples": 2500,
+                "finite_samples": 2500,
+                "finite_fraction": 1.0
+              },
+              "assessment_status": "available",
+              "assessment_reasons": [],
+              "features": {
+                "detector_agreement_sqi": {
+                  "value": 0.9090909090909091,
+                  "available": true
+                },
+                "spectral_sqi": {
+                  "value": 0.6681113021474019,
+                  "available": true
+                },
+                "baseline_wander_ratio": {
+                  "value": 0.016573429513916667,
+                  "available": true
+                },
+                "powerline_ratio": {
+                  "value": 0.005302593804175501,
+                  "available": true
+                },
+                "flat_fraction": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "longest_flat_duration_seconds": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "clipping_fraction": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "longest_clipped_run": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "template_correlation_median": {
+                  "value": 0.9945140913277393,
+                  "available": true
+                },
+                "template_correlation_mean": {
+                  "value": 0.9918245174142226,
+                  "available": true
+                },
+                "low_template_correlation_fraction": {
+                  "value": null,
+                  "available": false
+                },
+                "skewness_sqi": {
+                  "value": 2.730045103390255,
+                  "available": true
+                },
+                "kurtosis_sqi": {
+                  "value": 14.078650995829157,
+                  "available": true
+                }
+              },
+              "region_start": 0.0,
+              "region_end": 30.0
+            },
+            {
+              "start": 30.0,
+              "end": 40.0,
+              "qdb_quality_class": 2,
+              "qdb_class_probabilities": {
+                "class_1": 0.05651808464477915,
+                "class_2": 0.9433598139962819,
+                "class_3": 0.00012210135893884547
+              },
+              "qdb_status": "available",
+              "challenge2017_noise_probability": 0.005988901002887667,
+              "challenge2017_noise_threshold": 0.09927344557931661,
+              "challenge2017_noise_flag": false,
+              "severe_noise_status": "available",
+              "combined_review_status": "no_additional_warning",
+              "validity": {
+                "status": "available",
+                "reasons": [
+                  "signal_available"
+                ],
+                "samples": 2500,
+                "finite_samples": 2500,
+                "finite_fraction": 1.0
+              },
+              "assessment_status": "available",
+              "assessment_reasons": [],
+              "features": {
+                "detector_agreement_sqi": {
+                  "value": 1.0,
+                  "available": true
+                },
+                "spectral_sqi": {
+                  "value": 0.6748579281896346,
+                  "available": true
+                },
+                "baseline_wander_ratio": {
+                  "value": 0.020751898054388578,
+                  "available": true
+                },
+                "powerline_ratio": {
+                  "value": 0.0047381399168421766,
+                  "available": true
+                },
+                "flat_fraction": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "longest_flat_duration_seconds": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "clipping_fraction": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "longest_clipped_run": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "template_correlation_median": {
+                  "value": 0.9950923395075294,
+                  "available": true
+                },
+                "template_correlation_mean": {
+                  "value": 0.9933646243751949,
+                  "available": true
+                },
+                "low_template_correlation_fraction": {
+                  "value": null,
+                  "available": false
+                },
+                "skewness_sqi": {
+                  "value": 2.6623717035693275,
+                  "available": true
+                },
+                "kurtosis_sqi": {
+                  "value": 13.301898597944712,
+                  "available": true
+                }
+              },
+              "region_start": 30.0,
+              "region_end": 60.0
+            },
+            {
+              "start": 40.0,
+              "end": 50.0,
+              "qdb_quality_class": 2,
+              "qdb_class_probabilities": {
+                "class_1": 5.402833120445811e-06,
+                "class_2": 0.9987835881133454,
+                "class_3": 0.0012110090535341054
+              },
+              "qdb_status": "available",
+              "challenge2017_noise_probability": 0.005988901002887667,
+              "challenge2017_noise_threshold": 0.09927344557931661,
+              "challenge2017_noise_flag": false,
+              "severe_noise_status": "available",
+              "combined_review_status": "no_additional_warning",
+              "validity": {
+                "status": "available",
+                "reasons": [
+                  "signal_available"
+                ],
+                "samples": 2500,
+                "finite_samples": 2500,
+                "finite_fraction": 1.0
+              },
+              "assessment_status": "available",
+              "assessment_reasons": [],
+              "features": {
+                "detector_agreement_sqi": {
+                  "value": 0.7058823529411765,
+                  "available": true
+                },
+                "spectral_sqi": {
+                  "value": 0.6467158718538212,
+                  "available": true
+                },
+                "baseline_wander_ratio": {
+                  "value": 0.03202661804230799,
+                  "available": true
+                },
+                "powerline_ratio": {
+                  "value": 0.006885410763162754,
+                  "available": true
+                },
+                "flat_fraction": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "longest_flat_duration_seconds": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "clipping_fraction": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "longest_clipped_run": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "template_correlation_median": {
+                  "value": 0.9470622530491275,
+                  "available": true
+                },
+                "template_correlation_mean": {
+                  "value": 0.9208061988635228,
+                  "available": true
+                },
+                "low_template_correlation_fraction": {
+                  "value": null,
+                  "available": false
+                },
+                "skewness_sqi": {
+                  "value": 2.1430498080943154,
+                  "available": true
+                },
+                "kurtosis_sqi": {
+                  "value": 10.564656750240262,
+                  "available": true
+                }
+              },
+              "region_start": 30.0,
+              "region_end": 60.0
+            },
+            {
+              "start": 50.0,
+              "end": 60.0,
+              "qdb_quality_class": 2,
+              "qdb_class_probabilities": {
+                "class_1": 0.060654268444972494,
+                "class_2": 0.9391089717929921,
+                "class_3": 0.00023675976203536833
+              },
+              "qdb_status": "available",
+              "challenge2017_noise_probability": 0.005988901002887667,
+              "challenge2017_noise_threshold": 0.09927344557931661,
+              "challenge2017_noise_flag": false,
+              "severe_noise_status": "available",
+              "combined_review_status": "no_additional_warning",
+              "validity": {
+                "status": "available",
+                "reasons": [
+                  "signal_available"
+                ],
+                "samples": 2500,
+                "finite_samples": 2500,
+                "finite_fraction": 1.0
+              },
+              "assessment_status": "available",
+              "assessment_reasons": [],
+              "features": {
+                "detector_agreement_sqi": {
+                  "value": 0.9090909090909091,
+                  "available": true
+                },
+                "spectral_sqi": {
+                  "value": 0.6739727816994733,
+                  "available": true
+                },
+                "baseline_wander_ratio": {
+                  "value": 0.018946628354557828,
+                  "available": true
+                },
+                "powerline_ratio": {
+                  "value": 0.005099865455426776,
+                  "available": true
+                },
+                "flat_fraction": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "longest_flat_duration_seconds": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "clipping_fraction": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "longest_clipped_run": {
+                  "value": 0.0,
+                  "available": true
+                },
+                "template_correlation_median": {
+                  "value": 0.9959209603804001,
+                  "available": true
+                },
+                "template_correlation_mean": {
+                  "value": 0.9951808585964597,
+                  "available": true
+                },
+                "low_template_correlation_fraction": {
+                  "value": null,
+                  "available": false
+                },
+                "skewness_sqi": {
+                  "value": 2.7198466508653163,
+                  "available": true
+                },
+                "kurtosis_sqi": {
+                  "value": 14.005233080027894,
+                  "available": true
+                }
+              },
+              "region_start": 30.0,
+              "region_end": 60.0
+            }
+          ],
+          "severe_noise_regions": [
+            {
+              "start": 0.0,
+              "end": 30.0,
+              "probability": 0.005626988239460125,
+              "threshold": 0.09927344557931661,
+              "flagged": false,
+              "status": "available",
+              "note": "Frozen recording-level noisy estimate for this 30-second region.",
+              "validity": {
+                "status": "available",
+                "reasons": [
+                  "signal_available"
+                ],
+                "samples": 7500,
+                "finite_samples": 7500,
+                "finite_fraction": 1.0
+              },
+              "assessment_status": "available",
+              "assessment_reasons": []
+            },
+            {
+              "start": 30.0,
+              "end": 60.0,
+              "probability": 0.005988901002887667,
+              "threshold": 0.09927344557931661,
+              "flagged": false,
+              "status": "available",
+              "note": "Frozen recording-level noisy estimate for this 30-second region.",
+              "validity": {
+                "status": "available",
+                "reasons": [
+                  "signal_available"
+                ],
+                "samples": 7500,
+                "finite_samples": 7500,
+                "finite_fraction": 1.0
+              },
+              "assessment_status": "available",
+              "assessment_reasons": []
+            }
+          ],
+          "severe_noise_analyzed_regions": 2,
+          "severe_noise_flagged_regions": 0,
+          "staged_output_limits": "At most 20 QDB windows and 20 severe-noise regions (flagged first); overall counts include all regions. Region probabilities are contextual to the stated interval, not independent per-window predictions.",
+          "quality_probability": null,
+          "classification": "no_additional_warning",
+          "model_status": "research_experimental",
+          "assessment": "input",
+          "feature_version": "ecg-sqi-v2.0",
+          "features": {
+            "detector_agreement_sqi": {
+              "value": 0.9545454545454546,
+              "available": true
+            },
+            "spectral_sqi": {
+              "value": 0.673186773364357,
+              "available": true
+            },
+            "baseline_wander_ratio": {
+              "value": 0.02122430391270181,
+              "available": true
+            },
+            "powerline_ratio": {
+              "value": null,
+              "available": false
+            },
+            "skewness_sqi": {
+              "value": 2.6911091772173217,
+              "available": true
+            },
+            "kurtosis_sqi": {
+              "value": 13.627364387670038,
+              "available": true
+            },
+            "flat_fraction": {
+              "value": 0.0,
+              "available": true
+            },
+            "longest_flat_duration_seconds": {
+              "value": 0.0,
+              "available": true
+            },
+            "clipping_fraction": {
+              "value": 0.0,
+              "available": true
+            },
+            "longest_clipped_run": {
+              "value": 0.0,
+              "available": true
+            },
+            "template_correlation_median": {
+              "value": 0.9948032154176343,
+              "available": true
+            },
+            "template_correlation_mean": {
+              "value": 0.9925945708947088,
+              "available": true
+            },
+            "low_template_correlation_fraction": {
+              "value": null,
+              "available": false
+            }
+          },
+          "config": {
+            "window_seconds": 10.0,
+            "powerline_frequency": null,
+            "amplitude_resolution": null,
+            "acquisition_min": null,
+            "acquisition_max": null
+          },
+          "amplitude_check_available": false,
+          "total_windows": 6,
+          "windows_in_context": 6,
+          "limitations": "Research / Experimental. QDB native class and Challenge noise probability are separate outputs. Challenge ~ is not identical to QDB Class 3; a severe-noise warning NEVER changes the QDB class. No combined probability, universal score or clinical confidence. Short-region estimates are limited/outside the primary duration domain; no flag does not guarantee quality. External severe-noise evidence came from one QDB subject, with many false warnings.",
+          "model_metadata": {
+            "research_status": "Research / Experimental",
+            "feature_version": "ecg-sqi-v2.0",
+            "qdb_model_version": "butqdb-sqi-v2-research",
+            "challenge2017_model_version": "challenge2017-noise-sqi-v1",
+            "qdb_model_sha256": "a9d48b84d990ace0f4fb7ffed8ce46d9ab35f657baeba53d22dbbe36e80e4794",
+            "challenge2017_model_sha256": "9545f4be65d4ed9364c5731b3229f9f38cecb4bceccc4f3436fe09dea056a82a",
+            "qdb_status": "available",
+            "severe_noise_status": "available",
+            "challenge2017_noise_threshold": 0.09927344557931661,
+            "info": "This quality assessment uses research models trained on different ECG datasets. It is not a clinical diagnostic or certified signal-quality system.",
+            "rule": "QDB Class 3 → poor_quality; Class 1/2 plus a separate severe-noise flag → requires_review; Class 1/2 with no flag → no_additional_warning. Missing results stay unavailable. The warning never changes the native class.",
+            "scope": "QDB classes/probabilities apply to local windows. Challenge probabilities apply to regions, not a universal quality score."
+          }
+        },
+        "rhythm_metrics": {
+          "mean_hr": 72.5611122729663,
+          "median_hr": 71.77033492822949,
+          "min_hr": 44.77611940298508,
+          "max_hr": 110.29411764705945,
+          "mean_rr": 834.5142857142856,
+          "median_rr": 836.000000000002,
+          "sdrr": 81.64162458834625,
+          "sdnn": null,
+          "rmssd": 100.9071893849256,
+          "cv": 0.09783130856587643,
+          "valid_intervals": 70,
+          "excluded_intervals": 0,
+          "short_intervals": 2,
+          "long_intervals": 1
+        },
+        "selected_segment": null,
+        "selected_beat": null,
+        "comparison": null,
+        "relevant_events": [
+          {
+            "measurement_status": {
+              "status": "complete",
+              "reasons": []
+            },
+            "id": "a995046e-e8fd-49a4-ba04-55814358563a",
+            "type": "Long RR interval",
+            "start_time": 23.3,
+            "end_time": 24.64,
+            "severity": "review",
+            "confidence": "heuristic",
+            "description": "RR interval differs from the recording median; requires review. Missed or extra detections are possible.",
+            "measurements": {
+              "rr_ms": 1340.0,
+              "median_rr_ms": 836.000000000002,
+              "ratio": 1.6028708133971252,
+              "beat_index": 29
+            }
+          },
+          {
+            "measurement_status": {
+              "status": "complete",
+              "reasons": []
+            },
+            "id": "0e242cc1-a4f1-4c22-9170-4da61ab20ee4",
+            "type": "Short RR interval",
+            "start_time": 41.332,
+            "end_time": 41.884,
+            "severity": "review",
+            "confidence": "heuristic",
+            "description": "RR interval differs from the recording median; requires review. Missed or extra detections are possible.",
+            "measurements": {
+              "rr_ms": 552.0,
+              "median_rr_ms": 836.000000000002,
+              "ratio": 0.6602870813397113,
+              "beat_index": 50
+            }
+          },
+          {
+            "measurement_status": {
+              "status": "complete",
+              "reasons": []
+            },
+            "id": "06509f14-46cc-4b5a-ab23-15acaa8f4133",
+            "type": "Short RR interval",
+            "start_time": 41.884,
+            "end_time": 42.428,
+            "severity": "review",
+            "confidence": "heuristic",
+            "description": "RR interval differs from the recording median; requires review. Missed or extra detections are possible.",
+            "measurements": {
+              "rr_ms": 544.0,
+              "median_rr_ms": 836.000000000002,
+              "ratio": 0.6507177033492807,
+              "beat_index": 51
+            }
+          }
+        ],
+        "morphology_metrics": {
+          "complete_beats": 71,
+          "mean_similarity": 0.9926380251997867,
+          "r_amplitude_sd": 0.021507689972884124,
+          "landmarks_status": "Not reliably detected",
+          "window_before_ms": 250,
+          "window_after_ms": 450,
+          "method": "Pearson correlation against mean of complete R-aligned beat windows"
+        },
+        "classifier_results": {
+          "status": "Not configured",
+          "results": []
+        },
+        "context_limits": "Only validity-qualified measurements are evidence. Null/unavailable never falls back to original values. Data coverage is sample availability, not ECG quality. RR never crosses excluded data. Disjoint variability is unavailable. At most 20 relevant events and 100 selected RR intervals/peaks. No raw waveform, filenames, or patient identifiers are sent."
+      }
+    },
+    "system_prompt_source": "backend/app/ai/providers.py:SYSTEM_PROMPT",
+    "system_prompt_sha256": "5b5ff2a74b29081fe24ee32c874738b1e6dd03d672b6286e4ae79bdb911f02ac",
+    "system_prompt_applied": false,
+    "external_request_made": false,
+    "status": "BLOCKED_FOR_LLM_VERIFICATION",
+    "reason": "Current effective provider is unconfigured; no configured model response exists to evaluate. The API path returns its explicit unconfigured response."
+  },
+  "phase1_artifacts_are_immutable_inputs": true
+}

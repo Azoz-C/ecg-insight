@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "cases": 96,
+  "candidate_runs": 192,
+  "control_runs": 96,
+  "start_sha256": "fdc6630098b8b626139709dca09a550c9316fa9cd8b8bfb4389a892ddd8ccc51"
+}

@@ -1,0 +1,40 @@
+{
+  "status": "verified_installed_source",
+  "wfdb_version": "4.3.1",
+  "module": "backend/.venv/Lib/site-packages/wfdb/processing/qrs.py",
+  "sha256": "ea01fb189275a636a39d139d3c3dbe6e21a36d606f84987b7a2f5c5fd035284a",
+  "official_release": "https://github.com/MIT-LCP/wfdb-python/releases/tag/v4.3.1",
+  "official_source": "https://github.com/MIT-LCP/wfdb-python/blob/v4.3.1/wfdb/processing/qrs.py",
+  "license": "MIT",
+  "license_sha256": "12e06e4e62afe9a31864587484f78d511a7a3b5eb63de48b31f6997c0eeee474",
+  "class": "wfdb.processing.XQRS",
+  "constructor_signature": "(sig, fs, conf=None)",
+  "detect_signature": "(self, sampfrom=0, sampto='end', learn=True, verbose=True)",
+  "default_conf": {
+    "hr_init": 75,
+    "hr_max": 200,
+    "hr_min": 25,
+    "qrs_width": 0.1,
+    "qrs_thr_init": 0.13,
+    "qrs_thr_min": 0,
+    "ref_period": 0.2,
+    "t_inspect_period": 0
+  },
+  "signal_path": {
+    "filter": "order-2 Butterworth 5–20 Hz; scipy.signal.filtfilt over selected span",
+    "mwi": "Ricker wavelet length int(qrs_width*fs), width parameter 4; filtfilt then square",
+    "local_peaks": "find_local_peaks on MWI using int(qrs_width*fs/2) radius",
+    "learning": "learn=True scans filtered local maxima; accepts calibration morphology correlation >0.6 and RR > rr_min; exactly 8 located beats required for learned initialization",
+    "learn_fallback": "otherwise _set_default_init_params; qrs_amp=27/40*(qrs_thr_init*transform_gain), noise_amp=qrs_amp/10, rr_recent=rr_init, last_qrs_ind=0, learned_init_params=False",
+    "learned_last_qrs": "min(0, first_calibration_qrs - rr_min - 1); _set_init_params leaves last_qrs_peak_num=None",
+    "initial_threshold": "max(0.25*qrs_amp_recent+0.75*noise_amp_recent, qrs_thr_min*transform_gain)",
+    "refractory": "_is_qrs requires peak_sample-last_qrs_ind > int(ref_period*fs); default ref_period=0.2 s; equality rejects",
+    "normal_threshold": "MWI amplitude > qrs_thr",
+    "t_wave": "default t_inspect_period=0, so no positive-distance candidate enters the T-wave inspection interval",
+    "adaptation": "accepted QRS updates RR exponentially when below rr_max, QRS amplitude and qrs_thr with upstream coefficients; rejected normal peaks update noise amplitude",
+    "backsearch": "trigger when next MWI peak minus last_qrs_ind > 1.66*rr_recent; revisits peaks after last_qrs_peak_num using qrs_thr/2 and same refractory test",
+    "default_core_mutation": "none; installed source is the reference; research instrumentation is subclass-only"
+  },
+  "prior_boundary_hypothesis": "The previously observed 81 refractory miss attributions remain a hypothesis. Per-miss local trace and same-span accepted-QRS history will separate prior accepted same-span QRS, initial state before any accepted QRS, and other mechanism.",
+  "candidate_core_changes_permitted": "none unless the complete trace proves an artificial initial state caused a boundary miss; only the predeclared semantic initial-state ablation may then run."
+}

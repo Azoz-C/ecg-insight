@@ -1,0 +1,9 @@
+{
+  "cases": 592,
+  "restricted_full_record_matches": 1434211,
+  "oracle_features_lost_vs_restricted_full": 2120,
+  "oracle_features_gained_vs_restricted_full": 1899,
+  "oracle_features_shifted_vs_restricted_full": 0,
+  "label": "DIAGNOSTIC ORACLE \u2014 NOT A DEPLOYABLE CANDIDATE",
+  "interpretation": "Remaining differences after full display/QRS/features are supplied: span-local thresholds, candidate competition, refinement support, endpoint and refined competition; conditional counterfactual, not a deployable result"
+}

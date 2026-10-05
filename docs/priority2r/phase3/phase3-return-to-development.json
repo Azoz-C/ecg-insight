@@ -1,0 +1,29 @@
+{
+  "C01_not_locked": [
+    "All development strata and regressions are explicit and mechanistically interpretable. Gap anchoring loses 1,859 baseline matches and gains 1,707 while reducing FP by 112; uninterrupted MIT-BIH/NSTDB outputs stay unchanged. These tradeoffs have no established acceptability criterion, so no post-result tolerance is invented.",
+    "C01 fixes the threshold-block coordinate origin but leaves all fully observed outputs, record 104/channel 0, and the 0/200 immediate-boundary result unchanged. It establishes neither boundary-safe detection nor sufficient short-span context; it is too narrow to be THE Priority #2R remediation."
+  ],
+  "C02_not_locked": [
+    "Full-record losses (6) and gains (10), adverse record/channel cases, repeated gap outcomes, and every noisy/clean NSTDB stratum are retained with causal lineage. Some comparisons exchange missed references and false detections. An overall acceptable tradeoff is not established; no score or degradation tolerance is invented.",
+    "C02 corrects a real competition inconsistency, but fully observed FN remain 9322, including 8920 below-threshold misses. Record 104/channel 0 retains 999 FN (998 threshold) and immediate-boundary matching remains 0/200. Its narrow effect does not remediate the dominant failure or establish boundary/short-span reliability."
+  ],
+  "root_causes_requiring_development": [
+    "Dominant threshold-generation/detection weakness",
+    "Boundary-safe endpoint handling with genuine waveform context limitations",
+    "Threshold support clipped by exclusions",
+    "Scientifically sufficient short-span processing context"
+  ],
+  "useful_narrow_components": {
+    "R2R-C01": "Deterministic original-coordinate threshold grid with span-only clipped statistics",
+    "R2R-C02": "Comparing competition energies at consistent entering-candidate coordinates"
+  },
+  "future_hypothesis_categories_only": [
+    "Explain and address threshold weakness across exposed morphologies/channels without label-dependent runtime logic",
+    "Jointly characterize boundary decisions and available filter/feature context before proposing an endpoint policy",
+    "Determine what processing support can be justified near gaps and on short spans"
+  ],
+  "no_numeric_replacement_proposed": true,
+  "hypotheses_implemented": false,
+  "additional_authorization_required": "Any new candidate, combination, threshold/endpoint/filter redesign or further remediation development",
+  "independent_validation_dataset_accessed": false
+}

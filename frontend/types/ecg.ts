@@ -20,10 +20,10 @@ export type Rhythm = {
   sdnn: number | null;
   rmssd: number | null;
   cv: number | null;
-  valid_intervals: number;
-  excluded_intervals: number;
-  short_intervals: number;
-  long_intervals: number;
+  valid_intervals: number | null;
+  excluded_intervals: number | null;
+  short_intervals: number | null;
+  long_intervals: number | null;
   rr_ms: number[];
   rr_times: number[];
   rr_valid: boolean[];
@@ -44,6 +44,16 @@ export type QualityConfig = {
   acquisition_max: number | null;
 };
 export type StagedQuality = {
+  validity: {
+    status: string;
+    reasons: string[];
+    samples: number;
+    finite_samples: number;
+    finite_fraction: number;
+  };
+  assessment_status: string;
+  assessment_reasons: string[];
+  stage_a: Record<string, unknown> | null;
   qdb_quality?: {
     class: 1 | 2 | 3;
     probabilities: Record<string, number>;
@@ -88,6 +98,9 @@ export type QualityWindow = Region &
     severe_noise_region_end: number | null;
   };
 export type Quality = StagedQuality & {
+  provenance_status: string;
+  historical_schema_version: number | null;
+  assessment_coverage_fraction: number;
   schema_version: number;
   feature_version: string;
   assessment: string;
@@ -113,6 +126,9 @@ export type Quality = StagedQuality & {
   label: string;
 };
 export type Beat = {
+  channel?: string;
+  span_id?: string;
+  measurement_status?: Record<string, MeasurementStatus>;
   index: number;
   sample: number;
   timestamp: number;
@@ -125,6 +141,7 @@ export type Beat = {
   flags: string[];
 };
 export type ECGEvent = {
+  measurement_status?: MeasurementStatus;
   id: string;
   type: string;
   start_time: number;
@@ -138,23 +155,28 @@ export type Summary = {
   duration: number;
   sampling_rate: number;
   samples: number;
-  beats: number;
+  beats: number | null;
   mean_hr: number | null;
   min_hr: number | null;
   max_hr: number | null;
   mean_rr: number | null;
   quality_score: number | null;
   quality_label: string;
-  flags: number;
+  flags: number | null;
 };
 export type Analysis = {
+  qualified?: QualifiedMeasurements | null;
+  original?: Pick<
+    Analysis,
+    'summary' | 'rhythm' | 'beats' | 'events' | 'morphology'
+  >;
   summary: Summary;
   rhythm: Rhythm;
   quality: Quality;
   beats: Beat[];
   events: ECGEvent[];
   morphology: {
-    complete_beats: number;
+    complete_beats: number | null;
     mean_similarity: number | null;
     r_amplitude_sd: number | null;
     landmarks_status: string;
@@ -200,21 +222,31 @@ export type HistoryRow = Omit<
   | 'regions'
   | 'source_units'
   | 'import_configuration'
-> & { summary: Summary };
+> & {
+  summary: Summary;
+  qualified_summary?: Summary;
+  data_coverage?: DataCoverage;
+  measurement_status?: Record<string, MeasurementStatus>;
+};
 export type SignalData = {
+  data_coverage?: DataCoverage;
   times: number[];
   raw: (number | null)[];
-  filtered: number[];
-  baseline: number[];
-  bandpass: number[];
+  filtered: (number | null)[];
+  baseline: (number | null)[];
+  bandpass: (number | null)[];
+  qualified_filtered?: (number | null)[];
+  qualified_baseline?: (number | null)[];
+  qualified_bandpass?: (number | null)[];
   sample_indices: number[];
   original_samples: number;
   displayed_samples: number;
   revision: string;
 };
 export type Segment = Region & {
+  qualified?: QualifiedMeasurements | null;
   duration: number;
-  beats: number;
+  beats: number | null;
   rhythm: Rhythm;
   quality: Quality;
   events: ECGEvent[];
@@ -297,3 +329,49 @@ export type Mode =
   | 'Annotated'
   | 'Baseline'
   | 'Band-pass';
+
+export type MeasurementStatus = {
+  status: 'complete' | 'partial' | 'unavailable';
+  reasons: string[];
+};
+export type DataCoverage = {
+  channel: string;
+  provenance: string;
+  start_sample: number;
+  end_sample: number;
+  requested_samples: number;
+  requested_duration: number;
+  sample_duration: number;
+  counts: Record<string, number>;
+  durations: Record<string, number>;
+  source_counts: Record<string, number>;
+  analysis_eligible_samples: number;
+  analysis_eligible_duration: number;
+  analysis_eligible_fraction: number | null;
+  excluded_samples: number;
+  excluded_duration: number;
+  excluded_intervals: number;
+};
+export type QualifiedMeasurements = {
+  schema_version: number;
+  coverage: DataCoverage;
+  summary: Summary;
+  rhythm: Rhythm;
+  beats: Beat[];
+  events: ECGEvent[];
+  morphology: Analysis['morphology'];
+  measurement_status: Record<string, MeasurementStatus>;
+  rr_span_ids: string[];
+  rr_exclusions: Record<string, number>;
+  spans: {
+    id: string;
+    channel: string;
+    start: number;
+    end: number;
+    status: string;
+    reasons: string[];
+  }[];
+  mean_r_amplitude: number | null;
+  morphology_similarity: number | null;
+  interpretation: string;
+};

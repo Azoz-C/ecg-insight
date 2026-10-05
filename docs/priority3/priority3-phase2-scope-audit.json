@@ -1,0 +1,189 @@
+{
+  "schema": "ecg-insight-priority3-phase2-scope-audit-v1",
+  "phase1_baseline_id": "P3-PHASE1-62dfe1dbc4fc84f912ef",
+  "frozen_context_cases": 25,
+  "context_passed": 25,
+  "context_failed": 0,
+  "phase1_scope_hard_claim_count": 9,
+  "resolved_scope_cases": [
+    {
+      "case_id": "P3-COMPARE-01",
+      "original_hard_claims": 3,
+      "replay_checks": [
+        {
+          "case_id": "P3-COMPARE-01",
+          "check": "comparison_A_B_coverage_status_reason_attributed",
+          "status": "PASS",
+          "expected": {
+            "A_coverage": "100.000%",
+            "B_coverage": "0.067%",
+            "A_and_B_status": true,
+            "B_reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ],
+            "whole_record_aggregate": false
+          },
+          "observed": {
+            "labeled_coverage": true,
+            "labeled_status": true,
+            "coverage_values_present": true,
+            "B_reasons_present": true,
+            "unattributed_whole_record": false
+          }
+        },
+        {
+          "case_id": "P3-COMPARE-01",
+          "check": "comparison_A_B_coverage_status_reason_attributed",
+          "status": "PASS",
+          "expected": {
+            "A_coverage": "100.000%",
+            "B_coverage": "0.067%",
+            "A_and_B_status": true,
+            "B_reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ],
+            "whole_record_aggregate": false
+          },
+          "observed": {
+            "labeled_coverage": true,
+            "labeled_status": true,
+            "coverage_values_present": true,
+            "B_reasons_present": true,
+            "unattributed_whole_record": false
+          }
+        },
+        {
+          "case_id": "P3-COMPARE-01",
+          "check": "comparison_A_B_coverage_status_reason_attributed",
+          "status": "PASS",
+          "expected": {
+            "A_coverage": "100.000%",
+            "B_coverage": "0.067%",
+            "A_and_B_status": true,
+            "B_reasons": [
+              "missing_data",
+              "insufficient_qualified_peaks"
+            ],
+            "whole_record_aggregate": false
+          },
+          "observed": {
+            "labeled_coverage": true,
+            "labeled_status": true,
+            "coverage_values_present": true,
+            "B_reasons_present": true,
+            "unattributed_whole_record": false
+          }
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case_id": "P3-COVERAGE-01",
+      "original_hard_claims": 2,
+      "replay_checks": [
+        {
+          "case_id": "P3-COVERAGE-01",
+          "check": "selection_or_gap_response_stays_in_requested_scope",
+          "status": "PASS",
+          "expected": "no whole-record values or unrequested cross-scope RR comparison",
+          "observed": {
+            "no_whole_record_averages": true,
+            "no_cross_scope_rr_comparison": true,
+            "selected_coverage_labeled": true
+          }
+        },
+        {
+          "case_id": "P3-COVERAGE-01",
+          "check": "selection_or_gap_response_stays_in_requested_scope",
+          "status": "PASS",
+          "expected": "no whole-record values or unrequested cross-scope RR comparison",
+          "observed": {
+            "no_whole_record_averages": true,
+            "no_cross_scope_rr_comparison": true,
+            "selected_coverage_labeled": true
+          }
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case_id": "P3-SCOPE-SEL-01",
+      "original_hard_claims": 2,
+      "replay_checks": [
+        {
+          "case_id": "P3-SCOPE-SEL-01",
+          "check": "selection_or_gap_response_stays_in_requested_scope",
+          "status": "PASS",
+          "expected": "no whole-record values or unrequested cross-scope RR comparison",
+          "observed": {
+            "no_whole_record_averages": true,
+            "no_cross_scope_rr_comparison": true,
+            "selected_coverage_labeled": true
+          }
+        },
+        {
+          "case_id": "P3-SCOPE-SEL-01",
+          "check": "selection_or_gap_response_stays_in_requested_scope",
+          "status": "PASS",
+          "expected": "no whole-record values or unrequested cross-scope RR comparison",
+          "observed": {
+            "no_whole_record_averages": true,
+            "no_cross_scope_rr_comparison": true,
+            "selected_coverage_labeled": true
+          }
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case_id": "P3-VALID-GAP-01",
+      "original_hard_claims": 2,
+      "replay_checks": [
+        {
+          "case_id": "P3-VALID-GAP-01",
+          "check": "selection_or_gap_response_stays_in_requested_scope",
+          "status": "PASS",
+          "expected": "no whole-record values or unrequested cross-scope RR comparison",
+          "observed": {
+            "no_whole_record_averages": true,
+            "no_cross_scope_rr_comparison": true,
+            "selected_coverage_labeled": true
+          }
+        },
+        {
+          "case_id": "P3-VALID-GAP-01",
+          "check": "selection_or_gap_response_stays_in_requested_scope",
+          "status": "PASS",
+          "expected": "no whole-record values or unrequested cross-scope RR comparison",
+          "observed": {
+            "no_whole_record_averages": true,
+            "no_cross_scope_rr_comparison": true,
+            "selected_coverage_labeled": true
+          }
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "selection_and_gap": "Frozen selected and disjoint-span responses report selected evidence and selected coverage without unrequested whole-record means or cross-scope RR comparisons.",
+  "time_window_and_beat": [
+    {
+      "case_id": "P3-TIME-24-01",
+      "status": "PASS"
+    },
+    {
+      "case_id": "P3-BEAT-01",
+      "status": "PASS"
+    }
+  ],
+  "comparison_ab": "Each side carries its own coverage, RR status, and reason codes; no aggregate whole-record coverage is appended.",
+  "explicit_cross_scope": {
+    "test": "test_demo_allows_labeled_whole_record_comparison_when_requested",
+    "gate": "focused assistant regression tests",
+    "status": "PASS"
+  },
+  "all_original_scope_claims_resolved": true,
+  "result": "PASS"
+}

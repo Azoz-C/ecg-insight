@@ -1,0 +1,53 @@
+{
+  "schema": "ecg-insight-priority3-assistant-architecture-v1",
+  "repository_state": "Inspected current working tree, including existing Priority #1/#2 local changes. No production behavior changes made for Phase 1.",
+  "request_path": [
+    {
+      "stage": "ECG input and qualification",
+      "implementation": ["backend/app/importing.py", "backend/app/processing/pipeline.py", "backend/app/processing/validity.py", "backend/app/processing/qualified.py"],
+      "notes": "Import creates validity provenance; pipeline computes ordinary outputs and qualified measurements. Qualified RR pairs require adjacent beats in the same eligible span/channel. Interpolated, missing, invalid, and unknown samples are excluded from eligible spans."
+    },
+    {
+      "stage": "API and evidence construction",
+      "implementation": ["backend/app/main.py:assistant", "backend/app/ai/context.py:build_context", "backend/app/ai/context.py:quality_context", "backend/app/ai/context.py:enforce_context_budget"],
+      "notes": "POST /api/ecg/{record_id}/assistant builds context from read_analysis().qualified, replacing summary/rhythm/beats/events/morphology on a local copy before selection. The raw waveform and filename are not included. Selected segments and comparisons call analyze_segment and are reduced to qualified evidence, coverage, status/reasons, exclusions, event/beat references and bounded intervals. Global qualified summary/rhythm and quality are also present alongside a selected segment."
+    },
+    {
+      "stage": "Scope selection",
+      "implementation": ["backend/app/ai/context.py:build_context", "backend/app/models.py:AssistantRequest", "backend/app/models.py:Region", "backend/app/models.py:CompareRequest"],
+      "notes": "Explicit segment and compare payloads are supported; beat number is parsed from message or request; 'around/at N seconds' maps to a +/-2-second region. A same-revision/schema prior turn can supply a referenced segment or beat. Requests outside the recording and unknown beat indices are rejected."
+    },
+    {
+      "stage": "Provider and prompt",
+      "implementation": ["backend/app/ai/providers.py:SYSTEM_PROMPT", "backend/app/ai/providers.py:provider", "backend/app/ai/providers.py:DemoProvider", "backend/app/ai/providers.py:OpenAICompatibleProvider", "backend/app/config.py:Settings"],
+      "notes": "Provider selection is server-side: demo mode or ai_provider=demo selects deterministic DemoProvider; openai/local plus a model and required credentials selects OpenAICompatibleProvider; otherwise UnconfiguredProvider. The LLM path sends the fixed system prompt, up to six same-revision conversation turns, and JSON question/context to /chat/completions, temperature 0.2, max_tokens 1400, timeout 45 seconds. JSON response fields are parsed; malformed JSON is returned as text. Region/beat links are filtered to context bounds."
+    },
+    {
+      "stage": "Safety and persistence",
+      "implementation": ["backend/app/main.py:assistant", "backend/app/storage.py:read_analysis", "backend/app/storage.py:compact_history"],
+      "notes": "Emergency phrase handling precedes provider selection. Provider errors return a bounded generic response. Conversation persistence omits response.context and stores references (revision, measurement schema, segment, beat, event ids). Prior turns are sent to a provider only when both revision and measurement_schema_version=2 match. Historical analyses with missing qualification are represented with legacy_unknown validity and no qualified beats/measurements; old archive bytes are not rewritten."
+    },
+    {
+      "stage": "Frontend, history, report",
+      "implementation": ["frontend/components/assistant/assistant-panel.tsx", "frontend/components/report.tsx", "frontend/components/ecg/workspace.tsx", "frontend/lib/api.ts", "frontend/types/ecg.ts"],
+      "notes": "The assistant UI exposes configured AI and deterministic demo modes, full-record/beat/selection context, suggestions, returned references and an expandable context JSON view. It loads /conversation on recording/revision changes. Reports show the last three persisted question/response pairs and label their recording revision current/previous; reports independently display qualified measurements, coverage and measurement status."
+    }
+  ],
+  "api_endpoints": [
+    {"method": "POST", "path": "/api/ecg/{record_id}/assistant", "purpose": "Build current evidence, invoke safety/provider path, return response with evidence context, persist answer and references."},
+    {"method": "GET", "path": "/api/ecg/{record_id}/conversation", "purpose": "Return persisted question/response/reference history."},
+    {"method": "POST", "path": "/api/ecg/{record_id}/segment/analyze", "purpose": "Analyze and persist the selected region using the qualified segment output."},
+    {"method": "POST", "path": "/api/ecg/{record_id}/compare", "purpose": "Return separate A and B segment analyses."},
+    {"method": "GET", "path": "/api/ecg/{record_id}/measurements", "purpose": "Return qualified measurement bundle."},
+    {"method": "GET", "path": "/api/health", "purpose": "Expose provider readiness to frontend."}
+  ],
+  "measurement_status_propagation": "qualified.measurement_status and segment-qualified measurement_status carry complete/partial/unavailable plus reason codes. Context additionally carries RR exclusions and data coverage. Demo output reports overall/selected coverage and mean-RR status/reasons, but its selected-segment prose also reads global summary values; see response verification.",
+  "quality_context": "Objective structural validity and coverage are separate from quality classification. Quality context carries validity, assessment status/reasons, research status, named SQIs, QDB and Challenge outputs with their separate semantics/limitations.",
+  "event_beat_references": "Events are scoped to a selected segment or the selected beat time; qualified beats are used. LLM clickable references are post-filtered to bounds and beat indices present in context.",
+  "detector_context": "C03 is not present in the user-facing evidence builder, production analysis schema as an active detector identity, or SYSTEM_PROMPT. Analysis debug is not serialized into AssistantContext. The user-facing context exposes qualified active application results, not research candidate replays.",
+  "tracing_limitations": [
+    "Conversation persistence omits the full response context; it stores only reference keys. Reloaded history therefore cannot independently show the exact evidence payload that justified an earlier answer.",
+    "The frontend renders persisted answer text and current/previous revision labels; it does not render the saved segment/beat/event reference metadata for old turns.",
+    "The response endpoint includes global qualified context even when a segment or comparison is requested. This permits scope leakage by a provider; deterministic DemoProvider does leak global summary values in selected-segment answers."
+  ]
+}

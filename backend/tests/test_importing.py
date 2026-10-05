@@ -28,9 +28,9 @@ def test_rrest_headerless_104999_samples_selects_only_confirmed_ecg(client, monk
     original_analyze = main.analyze
     received = []
 
-    def observe(raw, fs, config, calibrated):
+    def observe(raw, fs, config, calibrated, **kwargs):
         received.append((raw.copy(), fs, calibrated))
-        return original_analyze(raw, fs, config, calibrated)
+        return original_analyze(raw, fs, config, calibrated, **kwargs)
 
     monkeypatch.setattr(main, "analyze", observe)
     n = 104999

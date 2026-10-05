@@ -1,0 +1,47 @@
+{
+  "status": "corrected_scoring_and_superseded_outputs_archived",
+  "trigger": "The initial native summary labeled GQRS record 200/channel 1 as execution_timeout but also scored the absent return as 2,601 false negatives and a zero-detection channel.",
+  "scientific_issue": "An interrupted detector invocation has no valid detection outcome. Its references cannot be scored as missed beats, and zero detections cannot be inferred.",
+  "correction": {
+    "file": "backend/research/priority2r_architecture/run.py",
+    "behavior": "For non-success detector statuses, retain the explicit status and runtime, mark TP/FP/FN/sensitivity/PPV/F1/timing unavailable, record the number of affected observed references separately, omit detections and zero-detection claims, and mark localization as not attempted.",
+    "record_level_behavior": "If any channel in a record is unavailable, preserve successful channel counts but mark the pooled record metrics unavailable.",
+    "threshold_miss_behavior": "Keep all 8,920 frozen rows; mark the detector-timeout subset unavailable rather than unmatched.",
+    "detector_source_or_configuration_changed": false,
+    "comparator_or_matching_logic_changed": false,
+    "protocol_or_eligibility_seal_changed": false
+  },
+  "rerun": {
+    "stage": "full native scoring",
+    "completed": true,
+    "same_sealed_detector_cache_and_configurations": true,
+    "timed_out_channel_rows": 1,
+    "unscored_observed_references": 2601,
+    "timeouts_scored_as_zero_detections": false,
+    "record_200_pooled_metrics": "unavailable; one of two channels timed out"
+  },
+  "superseded_outputs": {
+    "archive_directory": "backend/research/results/priority2r/architecture-cycle/superseded-timeout-scoring",
+    "artifacts": [
+      {"path": "architecture-native-full-results.csv", "sha256": "f5630507de8cb50f81b32ae5e1adb70bd56db14a02a330f49d3ccdbe8f8cd476"},
+      {"path": "architecture-native-record-results.csv", "sha256": "57f893a6d9a78286f59d99ffcea17b4ad1c5b7f45b3923fa0dcce3c596c25806"},
+      {"path": "architecture-native-symbol-results.csv", "sha256": "f5abb8721a964f2e4eb1b5d3c6fb13c784c2bfdf07cd6f1a7c19696ef897fb44"},
+      {"path": "architecture-native-timing.csv", "sha256": "6d137301cda68da8e83ed4731e19e5c9ff0130dd22633e0f06155937dae0e497"},
+      {"path": "architecture-localization-results.csv", "sha256": "83daec27812d3bb95103211654c8c73da0befe09f3d0bbbf525debe39d4f6c10"},
+      {"path": "architecture-current-threshold-miss-recovery.csv", "sha256": "1b4beeee55ec3249d00e1aa86b2ad397341514f29a85151bd84d882014737f6f"},
+      {"path": "architecture-record104-results.csv", "sha256": "c3e7a1b033ed142c2d52420253240812a14121287c7c4644a7e86e1d6c12fd98"},
+      {"path": "architecture-native-complete.json", "sha256": "efbaed6aa11935807b04a9187bd5f4cfee6cd88726a55bc51230a5a82e48bbb3"}
+    ],
+    "detector_detail_archive": {
+      "path": "backend/research/results/priority2r/architecture-cycle/architecture-native-detection-details.csv.gz",
+      "pre_correction_sha256": "179736fd61eb74ff1a8dc8c33286ec5c53d88e4f873f8f7667a858306fe8c281",
+      "regenerated_from_cached_outputs": true
+    }
+  },
+  "verification": {
+    "regression_test": "backend/tests/test_priority2r_architecture.py::test_detector_timeout_metrics_are_unavailable_not_zero_detections",
+    "targeted_architecture_tests": "14 passed",
+    "ruff": "passed"
+  },
+  "interpretation": "Only scoring availability and derived reporting were corrected. Detector outputs, detector parameters, the frozen comparator, and the pre-outcome architecture set were not changed."
+}

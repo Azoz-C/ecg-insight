@@ -1,0 +1,337 @@
+case_id,architecture,span_start,span_end,span_samples,span_seconds,detector_status,initialization,learning_beats,init_context_samples,native_decisions_emitted,eligible_observed_references,matched_references,false_detections,unmatched_observed_references,short_span_reference_indices,error_type,error_message,mode,scientific_sufficiency
+gap-0030,wfdb_xqrs_4_3_1_default,322573,322574,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[1136],,,,
+gap-0030,wfdb_gqrs_4_3_1_default,322573,322574,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1136],,,,
+gap-0031,wfdb_xqrs_4_3_1_default,322569,322578,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1136],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0031,wfdb_gqrs_4_3_1_default,322569,322578,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1136],,,,
+gap-0032,wfdb_xqrs_4_3_1_default,322566,322581,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1136],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0032,wfdb_gqrs_4_3_1_default,322566,322581,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1136],,,,
+gap-0033,wfdb_xqrs_4_3_1_default,322560,322587,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1136],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0033,wfdb_gqrs_4_3_1_default,322560,322587,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1136],,,,
+gap-0034,wfdb_xqrs_4_3_1_default,322559,322587,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1136],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0034,wfdb_gqrs_4_3_1_default,322559,322587,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1136],,,,
+gap-0035,wfdb_xqrs_4_3_1_default,322528,322618,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1136],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0035,wfdb_gqrs_4_3_1_default,322528,322618,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1136],,,,
+gap-0036,wfdb_xqrs_4_3_1_default,322483,322663,180,0.5,success,default_fallback,1,,1,1,1,0,0,[1136],,,,
+gap-0036,wfdb_gqrs_4_3_1_default,322483,322663,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1136],,,,
+gap-0067,wfdb_xqrs_4_3_1_default,322573,322574,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[1136],,,,
+gap-0067,wfdb_gqrs_4_3_1_default,322573,322574,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1136],,,,
+gap-0068,wfdb_xqrs_4_3_1_default,322569,322578,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1136],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0068,wfdb_gqrs_4_3_1_default,322569,322578,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1136],,,,
+gap-0069,wfdb_xqrs_4_3_1_default,322566,322581,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1136],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0069,wfdb_gqrs_4_3_1_default,322566,322581,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1136],,,,
+gap-0070,wfdb_xqrs_4_3_1_default,322560,322587,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1136],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0070,wfdb_gqrs_4_3_1_default,322560,322587,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1136],,,,
+gap-0071,wfdb_xqrs_4_3_1_default,322559,322587,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1136],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0071,wfdb_gqrs_4_3_1_default,322559,322587,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1136],,,,
+gap-0072,wfdb_xqrs_4_3_1_default,322528,322618,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1136],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0072,wfdb_gqrs_4_3_1_default,322528,322618,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1136],,,,
+gap-0073,wfdb_xqrs_4_3_1_default,322483,322663,180,0.5,success,default_fallback,1,,1,1,1,0,0,[1136],,,,
+gap-0073,wfdb_gqrs_4_3_1_default,322483,322663,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1136],,,,
+gap-0104,wfdb_xqrs_4_3_1_default,322512,322513,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[1013],,,,
+gap-0104,wfdb_gqrs_4_3_1_default,322512,322513,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1013],,,,
+gap-0105,wfdb_xqrs_4_3_1_default,322508,322517,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1013],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0105,wfdb_gqrs_4_3_1_default,322508,322517,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1013],,,,
+gap-0106,wfdb_xqrs_4_3_1_default,322505,322520,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1013],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0106,wfdb_gqrs_4_3_1_default,322505,322520,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1013],,,,
+gap-0107,wfdb_xqrs_4_3_1_default,322499,322526,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1013],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0107,wfdb_gqrs_4_3_1_default,322499,322526,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1013],,,,
+gap-0108,wfdb_xqrs_4_3_1_default,322498,322526,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1013],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0108,wfdb_gqrs_4_3_1_default,322498,322526,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1013],,,,
+gap-0109,wfdb_xqrs_4_3_1_default,322467,322557,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1013],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0109,wfdb_gqrs_4_3_1_default,322467,322557,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1013],,,,
+gap-0110,wfdb_xqrs_4_3_1_default,322422,322602,180,0.5,success,default_fallback,0,,1,1,1,0,0,[1013],,,,
+gap-0110,wfdb_gqrs_4_3_1_default,322422,322602,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1013],,,,
+gap-0141,wfdb_xqrs_4_3_1_default,322512,322513,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[1013],,,,
+gap-0141,wfdb_gqrs_4_3_1_default,322512,322513,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1013],,,,
+gap-0142,wfdb_xqrs_4_3_1_default,322508,322517,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1013],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0142,wfdb_gqrs_4_3_1_default,322508,322517,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1013],,,,
+gap-0143,wfdb_xqrs_4_3_1_default,322505,322520,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1013],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0143,wfdb_gqrs_4_3_1_default,322505,322520,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1013],,,,
+gap-0144,wfdb_xqrs_4_3_1_default,322499,322526,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1013],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0144,wfdb_gqrs_4_3_1_default,322499,322526,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1013],,,,
+gap-0145,wfdb_xqrs_4_3_1_default,322498,322526,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1013],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0145,wfdb_gqrs_4_3_1_default,322498,322526,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1013],,,,
+gap-0146,wfdb_xqrs_4_3_1_default,322467,322557,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1013],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0146,wfdb_gqrs_4_3_1_default,322467,322557,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1013],,,,
+gap-0147,wfdb_xqrs_4_3_1_default,322422,322602,180,0.5,success,default_fallback,0,,1,1,1,0,0,[1013],,,,
+gap-0147,wfdb_gqrs_4_3_1_default,322422,322602,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1013],,,,
+gap-0178,wfdb_xqrs_4_3_1_default,350985,350986,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[939],,,,
+gap-0178,wfdb_gqrs_4_3_1_default,350985,350986,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[939],,,,
+gap-0179,wfdb_xqrs_4_3_1_default,350981,350990,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[939],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0179,wfdb_gqrs_4_3_1_default,350981,350990,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[939],,,,
+gap-0180,wfdb_xqrs_4_3_1_default,350978,350993,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[939],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0180,wfdb_gqrs_4_3_1_default,350978,350993,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[939],,,,
+gap-0181,wfdb_xqrs_4_3_1_default,350972,350999,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[939],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0181,wfdb_gqrs_4_3_1_default,350972,350999,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[939],,,,
+gap-0182,wfdb_xqrs_4_3_1_default,350971,350999,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[939],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0182,wfdb_gqrs_4_3_1_default,350971,350999,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[939],,,,
+gap-0183,wfdb_xqrs_4_3_1_default,350940,351030,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[939],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0183,wfdb_gqrs_4_3_1_default,350940,351030,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[939],,,,
+gap-0184,wfdb_xqrs_4_3_1_default,350895,351075,180,0.5,success,default_fallback,0,,1,1,1,0,0,[939],,,,
+gap-0184,wfdb_gqrs_4_3_1_default,350895,351075,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[939],,,,
+gap-0215,wfdb_xqrs_4_3_1_default,350985,350986,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[939],,,,
+gap-0215,wfdb_gqrs_4_3_1_default,350985,350986,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[939],,,,
+gap-0216,wfdb_xqrs_4_3_1_default,350981,350990,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[939],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0216,wfdb_gqrs_4_3_1_default,350981,350990,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[939],,,,
+gap-0217,wfdb_xqrs_4_3_1_default,350978,350993,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[939],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0217,wfdb_gqrs_4_3_1_default,350978,350993,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[939],,,,
+gap-0218,wfdb_xqrs_4_3_1_default,350972,350999,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[939],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0218,wfdb_gqrs_4_3_1_default,350972,350999,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[939],,,,
+gap-0219,wfdb_xqrs_4_3_1_default,350971,350999,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[939],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0219,wfdb_gqrs_4_3_1_default,350971,350999,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[939],,,,
+gap-0220,wfdb_xqrs_4_3_1_default,350940,351030,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[939],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0220,wfdb_gqrs_4_3_1_default,350940,351030,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[939],,,,
+gap-0221,wfdb_xqrs_4_3_1_default,350895,351075,180,0.5,success,default_fallback,0,,1,1,1,0,0,[939],,,,
+gap-0221,wfdb_gqrs_4_3_1_default,350895,351075,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[939],,,,
+gap-0252,wfdb_xqrs_4_3_1_default,321975,321976,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[1237],,,,
+gap-0252,wfdb_gqrs_4_3_1_default,321975,321976,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1237],,,,
+gap-0253,wfdb_xqrs_4_3_1_default,321971,321980,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1237],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0253,wfdb_gqrs_4_3_1_default,321971,321980,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1237],,,,
+gap-0254,wfdb_xqrs_4_3_1_default,321968,321983,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1237],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0254,wfdb_gqrs_4_3_1_default,321968,321983,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1237],,,,
+gap-0255,wfdb_xqrs_4_3_1_default,321962,321989,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1237],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0255,wfdb_gqrs_4_3_1_default,321962,321989,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1237],,,,
+gap-0256,wfdb_xqrs_4_3_1_default,321961,321989,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1237],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0256,wfdb_gqrs_4_3_1_default,321961,321989,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1237],,,,
+gap-0257,wfdb_xqrs_4_3_1_default,321930,322020,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1237],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0257,wfdb_gqrs_4_3_1_default,321930,322020,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1237],,,,
+gap-0258,wfdb_xqrs_4_3_1_default,321885,322065,180,0.5,success,default_fallback,0,,1,1,1,0,0,[1237],,,,
+gap-0258,wfdb_gqrs_4_3_1_default,321885,322065,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1237],,,,
+gap-0289,wfdb_xqrs_4_3_1_default,321975,321976,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[1237],,,,
+gap-0289,wfdb_gqrs_4_3_1_default,321975,321976,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1237],,,,
+gap-0290,wfdb_xqrs_4_3_1_default,321971,321980,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1237],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0290,wfdb_gqrs_4_3_1_default,321971,321980,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1237],,,,
+gap-0291,wfdb_xqrs_4_3_1_default,321968,321983,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1237],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0291,wfdb_gqrs_4_3_1_default,321968,321983,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1237],,,,
+gap-0292,wfdb_xqrs_4_3_1_default,321962,321989,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1237],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0292,wfdb_gqrs_4_3_1_default,321962,321989,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1237],,,,
+gap-0293,wfdb_xqrs_4_3_1_default,321961,321989,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1237],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0293,wfdb_gqrs_4_3_1_default,321961,321989,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1237],,,,
+gap-0294,wfdb_xqrs_4_3_1_default,321930,322020,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1237],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0294,wfdb_gqrs_4_3_1_default,321930,322020,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1237],,,,
+gap-0295,wfdb_xqrs_4_3_1_default,321885,322065,180,0.5,success,default_fallback,0,,1,1,1,0,0,[1237],,,,
+gap-0295,wfdb_gqrs_4_3_1_default,321885,322065,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1237],,,,
+gap-0326,wfdb_xqrs_4_3_1_default,314275,314276,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[1489],,,,
+gap-0326,wfdb_gqrs_4_3_1_default,314275,314276,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1489],,,,
+gap-0327,wfdb_xqrs_4_3_1_default,314271,314280,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1489],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0327,wfdb_gqrs_4_3_1_default,314271,314280,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1489],,,,
+gap-0328,wfdb_xqrs_4_3_1_default,314268,314283,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1489],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0328,wfdb_gqrs_4_3_1_default,314268,314283,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1489],,,,
+gap-0329,wfdb_xqrs_4_3_1_default,314262,314289,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1489],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0329,wfdb_gqrs_4_3_1_default,314262,314289,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1489],,,,
+gap-0330,wfdb_xqrs_4_3_1_default,314261,314289,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1489],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0330,wfdb_gqrs_4_3_1_default,314261,314289,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1489],,,,
+gap-0331,wfdb_xqrs_4_3_1_default,314230,314320,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1489],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0331,wfdb_gqrs_4_3_1_default,314230,314320,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1489],,,,
+gap-0332,wfdb_xqrs_4_3_1_default,314185,314365,180,0.5,success,default_fallback,0,,1,1,1,0,0,[1489],,,,
+gap-0332,wfdb_gqrs_4_3_1_default,314185,314365,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1489],,,,
+gap-0363,wfdb_xqrs_4_3_1_default,314275,314276,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[1489],,,,
+gap-0363,wfdb_gqrs_4_3_1_default,314275,314276,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1489],,,,
+gap-0364,wfdb_xqrs_4_3_1_default,314271,314280,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1489],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0364,wfdb_gqrs_4_3_1_default,314271,314280,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1489],,,,
+gap-0365,wfdb_xqrs_4_3_1_default,314268,314283,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1489],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0365,wfdb_gqrs_4_3_1_default,314268,314283,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1489],,,,
+gap-0366,wfdb_xqrs_4_3_1_default,314262,314289,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1489],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0366,wfdb_gqrs_4_3_1_default,314262,314289,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1489],,,,
+gap-0367,wfdb_xqrs_4_3_1_default,314261,314289,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1489],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0367,wfdb_gqrs_4_3_1_default,314261,314289,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1489],,,,
+gap-0368,wfdb_xqrs_4_3_1_default,314230,314320,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1489],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0368,wfdb_gqrs_4_3_1_default,314230,314320,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1489],,,,
+gap-0369,wfdb_xqrs_4_3_1_default,314185,314365,180,0.5,success,default_fallback,0,,1,1,1,0,0,[1489],,,,
+gap-0369,wfdb_gqrs_4_3_1_default,314185,314365,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1489],,,,
+gap-0400,wfdb_xqrs_4_3_1_default,320748,320749,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[1625],,,,
+gap-0400,wfdb_gqrs_4_3_1_default,320748,320749,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1625],,,,
+gap-0401,wfdb_xqrs_4_3_1_default,320744,320753,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1625],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0401,wfdb_gqrs_4_3_1_default,320744,320753,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1625],,,,
+gap-0402,wfdb_xqrs_4_3_1_default,320741,320756,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1625],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0402,wfdb_gqrs_4_3_1_default,320741,320756,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1625],,,,
+gap-0403,wfdb_xqrs_4_3_1_default,320735,320762,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1625],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0403,wfdb_gqrs_4_3_1_default,320735,320762,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1625],,,,
+gap-0404,wfdb_xqrs_4_3_1_default,320734,320762,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1625],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0404,wfdb_gqrs_4_3_1_default,320734,320762,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1625],,,,
+gap-0405,wfdb_xqrs_4_3_1_default,320703,320793,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1625],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0405,wfdb_gqrs_4_3_1_default,320703,320793,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1625],,,,
+gap-0406,wfdb_xqrs_4_3_1_default,320658,320838,180,0.5,success,default_fallback,1,,1,1,1,0,0,[1625],,,,
+gap-0406,wfdb_gqrs_4_3_1_default,320658,320838,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1625],,,,
+gap-0437,wfdb_xqrs_4_3_1_default,320748,320749,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[1625],,,,
+gap-0437,wfdb_gqrs_4_3_1_default,320748,320749,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1625],,,,
+gap-0438,wfdb_xqrs_4_3_1_default,320744,320753,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1625],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0438,wfdb_gqrs_4_3_1_default,320744,320753,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1625],,,,
+gap-0439,wfdb_xqrs_4_3_1_default,320741,320756,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1625],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0439,wfdb_gqrs_4_3_1_default,320741,320756,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1625],,,,
+gap-0440,wfdb_xqrs_4_3_1_default,320735,320762,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1625],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0440,wfdb_gqrs_4_3_1_default,320735,320762,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1625],,,,
+gap-0441,wfdb_xqrs_4_3_1_default,320734,320762,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1625],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0441,wfdb_gqrs_4_3_1_default,320734,320762,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1625],,,,
+gap-0442,wfdb_xqrs_4_3_1_default,320703,320793,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1625],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0442,wfdb_gqrs_4_3_1_default,320703,320793,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1625],,,,
+gap-0443,wfdb_xqrs_4_3_1_default,320658,320838,180,0.5,success,default_fallback,0,,1,1,1,0,0,[1625],,,,
+gap-0443,wfdb_gqrs_4_3_1_default,320658,320838,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1625],,,,
+gap-0474,wfdb_xqrs_4_3_1_default,349450,349451,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[1241],,,,
+gap-0474,wfdb_gqrs_4_3_1_default,349450,349451,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1241],,,,
+gap-0475,wfdb_xqrs_4_3_1_default,349446,349455,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1241],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0475,wfdb_gqrs_4_3_1_default,349446,349455,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1241],,,,
+gap-0476,wfdb_xqrs_4_3_1_default,349443,349458,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1241],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0476,wfdb_gqrs_4_3_1_default,349443,349458,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1241],,,,
+gap-0477,wfdb_xqrs_4_3_1_default,349437,349464,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1241],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0477,wfdb_gqrs_4_3_1_default,349437,349464,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1241],,,,
+gap-0478,wfdb_xqrs_4_3_1_default,349436,349464,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1241],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0478,wfdb_gqrs_4_3_1_default,349436,349464,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1241],,,,
+gap-0479,wfdb_xqrs_4_3_1_default,349405,349495,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1241],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0479,wfdb_gqrs_4_3_1_default,349405,349495,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1241],,,,
+gap-0480,wfdb_xqrs_4_3_1_default,349360,349540,180,0.5,success,default_fallback,1,,1,1,1,0,0,[1241],,,,
+gap-0480,wfdb_gqrs_4_3_1_default,349360,349540,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1241],,,,
+gap-0511,wfdb_xqrs_4_3_1_default,349450,349451,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[1241],,,,
+gap-0511,wfdb_gqrs_4_3_1_default,349450,349451,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1241],,,,
+gap-0512,wfdb_xqrs_4_3_1_default,349446,349455,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1241],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0512,wfdb_gqrs_4_3_1_default,349446,349455,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1241],,,,
+gap-0513,wfdb_xqrs_4_3_1_default,349443,349458,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1241],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0513,wfdb_gqrs_4_3_1_default,349443,349458,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1241],,,,
+gap-0514,wfdb_xqrs_4_3_1_default,349437,349464,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1241],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0514,wfdb_gqrs_4_3_1_default,349437,349464,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1241],,,,
+gap-0515,wfdb_xqrs_4_3_1_default,349436,349464,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1241],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0515,wfdb_gqrs_4_3_1_default,349436,349464,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1241],,,,
+gap-0516,wfdb_xqrs_4_3_1_default,349405,349495,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1241],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0516,wfdb_gqrs_4_3_1_default,349405,349495,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1241],,,,
+gap-0517,wfdb_xqrs_4_3_1_default,349360,349540,180,0.5,success,default_fallback,0,,1,1,1,0,0,[1241],,,,
+gap-0517,wfdb_gqrs_4_3_1_default,349360,349540,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1241],,,,
+gap-0548,wfdb_xqrs_4_3_1_default,320978,320979,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[1376],,,,
+gap-0548,wfdb_gqrs_4_3_1_default,320978,320979,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1376],,,,
+gap-0549,wfdb_xqrs_4_3_1_default,320974,320983,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1376],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0549,wfdb_gqrs_4_3_1_default,320974,320983,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1376],,,,
+gap-0550,wfdb_xqrs_4_3_1_default,320971,320986,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1376],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0550,wfdb_gqrs_4_3_1_default,320971,320986,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1376],,,,
+gap-0551,wfdb_xqrs_4_3_1_default,320965,320992,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1376],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0551,wfdb_gqrs_4_3_1_default,320965,320992,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1376],,,,
+gap-0552,wfdb_xqrs_4_3_1_default,320964,320992,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1376],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0552,wfdb_gqrs_4_3_1_default,320964,320992,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1376],,,,
+gap-0553,wfdb_xqrs_4_3_1_default,320933,321023,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1376],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0553,wfdb_gqrs_4_3_1_default,320933,321023,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1376],,,,
+gap-0554,wfdb_xqrs_4_3_1_default,320888,321068,180,0.5,success,default_fallback,1,,1,1,1,0,0,[1376],,,,
+gap-0554,wfdb_gqrs_4_3_1_default,320888,321068,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1376],,,,
+gap-0585,wfdb_xqrs_4_3_1_default,320978,320979,1,0.002777777777777778,success_zero_detections,not_attempted_flat_signal,0,,0,1,0,0,1,[1376],,,,
+gap-0585,wfdb_gqrs_4_3_1_default,320978,320979,1,0.002777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1376],,,,
+gap-0586,wfdb_xqrs_4_3_1_default,320974,320983,9,0.025,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1376],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0586,wfdb_gqrs_4_3_1_default,320974,320983,9,0.025,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1376],,,,
+gap-0587,wfdb_xqrs_4_3_1_default,320971,320986,15,0.041666666666666664,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1376],ValueError,"The length of the input vector x must be greater than padlen, which is 15.",,
+gap-0587,wfdb_gqrs_4_3_1_default,320971,320986,15,0.041666666666666664,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1376],,,,
+gap-0588,wfdb_xqrs_4_3_1_default,320965,320992,27,0.075,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1376],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0588,wfdb_gqrs_4_3_1_default,320965,320992,27,0.075,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1376],,,,
+gap-0589,wfdb_xqrs_4_3_1_default,320964,320992,28,0.07777777777777778,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1376],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0589,wfdb_gqrs_4_3_1_default,320964,320992,28,0.07777777777777778,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1376],,,,
+gap-0590,wfdb_xqrs_4_3_1_default,320933,321023,90,0.25,insufficient_numerical_context,not_applicable,0,,0,0,0,0,0,[1376],ValueError,"The length of the input vector x must be greater than padlen, which is 108.",,
+gap-0590,wfdb_gqrs_4_3_1_default,320933,321023,90,0.25,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1376],,,,
+gap-0591,wfdb_xqrs_4_3_1_default,320888,321068,180,0.5,success,default_fallback,1,,1,1,1,0,0,[1376],,,,
+gap-0591,wfdb_gqrs_4_3_1_default,320888,321068,180,0.5,success_zero_detections,native_internal_learning; details not exposed by wrapper,0,,0,1,0,0,1,[1376],,,,
+gap-0030,frozen_current,322573,322574,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0031,frozen_current,322569,322578,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0032,frozen_current,322566,322581,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0033,frozen_current,322560,322587,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0034,frozen_current,322559,322587,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0035,frozen_current,322528,322618,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0036,frozen_current,322483,322663,180,0.5,success,current frozen detector local operation,,,1,1,1,,,,,,native_project_output,unresolved
+gap-0067,frozen_current,322573,322574,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0068,frozen_current,322569,322578,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0069,frozen_current,322566,322581,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0070,frozen_current,322560,322587,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0071,frozen_current,322559,322587,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0072,frozen_current,322528,322618,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0073,frozen_current,322483,322663,180,0.5,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0104,frozen_current,322512,322513,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0105,frozen_current,322508,322517,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0106,frozen_current,322505,322520,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0107,frozen_current,322499,322526,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0108,frozen_current,322498,322526,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0109,frozen_current,322467,322557,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0110,frozen_current,322422,322602,180,0.5,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0141,frozen_current,322512,322513,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0142,frozen_current,322508,322517,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0143,frozen_current,322505,322520,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0144,frozen_current,322499,322526,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0145,frozen_current,322498,322526,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0146,frozen_current,322467,322557,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0147,frozen_current,322422,322602,180,0.5,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0178,frozen_current,350985,350986,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0179,frozen_current,350981,350990,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0180,frozen_current,350978,350993,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0181,frozen_current,350972,350999,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0182,frozen_current,350971,350999,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0183,frozen_current,350940,351030,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0184,frozen_current,350895,351075,180,0.5,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0215,frozen_current,350985,350986,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0216,frozen_current,350981,350990,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0217,frozen_current,350978,350993,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0218,frozen_current,350972,350999,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0219,frozen_current,350971,350999,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0220,frozen_current,350940,351030,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0221,frozen_current,350895,351075,180,0.5,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0252,frozen_current,321975,321976,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0253,frozen_current,321971,321980,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0254,frozen_current,321968,321983,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0255,frozen_current,321962,321989,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0256,frozen_current,321961,321989,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0257,frozen_current,321930,322020,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0258,frozen_current,321885,322065,180,0.5,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0289,frozen_current,321975,321976,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0290,frozen_current,321971,321980,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0291,frozen_current,321968,321983,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0292,frozen_current,321962,321989,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0293,frozen_current,321961,321989,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0294,frozen_current,321930,322020,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0295,frozen_current,321885,322065,180,0.5,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0326,frozen_current,314275,314276,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0327,frozen_current,314271,314280,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0328,frozen_current,314268,314283,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0329,frozen_current,314262,314289,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0330,frozen_current,314261,314289,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0331,frozen_current,314230,314320,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0332,frozen_current,314185,314365,180,0.5,success,current frozen detector local operation,,,1,1,1,,,,,,native_project_output,unresolved
+gap-0363,frozen_current,314275,314276,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0364,frozen_current,314271,314280,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0365,frozen_current,314268,314283,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0366,frozen_current,314262,314289,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0367,frozen_current,314261,314289,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0368,frozen_current,314230,314320,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0369,frozen_current,314185,314365,180,0.5,success,current frozen detector local operation,,,1,1,1,,,,,,native_project_output,unresolved
+gap-0400,frozen_current,320748,320749,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0401,frozen_current,320744,320753,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0402,frozen_current,320741,320756,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0403,frozen_current,320735,320762,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0404,frozen_current,320734,320762,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0405,frozen_current,320703,320793,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0406,frozen_current,320658,320838,180,0.5,success,current frozen detector local operation,,,1,1,1,,,,,,native_project_output,unresolved
+gap-0437,frozen_current,320748,320749,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0438,frozen_current,320744,320753,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0439,frozen_current,320741,320756,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0440,frozen_current,320735,320762,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0441,frozen_current,320734,320762,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0442,frozen_current,320703,320793,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0443,frozen_current,320658,320838,180,0.5,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0474,frozen_current,349450,349451,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0475,frozen_current,349446,349455,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0476,frozen_current,349443,349458,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0477,frozen_current,349437,349464,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0478,frozen_current,349436,349464,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0479,frozen_current,349405,349495,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0480,frozen_current,349360,349540,180,0.5,success,current frozen detector local operation,,,1,1,1,,,,,,native_project_output,unresolved
+gap-0511,frozen_current,349450,349451,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0512,frozen_current,349446,349455,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0513,frozen_current,349443,349458,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0514,frozen_current,349437,349464,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0515,frozen_current,349436,349464,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0516,frozen_current,349405,349495,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0517,frozen_current,349360,349540,180,0.5,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0548,frozen_current,320978,320979,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0549,frozen_current,320974,320983,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0550,frozen_current,320971,320986,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0551,frozen_current,320965,320992,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0552,frozen_current,320964,320992,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0553,frozen_current,320933,321023,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0554,frozen_current,320888,321068,180,0.5,success,current frozen detector local operation,,,1,1,1,,,,,,native_project_output,unresolved
+gap-0585,frozen_current,320978,320979,1,0.002777777777777778,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0586,frozen_current,320974,320983,9,0.025,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0587,frozen_current,320971,320986,15,0.041666666666666664,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0588,frozen_current,320965,320992,27,0.075,insufficient_filter_context,current frozen detector local operation,,,,0,0,,,,,,native_project_output,unresolved
+gap-0589,frozen_current,320964,320992,28,0.07777777777777778,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0590,frozen_current,320933,321023,90,0.25,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved
+gap-0591,frozen_current,320888,321068,180,0.5,success,current frozen detector local operation,,,0,1,0,,,,,,native_project_output,unresolved

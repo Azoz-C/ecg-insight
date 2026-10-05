@@ -7,6 +7,71 @@ class Model(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
 
+class MeasurementStatus(Model):
+    status: Literal["complete", "partial", "unavailable"]
+    reasons: list[str] = []
+
+
+class ValidityInterval(Model):
+    start: int = Field(ge=0)
+    end: int = Field(gt=0)
+    state: Literal["observed", "interpolated", "missing", "invalid", "unknown"]
+    source_state: Literal["observed", "interpolated", "missing", "invalid", "unknown"]
+
+
+class DataValidity(Model):
+    schema_version: int = 1
+    channel: str
+    samples: int = Field(ge=0)
+    provenance: Literal["source", "legacy_unknown"] = "source"
+    intervals: list[ValidityInterval]
+
+    @model_validator(mode="after")
+    def partition(self):
+        cursor = 0
+        for interval in self.intervals:
+            if interval.start != cursor or interval.end <= cursor:
+                raise ValueError("Validity intervals must partition the source sample grid.")
+            if interval.state == "observed" and interval.source_state != "observed":
+                raise ValueError("Excluded source provenance cannot become observed.")
+            cursor = interval.end
+        if cursor != self.samples:
+            raise ValueError("Validity intervals must cover all source samples.")
+        return self
+
+
+class DataCoverage(Model):
+    channel: str
+    provenance: str
+    start_sample: int
+    end_sample: int
+    requested_samples: int
+    requested_duration: float
+    sample_duration: float
+    counts: dict[str, int]
+    durations: dict[str, float]
+    source_counts: dict[str, int]
+    analysis_eligible_samples: int
+    analysis_eligible_duration: float
+    analysis_eligible_fraction: float | None
+    excluded_samples: int
+    excluded_duration: float
+    excluded_intervals: int
+
+
+class EligibleSpan(Model):
+    source_state: Literal["observed"] = "observed"
+    id: str
+    channel: str
+    start: int
+    end: int
+    start_time: float
+    end_time: float
+    status: Literal["complete", "unavailable"] = "complete"
+    reasons: list[str] = []
+    detail: str | None = None
+
+
 class ProcessingConfig(Model):
     bandpass_enabled: bool = True
     lowcut: float = Field(0.5, ge=0.05)
@@ -40,6 +105,7 @@ class ImportRequest(ImportConfiguration):
 
 
 class ConfirmedImport(Model):
+    source_validity: DataValidity | None = None
     selected_signal_column: str
     selected_time_column: str | None
     sampling_rate: float
@@ -106,10 +172,10 @@ class RhythmMetrics(Model):
     sdnn: float | None = None
     rmssd: float | None = None
     cv: float | None = None
-    valid_intervals: int = 0
-    excluded_intervals: int = 0
-    short_intervals: int = 0
-    long_intervals: int = 0
+    valid_intervals: int | None = 0
+    excluded_intervals: int | None = 0
+    short_intervals: int | None = 0
+    long_intervals: int | None = 0
     rr_ms: list[float] = []
     rr_times: list[float] = []
     rr_valid: list[bool] = []
@@ -140,7 +206,19 @@ class QualityFeature(Model):
     components: dict[str, Any] = {}
 
 
+class SignalValidity(Model):
+    status: str = "not_assessed"
+    reasons: list[str] = []
+    samples: int = 0
+    finite_samples: int = 0
+    finite_fraction: float = 0
+
+
 class StagedQuality(Model):
+    validity: SignalValidity = SignalValidity()
+    assessment_status: str = "not_assessed"
+    assessment_reasons: list[str] = []
+    stage_a: dict[str, Any] | None = None
     qdb_quality: dict[str, Any] | None = None
     severe_noise: dict[str, Any] | None = None
     review_status: str = "unavailable"
@@ -162,6 +240,9 @@ class SevereNoiseRegion(Model):
     flagged: bool | None = None
     status: str = "unavailable"
     note: str = "Severe-noise check unavailable."
+    validity: SignalValidity = SignalValidity()
+    assessment_status: str = "not_assessed"
+    assessment_reasons: list[str] = []
 
 
 class QualityWindow(StagedQuality):
@@ -181,7 +262,10 @@ class QualityWindow(StagedQuality):
 
 
 class Quality(StagedQuality):
-    schema_version: int = 3
+    schema_version: int = 4
+    historical_schema_version: int | None = None
+    provenance_status: str = "current_analysis"
+    assessment_coverage_fraction: float = 0
     feature_version: str = "ecg-sqi-v2.0"
     assessment: str = "input"
     config: QualityConfig = QualityConfig()
@@ -215,6 +299,9 @@ class Quality(StagedQuality):
 
 
 class Beat(Model):
+    channel: str | None = None
+    span_id: str | None = None
+    measurement_status: dict[str, MeasurementStatus] = {}
     index: int
     sample: int
     timestamp: float
@@ -233,6 +320,7 @@ class Beat(Model):
 
 
 class Event(Model):
+    measurement_status: MeasurementStatus | None = None
     id: str
     type: str
     start_time: float
@@ -247,17 +335,37 @@ class Summary(Model):
     duration: float
     sampling_rate: float
     samples: int
-    beats: int
+    beats: int | None
     mean_hr: float | None
     min_hr: float | None
     max_hr: float | None
     mean_rr: float | None
     quality_score: float | None
     quality_label: str
-    flags: int
+    flags: int | None
+
+
+class QualifiedMeasurements(Model):
+    schema_version: int = 1
+    coverage: DataCoverage
+    spans: list[EligibleSpan]
+    summary: Summary
+    rhythm: RhythmMetrics
+    beats: list[Beat]
+    events: list[Event]
+    morphology: dict[str, Any]
+    measurement_status: dict[str, MeasurementStatus]
+    rr_span_ids: list[str]
+    rr_exclusions: dict[str, int]
+    mean_r_amplitude: float | None = None
+    morphology_similarity: float | None = None
+    interpretation: str
 
 
 class Analysis(Model):
+    measurement_schema_version: int = 2
+    data_validity: DataValidity | None = None
+    qualified: QualifiedMeasurements | None = None
     import_configuration: ConfirmedImport | None = None
     summary: Summary
     rhythm: RhythmMetrics
@@ -287,6 +395,7 @@ class Recording(Model):
 
 
 class Segment(Region):
+    qualified: QualifiedMeasurements | None = None
     duration: float
     beats: int
     rhythm: RhythmMetrics
@@ -299,6 +408,9 @@ class Segment(Region):
 
 
 class AssistantContext(Model):
+    data_coverage: DataCoverage | None = None
+    measurement_status: dict[str, MeasurementStatus] = {}
+    rr_exclusions: dict[str, int] = {}
     recording_id: str
     revision: str
     recording_summary: Summary

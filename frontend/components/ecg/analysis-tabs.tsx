@@ -14,6 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Choice } from '@/components/controls';
 import { ScientificPlot } from './scientific-plot';
 import { MiniMetric } from './segment-panel';
+import { DataCoverageNotice } from './data-coverage';
 import { QualityPanel } from './quality-panel';
 import { api, format, timeLabel } from '@/lib/api';
 import type {
@@ -137,6 +138,9 @@ function EventRow({
         <p>{event.description}</p>
       </span>
       <span className="badge amber">Review</span>
+      {event.measurement_status?.status === 'partial' && (
+        <span className="badge amber">Partial data</span>
+      )}
       <ArrowUpRight size={15} />
     </button>
   );
@@ -148,7 +152,7 @@ function RhythmPanel({ recording }: { recording: Recording }) {
     () => [
       {
         type: 'scatter',
-        mode: 'lines+markers',
+        mode: 'markers',
         x: r.rr_times,
         y: r.rr_ms,
         line: { color: '#73ccb0', width: 1 },
@@ -165,7 +169,7 @@ function RhythmPanel({ recording }: { recording: Recording }) {
     () => [
       {
         type: 'scatter',
-        mode: 'lines+markers',
+        mode: 'markers',
         x: r.rr_times,
         y: r.instantaneous_hr,
         line: { color: '#83b5e4', width: 1.5 },
@@ -191,23 +195,27 @@ function RhythmPanel({ recording }: { recording: Recording }) {
       <div className="tab-title">
         <h3>RR intervals & heart rate</h3>
         <span className="muted">
-          {r.valid_intervals} accepted · {r.excluded_intervals} suspicious
+          {r.valid_intervals ?? 'Unavailable'} accepted ·{' '}
+          {r.excluded_intervals ?? 'Unavailable'} suspicious
         </span>
       </div>
       <div className="metric-grid">
         {[
-          ['Mean RR', r.mean_rr, 'ms'],
-          ['Median RR', r.median_rr, 'ms'],
-          ['SDRR', r.sdrr, 'ms'],
-          ['RMSSD (RR)', r.rmssd, 'ms'],
-          ['CV', r.cv, ''],
-          ['Short intervals', r.short_intervals, ''],
-          ['Long intervals', r.long_intervals, ''],
-          ['SDNN', r.sdnn, 'unavailable'],
-        ].map(([label, value, unit]) => (
+          ['Mean RR', r.mean_rr, 'ms', 'mean_rr'],
+          ['Median RR', r.median_rr, 'ms', 'median_rr'],
+          ['SDRR', r.sdrr, 'ms', 'sdrr'],
+          ['RMSSD (RR)', r.rmssd, 'ms', 'rmssd'],
+          ['CV', r.cv, '', 'cv'],
+          ['Short intervals', r.short_intervals, '', 'short_intervals'],
+          ['Long intervals', r.long_intervals, '', 'long_intervals'],
+          ['SDNN', r.sdnn, 'unavailable', 'sdnn'],
+        ].map(([label, value, unit, key]) => (
           <MiniMetric
             key={String(label)}
             label={String(label)}
+            status={
+              recording.analysis.qualified?.measurement_status[String(key)]
+            }
             value={format(value as number | null, label === 'CV' ? 3 : 1)}
             unit={String(unit)}
           />
@@ -276,7 +284,9 @@ function BeatsPanel({
   useEffect(() => {
     const c = new AbortController();
     if (beat)
-      api<BeatWindow>(`/ecg/${recording.id}/beats/${n}`, { signal: c.signal })
+      api<BeatWindow>(`/ecg/${recording.id}/beats/${n}?qualified=true`, {
+        signal: c.signal,
+      })
         .then((value) => {
           setWindow({ key: windowKey, value });
           setError('');
@@ -292,7 +302,7 @@ function BeatsPanel({
       template: number[];
       windows: number[][];
       display_note: string;
-    }>(`/ecg/${recording.id}/morphology`)
+    }>(`/ecg/${recording.id}/morphology?qualified=true`)
       .then(setMorph)
       .catch((e) => setError(e.message));
   }, [recording.id, recording.analysis.revision]);
@@ -415,26 +425,31 @@ function BeatsPanel({
           <div className="metric-grid">
             <MiniMetric
               label="Previous RR"
+              status={beat.measurement_status?.previous_rr}
               value={format(beat.previous_rr, 0)}
               unit="ms"
             />
             <MiniMetric
               label="Next RR"
+              status={beat.measurement_status?.next_rr}
               value={format(beat.next_rr, 0)}
               unit="ms"
             />
             <MiniMetric
               label="Instantaneous HR"
+              status={beat.measurement_status?.instantaneous_hr}
               value={format(beat.instantaneous_hr)}
               unit="BPM"
             />
             <MiniMetric
               label="R amplitude"
+              status={beat.measurement_status?.r_amplitude}
               value={format(beat.r_amplitude, 3)}
               unit={recording.units}
             />
             <MiniMetric
               label="Morphology correlation"
+              status={beat.measurement_status?.morphology_similarity}
               value={format(beat.morphology_similarity, 3)}
             />
             <MiniMetric label="QRS width" value="Not reliably detected" />
@@ -486,7 +501,7 @@ function FrequencyPanel({ recording }: { recording: Recording }) {
     [error, setError] = useState('');
   useEffect(() => {
     api<{ frequency: number[]; power: number[]; raw_power: number[] }>(
-      `/ecg/${recording.id}/frequency`,
+      `/ecg/${recording.id}/frequency?qualified=true`,
     )
       .then(setValue)
       .catch((e) => setError(e.message));
@@ -519,6 +534,8 @@ function FrequencyPanel({ recording }: { recording: Recording }) {
     <>
       <div className="tab-title">
         <h3>Power spectral density</h3>
+        {recording.analysis.qualified?.coverage.analysis_eligible_fraction !==
+          1 && <p>Unavailable: continuous observed record required.</p>}
         <span className="muted">Welch method · Hann windows</span>
       </div>
       <ScientificPlot
@@ -650,16 +667,19 @@ export function AnalysisTabs({
           <div className="metric-grid">
             <MiniMetric
               label="Median HR"
+              status={a.qualified?.measurement_status.median_hr}
               value={format(a.rhythm.median_hr)}
               unit="BPM"
             />
             <MiniMetric
               label="RR variability (SDRR)"
+              status={a.qualified?.measurement_status.sdrr}
               value={format(a.rhythm.sdrr)}
               unit="ms"
             />
             <MiniMetric
               label="Beat similarity"
+              status={a.qualified?.measurement_status.mean_similarity}
               value={format(
                 a.morphology.mean_similarity === null
                   ? null
@@ -686,10 +706,12 @@ export function AnalysisTabs({
           </details>
         </TabsContent>
         <TabsContent value="Rhythm" className="tab-body">
+          <DataCoverageNotice value={a.qualified} />
           <RhythmPanel recording={recording} />
         </TabsContent>
         <TabsContent value="Beats" className="tab-body">
           <BeatsPanel
+            key={a.revision}
             recording={recording}
             index={beatIndex}
             onBeat={onBeat}
@@ -697,10 +719,15 @@ export function AnalysisTabs({
           />
         </TabsContent>
         <TabsContent value="Signal Quality" className="tab-body">
-          <QualityPanel key={recording.analysis.revision} recording={recording} onRegion={onRegion} onRefresh={onRefresh} />
+          <QualityPanel
+            key={recording.analysis.revision}
+            recording={recording}
+            onRegion={onRegion}
+            onRefresh={onRefresh}
+          />
         </TabsContent>
         <TabsContent value="Frequency" className="tab-body">
-          <FrequencyPanel recording={recording} />
+          <FrequencyPanel key={a.revision} recording={recording} />
         </TabsContent>
         <TabsContent value="AI Findings" className="tab-body">
           <Findings recording={recording} onRegion={onRegion} onBeat={onBeat} />

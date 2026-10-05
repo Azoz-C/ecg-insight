@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "channels": 24,
+  "intervals": 1680,
+  "parents": [
+    "118",
+    "119"
+  ],
+  "new_noise_synthesis": false
+}
