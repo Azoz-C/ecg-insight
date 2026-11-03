@@ -625,12 +625,18 @@ export function ECGViewer({
         )}
         {error && <p className="error plot-error">{error}</p>}
       </div>
-      <p className="muted" style={{ fontSize: 12 }}>
-        Bottom strip: descriptive assessment attempted (blue-gray), excluded or invalid
-        (red), unassessed (gray). Amber shading marks artifact evidence. See
-        Signal Quality for intervals and explanations; assessed does not mean
-        verified usable or clean.
-      </p>
+      {qualityEvidence ? (
+        <p className="muted" style={{ fontSize: 12 }}>
+          Bottom strip: descriptive assessment attempted (blue-gray), excluded or invalid
+          (red), unassessed (gray). Amber shading marks artifact evidence. See
+          Signal Quality for intervals and explanations; assessed does not mean
+          verified usable or clean.
+        </p>
+      ) : (
+        <p className="muted" style={{ fontSize: 12 }}>
+          Quality evidence is loading or unavailable; no evidence strip is displayed.
+        </p>
+      )}
       <div className="graph-foot">
         <span>
           <MousePointer2

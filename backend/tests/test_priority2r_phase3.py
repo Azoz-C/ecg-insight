@@ -211,6 +211,8 @@ def test_protected_source_and_models_unchanged():
         "6ef16dc0c5ab52a57a8a91a00b0eeb98b18224886a58c002c7154c2ef4daac1a",
         "314f46d5306a8c7f629833189c04b74d9c878e765cfe3f27976058239ee02444",
         "c3c97a0ec71e0a2a9ca93d0e8107ffd01eb953cebb7090385e4e7a34ed0be8b9",
+        # Independent committed loading-state legend; original user edit remains unstaged.
+        "4d7db3aa0512f481a8c626964752ca07b2ed8cef85b373ff2f5c9b838d6da022",
     }
     later_hashes = {
         "frontend/components/ecg/ecg-viewer.tsx": accepted_viewer,
