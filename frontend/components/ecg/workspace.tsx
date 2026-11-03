@@ -24,6 +24,7 @@ import {
   type AskIntent,
 } from '@/components/assistant/assistant-panel';
 import { api, format, post } from '@/lib/api';
+import { useQualityEvidence } from '@/hooks/use-quality-evidence';
 import { initialWorkspace, workspaceReducer } from '@/lib/workspace-state';
 import type {
   Mode,
@@ -76,6 +77,11 @@ export function Workspace({ id }: { id: string }) {
     return () => c.abort();
   }, [id]);
   const revision = recording?.analysis.revision;
+  const qualityEvidence = useQualityEvidence(
+    id,
+    revision ?? '',
+    recording?.analysis.qualified?.coverage.channel,
+  );
   const segmentKey = `${id}:${revision}:${selection?.start}:${selection?.end}:${segmentNonce}`;
   const segment =
     selection && segmentResult?.key === segmentKey ? segmentResult.value : null;
@@ -283,11 +289,7 @@ export function Workspace({ id }: { id: string }) {
     ],
     [
       'Signal quality',
-      recording.analysis.quality.qdb_quality_class
-        ? `Class ${recording.analysis.quality.qdb_quality_class}`
-        : recording.analysis.quality.qdb_status === 'per_window'
-          ? 'Per-window'
-          : 'Unavailable',
+      qualityEvidence.evidence ? 'See evidence' : 'Unavailable',
       '',
       'Research / Experimental · see Quality panel',
     ],
@@ -429,6 +431,7 @@ export function Workspace({ id }: { id: string }) {
             <ECGViewer
               key={`viewer:${id}:${importVersion}`}
               recording={recording}
+              qualityEvidence={qualityEvidence.evidence}
               viewport={viewport}
               selection={selection}
               mode={mode}
@@ -476,6 +479,7 @@ export function Workspace({ id }: { id: string }) {
             <AnalysisTabs
               key={`tabs:${id}:${importVersion}`}
               recording={recording}
+              qualityEvidence={qualityEvidence}
               tab={tab}
               onTab={(tab) => dispatch({ type: 'tab', tab })}
               onRegion={jumpRegion}

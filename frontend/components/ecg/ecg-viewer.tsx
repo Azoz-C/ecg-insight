@@ -20,11 +20,18 @@ import { Choice, Toggle } from '@/components/controls';
 import { DelineationPanel } from './delineation-panel';
 import { Slider } from '@/components/ui/slider';
 import { api, format, timeLabel } from '@/lib/api';
-import type { Mode, Recording, Region, SignalData } from '@/types/ecg';
+import type {
+  Mode,
+  QualityEvidence,
+  Recording,
+  Region,
+  SignalData,
+} from '@/types/ecg';
 import type { DelineationResult } from '@/types/delineation';
 
 type Props = {
   recording: Recording;
+  qualityEvidence: QualityEvidence | null;
   viewport: Region;
   selection: Region | null;
   mode: Mode;
@@ -37,6 +44,7 @@ type Props = {
 };
 export function ECGViewer({
   recording,
+  qualityEvidence,
   viewport,
   selection,
   mode,
@@ -249,7 +257,8 @@ export function ECGViewer({
             : mode === 'Band-pass'
               ? 'bandpass'
               : 'filtered';
-      const rPeakShownSeparately = peaks || mode === 'Detected beats' || mode === 'Annotated';
+      const rPeakShownSeparately =
+        peaks || mode === 'Detected beats' || mode === 'Annotated';
       for (const group of groups) {
         const points = delineation.beats.flatMap((beat) =>
           group.items.flatMap(([key, label, symbol]) => {
@@ -300,36 +309,55 @@ export function ECGViewer({
   ]);
   const layout = useMemo<Partial<Layout>>(() => {
     const shapes: Partial<Shape>[] = [];
-    for (const w of analysis.quality.qdb_windows ?? [])
-      if (w.qdb_quality_class === 3)
+    // Shares the plot's x axis; assessed means descriptive evidence only.
+    if (qualityEvidence) {
+      const fs = qualityEvidence.sampling_rate;
+      for (const w of qualityEvidence.windows) {
+        if (
+          w.end_sample / fs < viewport.start ||
+          w.start_sample / fs > viewport.end
+        )
+          continue;
         shapes.push({
           type: 'rect',
           xref: 'x',
           yref: 'paper',
-          x0: w.start,
-          x1: w.end,
+          x0: w.start_sample / fs,
+          x1: w.end_sample / fs,
+          y0: 0,
+          y1: 0.025,
+          fillcolor:
+            w.status === 'signal_invalid' || w.status === 'excluded'
+              ? '#c87575'
+              : w.status === 'assessed'
+                ? '#71958a'
+                : '#68747b',
+          opacity: 0.8,
+          line: { color: '#14221e', width: 1 },
+          layer: 'above',
+        });
+      }
+      for (const a of qualityEvidence.artifacts) {
+        if (
+          a.end_sample / fs < viewport.start ||
+          a.start_sample / fs > viewport.end
+        )
+          continue;
+        shapes.push({
+          type: 'rect',
+          xref: 'x',
+          yref: 'paper',
+          x0: a.start_sample / fs,
+          x1: a.end_sample / fs,
           y0: 0,
           y1: 1,
           fillcolor: '#d1a259',
-          opacity: 0.08,
+          opacity: 0.12,
           line: { width: 0 },
           layer: 'below',
         });
-    for (const r of analysis.quality.severe_noise_regions ?? [])
-      if (r.flagged)
-        shapes.push({
-          type: 'rect',
-          xref: 'x',
-          yref: 'paper',
-          x0: r.start,
-          x1: r.end,
-          y0: 0.96,
-          y1: 1,
-          fillcolor: '#d1a259',
-          opacity: 0.6,
-          line: { width: 0 },
-          layer: 'below',
-        });
+      }
+    }
     if (mode === 'Annotated')
       for (const e of analysis.events)
         if (e.start_time <= viewport.end && e.end_time >= viewport.start)
@@ -415,8 +443,7 @@ export function ECGViewer({
   }, [
     analysis.revision,
     analysis.events,
-    analysis.quality.qdb_windows,
-    analysis.quality.severe_noise_regions,
+    qualityEvidence,
     viewport,
     selection,
     drag,
@@ -597,6 +624,12 @@ export function ECGViewer({
         )}
         {error && <p className="error plot-error">{error}</p>}
       </div>
+      <p className="muted" style={{ fontSize: 12 }}>
+        Bottom strip: descriptive assessment (green-gray), excluded or invalid
+        (red), unassessed (gray). Amber shading marks artifact evidence. See
+        Signal Quality for intervals and explanations; assessed does not mean
+        verified usable or clean.
+      </p>
       <div className="graph-foot">
         <span>
           <MousePointer2

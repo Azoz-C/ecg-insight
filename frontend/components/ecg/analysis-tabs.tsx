@@ -610,11 +610,14 @@ function Findings({
             ) : null}
             {t.response?.evidence_provenance ? (
               <p className="muted">
-                Evidence fingerprint {t.response.evidence_provenance.context_sha256.slice(0, 12)} ·
+                Evidence fingerprint{' '}
+                {t.response.evidence_provenance.context_sha256.slice(0, 12)} ·
                 hash only
               </p>
             ) : t.response ? (
-              <p className="muted">Evidence provenance unknown for this saved response.</p>
+              <p className="muted">
+                Evidence provenance unknown for this saved response.
+              </p>
             ) : null}
             <div className="chat-links">
               {(t.response?.referenced_regions ?? []).map((r, j) => (
@@ -643,6 +646,7 @@ function Findings({
 
 export function AnalysisTabs({
   recording,
+  qualityEvidence,
   tab,
   onTab,
   onRegion,
@@ -652,6 +656,11 @@ export function AnalysisTabs({
   onRefresh,
 }: {
   recording: Recording;
+  qualityEvidence: {
+    evidence: import('@/types/ecg').QualityEvidence | null;
+    loading: boolean;
+    error: string;
+  };
   tab: string;
   onTab: (s: string) => void;
   onRegion: (r: Region) => void;
@@ -738,6 +747,7 @@ export function AnalysisTabs({
           <QualityPanel
             key={recording.analysis.revision}
             recording={recording}
+            qualityEvidence={qualityEvidence}
             onRegion={onRegion}
             onRefresh={onRefresh}
           />

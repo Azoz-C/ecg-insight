@@ -49,6 +49,7 @@ from app.processing.pipeline import analyze, analyze_segment
 from app.processing.preprocessing import parse_table
 from app.processing.qualified import legacy_qualified, qualify_analysis
 from app.processing.validity import coverage, unknown_validity
+from app.quality.evidence import QualityEvidence, assess_evidence
 from app.quality.inference import research_model_state
 from app.quality.migration import replace_quality
 from app.quality.research_runtime import research_metadata
@@ -285,6 +286,35 @@ def configure_quality(record_id: str, payload: QualityConfig, request: Request):
 def get_quality(record_id: str, request: Request):
     with database() as db:
         return read_analysis(owned(db, record_id, request.state.owner)).quality
+
+
+@app.get("/api/ecg/{record_id}/quality/evidence", response_model=QualityEvidence)
+def get_quality_evidence(
+    record_id: str,
+    request: Request,
+    start_sample: int = Query(0, ge=0),
+    end_sample: int | None = Query(None, gt=0),
+):
+    """Read-only evidence for this immutable analysis revision, on its original sample grid."""
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        analysis = read_analysis(row)
+        arrays = read_arrays(row)
+        try:
+            with processing_slots:
+                return assess_evidence(
+                    arrays["raw"],
+                    analysis.summary.sampling_rate,
+                    analysis.data_validity,
+                    analysis.quality.config,
+                    row.id,
+                    analysis.revision,
+                    start_sample,
+                    end_sample,
+                    analysis.import_configuration.sampling_rate_source if analysis.import_configuration else None,
+                )
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
 
 
 @app.post("/api/ecg/upload", response_model=UploadInspection)

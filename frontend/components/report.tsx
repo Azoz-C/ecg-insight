@@ -8,6 +8,8 @@ import { ScientificPlot } from '@/components/ecg/scientific-plot';
 import { MiniMetric } from '@/components/ecg/segment-panel';
 import { ValidityNotice } from '@/components/ecg/validity-notice';
 import { DataCoverageNotice } from '@/components/ecg/data-coverage';
+import { QualityEvidencePanel } from '@/components/ecg/quality-evidence';
+import { useQualityEvidence } from '@/hooks/use-quality-evidence';
 import { api, format } from '@/lib/api';
 import type { ChatTurn, Recording, SignalData } from '@/types/ecg';
 export function Report({ id }: { id: string }) {
@@ -15,6 +17,10 @@ export function Report({ id }: { id: string }) {
     [signal, setSignal] = useState<SignalData | null>(null),
     [turns, setTurns] = useState<ChatTurn[]>([]),
     [error, setError] = useState('');
+  const qualityEvidence = useQualityEvidence(
+    id,
+    recording?.analysis.revision ?? '',
+  );
   useEffect(() => {
     api<Recording>(`/ecg/${id}`)
       .then(async (r) => {
@@ -228,10 +234,13 @@ export function Report({ id }: { id: string }) {
         </section>
         <section className="report-section">
           <h2>Signal quality</h2>
+          <QualityEvidencePanel {...qualityEvidence} compact />
+          <h3>Existing research model outputs</h3>
           <ValidityNotice quality={q} />
           <p>
-            Research / Experimental. {q.method} Native classes are reported per
-            window in the Quality panel.
+            Research / Experimental. Model probabilities are uncalibrated
+            outputs, not clinical confidence. {q.method} Native classes are
+            reported per window in the Quality panel.
           </p>
           <p>
             Severe-noise warnings: {q.severe_noise_flagged_regions} of{' '}
@@ -328,15 +337,22 @@ export function Report({ id }: { id: string }) {
             turns.slice(-3).map((t, i) => (
               <div key={i} style={{ marginBottom: 18 }}>
                 <p>
-                  <strong>{t.message ?? t.content ?? 'Legacy conversation entry'}</strong> ·{' '}
-                  {t.response?.provider ?? 'Legacy history · provenance unknown'} ·{' '}
+                  <strong>
+                    {t.message ?? t.content ?? 'Legacy conversation entry'}
+                  </strong>{' '}
+                  ·{' '}
+                  {t.response?.provider ??
+                    'Legacy history · provenance unknown'}{' '}
+                  ·{' '}
                   {t.references?.revision === a.revision
                     ? 'Current analysis'
                     : 'Previous analysis revision'}
                 </p>
                 {t.response ? (
                   <>
-                    <p style={{ whiteSpace: 'pre-wrap' }}>{t.response.answer}</p>
+                    <p style={{ whiteSpace: 'pre-wrap' }}>
+                      {t.response.answer}
+                    </p>
                     <p className="muted">
                       {t.response.evidence_provenance
                         ? `Evidence fingerprint ${t.response.evidence_provenance.context_sha256.slice(0, 12)} · hash only`

@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { QualityEvidencePanel } from '@/components/ecg/quality-evidence';
 import { ValidityNotice } from '@/components/ecg/validity-notice';
 import { Choice } from '@/components/controls';
 import { format, post, timeLabel } from '@/lib/api';
@@ -27,9 +28,9 @@ const names: Record<string, string> = {
   low_template_correlation_fraction: 'Low-correlation fraction',
 };
 const classText: Record<number, string> = {
-  1: 'Morphology appears suitable for analysis under the research model.',
-  2: 'QRS detection may remain usable, but detailed morphology may be degraded.',
-  3: 'The research model indicates that reliable QRS detection may be difficult.',
+  1: 'The research model predicts Class 1; this does not establish morphology suitability.',
+  2: 'The research model predicts Class 2; usability is not established.',
+  3: 'The research model predicts Class 3; review the underlying evidence.',
 };
 const reviewText: Record<string, string> = {
   poor_quality: 'Research model indicates poor quality',
@@ -67,10 +68,16 @@ function FeatureGrid({
 
 export function QualityPanel({
   recording,
+  qualityEvidence,
   onRegion,
   onRefresh,
 }: {
   recording: Recording;
+  qualityEvidence: {
+    evidence: import('@/types/ecg').QualityEvidence | null;
+    loading: boolean;
+    error: string;
+  };
   onRegion: (r: Region) => void;
   onRefresh: () => void;
 }) {
@@ -108,7 +115,14 @@ export function QualityPanel({
           </details>
         </div>
       </div>
-      <h3>Primary Quality</h3>
+      <h3>Localized quality evidence</h3>
+      <QualityEvidencePanel {...qualityEvidence} onRegion={onRegion} />
+      <h3>Existing research model outputs and indicator settings</h3>
+      <p>
+        These uncalibrated experimental model outputs are not clinical
+        confidence and do not establish a validated quality gate.
+      </p>
+      <h3>Research model output</h3>
       <ValidityNotice quality={q} />
       {selected && <ValidityNotice quality={selected} />}
       {primary?.qdb_quality_class ? (

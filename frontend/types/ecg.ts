@@ -400,3 +400,45 @@ export type QualifiedMeasurements = {
   morphology_similarity: number | null;
   interpretation: string;
 };
+export type EvidenceInterval = { start_sample: number; end_sample: number };
+export type QualityEvidence = {
+  schema_version: number;
+  recording_id: string;
+  revision: string;
+  channel: string;
+  sampling_rate: number;
+  start_sample: number;
+  end_sample: number;
+  method_version: string;
+  qualification: string;
+  assessment_status: string;
+  qrs_usability: string;
+  morphology_usability: string;
+  windows: (EvidenceInterval & {
+    status: 'assessed' | 'unassessed' | 'signal_invalid' | 'excluded';
+    stage0_status:
+      | 'available'
+      | 'signal_invalid'
+      | 'unsupported_input'
+      | 'insufficient_evidence';
+    analysis_start_sample: number;
+    analysis_end_sample: number;
+    reasons: string[];
+    sqis: Record<string, QualityFeature>;
+  })[];
+  artifacts: (EvidenceInterval & {
+    category: string;
+    status: 'candidate' | 'observed';
+    evidence: string;
+    method: string;
+    limitations: string[];
+  })[];
+  excluded_regions: (EvidenceInterval & { state: string })[];
+  coverage: {
+    requested_samples: number;
+    observed_samples: number;
+    excluded_samples: number;
+    assessed_samples: number;
+  };
+  limitations: string[];
+};
