@@ -30,9 +30,13 @@ export function useQualityEvidence({
   const valid = Boolean(
     revision &&
     region &&
+    Number.isFinite(region.start) &&
+    Number.isFinite(region.end) &&
     samplingRate &&
+    Number.isFinite(samplingRate) &&
     samplingRate > 0 &&
     sampleCount &&
+    Number.isSafeInteger(sampleCount) &&
     sampleCount > 0,
   );
   const start = valid
@@ -135,7 +139,9 @@ export function useQualityEvidence({
     invalidRange,
     key,
   ]);
-  const error = invalidRange
+  const error = !valid
+    ? 'Recording revision, sample count, sampling rate, or view bounds are unavailable.'
+    : invalidRange
     ? 'The selected interval contains no samples.'
     : failure?.key === key
       ? failure.message
@@ -144,7 +150,7 @@ export function useQualityEvidence({
   return {
     evidence,
     error,
-    loading: !evidence && !error,
+    loading: valid && !evidence && !error,
     partial,
     loadedStart: valid ? start / samplingRate! : 0,
     loadedEnd: valid ? end / samplingRate! : 0,

@@ -14,6 +14,30 @@ async function demo(page: Page) {
 
 const evidenceRoute = '**/api/ecg/*/quality/evidence?*';
 
+test('missing sample metadata is unavailable rather than indefinitely loading', async ({ page }) => {
+  let evidenceRequests = 0;
+  await page.route(evidenceRoute, (route) => {
+    evidenceRequests += 1;
+    return route.abort();
+  });
+  await page.route('**/api/ecg/*', async (route) => {
+    if (route.request().method() !== 'GET') return route.continue();
+    const response = await route.fetch();
+    const record = await response.json();
+    if (record.analysis) {
+      record.analysis.summary.samples = 0;
+      if (record.analysis.qualified) record.analysis.qualified.summary.samples = 0;
+    }
+    await route.fulfill({ response, json: record });
+  });
+  await demo(page);
+  await page.getByRole('tab', { name: 'Signal Quality', exact: true }).click();
+  await expect(
+    page.getByText(/Quality evidence unavailable: Recording revision, sample count/),
+  ).toBeVisible();
+  expect(evidenceRequests).toBe(0);
+});
+
 test('sample coordinates select the correct evidence interval and describe uncertainty', async ({
   page,
 }) => {
@@ -219,6 +243,9 @@ test('long recording uses bounded viewport requests, refreshes on pan and scopes
   expect(requests.find((r) => r.start === 10000 * fs)?.end).toBe(10300 * fs);
   await expect(
     page.getByText(/Only 10,000.00–10,300.00 seconds of this view/),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/seconds of this view are requested for quality evidence/),
   ).toBeVisible();
   await viewport(11000, 11010);
   await expect

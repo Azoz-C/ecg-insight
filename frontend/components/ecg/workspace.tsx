@@ -435,7 +435,7 @@ export function Workspace({ id }: { id: string }) {
               <p className="warning-note" role="note">
                 Only {format(qualityEvidence.loadedStart, 2)}–
                 {format(qualityEvidence.loadedEnd, 2)} seconds of this view are
-                being loaded for quality evidence. The rest is unloaded, not
+                requested for quality evidence. The rest is unloaded, not
                 assessed. Pan or zoom to load another interval.
               </p>
             )}

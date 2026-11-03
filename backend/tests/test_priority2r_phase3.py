@@ -222,6 +222,15 @@ def test_protected_source_and_models_unchanged():
             protocol["baseline_source_sha256"]["frontend/components/ecg/workspace.tsx"],
             "f8f972985dff928a870c606a7ca4157c20b6acfeac7c7c03b766a09f210de7b1",
             "e4b02fd155c6764028ddf11069780049947f7d37e856feb13f31cef254bd739c",
+            # Re-verification: clarify that the bounded part is requested;
+            # the remainder is unloaded. See priority5r/reverification-audit.
+            "af1ff2ef358352d1e95aced5e40bb2c0011965b2812a46a58d8b665abd394004",
+        },
+        # Committed 5R import regression adds revision/channel assertions and
+        # a scoped timeout; its exact bytes remain protected.
+        "frontend/tests/importing.spec.ts": {
+            protocol["baseline_source_sha256"]["frontend/tests/importing.spec.ts"],
+            "8cb8814df6008da12a26188a294ac5494d977dc282c71527716b083d7e7b9e52",
         },
     }
     for path, accepted in later_hashes.items():
@@ -234,6 +243,7 @@ def test_protected_source_and_models_unchanged():
         "frontend/components/ecg/ecg-viewer.tsx",
         "frontend/components/ecg/quality-panel.tsx",
         "frontend/components/ecg/workspace.tsx",
+        "frontend/tests/importing.spec.ts",
     }
     generated_paths = {"frontend/next-env.d.ts"}
     assert authorized_paths <= set(protocol["baseline_source_sha256"])
