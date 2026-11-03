@@ -77,11 +77,14 @@ export function Workspace({ id }: { id: string }) {
     return () => c.abort();
   }, [id]);
   const revision = recording?.analysis.revision;
-  const qualityEvidence = useQualityEvidence(
+  const qualityEvidence = useQualityEvidence({
     id,
-    revision ?? '',
-    recording?.analysis.qualified?.coverage.channel,
-  );
+    revision: revision ?? '',
+    channel: recording?.analysis.qualified?.coverage.channel,
+    samplingRate: recording?.analysis.summary.sampling_rate,
+    sampleCount: recording?.analysis.summary.samples,
+    region: viewport,
+  });
   const segmentKey = `${id}:${revision}:${selection?.start}:${selection?.end}:${segmentNonce}`;
   const segment =
     selection && segmentResult?.key === segmentKey ? segmentResult.value : null;
@@ -427,6 +430,14 @@ export function Workspace({ id }: { id: string }) {
                   <X size={13} />
                 </button>
               </div>
+            )}
+            {qualityEvidence.partial && (
+              <p className="warning-note" role="note">
+                Only {format(qualityEvidence.loadedStart, 2)}–
+                {format(qualityEvidence.loadedEnd, 2)} seconds of this view are
+                being loaded for quality evidence. The rest is unloaded, not
+                assessed. Pan or zoom to load another interval.
+              </p>
             )}
             <ECGViewer
               key={`viewer:${id}:${importVersion}`}

@@ -1,15 +1,78 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api } from '@/lib/api';
-import type { QualityEvidence } from '@/types/ecg';
+import type { QualityEvidence, Region } from '@/types/ecg';
 
-/** Results are accepted only for the current recording, revision, and known channel. */
-export function useQualityEvidence(
-  id: string,
-  revision: string,
-  channel?: string,
-) {
-  const key = `${id}:${revision}:${channel ?? 'unknown'}`;
+// Deliberately below the API's maximum: bounded work and a usable viewport.
+export const MAX_QUALITY_VIEW_SECONDS = 300;
+const MAX_QUALITY_VIEW_SAMPLES = 500_000;
+const CACHE_SIZE = 8;
+// This pins the cache contract to the backend evidence method, including its artifact rules.
+const EVIDENCE_METHOD_VERSION = 'localized-input-evidence-v1.1';
+type EvidenceRequest = {
+  id: string;
+  revision: string;
+  channel?: string;
+  samplingRate?: number;
+  sampleCount?: number;
+  region?: Region;
+};
+
+/** Fetch only the visible/selected interval. Cache entries never cross identity or bounds. */
+export function useQualityEvidence({
+  id,
+  revision,
+  channel,
+  samplingRate,
+  sampleCount,
+  region,
+}: EvidenceRequest) {
+  const valid = Boolean(
+    revision &&
+    region &&
+    samplingRate &&
+    samplingRate > 0 &&
+    sampleCount &&
+    sampleCount > 0,
+  );
+  const start = valid
+    ? Math.max(
+        0,
+        Math.min(sampleCount!, Math.floor(region!.start * samplingRate!)),
+      )
+    : 0;
+  const requestedEnd = valid
+    ? Math.max(
+        0,
+        Math.min(
+          sampleCount!,
+          Math.floor(region!.end * samplingRate! + 1e-7) + 1,
+        ),
+      )
+    : 0;
+  const end = valid
+    ? Math.min(
+        requestedEnd,
+        start +
+          Math.min(
+            MAX_QUALITY_VIEW_SAMPLES,
+            Math.max(1, Math.floor(MAX_QUALITY_VIEW_SECONDS * samplingRate!)),
+          ),
+      )
+    : 0;
+  const partial = valid && end < requestedEnd;
+  const invalidRange = valid && start >= end;
+  const key = JSON.stringify([
+    id,
+    revision,
+    channel ?? null,
+    samplingRate ?? null,
+    sampleCount ?? null,
+    EVIDENCE_METHOD_VERSION,
+    start,
+    end,
+  ]);
+  const cache = useRef(new Map<string, QualityEvidence>());
   const [result, setResult] = useState<{
     key: string;
     value: QualityEvidence;
@@ -19,33 +82,71 @@ export function useQualityEvidence(
     message: string;
   } | null>(null);
   useEffect(() => {
-    if (!revision) return;
+    if (!valid || invalidRange) return;
+    const cached = cache.current.get(key);
+    if (cached) {
+      cache.current.delete(key);
+      cache.current.set(key, cached);
+      setResult({ key, value: cached });
+      return;
+    }
     const controller = new AbortController();
-    api<QualityEvidence>(`/ecg/${id}/quality/evidence`, {
-      signal: controller.signal,
-    })
+    setFailure(null);
+    api<QualityEvidence>(
+      `/ecg/${id}/quality/evidence?start_sample=${start}&end_sample=${end}`,
+      { signal: controller.signal },
+    )
       .then((value) => {
+        if (controller.signal.aborted) return;
         if (
           value.recording_id !== id ||
           value.revision !== revision ||
-          (channel && value.channel !== channel)
+          (channel && value.channel !== channel) ||
+          value.sampling_rate !== samplingRate ||
+          value.start_sample !== start ||
+          value.end_sample !== end ||
+          value.method_version !== EVIDENCE_METHOD_VERSION
         ) {
           setFailure({
             key,
             message:
-              'Quality evidence does not match this recording revision or channel.',
+              'Quality evidence does not match this recording revision, channel, sampling rate, interval, or method version.',
           });
           return;
         }
+        cache.current.set(key, value);
+        while (cache.current.size > CACHE_SIZE)
+          cache.current.delete(cache.current.keys().next().value!);
         setResult({ key, value });
       })
       .catch((error) => {
-        if (error.name !== 'AbortError')
+        if (!controller.signal.aborted && error.name !== 'AbortError')
           setFailure({ key, message: error.message });
       });
     return () => controller.abort();
-  }, [id, revision, channel, key]);
-  const evidence = result?.key === key ? result.value : null;
-  const error = failure?.key === key ? failure.message : '';
-  return { evidence, error, loading: !evidence && !error };
+  }, [
+    id,
+    revision,
+    channel,
+    samplingRate,
+    start,
+    end,
+    valid,
+    invalidRange,
+    key,
+  ]);
+  const error = invalidRange
+    ? 'The selected interval contains no samples.'
+    : failure?.key === key
+      ? failure.message
+      : '';
+  const evidence = !error && result?.key === key ? result.value : null;
+  return {
+    evidence,
+    error,
+    loading: !evidence && !error,
+    partial,
+    loadedStart: valid ? start / samplingRate! : 0,
+    loadedEnd: valid ? end / samplingRate! : 0,
+  };
 }

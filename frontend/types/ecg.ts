@@ -428,7 +428,10 @@ export type QualityEvidence = {
   })[];
   artifacts: (EvidenceInterval & {
     category: string;
-    status: 'candidate' | 'observed';
+    status: 'candidate' | 'observed' | 'descriptive';
+    observed_value?: number | null;
+    reason_code?: string | null;
+    sampling_constraints?: string | null;
     evidence: string;
     method: string;
     limitations: string[];

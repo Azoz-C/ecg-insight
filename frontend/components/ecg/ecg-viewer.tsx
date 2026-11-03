@@ -330,7 +330,7 @@ export function ECGViewer({
             w.status === 'signal_invalid' || w.status === 'excluded'
               ? '#c87575'
               : w.status === 'assessed'
-                ? '#71958a'
+                ? '#748a9b'
                 : '#68747b',
           opacity: 0.8,
           line: { color: '#14221e', width: 1 },
@@ -338,6 +338,7 @@ export function ECGViewer({
         });
       }
       for (const a of qualityEvidence.artifacts) {
+        if (a.status === 'descriptive') continue;
         if (
           a.end_sample / fs < viewport.start ||
           a.start_sample / fs > viewport.end
@@ -625,7 +626,7 @@ export function ECGViewer({
         {error && <p className="error plot-error">{error}</p>}
       </div>
       <p className="muted" style={{ fontSize: 12 }}>
-        Bottom strip: descriptive assessment (green-gray), excluded or invalid
+        Bottom strip: descriptive assessment attempted (blue-gray), excluded or invalid
         (red), unassessed (gray). Amber shading marks artifact evidence. See
         Signal Quality for intervals and explanations; assessed does not mean
         verified usable or clean.

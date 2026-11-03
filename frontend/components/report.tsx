@@ -17,10 +17,20 @@ export function Report({ id }: { id: string }) {
     [signal, setSignal] = useState<SignalData | null>(null),
     [turns, setTurns] = useState<ChatTurn[]>([]),
     [error, setError] = useState('');
-  const qualityEvidence = useQualityEvidence(
+  const reportRegion = recording
+    ? recording.regions.selected || {
+        start: 0,
+        end: Math.min(10, recording.analysis.summary.duration),
+      }
+    : undefined;
+  const qualityEvidence = useQualityEvidence({
     id,
-    recording?.analysis.revision ?? '',
-  );
+    revision: recording?.analysis.revision ?? '',
+    channel: recording?.analysis.qualified?.coverage.channel,
+    samplingRate: recording?.analysis.summary.sampling_rate,
+    sampleCount: recording?.analysis.summary.samples,
+    region: reportRegion,
+  });
   useEffect(() => {
     api<Recording>(`/ecg/${id}`)
       .then(async (r) => {
@@ -234,6 +244,18 @@ export function Report({ id }: { id: string }) {
         </section>
         <section className="report-section">
           <h2>Signal quality</h2>
+          <p>
+            Evidence covers only the selected or representative waveform region
+            shown in this report, not the entire recording.
+          </p>
+          {qualityEvidence.partial && (
+            <p>
+              Only {format(qualityEvidence.loadedStart, 2)}–
+              {format(qualityEvidence.loadedEnd, 2)} seconds of the requested
+              region are loaded for quality evidence; the remainder is unloaded,
+              not assessed.
+            </p>
+          )}
           <QualityEvidencePanel {...qualityEvidence} compact />
           <h3>Existing research model outputs</h3>
           <ValidityNotice quality={q} />

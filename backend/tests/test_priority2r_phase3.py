@@ -201,18 +201,39 @@ def test_protected_source_and_models_unchanged():
     assert digest(priority4r_freeze) == "b3dea604a5bc3df43db518e78a179d9430590bb2305048a21372082f5322ecf2"
     freeze = read(priority4r_freeze)
     current_hashes = {row["path"]: row["sha256"] for row in freeze["relevant_source_sha256"]}
-    # Priority 4R's final-region request lifecycle now hides stale overlays and
-        # derives loading state from the active request key. Its experimental
-        # method label now reflects the guarded DWT/CWT-onset endpoint default.
-        # Pin that authorized viewer revision separately from the historical
-        # P4R start freeze.
-    current_hashes["frontend/components/ecg/ecg-viewer.tsx"] = (
-            "5e914f77b0974898b59ccee116032bf520b67fd42dce786b0990968525819cc9"
-    )
+    # Keep the historical P4R pin and explicitly enumerate exact later
+    # Priority 5/5R revisions. This is not a path exemption: any other bytes
+    # fail. Priority 5R started with an existing user legend edit; the two 5R
+    # viewer variants differ only by that conditional legend. Details and the
+    # starting-state provenance are in docs/priority5r/source-guard-audit.md.
+    accepted_viewer = {
+        "5e914f77b0974898b59ccee116032bf520b67fd42dce786b0990968525819cc9",
+        "6ef16dc0c5ab52a57a8a91a00b0eeb98b18224886a58c002c7154c2ef4daac1a",
+        "314f46d5306a8c7f629833189c04b74d9c878e765cfe3f27976058239ee02444",
+        "c3c97a0ec71e0a2a9ca93d0e8107ffd01eb953cebb7090385e4e7a34ed0be8b9",
+    }
+    later_hashes = {
+        "frontend/components/ecg/ecg-viewer.tsx": accepted_viewer,
+        "frontend/components/ecg/quality-panel.tsx": {
+            protocol["baseline_source_sha256"]["frontend/components/ecg/quality-panel.tsx"],
+            "d9f0873cfc3fc94c90f987c6d3d86443100d2e5eb00559a34b9fcc0d46b4d5c4",
+        },
+        "frontend/components/ecg/workspace.tsx": {
+            protocol["baseline_source_sha256"]["frontend/components/ecg/workspace.tsx"],
+            "f8f972985dff928a870c606a7ca4157c20b6acfeac7c7c03b766a09f210de7b1",
+            "e4b02fd155c6764028ddf11069780049947f7d37e856feb13f31cef254bd739c",
+        },
+    }
+    for path, accepted in later_hashes.items():
+        actual = digest(ROOT / path)
+        assert actual in accepted, f"Unrecognized protected source revision: {path}: {actual}"
+        current_hashes[path] = actual
     authorized_paths = {
         "backend/pyproject.toml",
         "backend/uv.lock",
         "frontend/components/ecg/ecg-viewer.tsx",
+        "frontend/components/ecg/quality-panel.tsx",
+        "frontend/components/ecg/workspace.tsx",
     }
     generated_paths = {"frontend/next-env.d.ts"}
     assert authorized_paths <= set(protocol["baseline_source_sha256"])

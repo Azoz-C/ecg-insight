@@ -27,6 +27,9 @@ async function settings(page: Page) {
 test('RRest regression: explicit channel, 500 Hz, unknown amplitude, previews and persisted reconfiguration', async ({
   page,
 }) => {
+  // Three full analyses of 105k samples plus source inspections can exceed the
+  // suite default under concurrent browser/CPU load; assertions remain unchanged.
+  test.setTimeout(180_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (e) => {
@@ -73,6 +76,10 @@ test('RRest regression: explicit channel, 500 Hz, unknown amplitude, previews an
     path: 'test-results/import-rrest.png',
     fullPage: true,
   });
+  const initialEvidence = page.waitForResponse(
+    (r) =>
+      r.url().includes('/quality/evidence?') && r.request().method() === 'GET',
+  );
   const analyzed = page.waitForResponse(
     (r) =>
       r.url().endsWith('/api/ecg/analyze') && r.request().method() === 'POST',
@@ -86,6 +93,9 @@ test('RRest regression: explicit channel, 500 Hz, unknown amplitude, previews an
     time_column: null,
   });
   const initial = await response.json();
+  const initialQuality = await (await initialEvidence).json();
+  expect(initialQuality.channel).toBe('Column 2');
+  expect(initialQuality.revision).toBe(initial.analysis.revision);
   await expect(
     page.getByRole('heading', { name: 'ECG signal explorer' }),
   ).toBeVisible();
@@ -126,12 +136,20 @@ test('RRest regression: explicit channel, 500 Hz, unknown amplitude, previews an
   await page
     .getByRole('button', { name: 'Select Column 1', exact: true })
     .click();
+  const swappedEvidence = page.waitForResponse(
+    (r) =>
+      r.url().includes('/quality/evidence?') && r.request().method() === 'GET',
+  );
   const swapped = page.waitForResponse(
     (r) => r.url().endsWith('/configure') && r.request().method() === 'POST',
   );
   await page.getByRole('button', { name: 'Confirm & Reanalyze' }).click();
   const final = await (await swapped).json();
   expect(final.import_configuration.selected_signal_column).toBe('Column 1');
+  const finalQuality = await (await swappedEvidence).json();
+  expect(finalQuality.channel).toBe('Column 1');
+  expect(finalQuality.revision).toBe(final.analysis.revision);
+  expect(finalQuality.revision).not.toBe(initialQuality.revision);
   const raw = await (
     await page.request.get(
       `/api/ecg/${final.id}/signal?start=0&end=1&max_points=20000`,

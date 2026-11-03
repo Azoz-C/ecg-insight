@@ -25,6 +25,12 @@ export function QualityEvidencePanel({
   const fs = evidence.sampling_rate;
   const interval = (start: number, end: number) =>
     `${timeLabel(start / fs)}–${timeLabel(end / fs)}`;
+  const artifactEvidence = evidence.artifacts.filter(
+    (item) => item.status !== 'descriptive',
+  );
+  const observations = evidence.artifacts.filter(
+    (item) => item.status === 'descriptive',
+  );
   return (
     <div>
       <p>
@@ -32,7 +38,7 @@ export function QualityEvidencePanel({
         {label(evidence.qualification)} · {evidence.method_version}
       </p>
       <p>
-        Channel {evidence.channel} ·{' '}
+        Requested interval · Channel {evidence.channel} ·{' '}
         {interval(evidence.start_sample, evidence.end_sample)} · revision{' '}
         {evidence.revision}
       </p>
@@ -43,14 +49,15 @@ export function QualityEvidencePanel({
       <p>
         Coverage: {evidence.coverage.assessed_samples.toLocaleString()} of{' '}
         {evidence.coverage.requested_samples.toLocaleString()} requested samples
-        assessed; {evidence.coverage.excluded_samples.toLocaleString()}{' '}
-        excluded. Assessment indicates descriptive features were computed, not
-        that the ECG is usable or clean.
+        with descriptive assessment attempted;{' '}
+        {evidence.coverage.excluded_samples.toLocaleString()} excluded.
+        Individual indicators may be unavailable. Attempted assessment does not
+        establish that the ECG is usable or clean.
       </p>
       <h4>Artifact evidence</h4>
-      {evidence.artifacts.length ? (
+      {artifactEvidence.length ? (
         <ul>
-          {evidence.artifacts.map((a, i) => (
+          {artifactEvidence.map((a, i) => (
             <li key={`${a.category}:${a.start_sample}:${i}`}>
               <strong>{label(a.category)}</strong> ·{' '}
               {interval(a.start_sample, a.end_sample)} · {label(a.status)}.{' '}
@@ -78,6 +85,45 @@ export function QualityEvidencePanel({
           interference.
         </p>
       )}
+      <h4>Localized descriptive observations</h4>
+      <p>
+        These comparisons are not artifact decisions and do not establish a
+        cause.
+      </p>
+      {observations.length ? (
+        <ul>
+          {observations.map((a, i) => (
+            <li key={`${a.category}:${a.start_sample}:${i}`}>
+              <strong>{label(a.category)}</strong> ·{' '}
+              {interval(a.start_sample, a.end_sample)} · descriptive.{' '}
+              {a.evidence}
+              {a.observed_value != null && (
+                <> Value: {format(a.observed_value, 3)} (dimensionless).</>
+              )}{' '}
+              {a.limitations.join(' ')} Method: {a.method}.{' '}
+              {a.sampling_constraints && (
+                <>Applicability: {a.sampling_constraints}.</>
+              )}
+              {onRegion && (
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={() =>
+                    onRegion({
+                      start: a.start_sample / fs,
+                      end: a.end_sample / fs,
+                    })
+                  }
+                >
+                  Inspect interval
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No localized descriptive observations reported.</p>
+      )}
       <h4>Excluded regions</h4>
       {evidence.excluded_regions.length ? (
         <ul>
@@ -91,6 +137,33 @@ export function QualityEvidencePanel({
         <p>No excluded regions reported.</p>
       )}
       <p className="muted">{evidence.limitations.join(' ')}</p>
+      {compact && (
+        <>
+          <h4>Descriptive spectral indicators by assessed interval</h4>
+          <p>
+            These ratios describe low-frequency and mains-band energy; they do
+            not confirm artifacts. Physiological waveform content and
+            acquisition conditions can affect them.
+          </p>
+          <ul>
+            {evidence.windows.map((w) => (
+              <li key={w.start_sample}>
+                {interval(w.start_sample, w.end_sample)} · {label(w.status)}.{' '}
+                {[
+                  ['Baseline power ratio', 'baseline_wander_ratio'],
+                  ['50 Hz power ratio', 'powerline_50_ratio'],
+                  ['60 Hz power ratio', 'powerline_60_ratio'],
+                ]
+                  .map(
+                    ([name, key]) =>
+                      `${name}: ${w.sqis[key]?.available ? format(w.sqis[key].value, 3) : 'Unavailable'}`,
+                  )
+                  .join(' · ')}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       {!compact && (
         <>
           <h4>Evidence windows</h4>
