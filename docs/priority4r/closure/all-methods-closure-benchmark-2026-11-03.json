@@ -1,0 +1,128 @@
+{
+  "task": "Priority 4R closure comparable cold-cache benchmark",
+  "method_version": "NeuroKit2 0.3.0",
+  "selected_default": "dwt_cwt_onset",
+  "optimization": "The hybrid now computes only CWT QRS onset using the same pinned NeuroKit2 boundary helper; synthetic exact-equivalence tests cover 250 and 500 Hz.",
+  "algorithm_sha256": "0a118cde853aab69806cab8369766a0d5fb488b055bad1928992d24607381a5f",
+  "benchmark_source_sha256": "92d0258bfd14cb45c33af9d5cdc40f3700fc43e81b3c48a28890bf06b522c558",
+  "evaluation": {
+    "record": "sel308",
+    "channel_index": 0,
+    "lead": "ECG1",
+    "sampling_rate_hz": 250.0,
+    "signal_samples": 225000,
+    "annotated_qrs_intervals": 50,
+    "region_seconds": {
+      "start": 601.2239999999999,
+      "end": 797.9040000000001,
+      "duration": 196.68000000000018
+    },
+    "cold_cache": true,
+    "method_order": "rotated fixed order across repetitions",
+    "process_working_set_before_benchmark_mb": 173.9776,
+    "methods": {
+      "dwt": {
+        "runs": 7,
+        "latency_ms": {
+          "median": 4186.9580000056885,
+          "p95_nearest_rank": 7124.778299999889,
+          "all_runs": [
+            7124.778299999889,
+            4186.9580000056885,
+            4151.341200005845,
+            4299.140100003569,
+            5014.904100011336,
+            4163.933200004976,
+            4116.304399998626
+          ]
+        },
+        "working_set_mb": {
+          "median_peak": 321.82272,
+          "p95_peak": 348.950528,
+          "median_delta_from_call_start": 71.376896,
+          "all_peak_mb": [
+            311.349248,
+            328.237056,
+            321.82272,
+            324.227072,
+            319.46752,
+            320.569344,
+            348.950528
+          ]
+        },
+        "serialized_response_bytes": {
+          "median": 653521,
+          "max": 653521
+        }
+      },
+      "dwt_cwt_onset": {
+        "runs": 7,
+        "latency_ms": {
+          "median": 4264.002900003106,
+          "p95_nearest_rank": 4553.887300004135,
+          "all_runs": [
+            4119.03319999692,
+            4267.918900004588,
+            4553.887300004135,
+            4319.995800004108,
+            4206.888399989111,
+            4157.3987000010675,
+            4264.002900003106
+          ]
+        },
+        "working_set_mb": {
+          "median_peak": 322.686976,
+          "p95_peak": 332.029952,
+          "median_delta_from_call_start": 66.31424,
+          "all_peak_mb": [
+            320.802816,
+            317.038592,
+            322.686976,
+            332.029952,
+            330.256384,
+            320.118784,
+            328.495104
+          ]
+        },
+        "serialized_response_bytes": {
+          "median": 647348,
+          "max": 647348
+        }
+      },
+      "dwt_prominence_guarded": {
+        "runs": 7,
+        "latency_ms": {
+          "median": 4573.25519999722,
+          "p95_nearest_rank": 4937.847499997588,
+          "all_runs": [
+            4660.170000002836,
+            4656.0336999973515,
+            4466.443700002856,
+            4573.25519999722,
+            4439.720299997134,
+            4937.847499997588,
+            4251.56020000577
+          ]
+        },
+        "working_set_mb": {
+          "median_peak": 319.680512,
+          "p95_peak": 330.788864,
+          "median_delta_from_call_start": 64.598016,
+          "all_peak_mb": [
+            317.09184,
+            298.815488,
+            308.948992,
+            319.680512,
+            320.868352,
+            330.788864,
+            324.68992
+          ]
+        },
+        "serialized_response_bytes": {
+          "median": 649159,
+          "max": 649159
+        }
+      }
+    }
+  }
+}

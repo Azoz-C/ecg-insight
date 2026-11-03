@@ -1,0 +1,219 @@
+{
+  "priority": "4R",
+  "created_local": "2026-11-03T16:00:35.3319119+03:00",
+  "starting_head": "358fa4ab68b114854257618ef323c92530f268fc",
+  "starting_worktree": [
+    " M backend/app/ai/providers.py",
+    " M backend/app/main.py",
+    " M backend/app/models.py",
+    " M backend/pyproject.toml",
+    " M backend/tests/test_api.py",
+    " M backend/tests/test_priority2r_phase3.py",
+    " M backend/tests/test_provider.py",
+    " M backend/uv.lock",
+    " M frontend/components/assistant/assistant-panel.tsx",
+    " M frontend/components/ecg/analysis-tabs.tsx",
+    " M frontend/components/ecg/ecg-viewer.tsx",
+    " M frontend/components/report.tsx",
+    " M frontend/tests/workspace.spec.ts",
+    " M frontend/types/ecg.ts",
+    "?? backend/app/processing/delineation.py",
+    "?? backend/research/priority3/offline_improvements.py",
+    "?? backend/research/priority4/evaluate_qtdb.py",
+    "?? backend/tests/test_delineation.py",
+    "?? backend/tests/test_delineation_api.py",
+    "?? backend/tests/test_priority4_qtdb_evaluator.py",
+    "?? docs/priority3/priority3-offline-beat-count-audit.json",
+    "?? docs/priority3/priority3-offline-code-change-audit.json",
+    "?? docs/priority3/priority3-offline-deterministic-replay.json",
+    "?? docs/priority3/priority3-offline-fallback-audit.json",
+    "?? docs/priority3/priority3-offline-final-freeze.json",
+    "?? docs/priority3/priority3-offline-history-provenance-audit.json",
+    "?? docs/priority3/priority3-offline-protected-state.json",
+    "?? docs/priority3/priority3-offline-qualification-report.md",
+    "?? docs/priority3/priority3-offline-regression-gates.json",
+    "?? docs/priority3/priority3-offline-remaining-findings.json",
+    "?? docs/priority3/priority3-offline-remediation-map.json",
+    "?? docs/priority3/priority3-offline-start-freeze.json",
+    "?? docs/priority3/priority3-phase3a-auth-correction-cleanup-audit.json",
+    "?? docs/priority3/priority3-phase3a-auth-correction-final-freeze.json",
+    "?? docs/priority3/priority3-phase3a-auth-correction-provider-capture.json",
+    "?? docs/priority3/priority3-phase3a-auth-correction-provider-error.json",
+    "?? docs/priority3/priority3-phase3a-auth-correction-qualification-report.md",
+    "?? docs/priority3/priority3-phase3a-auth-correction-request.json",
+    "?? docs/priority3/priority3-phase3a-auth-correction-response.json",
+    "?? docs/priority3/priority3-phase3a-auth-correction-source-integrity.json",
+    "?? docs/priority3/priority3-phase3a-auth-correction-start-freeze.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry-cleanup-audit.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry-final-freeze.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry-provider-capture.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry-provider-error.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry-qualification-report.md",
+    "?? docs/priority3/priority3-phase3a-auth-retry-request.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry-response.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry-source-integrity.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry-start-freeze.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry2-cleanup-audit.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry2-final-freeze.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry2-provider-capture.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry2-provider-error.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry2-qualification-report.md",
+    "?? docs/priority3/priority3-phase3a-auth-retry2-request.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry2-response.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry2-source-integrity.json",
+    "?? docs/priority3/priority3-phase3a-auth-retry2-start-freeze.json",
+    "?? docs/priority3/priority3-phase3a-smoke-retest-cleanup-audit.json",
+    "?? docs/priority3/priority3-phase3a-smoke-retest-final-freeze.json",
+    "?? docs/priority3/priority3-phase3a-smoke-retest-provider-capture.json",
+    "?? docs/priority3/priority3-phase3a-smoke-retest-provider-error.json",
+    "?? docs/priority3/priority3-phase3a-smoke-retest-qualification-report.md",
+    "?? docs/priority3/priority3-phase3a-smoke-retest-request.json",
+    "?? docs/priority3/priority3-phase3a-smoke-retest-response.json",
+    "?? docs/priority3/priority3-phase3a-smoke-retest-source-integrity.json",
+    "?? docs/priority3/priority3-phase3a-smoke-retest-start-freeze.json",
+    "?? docs/priority4/priority4-qt-delineation-protocol-addendum.md",
+    "?? docs/priority4/priority4-qt-delineation-protocol.md",
+    "?? docs/priority4/priority4-qtdb-acquisition-2026-11-03.json",
+    "?? docs/priority4/priority4-qtdb-development-2026-11-03.json",
+    "?? docs/priority4/priority4-qtdb-heldout-2026-11-03.json",
+    "?? docs/priority4/priority4-qtdb-heldout-freeze-2026-11-03.json",
+    "?? docs/priority4/priority4-report-2026-11-03.md",
+    "?? docs/priority4/priority4-start-freeze-2026-11-03.json",
+    "?? frontend/components/ecg/delineation-panel.tsx",
+    "?? frontend/tests/delineation.spec.ts",
+    "?? frontend/types/delineation.ts"
+  ],
+  "starting_status_count": 79,
+  "starting_test_inventory": [
+    "backend/tests\\test_delineation.py",
+    "backend/tests\\test_challenge2017_noise.py",
+    "backend/tests\\test_challenge2017_external.py",
+    "backend/tests\\test_butqdb.py",
+    "backend/tests\\test_api.py",
+    "backend/tests\\test_priority2r_architecture.py",
+    "backend/tests\\test_phase4b_analysis.py",
+    "backend/tests\\test_measurement_validity.py",
+    "backend/tests\\test_importing.py",
+    "backend/tests\\test_delineation_api.py",
+    "backend/tests\\test_priority2r_cycle2.py",
+    "backend/tests\\test_priority2r_candidates.py",
+    "backend/tests\\test_priority2r_phase3.py",
+    "backend/tests\\test_priority2r_phase4.py",
+    "backend/tests\\test_priority2r_phase4r.py",
+    "backend/tests\\test_validation_v3.py",
+    "backend/tests\\test_step8_research.py",
+    "backend/tests\\test_step8_pilot.py",
+    "backend/tests\\test_step8_onboarding.py",
+    "backend/tests\\test_step8_engineering.py",
+    "backend/tests\\test_step5_ecgassess_validation.py",
+    "backend/tests\\test_step4_qdb_target_audit.py",
+    "backend/tests\\test_step3_qdb_failure_analysis.py",
+    "backend/tests\\test_step2_noise_stress.py",
+    "backend/tests\\test_staged_quality.py",
+    "backend/tests\\test_stage7a_qrs_usability.py",
+    "backend/tests\\test_stage7a3_features.py",
+    "backend/tests\\test_quality.py",
+    "backend/tests\\test_provider.py",
+    "backend/tests\\test_processing.py",
+    "backend/tests\\test_priority4_qtdb_evaluator.py",
+    "backend/tests\\test_priority3_diagnostics.py",
+    "backend/tests\\test_priority2_evaluation.py",
+    "backend/tests\\test_priority2r_xqrs_integration.py",
+    "backend/tests\\test_priority2r_trace.py",
+    "backend/tests\\test_priority2r_summaries.py",
+    "backend/tests\\test_priority2r_second_lock.py",
+    "backend/tests\\test_priority2r_phase4r2_sampler.py",
+    "frontend/tests\\workspace.spec.ts",
+    "frontend/tests\\step8.spec.ts",
+    "frontend/tests\\measurement-validity.spec.ts",
+    "frontend/tests\\importing.spec.ts",
+    "frontend/tests\\delineation.spec.ts"
+  ],
+  "relevant_source_sha256": [
+    {
+      "path": "backend/app/processing/delineation.py",
+      "sha256": "f466fb93e7a8ff72b296a606c18abc9108ce1acf6452aaa649f792d4c28cd83c"
+    },
+    {
+      "path": "backend/app/processing/pipeline.py",
+      "sha256": "cc364769fe590b4ecdcc3329ddaac1165579e92bb73ea7d6141626e09ef86b0d"
+    },
+    {
+      "path": "backend/app/processing/qualified.py",
+      "sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc"
+    },
+    {
+      "path": "backend/app/processing/peaks.py",
+      "sha256": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987"
+    },
+    {
+      "path": "backend/app/processing/validity.py",
+      "sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db"
+    },
+    {
+      "path": "backend/research/priority2r/candidates.py",
+      "sha256": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983"
+    },
+    {
+      "path": "backend/research/priority4/evaluate_qtdb.py",
+      "sha256": "1c12b667f2af16b51829924f726945262c9dc0fb80b2ac8343ceb1551bc22ccc"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "sha256": "e1ab7793aae689421c62326da7829e5c44ef9f3bf760d3f2ddcd5431e3af6df3"
+    },
+    {
+      "path": "backend/uv.lock",
+      "sha256": "c16366a4446ca580d9b601c8e6efebb031d9f6d777df7f0353ba876d08d6e5da"
+    },
+    {
+      "path": "frontend/components/ecg/ecg-viewer.tsx",
+      "sha256": "99bb1e355b45ae4ad55a0a0a4e464abe8b89b938b9718a0dfc3eacabb47a90fc"
+    },
+    {
+      "path": "backend/tests/test_delineation.py",
+      "sha256": "a9164df810ebe053307eaa1fc3696db47924b4a998ac400e0947284856a3d0b0"
+    },
+    {
+      "path": "backend/tests/test_delineation_api.py",
+      "sha256": "601803c5205bff1cf3e9369d8f98484f3c6bf61a5f81fe2ee52985a1e2b2c269"
+    },
+    {
+      "path": "backend/tests/test_priority4_qtdb_evaluator.py",
+      "sha256": "f1bbfa8457e2ee948cac1340bbb748011280a66d03aa22fe777a242fb9500ac7"
+    },
+    {
+      "path": "frontend/tests/delineation.spec.ts",
+      "sha256": "8e295818db5ecdb8068555c8e18dd404c3efb1f1d8c080bc65752f79cd5a76b2"
+    },
+    {
+      "path": "docs/priority4/priority4-qt-delineation-protocol.md",
+      "sha256": "27a0e9f39ef7a05161324cdace98f2a76aeeaa560d646e3a5d3ad113fbc44d99"
+    },
+    {
+      "path": "docs/priority4/priority4-qt-delineation-protocol-addendum.md",
+      "sha256": "e79a8cb7e86ee863707ad51090ad164b64fa2a5f32c09fdab366afa49dc6b974"
+    },
+    {
+      "path": "docs/priority4/priority4-qtdb-development-2026-11-03.json",
+      "sha256": "1dcb688da2353526a924bff90158cca48508eec7b39b66769a125e62cfd4d47a"
+    },
+    {
+      "path": "docs/priority4/priority4-qtdb-heldout-2026-11-03.json",
+      "sha256": "963888f9d85027f98f644239e42bd8a90154bbdcee763cb2ddb2fcea2462e5b3"
+    },
+    {
+      "path": "docs/priority4/priority4-report-2026-11-03.md",
+      "sha256": "6492ee82bfd51aa12bcfc5af668b2d8ecc1694fedcc39dd82af7f615a70a1714"
+    },
+    {
+      "path": "docs/priority4/priority4-qtdb-heldout-freeze-2026-11-03.json",
+      "sha256": "a6bbfb05fce66dbb368635a117e7a6b8da6d929e69672a2d8ab5a89c231f41a1"
+    }
+  ],
+  "previous_priority4_evidence": [
+    "protocol frozen 2026-11-03",
+    "development results 2026-11-03",
+    "previously observed heldout results 2026-11-03; reused validation only"
+  ]
+}

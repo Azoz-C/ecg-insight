@@ -1,0 +1,570 @@
+{
+  "task": "Priority #4R independent acceptance evaluation",
+  "classification": "PARTIALLY QUALIFIED",
+  "criteria_source": "pre-evaluation-protocol-2026-11-03.md",
+  "record_count": 77,
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261103,
+    "cluster": "record; all selected channel beats retained"
+  },
+  "metric_results": {
+    "p_onset": {
+      "eligible_annotations": 2393,
+      "qualified_predictions": 2350,
+      "coverage": 0.9820309235269536,
+      "mean_signed_error_ms": 14.212765957446809,
+      "median_signed_error_ms": 16.0,
+      "aggregate_delta_vs_hybrid": {
+        "coverage_difference_percentage_points": 16.548265775177605,
+        "median_absolute_error_difference_ms": -4.0,
+        "p95_absolute_error_difference_ms": -8.0
+      },
+      "record_cluster_bootstrap_95_ci": {
+        "coverage_difference_percentage_points": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            9.987408162877513,
+            23.487171662351244
+          ]
+        },
+        "median_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -8.0,
+            0.0
+          ]
+        },
+        "p95_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -16.0,
+            4.0
+          ]
+        }
+      },
+      "record_level_regressions": {
+        "coverage": 4,
+        "median_error": 11,
+        "p95_error": 17
+      },
+      "coverage_gate_pass": null,
+      "median_timing_gate_pass": true,
+      "p95_timing_gate_pass": false
+    },
+    "p_peak": {
+      "eligible_annotations": 2393,
+      "qualified_predictions": 2350,
+      "coverage": 0.9820309235269536,
+      "mean_signed_error_ms": -6.497021276595745,
+      "median_signed_error_ms": 4.0,
+      "aggregate_delta_vs_hybrid": {
+        "coverage_difference_percentage_points": 16.548265775177605,
+        "median_absolute_error_difference_ms": 0.0,
+        "p95_absolute_error_difference_ms": -8.0
+      },
+      "record_cluster_bootstrap_95_ci": {
+        "coverage_difference_percentage_points": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            9.987408162877513,
+            23.487171662351244
+          ]
+        },
+        "median_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -4.0,
+            0.0
+          ]
+        },
+        "p95_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -28.0,
+            7.205000000000627
+          ]
+        }
+      },
+      "record_level_regressions": {
+        "coverage": 4,
+        "median_error": 7,
+        "p95_error": 17
+      },
+      "coverage_gate_pass": null,
+      "median_timing_gate_pass": true,
+      "p95_timing_gate_pass": false
+    },
+    "p_offset": {
+      "eligible_annotations": 2393,
+      "qualified_predictions": 2350,
+      "coverage": 0.9820309235269536,
+      "mean_signed_error_ms": -5.252765957446808,
+      "median_signed_error_ms": -4.0,
+      "aggregate_delta_vs_hybrid": {
+        "coverage_difference_percentage_points": 16.548265775177605,
+        "median_absolute_error_difference_ms": -12.0,
+        "p95_absolute_error_difference_ms": -36.0
+      },
+      "record_cluster_bootstrap_95_ci": {
+        "coverage_difference_percentage_points": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            9.987408162877513,
+            23.487171662351244
+          ]
+        },
+        "median_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -20.0,
+            -4.0
+          ]
+        },
+        "p95_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -84.0,
+            4.0
+          ]
+        }
+      },
+      "record_level_regressions": {
+        "coverage": 4,
+        "median_error": 19,
+        "p95_error": 21
+      },
+      "coverage_gate_pass": null,
+      "median_timing_gate_pass": true,
+      "p95_timing_gate_pass": false
+    },
+    "qrs_onset": {
+      "eligible_annotations": 2759,
+      "qualified_predictions": 2728,
+      "coverage": 0.9887640449438202,
+      "mean_signed_error_ms": 14.341642228739003,
+      "median_signed_error_ms": 8.0,
+      "aggregate_delta_vs_hybrid": {
+        "coverage_difference_percentage_points": 2.283436027546215,
+        "median_absolute_error_difference_ms": -20.0,
+        "p95_absolute_error_difference_ms": -48.0
+      },
+      "record_cluster_bootstrap_95_ci": {
+        "coverage_difference_percentage_points": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            0.6302482075113197,
+            4.7062199879951985
+          ]
+        },
+        "median_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -32.0,
+            -12.0
+          ]
+        },
+        "p95_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -64.0,
+            -24.0
+          ]
+        }
+      },
+      "record_level_regressions": {
+        "coverage": 0,
+        "median_error": 19,
+        "p95_error": 18
+      },
+      "coverage_gate_pass": null,
+      "median_timing_gate_pass": true,
+      "p95_timing_gate_pass": true
+    },
+    "qrs_offset": {
+      "eligible_annotations": 2759,
+      "qualified_predictions": 2728,
+      "coverage": 0.9887640449438202,
+      "mean_signed_error_ms": -12.324046920821115,
+      "median_signed_error_ms": -4.0,
+      "aggregate_delta_vs_hybrid": {
+        "coverage_difference_percentage_points": 10.18484958318231,
+        "median_absolute_error_difference_ms": 0.0,
+        "p95_absolute_error_difference_ms": 4.0
+      },
+      "record_cluster_bootstrap_95_ci": {
+        "coverage_difference_percentage_points": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            4.408772758702648,
+            17.129434767001225
+          ]
+        },
+        "median_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            0.0,
+            4.0
+          ]
+        },
+        "p95_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -4.0,
+            24.0
+          ]
+        }
+      },
+      "record_level_regressions": {
+        "coverage": 0,
+        "median_error": 6,
+        "p95_error": 8
+      },
+      "coverage_gate_pass": null,
+      "median_timing_gate_pass": false,
+      "p95_timing_gate_pass": false
+    },
+    "t_onset": {
+      "eligible_annotations": 987,
+      "qualified_predictions": 981,
+      "coverage": 0.993920972644377,
+      "mean_signed_error_ms": 52.6605504587156,
+      "median_signed_error_ms": 40.0,
+      "aggregate_delta_vs_hybrid": {
+        "coverage_difference_percentage_points": 12.664640324214794,
+        "median_absolute_error_difference_ms": -12.0,
+        "p95_absolute_error_difference_ms": 12.0
+      },
+      "record_cluster_bootstrap_95_ci": {
+        "coverage_difference_percentage_points": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            5.486079373279949,
+            21.68151824937016
+          ]
+        },
+        "median_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -24.0,
+            4.0
+          ]
+        },
+        "p95_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -44.214999999999804,
+            128.80499999999967
+          ]
+        }
+      },
+      "record_level_regressions": {
+        "coverage": 0,
+        "median_error": 6,
+        "p95_error": 8
+      },
+      "coverage_gate_pass": null,
+      "median_timing_gate_pass": false,
+      "p95_timing_gate_pass": false
+    },
+    "t_peak": {
+      "eligible_annotations": 2678,
+      "qualified_predictions": 2609,
+      "coverage": 0.9742345033607169,
+      "mean_signed_error_ms": 15.044844768110387,
+      "median_signed_error_ms": 4.0,
+      "aggregate_delta_vs_hybrid": {
+        "coverage_difference_percentage_points": 14.600448095593721,
+        "median_absolute_error_difference_ms": 0.0,
+        "p95_absolute_error_difference_ms": -32.0
+      },
+      "record_cluster_bootstrap_95_ci": {
+        "coverage_difference_percentage_points": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            8.908208011722081,
+            20.88226605626364
+          ]
+        },
+        "median_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            0.0,
+            4.0
+          ]
+        },
+        "p95_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -68.00999999999998,
+            24.0
+          ]
+        }
+      },
+      "record_level_regressions": {
+        "coverage": 0,
+        "median_error": 14,
+        "p95_error": 7
+      },
+      "coverage_gate_pass": null,
+      "median_timing_gate_pass": false,
+      "p95_timing_gate_pass": false
+    },
+    "t_offset": {
+      "eligible_annotations": 2678,
+      "qualified_predictions": 2609,
+      "coverage": 0.9742345033607169,
+      "mean_signed_error_ms": -10.35032579532388,
+      "median_signed_error_ms": -12.0,
+      "aggregate_delta_vs_hybrid": {
+        "coverage_difference_percentage_points": 14.600448095593721,
+        "median_absolute_error_difference_ms": -4.0,
+        "p95_absolute_error_difference_ms": -124.60000000000036
+      },
+      "record_cluster_bootstrap_95_ci": {
+        "coverage_difference_percentage_points": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            8.908208011722081,
+            20.88226605626364
+          ]
+        },
+        "median_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -4.0,
+            0.0
+          ]
+        },
+        "p95_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -168.0,
+            -20.0
+          ]
+        }
+      },
+      "record_level_regressions": {
+        "coverage": 0,
+        "median_error": 7,
+        "p95_error": 6
+      },
+      "coverage_gate_pass": null,
+      "median_timing_gate_pass": true,
+      "p95_timing_gate_pass": true
+    },
+    "pr_ms": {
+      "eligible_annotations": 2393,
+      "qualified_predictions": 2350,
+      "coverage": 0.9820309235269536,
+      "mean_signed_error_ms": 0.5395744680851063,
+      "median_signed_error_ms": -12.0,
+      "aggregate_delta_vs_hybrid": {
+        "coverage_difference_percentage_points": 18.47053907229419,
+        "median_absolute_error_difference_ms": -20.0,
+        "p95_absolute_error_difference_ms": -24.0
+      },
+      "record_cluster_bootstrap_95_ci": {
+        "coverage_difference_percentage_points": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            11.50346345875849,
+            25.83872869899997
+          ]
+        },
+        "median_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -28.0,
+            -12.0
+          ]
+        },
+        "p95_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -48.0,
+            28.0
+          ]
+        }
+      },
+      "record_level_regressions": {
+        "coverage": 3,
+        "median_error": 13,
+        "p95_error": 15
+      },
+      "coverage_gate_pass": true,
+      "median_timing_gate_pass": true,
+      "p95_timing_gate_pass": false
+    },
+    "qrs_duration_ms": {
+      "eligible_annotations": 2759,
+      "qualified_predictions": 2728,
+      "coverage": 0.9887640449438202,
+      "mean_signed_error_ms": -26.665689149560116,
+      "median_signed_error_ms": -12.0,
+      "aggregate_delta_vs_hybrid": {
+        "coverage_difference_percentage_points": 12.35955056179775,
+        "median_absolute_error_difference_ms": -20.0,
+        "p95_absolute_error_difference_ms": -4.0
+      },
+      "record_cluster_bootstrap_95_ci": {
+        "coverage_difference_percentage_points": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            6.332425983552623,
+            19.38642276802658
+          ]
+        },
+        "median_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -28.0,
+            -12.0
+          ]
+        },
+        "p95_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -44.0,
+            24.0
+          ]
+        }
+      },
+      "record_level_regressions": {
+        "coverage": 0,
+        "median_error": 26,
+        "p95_error": 24
+      },
+      "coverage_gate_pass": true,
+      "median_timing_gate_pass": true,
+      "p95_timing_gate_pass": false
+    },
+    "qt_ms": {
+      "eligible_annotations": 2678,
+      "qualified_predictions": 2609,
+      "coverage": 0.9742345033607169,
+      "mean_signed_error_ms": -24.009198926791875,
+      "median_signed_error_ms": -20.0,
+      "aggregate_delta_vs_hybrid": {
+        "coverage_difference_percentage_points": 16.50485436893203,
+        "median_absolute_error_difference_ms": -16.0,
+        "p95_absolute_error_difference_ms": -81.60000000000036
+      },
+      "record_cluster_bootstrap_95_ci": {
+        "coverage_difference_percentage_points": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            10.511002636339782,
+            22.88740855599958
+          ]
+        },
+        "median_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -28.0,
+            -8.0
+          ]
+        },
+        "p95_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -120.40499999999965,
+            -6.990000000000155
+          ]
+        }
+      },
+      "record_level_regressions": {
+        "coverage": 0,
+        "median_error": 23,
+        "p95_error": 19
+      },
+      "coverage_gate_pass": true,
+      "median_timing_gate_pass": true,
+      "p95_timing_gate_pass": true
+    },
+    "p_duration_ms": {
+      "eligible_annotations": 2393,
+      "qualified_predictions": 2350,
+      "coverage": 0.9820309235269536,
+      "mean_signed_error_ms": -19.465531914893617,
+      "median_signed_error_ms": -24.0,
+      "aggregate_delta_vs_hybrid": {
+        "coverage_difference_percentage_points": 16.548265775177605,
+        "median_absolute_error_difference_ms": -16.0,
+        "p95_absolute_error_difference_ms": 4.0
+      },
+      "record_cluster_bootstrap_95_ci": {
+        "coverage_difference_percentage_points": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            9.987408162877513,
+            23.487171662351244
+          ]
+        },
+        "median_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -20.0,
+            -8.0
+          ]
+        },
+        "p95_absolute_error_difference_ms": {
+          "valid_replicates": 10000,
+          "ci_95_percentile": [
+            -12.0,
+            48.0
+          ]
+        }
+      },
+      "record_level_regressions": {
+        "coverage": 4,
+        "median_error": 12,
+        "p95_error": 17
+      },
+      "coverage_gate_pass": true,
+      "median_timing_gate_pass": true,
+      "p95_timing_gate_pass": false
+    }
+  },
+  "measurement_coverage_gate_pass": true,
+  "measurement_median_timing_gate_pass": true,
+  "measurement_p95_timing_gate_pass": false,
+  "landmark_median_timing_failures": [
+    "qrs_offset",
+    "t_onset",
+    "t_peak"
+  ],
+  "landmark_p95_timing_failures": [
+    "p_onset",
+    "p_peak",
+    "p_offset",
+    "qrs_offset",
+    "t_onset",
+    "t_peak"
+  ],
+  "performance_gate": {
+    "paired_benchmark": "7 cold-cache runs, sel308 ECG1, 250 Hz, 196.68-second region",
+    "median_latency_ms": {
+      "hybrid": 12418.555899996136,
+      "final": 4392.789699995774,
+      "pass": true
+    },
+    "p95_nearest_rank_latency_ms": {
+      "hybrid": 12895.479499995417,
+      "final": 4424.656800001685,
+      "pass": true
+    },
+    "median_peak_working_set_mb": {
+      "hybrid": 308.736,
+      "final": 307.265536,
+      "pass": true
+    },
+    "p95_peak_working_set_mb": {
+      "hybrid": 312.676352,
+      "final": 312.40192,
+      "pass": true
+    }
+  },
+  "performance_gate_pass": true,
+  "reason_for_partial_qualification": "Zero-degradation acceptance fails: cluster-bootstrap p95-error upper bounds exceed 0 ms for PR, QRS duration, and P duration; several landmark median/p95 bounds also exceed 0 ms. Point estimates and coverage improvements cannot override the frozen uncertainty criteria."
+}

@@ -1,0 +1,151 @@
+{
+  "priority": 4,
+  "created_utc": "2026-11-03T12:47:38Z",
+  "starting_head": "358fa4ab68b114854257618ef323c92530f268fc",
+  "current_head": "358fa4ab68b114854257618ef323c92530f268fc",
+  "status": "frozen_before_heldout",
+  "dataset": "PhysioNet QT Database 1.0.0",
+  "split_rule": "SHA256(qtdb-1.0.0:<record>), first digest byte <179 => development, else heldout",
+  "development_output_sha256": "1dcb688da2353526a924bff90158cca48508eec7b39b66769a125e62cfd4d47a",
+  "heldout_records": [
+    "sel16795",
+    "sel42",
+    "sel46",
+    "sel123",
+    "sel16420",
+    "sele0303",
+    "sel307",
+    "sele0136",
+    "sel883",
+    "sel14046",
+    "sel221",
+    "sel33"
+  ],
+  "heldout_records_source": "computed from frozen record split and name-only subset hash; no held-out waveform/annotation/outcome read",
+  "method": "NeuroKit2 ecg_delineate(method=dwt), exactly 0.3.0; fixed defaults; no outcome-based tuning",
+  "production_detector": "existing repository Pan-Tompkins and qualified R peak list",
+  "sampling_rates_in_qtdb_hz": {
+    "250": 105
+  },
+  "validation_subset_limits": {
+    "development": 16,
+    "heldout": 12
+  },
+  "heldout_command": "uv run --project backend python backend/research/priority4/evaluate_qtdb.py --phase heldout",
+  "expected_heldout_output": "docs/priority4/priority4-qtdb-heldout-2026-11-03.json",
+  "source_sha256": {
+    "backend/app/processing/delineation.py": "f466fb93e7a8ff72b296a606c18abc9108ce1acf6452aaa649f792d4c28cd83c",
+    "backend/app/main.py": "596cce7aed1425a127e92ec752d6616c6a758aacbfadb6423ba9b2efc06a7c70",
+    "backend/research/priority4/evaluate_qtdb.py": "1c12b667f2af16b51829924f726945262c9dc0fb80b2ac8343ceb1551bc22ccc",
+    "backend/pyproject.toml": "e1ab7793aae689421c62326da7829e5c44ef9f3bf760d3f2ddcd5431e3af6df3",
+    "backend/uv.lock": "c16366a4446ca580d9b601c8e6efebb031d9f6d777df7f0353ba876d08d6e5da",
+    "backend/tests/test_delineation.py": "a9164df810ebe053307eaa1fc3696db47924b4a998ac400e0947284856a3d0b0",
+    "backend/tests/test_delineation_api.py": "601803c5205bff1cf3e9369d8f98484f3c6bf61a5f81fe2ee52985a1e2b2c269",
+    "backend/tests/test_priority4_qtdb_evaluator.py": "f1bbfa8457e2ee948cac1340bbb748011280a66d03aa22fe777a242fb9500ac7",
+    "frontend/components/ecg/ecg-viewer.tsx": "99bb1e355b45ae4ad55a0a0a4e464abe8b89b938b9718a0dfc3eacabb47a90fc",
+    "frontend/components/ecg/delineation-panel.tsx": "37014b67d0f9e9b90170a8bf22b62c9884482951727f9701b1ec5b58859c1977",
+    "frontend/types/delineation.ts": "260568c4e92630bf73520630d06e7878d0b03949e15c3165d8b2e10129a94f72",
+    "frontend/tests/delineation.spec.ts": "8e295818db5ecdb8068555c8e18dd404c3efb1f1d8c080bc65752f79cd5a76b2",
+    "docs/priority4/priority4-qt-delineation-protocol.md": "27a0e9f39ef7a05161324cdace98f2a76aeeaa560d646e3a5d3ad113fbc44d99",
+    "docs/priority4/priority4-qt-delineation-protocol-addendum.md": "e79a8cb7e86ee863707ad51090ad164b64fa2a5f32c09fdab366afa49dc6b974"
+  },
+  "protected_source_identity_check": [
+    {
+      "path": "backend/app/processing/validity.py",
+      "starting_sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+      "current_sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+      "status": "unchanged"
+    },
+    {
+      "path": "backend/app/processing/qualified.py",
+      "starting_sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+      "current_sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+      "status": "unchanged"
+    },
+    {
+      "path": "backend/app/processing/pipeline.py",
+      "starting_sha256": "cc364769fe590b4ecdcc3329ddaac1165579e92bb73ea7d6141626e09ef86b0d",
+      "current_sha256": "cc364769fe590b4ecdcc3329ddaac1165579e92bb73ea7d6141626e09ef86b0d",
+      "status": "unchanged"
+    },
+    {
+      "path": "backend/app/processing/peaks.py",
+      "starting_sha256": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+      "current_sha256": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+      "status": "unchanged"
+    },
+    {
+      "path": "backend/app/models.py",
+      "starting_sha256": "ce1861d9603cfbd34b7a1a90a94cd77251f77255e03bd19641d7db79e89096ad",
+      "current_sha256": "ce1861d9603cfbd34b7a1a90a94cd77251f77255e03bd19641d7db79e89096ad",
+      "status": "unchanged"
+    },
+    {
+      "path": "backend/app/main.py",
+      "starting_sha256": "331b82ba7b1dccf85c272ef1777de2dcf93f233a33d532a90c201b76ed41c6d6",
+      "current_sha256": "596cce7aed1425a127e92ec752d6616c6a758aacbfadb6423ba9b2efc06a7c70",
+      "status": "additive_priority4_route"
+    },
+    {
+      "path": "backend/app/ai/context.py",
+      "starting_sha256": "109ca21ab5382419613f501936f788c1ba2e431b63c777363068883d60b7b506",
+      "current_sha256": "109ca21ab5382419613f501936f788c1ba2e431b63c777363068883d60b7b506",
+      "status": "unchanged"
+    },
+    {
+      "path": "backend/app/ai/providers.py",
+      "starting_sha256": "e4e1b53a6023afdebb05298c9f194143b030acba965f641901c6a258d1ab9a12",
+      "current_sha256": "e4e1b53a6023afdebb05298c9f194143b030acba965f641901c6a258d1ab9a12",
+      "status": "unchanged"
+    },
+    {
+      "path": "backend/research/priority2r/candidates.py",
+      "starting_sha256": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983",
+      "current_sha256": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983",
+      "status": "unchanged"
+    },
+    {
+      "path": "docs/priority1-signal-validity-aware-measurements.md",
+      "starting_sha256": "90545324fd682806ef87f2d3f308c7f2a0b95c2f694b703d3a95dd7480adea7c",
+      "current_sha256": "90545324fd682806ef87f2d3f308c7f2a0b95c2f694b703d3a95dd7480adea7c",
+      "status": "unchanged"
+    },
+    {
+      "path": "docs/priority2r/second-lock/second-lock-report.md",
+      "starting_sha256": "20f6738cd4e09cb536ac44e93257a8a63d1ef43f62f9f0acf21433481e471efd",
+      "current_sha256": "20f6738cd4e09cb536ac44e93257a8a63d1ef43f62f9f0acf21433481e471efd",
+      "status": "unchanged"
+    },
+    {
+      "path": "docs/priority2r/phase4/phase4-report.md",
+      "starting_sha256": "05a311175ab2d5496815398443f42c423b36fbec145b5d2a5e07031706abbdef",
+      "current_sha256": "05a311175ab2d5496815398443f42c423b36fbec145b5d2a5e07031706abbdef",
+      "status": "unchanged"
+    },
+    {
+      "path": "frontend/components/assistant/assistant-panel.tsx",
+      "starting_sha256": "6009ece369ce7cbb776c37b8cd1f599f40e4ecf4db689ea4659005af5569b2ec",
+      "current_sha256": "6009ece369ce7cbb776c37b8cd1f599f40e4ecf4db689ea4659005af5569b2ec",
+      "status": "unchanged"
+    },
+    {
+      "path": "frontend/components/ecg/analysis-tabs.tsx",
+      "starting_sha256": "924f5c6e40dffb7d6103d4e5870c1a5189a932b47da2d1b193cd1805954bf662",
+      "current_sha256": "924f5c6e40dffb7d6103d4e5870c1a5189a932b47da2d1b193cd1805954bf662",
+      "status": "unchanged"
+    },
+    {
+      "path": "frontend/components/report.tsx",
+      "starting_sha256": "184a28378d04b9d33cdd21fc78af94a133661c8d2c7a802e55720953575093ba",
+      "current_sha256": "184a28378d04b9d33cdd21fc78af94a133661c8d2c7a802e55720953575093ba",
+      "status": "unchanged"
+    },
+    {
+      "path": "frontend/types/ecg.ts",
+      "starting_sha256": "78504abcbbfb2be8cda57a51c6ff15cdf4eac6903a9d82cdf94dce9d19a3e60b",
+      "current_sha256": "78504abcbbfb2be8cda57a51c6ff15cdf4eac6903a9d82cdf94dce9d19a3e60b",
+      "status": "unchanged"
+    }
+  ],
+  "paid_api_requests": 0
+}

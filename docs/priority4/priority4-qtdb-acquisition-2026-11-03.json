@@ -1,0 +1,22 @@
+{
+  "dataset": "PhysioNet QT Database 1.0.0",
+  "source": "https://physionet.org/content/qtdb/1.0.0/",
+  "license": "Open Data Commons Attribution License v1.0",
+  "canonical_records": 105,
+  "files_downloaded": 318,
+  "file_counts": {
+    "hea": 105,
+    "dat": 105,
+    "q1c": 105
+  },
+  "official_sha256_verified_files": 317,
+  "official_sha256_not_self_checksummed": [
+    "SHA256SUMS.txt"
+  ],
+  "downloaded_bytes": 71091763,
+  "sampling_rate_counts_hz": {
+    "250": 105
+  },
+  "raw_data_path_ignored_by_git": true,
+  "q1c_scope": "annotator 1 second-pass, selected beats only"
+}

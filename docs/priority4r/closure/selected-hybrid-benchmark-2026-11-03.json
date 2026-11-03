@@ -1,0 +1,61 @@
+{
+  "task": "Priority 4R selected DWT/CWT-onset closure benchmark",
+  "method": "dwt_cwt_onset",
+  "optimization": "Compute only the CWT QRS-onset boundary using the same pinned NeuroKit2 helper; do not calculate unused CWT P/T outputs.",
+  "equivalence_test": "test_boundary_only_cwt_matches_pinned_public_cwt_qrs_onsets at 250 Hz and 500 Hz",
+  "method_version": "0.3.0",
+  "algorithm_sha256": "0a118cde853aab69806cab8369766a0d5fb488b055bad1928992d24607381a5f",
+  "benchmark_source_sha256": "92d0258bfd14cb45c33af9d5cdc40f3700fc43e81b3c48a28890bf06b522c558",
+  "evaluation": {
+    "record": "sel308",
+    "channel_index": 0,
+    "lead": "ECG1",
+    "sampling_rate_hz": 250.0,
+    "signal_samples": 225000,
+    "annotated_qrs_intervals": 50,
+    "region_seconds": {
+      "start": 601.2239999999999,
+      "end": 797.9040000000001,
+      "duration": 196.68000000000018
+    },
+    "cold_cache": true,
+    "method_order": "rotated fixed order across repetitions",
+    "process_working_set_before_benchmark_mb": 172.7488,
+    "methods": {
+      "dwt_cwt_onset": {
+        "runs": 7,
+        "latency_ms": {
+          "median": 4411.171600004309,
+          "p95_nearest_rank": 7487.967399996705,
+          "all_runs": [
+            7487.967399996705,
+            4290.43670000101,
+            4411.171600004309,
+            4135.433500006911,
+            4193.5430000012275,
+            4778.347999992548,
+            4570.992600012687
+          ]
+        },
+        "working_set_mb": {
+          "median_peak": 321.130496,
+          "p95_peak": 338.264064,
+          "median_delta_from_call_start": 82.239488,
+          "all_peak_mb": [
+            316.416,
+            321.130496,
+            323.035136,
+            338.264064,
+            311.840768,
+            325.9392,
+            301.191168
+          ]
+        },
+        "serialized_response_bytes": {
+          "median": 647348,
+          "max": 647348
+        }
+      }
+    }
+  }
+}

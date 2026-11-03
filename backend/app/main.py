@@ -44,6 +44,7 @@ from app.models import (
     Segment,
     Summary,
 )
+from app.processing.delineation import delineate_region
 from app.processing.pipeline import analyze, analyze_segment
 from app.processing.preprocessing import parse_table
 from app.processing.qualified import legacy_qualified, qualify_analysis
@@ -499,6 +500,29 @@ def summary(record_id: str, request: Request, qualified: bool = False):
 def measurements(record_id: str, request: Request):
     with database() as db:
         return read_analysis(owned(db, record_id, request.state.owner)).qualified
+
+
+@app.get("/api/ecg/{record_id}/delineation")
+def waveform_delineation(
+    record_id: str,
+    request: Request,
+    start: float = Query(0, ge=0),
+    end: float | None = Query(None, gt=0),
+):
+    """Experimental P/QRS/T landmarks for one viewport or selected region."""
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        analysis, arrays = read_analysis(row), read_arrays(row)
+        region_end = analysis.summary.duration if end is None else end
+        if (
+            start >= region_end
+            or start > analysis.summary.duration
+            or region_end > analysis.summary.duration + 1e-6
+        ):
+            raise HTTPException(status_code=422, detail="Delineation region must lie within this recording.")
+        return delineate_region(
+            record_id, analysis, arrays, start, region_end, method="dwt_cwt_onset"
+        )
 
 
 @app.get("/api/ecg/{record_id}/signal", response_model=SignalPayload)

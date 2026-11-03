@@ -1,0 +1,2694 @@
+{
+  "dataset": "PhysioNet QT Database v1.0.0",
+  "dataset_url": "https://physionet.org/content/qtdb/1.0.0/",
+  "reference": "q1c, annotator 1 audited second-pass manually determined waveform boundaries for selected beats",
+  "created_local_date": "2026-11-03",
+  "previously_evaluated_records": [
+    "sel123",
+    "sel14046",
+    "sel16273",
+    "sel16420",
+    "sel16795",
+    "sel221",
+    "sel223",
+    "sel233",
+    "sel307",
+    "sel308",
+    "sel33",
+    "sel38",
+    "sel40",
+    "sel42",
+    "sel46",
+    "sel48",
+    "sel50",
+    "sel51",
+    "sel883",
+    "sele0111",
+    "sele0126",
+    "sele0136",
+    "sele0170",
+    "sele0303",
+    "sele0409",
+    "sele0411",
+    "sele0606",
+    "sele0612"
+  ],
+  "previously_evaluated_record_count": 28,
+  "canonical_records": [
+    "sel100",
+    "sel102",
+    "sel103",
+    "sel104",
+    "sel114",
+    "sel116",
+    "sel117",
+    "sel123",
+    "sel14046",
+    "sel14157",
+    "sel14172",
+    "sel15814",
+    "sel16265",
+    "sel16272",
+    "sel16273",
+    "sel16420",
+    "sel16483",
+    "sel16539",
+    "sel16773",
+    "sel16786",
+    "sel16795",
+    "sel17152",
+    "sel17453",
+    "sel213",
+    "sel221",
+    "sel223",
+    "sel230",
+    "sel231",
+    "sel232",
+    "sel233",
+    "sel30",
+    "sel301",
+    "sel302",
+    "sel306",
+    "sel307",
+    "sel308",
+    "sel31",
+    "sel310",
+    "sel32",
+    "sel33",
+    "sel34",
+    "sel35",
+    "sel36",
+    "sel37",
+    "sel38",
+    "sel39",
+    "sel40",
+    "sel41",
+    "sel42",
+    "sel43",
+    "sel44",
+    "sel45",
+    "sel46",
+    "sel47",
+    "sel48",
+    "sel49",
+    "sel50",
+    "sel51",
+    "sel52",
+    "sel803",
+    "sel808",
+    "sel811",
+    "sel820",
+    "sel821",
+    "sel840",
+    "sel847",
+    "sel853",
+    "sel871",
+    "sel872",
+    "sel873",
+    "sel883",
+    "sel891",
+    "sele0104",
+    "sele0106",
+    "sele0107",
+    "sele0110",
+    "sele0111",
+    "sele0112",
+    "sele0114",
+    "sele0116",
+    "sele0121",
+    "sele0122",
+    "sele0124",
+    "sele0126",
+    "sele0129",
+    "sele0133",
+    "sele0136",
+    "sele0166",
+    "sele0170",
+    "sele0203",
+    "sele0210",
+    "sele0211",
+    "sele0303",
+    "sele0405",
+    "sele0406",
+    "sele0409",
+    "sele0411",
+    "sele0509",
+    "sele0603",
+    "sele0604",
+    "sele0606",
+    "sele0607",
+    "sele0609",
+    "sele0612",
+    "sele0704"
+  ],
+  "canonical_record_count": 105,
+  "independent_record_selection_rule": "All local QTDB records with q1c that are not in evaluated_records in any pre-existing docs/priority4/*.json or docs/priority4r/*.json result manifest. No prediction error or waveform output was consulted for this selection.",
+  "independent_records": [
+    "sel100",
+    "sel102",
+    "sel103",
+    "sel104",
+    "sel114",
+    "sel116",
+    "sel117",
+    "sel14157",
+    "sel14172",
+    "sel15814",
+    "sel16265",
+    "sel16272",
+    "sel16483",
+    "sel16539",
+    "sel16773",
+    "sel16786",
+    "sel17152",
+    "sel17453",
+    "sel213",
+    "sel230",
+    "sel231",
+    "sel232",
+    "sel30",
+    "sel301",
+    "sel302",
+    "sel306",
+    "sel31",
+    "sel310",
+    "sel32",
+    "sel34",
+    "sel35",
+    "sel36",
+    "sel37",
+    "sel39",
+    "sel41",
+    "sel43",
+    "sel44",
+    "sel45",
+    "sel47",
+    "sel49",
+    "sel52",
+    "sel803",
+    "sel808",
+    "sel811",
+    "sel820",
+    "sel821",
+    "sel840",
+    "sel847",
+    "sel853",
+    "sel871",
+    "sel872",
+    "sel873",
+    "sel891",
+    "sele0104",
+    "sele0106",
+    "sele0107",
+    "sele0110",
+    "sele0112",
+    "sele0114",
+    "sele0116",
+    "sele0121",
+    "sele0122",
+    "sele0124",
+    "sele0129",
+    "sele0133",
+    "sele0166",
+    "sele0203",
+    "sele0210",
+    "sele0211",
+    "sele0405",
+    "sele0406",
+    "sele0509",
+    "sele0603",
+    "sele0604",
+    "sele0607",
+    "sele0609",
+    "sele0704"
+  ],
+  "independent_record_count": 77,
+  "verified_file_count": 231,
+  "reference_data_inventory": [
+    {
+      "record": "sel100",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "MLII",
+        "V5"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sel100.hea": "561e939ae0becd28c196850a1933d12802286ff15e0a6a77c5a34246923b1e16",
+        "sel100.dat": "ce8ebe4f797decbec93d3aa6e0d0f13310529dcc3dd9a1a25debe94d7ea9d8b8",
+        "sel100.q1c": "ba50b0bac0af77e89317b4d4b66bda66872d877b4d0a234b30842ab620360915"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "MLII",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel102",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "V5",
+        "V2"
+      ],
+      "q1c_annotation_count": 595,
+      "file_sha256": {
+        "sel102.hea": "1f4455ba71be5fe4fcb9a59b7c5aebdbb37bfd937ec33361273b91852cf06cc7",
+        "sel102.dat": "f28baa63880045c72dbadfceac931a5b72bb48e49f316e3783b7cc0b498a8763",
+        "sel102.q1c": "179c11a3c466c3e6fee1d48d9679ef12657d76deb91658f44e53cae053b8e0a6"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "V5",
+          "qrs_intervals": 85,
+          "available_boundary_counts": {
+            "p_onset": 0,
+            "p_peak": 0,
+            "p_offset": 0,
+            "qrs_onset": 85,
+            "qrs_offset": 85,
+            "t_onset": 0,
+            "t_peak": 85,
+            "t_offset": 85
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel103",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "MLII",
+        "V2"
+      ],
+      "q1c_annotation_count": 300,
+      "file_sha256": {
+        "sel103.hea": "3ffd5bb4eed34ce4d5c40ac1ac4564cc196c4110763ea77cdf4ddc8483f75833",
+        "sel103.dat": "565659ef2c76a591894b3af0f026b9a1a06b5e64edab90a7f33ca4b6d9a687eb",
+        "sel103.q1c": "74a55dc2ab62938ad5d4cff9212c94f293fa3ab2819c26005548f4668a54e603"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "MLII",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel104",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "V5",
+        "V2"
+      ],
+      "q1c_annotation_count": 458,
+      "file_sha256": {
+        "sel104.hea": "dccbe09330c20eb8df4a88980038d01dd2e684aeea05b0b1d516b1914ff7d0f8",
+        "sel104.dat": "eff309ee25961615bd71561bc4e962651303ec382f67ef0d7916f3b63ef9fe35",
+        "sel104.q1c": "e5087e73902740496cf0c4caec2ebe87ac14be70a7b185087fccc87186845d3f"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "V5",
+          "qrs_intervals": 77,
+          "available_boundary_counts": {
+            "p_onset": 17,
+            "p_peak": 17,
+            "p_offset": 17,
+            "qrs_onset": 77,
+            "qrs_offset": 77,
+            "t_onset": 16,
+            "t_peak": 77,
+            "t_offset": 77
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel114",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "V5",
+        "MLII"
+      ],
+      "q1c_annotation_count": 401,
+      "file_sha256": {
+        "sel114.hea": "35508a904e5bd886211689f634f993867320010363b8f006d8fbf9c95e249ffd",
+        "sel114.dat": "e0c62e6485f3cd939e636829110b51d60b46887689e7e3995d8289cfe2b9ee88",
+        "sel114.q1c": "285864397d62d41bc8730e2b76c0a3ebc2675902628c4f21514181142b34b3bd"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "V5",
+          "qrs_intervals": 50,
+          "available_boundary_counts": {
+            "p_onset": 50,
+            "p_peak": 50,
+            "p_offset": 50,
+            "qrs_onset": 50,
+            "qrs_offset": 50,
+            "t_onset": 1,
+            "t_peak": 50,
+            "t_offset": 50
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel116",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "q1c_annotation_count": 456,
+      "file_sha256": {
+        "sel116.hea": "52dea5478b901db2ed851c221b733da9f47dc3d603af26ee93eb0066940b28ba",
+        "sel116.dat": "dfb7f603680e752efa8fb42fce7e803c2815869bbcc8f5ed406d5b32587d3c0c",
+        "sel116.q1c": "e34ff52fe64deb76526ce127b2e54ae5dd893db7ae4447ddeafd81ce1634fd91"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "MLII",
+          "qrs_intervals": 50,
+          "available_boundary_counts": {
+            "p_onset": 50,
+            "p_peak": 50,
+            "p_offset": 50,
+            "qrs_onset": 50,
+            "qrs_offset": 50,
+            "t_onset": 0,
+            "t_peak": 50,
+            "t_offset": 50
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel117",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "MLII",
+        "V2"
+      ],
+      "q1c_annotation_count": 262,
+      "file_sha256": {
+        "sel117.hea": "78502427c7d72f79fe838e1be34393d067be7df97c328da56bb4ef7dab4435b0",
+        "sel117.dat": "f844397f8de7827eb8f3a0e31d24ed87edb7a688f7ca01ef3fd735a3eb6d5ce5",
+        "sel117.q1c": "324bda4d36b59570947e051546eb90363cb62eafb256fced490c0c10941e62cf"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "MLII",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel14157",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 250,
+      "file_sha256": {
+        "sel14157.hea": "86d31951a4c1ed5011d8ec3d3cd4191a89590b09d9440b34cb21f2ff8c99a6b4",
+        "sel14157.dat": "cbd3c9b1af7e314923b94554d009526e5f67727b917cec1d088170d2a644248e",
+        "sel14157.q1c": "e8be7eceee4dcbb88aee6e5f760254d8ec9f43dfdc66b3b928a59db9141d4b1d"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 28,
+            "p_peak": 28,
+            "p_offset": 28,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel14172",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 600,
+      "file_sha256": {
+        "sel14172.hea": "3a8b679ed1e397dda93fffca54bc49da0c5435fe1cf8dc8afc772a90c93624c3",
+        "sel14172.dat": "a4d4d107b9f857b686237d36c3cdc619efdba6acd970420a098e98bcd72436b6",
+        "sel14172.q1c": "e8d667c0eb05482d86c7c501529f05113abb5fa7e14f648d37afa20e36bdea17"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 50,
+          "available_boundary_counts": {
+            "p_onset": 50,
+            "p_peak": 50,
+            "p_offset": 50,
+            "qrs_onset": 50,
+            "qrs_offset": 50,
+            "t_onset": 50,
+            "t_peak": 50,
+            "t_offset": 50
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel15814",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sel15814.hea": "c342ebc8d01dbb5482c4a8cf426bcfbefd83009ab19750032f09f898c50f9777",
+        "sel15814.dat": "9d4d3b31a40be1b8c4b702d2867e1a6cddbc588ecd943ce1586501b8cd981bb9",
+        "sel15814.q1c": "9c42a3b7478f54a99bff15feb962778006920f018fc6f83f20083f52c0d68b23"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel16265",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sel16265.hea": "4f18443a8dd4d8a89d5b88853f4614851366e3c8fe8fc088f7d5d06f96eb2c3d",
+        "sel16265.dat": "a0b1d867207719c1fa469287400a939fd67777165ebd82377ae1a93728404793",
+        "sel16265.q1c": "1b7c2ed1f74e26495fc7895efc45e63e621e338bbbecbd8a67b0cf87cff61c69"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel16272",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sel16272.hea": "36d4b2bddd743c9fc4e2f0af421bb0339cced492cab38384632a589bc52330f0",
+        "sel16272.dat": "8b78183fa3ba305b00f2668bc9b32b332c8d7542c78fe7ec519b58e009f8355a",
+        "sel16272.q1c": "b79f847d34875c7fb7b7a1fd170b84b411d8295c857eba93e13ed33d0a598d10"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel16483",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sel16483.hea": "4e0d6a227acf6e7ae1b3d60fa4e36f2fac6599234e27beef247861fdb1b7dd3f",
+        "sel16483.dat": "e16d386c7c373e16cb0df16782e0d5089f59cd378d15220a3e7da5219593afca",
+        "sel16483.q1c": "9ac0e15e52f3e1940fc945bc5d2517000974f3b04b12e035ffbfa5240c0d5367"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel16539",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sel16539.hea": "c3791a18446195ccb03ce2cb323b19406dde3a76e801de38bac6b767763ea549",
+        "sel16539.dat": "81c4f1ebcab05b2a0521438884174ad79ad98d6e1783b84cbd4ea5a39f78826d",
+        "sel16539.q1c": "dafc859ee27bfd91909ee8c66f4590db00d7c5478399ee8f22bce1cf281d1653"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel16773",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 300,
+      "file_sha256": {
+        "sel16773.hea": "ee62a85f19113dd5f996afe1be8ebc0f1b7a54e22dc873a0e2fb881d6c5b3dc7",
+        "sel16773.dat": "dcc80325cb8252e2b0f4244ee6883c2bf6295e8baf6bd2e3cd188000cfd2f8c9",
+        "sel16773.q1c": "914857d1428f2607e4619739a7472fdb781aaf7a3c3114b6240cf3f242adb6a7"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel16786",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sel16786.hea": "978b35d430818235648d53c6f993bcbe69311b18116243e1cbf16e48fa67ddde",
+        "sel16786.dat": "0eff15f52bb49237030454cfe3b985b6f12c8a1fc0c3c0f9b4c512e9e2c0940e",
+        "sel16786.q1c": "a3b555ba2f6dfe64001035d165cc2ccabaf8a613b628fddd227904d1c22a09bd"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel17152",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sel17152.hea": "a210aa50943a5ed25b23f9fb5a10bc78137b39ae3c7d165861d4f07c3186c25b",
+        "sel17152.dat": "912bc4f9dc2c791d05acb838f83f007278e341c52139fc7f6e05ab69498a4160",
+        "sel17152.q1c": "b2e4df6ebc09a303079fbbe9c92c1123c651c980edd9ea0cba7e54163d53a444"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel17453",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 313,
+      "file_sha256": {
+        "sel17453.hea": "bcf15322efb58f64a182c414c4b91b24fbbc3c4fec39b596edfd66040699db1c",
+        "sel17453.dat": "80270211d860714258397e66bdf44c6911dfd0929afb33076fa5e53f4793c5ec",
+        "sel17453.q1c": "f90c208b94ddb54bf6c9a76a8e443b25626423550fc4892518f66fae0d9e8fee"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel213",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "q1c_annotation_count": 568,
+      "file_sha256": {
+        "sel213.hea": "1e5ddc1e6fa2f2c5b87589545d3173b95048ccb3addbddd066ebdd6f3b85f342",
+        "sel213.dat": "70f78cf3b55a52cc9e5e9aa8b5fcbffbe9936a188df882af0fc2bdb51641c173",
+        "sel213.q1c": "da92f546f52f8b1c12a7a274c608486ceb151838fa90af6236e6d8e10b121c08"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "MLII",
+          "qrs_intervals": 71,
+          "available_boundary_counts": {
+            "p_onset": 71,
+            "p_peak": 71,
+            "p_offset": 71,
+            "qrs_onset": 71,
+            "qrs_offset": 71,
+            "t_onset": 0,
+            "t_peak": 71,
+            "t_offset": 71
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel230",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "q1c_annotation_count": 400,
+      "file_sha256": {
+        "sel230.hea": "c2dd6f7eefc2ceb2d3e26907855331f826fee8344b123a790e463e98c5aaaee4",
+        "sel230.dat": "fc62332036b1e5697dcb3321404f2195d6c22e8743a5e522044169d3642a7bc2",
+        "sel230.q1c": "37a63d146fc96420a5d56573f40ae8d7536ac68c2f86f30cea4a82def125d191"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "MLII",
+          "qrs_intervals": 50,
+          "available_boundary_counts": {
+            "p_onset": 50,
+            "p_peak": 50,
+            "p_offset": 50,
+            "qrs_onset": 50,
+            "qrs_offset": 50,
+            "t_onset": 0,
+            "t_peak": 50,
+            "t_offset": 50
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel231",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "q1c_annotation_count": 400,
+      "file_sha256": {
+        "sel231.hea": "a7ce4692255cc7e77ce8013b78385588993b43de779f709b18d5fe19c7c040bb",
+        "sel231.dat": "a69f11907aa3798e12a63efc8fcab3b77251ecc691a64d3b614bcb23d2bf35e9",
+        "sel231.q1c": "c4d851f85d63745684e701e90237bedf0cb4ccc6a8670054815958219645401e"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "MLII",
+          "qrs_intervals": 50,
+          "available_boundary_counts": {
+            "p_onset": 50,
+            "p_peak": 50,
+            "p_offset": 50,
+            "qrs_onset": 50,
+            "qrs_offset": 50,
+            "t_onset": 0,
+            "t_peak": 50,
+            "t_offset": 50
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel232",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "q1c_annotation_count": 150,
+      "file_sha256": {
+        "sel232.hea": "f9cc9d091014f3d1415b25d97b4e51fd8c23cc21155b4822914f6265853a9f00",
+        "sel232.dat": "d37645a9b78398d32fcfa298ba765ce6c5107c5e66a7217c03bae5598e8797ed",
+        "sel232.q1c": "aedeef980d067f77c6f5bb100e99f5d138dc69b16182e738f489ceac6e46bd69"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "MLII",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 0,
+            "p_peak": 0,
+            "p_offset": 0,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel30",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224993,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sel30.hea": "531d8728a5049ad68251a5a02cc2f4282ff0268ecaee53750655418f664699f3",
+        "sel30.dat": "e6b17dd8617f9a563bf2ea0fb01ce1ef50feb09002d40a0393d4822f205097e5",
+        "sel30.q1c": "e92d99edb5b0d165ffb8491bd67c4277742bca6e408893405cde565e02c527a1"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel301",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sel301.hea": "91efd099577143bc72b15aed812a94f7b6a3edebf1d8a5ef0f09b0415e4865f7",
+        "sel301.dat": "ca1562fc016f495657f8bd31f117deb8fda1e995c83ef6b0c273dd0eaf9172e7",
+        "sel301.q1c": "84914e7ca79cea9dca4c3b4822025afd3f0c658cc84e5fd86d6d9d52c547b811"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel302",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sel302.hea": "57869110a13327264982f05b169044ae7511571f29d1622b7c4d0292f6409f10",
+        "sel302.dat": "9102791abc86a3195ff44d246ca4ce01b7ecde2b61f203de72dc7fca8ab9acb9",
+        "sel302.q1c": "0392e242186d6d3402e28e8312e480a1efa1080d1992c75ef290b16345be1fb1"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel306",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 288,
+      "file_sha256": {
+        "sel306.hea": "ff12abe6dec7c95baab29f072494f059a78417ce7e58418bbbd3f18800f5fd5f",
+        "sel306.dat": "bf20d4c5e0acd99f380bb49e527ae6789094233648bd9c83817ef52fa2e9cf79",
+        "sel306.q1c": "c3e350d122be690c04713c076ade37cf4501f594ce4ae04050f72ad733470048"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 36,
+          "available_boundary_counts": {
+            "p_onset": 36,
+            "p_peak": 36,
+            "p_offset": 36,
+            "qrs_onset": 36,
+            "qrs_offset": 36,
+            "t_onset": 0,
+            "t_peak": 36,
+            "t_offset": 36
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel31",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224993,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sel31.hea": "5922a18361d8b61e2b03b09b71c83d90d57518cf8d83b39013e753a6885f3037",
+        "sel31.dat": "4fe7d58d63354eba9b485f0dcc2d33821f2f3996fc300ae2d0a10ea8f43d24f0",
+        "sel31.q1c": "50b4f357767b757826020eb60a05af49492dfaf65ca4b18f10797744ec2219dd"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel310",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 210,
+      "file_sha256": {
+        "sel310.hea": "9627f507dee932f962878cbd34dac15b3e63d3c7db367ebea2b60a2a16d67eec",
+        "sel310.dat": "df43109eb2a1e5f4b4178fd2d741d5e175412193b9a13a2e905a2431fe64e8ea",
+        "sel310.q1c": "0f9bbc6dd3ea6210f56e5c889f352835c7c0d238cc53ab2e2d4e09f4777dbf10"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 0,
+            "p_peak": 0,
+            "p_offset": 0,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel32",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224993,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sel32.hea": "309e0a1d9f883bf69c3c0cff812726abce9a114b4192845d6bdddd5b2448b6c0",
+        "sel32.dat": "dd53479ec67382c028b4a6eb2612b3a517d81f76050415560e42e15013d94e27",
+        "sel32.q1c": "4ed374357b78e8d5b7b92e164411f29474202e4b1c006b268ac619ea36d5ae9f"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel34",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224993,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sel34.hea": "01b9affd57dccd1d3d2cc0eb1c422acfbe96d511b005febd78bd531fe82110a8",
+        "sel34.dat": "25fb234067aeba7f64f6efa8aaa0242a07f3a07f3191d5f608c9781eb0751536",
+        "sel34.q1c": "8cc8bfe43e476ee852a58f87becd3f1d6859ce345c4ad5512c8bcc6b213019f3"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel35",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224993,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 93,
+      "file_sha256": {
+        "sel35.hea": "f7d225a8beed301deb5d92d024842b29c7d63ae30009c4bb385d75cb63c66721",
+        "sel35.dat": "c06aa9e21bbb4f6c7ec3e98f83bff693ec9aadb7ac43a6a8cdc07df128a9c4d5",
+        "sel35.q1c": "dadf85c93f1aef2adfca8027869ad9477fa5bc81a1f95479bb410036adc16484"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 31,
+          "available_boundary_counts": {
+            "p_onset": 0,
+            "p_peak": 0,
+            "p_offset": 0,
+            "qrs_onset": 31,
+            "qrs_offset": 31,
+            "t_onset": 0,
+            "t_peak": 0,
+            "t_offset": 0
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel36",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224993,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 251,
+      "file_sha256": {
+        "sel36.hea": "8033bc1a68c8d6494b65960e9d28b8f03208b7b1d9a19b9c302eea0d867608ae",
+        "sel36.dat": "523766b18608e2ba3d9c4f9845b5e81cd79500b42c3a31486a82519d8f61468c",
+        "sel36.q1c": "2900d0a15a2923130caff391c49bec36079a2caef3942bef432847183393fc2c"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 31,
+          "available_boundary_counts": {
+            "p_onset": 1,
+            "p_peak": 1,
+            "p_offset": 1,
+            "qrs_onset": 31,
+            "qrs_offset": 31,
+            "t_onset": 31,
+            "t_peak": 31,
+            "t_offset": 31
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel37",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224993,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 150,
+      "file_sha256": {
+        "sel37.hea": "34cc53e828bf6b1be44bfa2adfe5f7fa22c33300a26c416a2004d2413f0dbc0e",
+        "sel37.dat": "2264abd77d4a7a662e1ce2bf8e3f7857edb0bf2fa8f8e204b234e4c7918f369e",
+        "sel37.q1c": "62fba119247c31da4da56bf3ca0144c364de073a181394eb5c02512c8243964e"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 50,
+          "available_boundary_counts": {
+            "p_onset": 0,
+            "p_peak": 0,
+            "p_offset": 0,
+            "qrs_onset": 50,
+            "qrs_offset": 50,
+            "t_onset": 0,
+            "t_peak": 0,
+            "t_offset": 0
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel39",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224993,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sel39.hea": "db5cc5d918ecb6b77f0b84034dc7ee62a4541cbcb28c3b0c301a1c831c9d89cb",
+        "sel39.dat": "d251830301f3076ee6f0b16d7bc313f92bcbcaa2b8df37e65291c27dc30e263e",
+        "sel39.q1c": "526a48766fddbf90a1abeb3867b27ef0f69bfde3f78f957ff25ef5e434a8e30e"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel41",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224993,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sel41.hea": "34feac47c6de49bffc4297f759909741607eccc745d94754c66d81e49db71daa",
+        "sel41.dat": "b4c6ec846cf5e367d3d198c3bb4527515e226b87c7e9bdc05e6c59376f0a2ece",
+        "sel41.q1c": "4cd493e8a66b48d7c23e786d7a5740de1c56342edd5fd350b6a1e94c483d499c"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel43",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224993,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sel43.hea": "b461dad6f14f5e55a52499a29b2adb3da32dc69fdd052a433e07b9de9faab5b5",
+        "sel43.dat": "43f3685ae50e33fa497ca2dcef7068eecdd55327f5c77dfe436cd318adf1be13",
+        "sel43.q1c": "0d1e5f921fecddb5683084d8820d97e06d559f005da4ac9a1016bbde2b4947af"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel44",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224993,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 238,
+      "file_sha256": {
+        "sel44.hea": "b580d497a9305844871a53d1e88b5bb7a3b12d638d885b44f55c2aeff149bea4",
+        "sel44.dat": "e60baf9ca67d2889a0816008af53675baadc0bb4bb92e0ebe97f9f1deb2e6528",
+        "sel44.q1c": "f4edf14f8a534c02b3216404eb0fd59bbf9550f3d9fd6a2d342267b6375013a7"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 22,
+            "p_peak": 22,
+            "p_offset": 22,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 22,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel45",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224993,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 330,
+      "file_sha256": {
+        "sel45.hea": "3cbe8d69cad0cda9bdc13a88d4784885f56a9505df96ff0f9c3c33b3ae5baba8",
+        "sel45.dat": "8cf89b15523ba1eb6e518d97564259aa5b4d671f64309e374a116e2e417cc606",
+        "sel45.q1c": "9da00998592de975456763d5d16caf5f53b6c8002e53e5b4c622fd62bd4d3835"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel47",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224993,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 360,
+      "file_sha256": {
+        "sel47.hea": "f0ae8e25e9d77ed32aab8895049f05fc78c914591a77478e884d70bd4dc28c44",
+        "sel47.dat": "98f72a94ed8e1b0306bb7e5852ea38366c0d6d0fa5e14fc5bc58cbd2872a4888",
+        "sel47.q1c": "bd4c34818c3a66df7ae4dfdda9aafc52a062a1dbd750de9a45f7364d982f1ef6"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel49",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224993,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sel49.hea": "5befc20428fe2a890b57694fb959108c2c9a144e4633fd642bce2e1d5ac8dd30",
+        "sel49.dat": "104ed5b8a5497f8639d5861c6a74034193a23bf3f27e57e17c7826cb0d2abfe4",
+        "sel49.q1c": "bfd0eb6b75e21c885e0fcebe5bc2f7ae270fa132c51be4df1f8e321fdd6dff98"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel52",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224993,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sel52.hea": "1b3dcb05e8daee0b370fae3de941e9ade2321b5554bbc92007c24b3065643114",
+        "sel52.dat": "4e06fe46d35e24431c5ff78a6a676b21ef8f6c5649765817f4d11c5180027dd7",
+        "sel52.q1c": "e42e9c4aade9e3b38f58da4f66801b16eeeff429879fd3d61aaf9f141545d629"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel803",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sel803.hea": "12005805fc904acb69d5c5a411b4457983d4a9224235f086e2ba499d81ce2811",
+        "sel803.dat": "7300a098797c626ff42c4c87f24bf9cee5f36cddf239728d9fb0f0d3caf13377",
+        "sel803.q1c": "754f4cb52165facf215343dc94cbbe9919b2341652b9277922858df5f4d8efa2"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel808",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 300,
+      "file_sha256": {
+        "sel808.hea": "93bb1564ffadd01fda997509e0e492d409b8193bbe2512e31e7d5723d484656b",
+        "sel808.dat": "2f90f89fc8d8e07778712f6ff58cc01daf6a3a4ff7332edb84ebb4347524b3a5",
+        "sel808.q1c": "ac3168ac9a3aa1be533f34995642cc2b8011ef2ef66d3c81c19656fe3fd5b266"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel811",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sel811.hea": "809f33e03c4b70a3bc0079978eb70fc5c877e7553883b105bb3e3949e874e80f",
+        "sel811.dat": "fc9a68600f9f27b8d230e512d1c860bee2bb1e2ee6b0ba76f2b9899569c281ac",
+        "sel811.q1c": "4899a564986bc7e8a3b6dadef9b896257f5be46542f68d5c97b56fc77880c55c"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel820",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sel820.hea": "05e84ff1f7f4a18de469282e4d2dae2bdf3b378570a3a3a1838ab496614948d0",
+        "sel820.dat": "97da4b6fa598d9929702509a204bdfa2e57adf60aaa84898b6f8fe96c192c660",
+        "sel820.q1c": "b9b548dc24d9b80faf1acedcc3f0c1388d2ef964f692c7eaa6e03eab4ce66c28"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel821",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 258,
+      "file_sha256": {
+        "sel821.hea": "c3f9907c48c106bbb5429b370529f6cf57178674e865b526d3d14c563c813d99",
+        "sel821.dat": "4f98d2d7937e121c43bbbd9ef1a29e1f81c37121713be52fd67c077b2df9cfcf",
+        "sel821.q1c": "3389e343756da09e8a9a411f75312c509ea67a5ad4a3575dda5e5c9b3477e558"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 26,
+            "p_peak": 26,
+            "p_offset": 26,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel840",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 561,
+      "file_sha256": {
+        "sel840.hea": "d5a0be83629a91782cf482bd1e7f7841f83c2cc471967c14c572b6a9bc58bdc6",
+        "sel840.dat": "cf42749da5aea236510b9ec00ab6eea2ef106a86e5a68ee654d25fcc056afa91",
+        "sel840.q1c": "1d80d515deec64d7b163a5fead7dbf90230db756601187fe8d3caa503b88523e"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 70,
+          "available_boundary_counts": {
+            "p_onset": 47,
+            "p_peak": 47,
+            "p_offset": 47,
+            "qrs_onset": 70,
+            "qrs_offset": 70,
+            "t_onset": 70,
+            "t_peak": 70,
+            "t_offset": 70
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel847",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 264,
+      "file_sha256": {
+        "sel847.hea": "2440d895be180fba82e1721f5988e4b95550d9d899e187df2474361c3c73e660",
+        "sel847.dat": "204e1511f2026347be4c627519cc4c1f0110e5a399f77b0acccf56479d945094",
+        "sel847.q1c": "62a3fab14fd283306d2f1e8cc3c7b2a82565f26d60c36dafa0e85c44f4733226"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 33,
+          "available_boundary_counts": {
+            "p_onset": 33,
+            "p_peak": 33,
+            "p_offset": 33,
+            "qrs_onset": 33,
+            "qrs_offset": 33,
+            "t_onset": 0,
+            "t_peak": 33,
+            "t_offset": 33
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel853",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sel853.hea": "d21c7ed6dd3c3adef234908815f7738979eb257d8218b13bcc3824c663017102",
+        "sel853.dat": "c4dd5cc131a7478a3f3c118d9a08cd766f8d074d346b1e9adae1ca2ff933873f",
+        "sel853.q1c": "74d402dc57bd6f9886f65af0184ce8714d1a7cb5d642dd2653843b4f35c944d1"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel871",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 560,
+      "file_sha256": {
+        "sel871.hea": "3c3a210afb69dba11d4115c16536fcd0494f99f9556f826794d61487dc8f873d",
+        "sel871.dat": "ea2e015b423bd08db4b9dd3bde76697f3fb2038c4a3ac8c021aec0d245d2eed2",
+        "sel871.q1c": "8aa38e65f358acd1648dabc5d7b918688665e62809b659ef8204f2ba8a6d35d9"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 70,
+          "available_boundary_counts": {
+            "p_onset": 70,
+            "p_peak": 70,
+            "p_offset": 70,
+            "qrs_onset": 70,
+            "qrs_offset": 70,
+            "t_onset": 0,
+            "t_peak": 70,
+            "t_offset": 70
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel872",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sel872.hea": "418d21f0fa4edab92626937e17151ccd4e20cee93a3b940b6ad3b658759ad7bf",
+        "sel872.dat": "2c803f0d7de4e74bfeefa060fabbb1e4c981ffadea3e3aa181dd02325634d5ae",
+        "sel872.q1c": "955c6d57aead840127220b4c75e466849f8ab0928af3c79300bbfd55f2ebb4a1"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel873",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 264,
+      "file_sha256": {
+        "sel873.hea": "709769bb113863b6c2a3c23f902176ad5b8cea62ef2e95486b660e57a9689cef",
+        "sel873.dat": "147853443c6e0b7343e1d1406af6a825545ea80bbd78b65a590c9a5784f89400",
+        "sel873.q1c": "340efe48c0ea836013598a8ac464e0e254602be556baa42421ef7b1b6b54f956"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 33,
+          "available_boundary_counts": {
+            "p_onset": 33,
+            "p_peak": 33,
+            "p_offset": 33,
+            "qrs_onset": 33,
+            "qrs_offset": 33,
+            "t_onset": 0,
+            "t_peak": 33,
+            "t_offset": 33
+          }
+        }
+      ]
+    },
+    {
+      "record": "sel891",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 224999,
+      "leads": [
+        "ECG1",
+        "ECG2"
+      ],
+      "q1c_annotation_count": 530,
+      "file_sha256": {
+        "sel891.hea": "11af454029b655db23e8c238d0495c76db3ab1e985113f6f420e3617d3814339",
+        "sel891.dat": "7bb4709f768a6dbb6720eed9e282888fd5af6000aa49901e0bc67e84b783775f",
+        "sel891.q1c": "391b8ccd358acf2f6f01001ec156608376b3e9ef3da639436845f21967fe74cd"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "ECG1",
+          "qrs_intervals": 71,
+          "available_boundary_counts": {
+            "p_onset": 58,
+            "p_peak": 58,
+            "p_offset": 58,
+            "qrs_onset": 71,
+            "qrs_offset": 71,
+            "t_onset": 1,
+            "t_peak": 71,
+            "t_offset": 71
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0104",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "D3",
+        "D4"
+      ],
+      "q1c_annotation_count": 248,
+      "file_sha256": {
+        "sele0104.hea": "b089ade87443a2324d7c519eae4d7541223c14be57ad0d163a89696306e409dd",
+        "sele0104.dat": "567183681d8072f4635ed5d4b82f409ec527fbae5d3d567a982219eeca90b32a",
+        "sele0104.q1c": "c5b4ef3f593c8ad52c04f385c31ac9bb1c4c24711f4c55446ab8e0db38f95c05"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "D3",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0106",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "D3",
+        "V3"
+      ],
+      "q1c_annotation_count": 322,
+      "file_sha256": {
+        "sele0106.hea": "674fd905d09ae658ca4629bbd8b0cdf73aa83c222eafaa56dd008d03a531e30b",
+        "sele0106.dat": "5c60f8b312178bfbabe73ecce2a029f157d6fb6351cfe197853c3d5c5cb178eb",
+        "sele0106.q1c": "d673cf1cf0a7517b958d2667e105270a0e39fc575335ec9c1d947f6bfa575990"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "D3",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0107",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "D3",
+        "V4"
+      ],
+      "q1c_annotation_count": 312,
+      "file_sha256": {
+        "sele0107.hea": "32cf764826fc2b63aa2fb6d08d832a42d3fc0c392bff550d9e7a91c034eee24b",
+        "sele0107.dat": "57b3b50c38a7f6debe0d77ba341a2c043c12ed08378296fdc00339bd8f9a5e81",
+        "sele0107.q1c": "21c8e30cd0307fa2cf2aca6c036e6a2acb0f3971e99e2bb56f088a6bb891edeb"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "D3",
+          "qrs_intervals": 34,
+          "available_boundary_counts": {
+            "p_onset": 34,
+            "p_peak": 34,
+            "p_offset": 34,
+            "qrs_onset": 34,
+            "qrs_offset": 34,
+            "t_onset": 0,
+            "t_peak": 34,
+            "t_offset": 34
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0110",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "V3",
+        "D3"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sele0110.hea": "e4dda99ae189cdc7b7f1cf1e2fa766acdf1281c25a2c41cca876632ca2b6b0f6",
+        "sele0110.dat": "07ed3eddd6275367b458e71e87c03829b490e229b8a501edd5675c77e5fb0f72",
+        "sele0110.q1c": "31ed5e90a1846bfb1fe1a864c5b0ec2298df3d25f78cc55d40374f752e6d73a9"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "V3",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0112",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "D3",
+        "V4"
+      ],
+      "q1c_annotation_count": 500,
+      "file_sha256": {
+        "sele0112.hea": "18827e623b77be930c64393f3e8ec449b6a010dbc46cca97271361892fab9eea",
+        "sele0112.dat": "c05f418ea080b144524df76d124da78ed25d7d80b146515c8ad3592e07c44910",
+        "sele0112.q1c": "7a8495f22158a308169eeb8636cf8dfaf52243d60c002223b7d5a7e8a8554a28"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "D3",
+          "qrs_intervals": 50,
+          "available_boundary_counts": {
+            "p_onset": 50,
+            "p_peak": 50,
+            "p_offset": 50,
+            "qrs_onset": 50,
+            "qrs_offset": 50,
+            "t_onset": 0,
+            "t_peak": 50,
+            "t_offset": 50
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0114",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "D3",
+        "V4"
+      ],
+      "q1c_annotation_count": 347,
+      "file_sha256": {
+        "sele0114.hea": "77b4fa4779171d12288eaa1f6cbd2900d247305ae73a0096d4afdc2100e258bb",
+        "sele0114.dat": "d63d1a00f93567eb2683df8f12bc9032ae9fa215977b0361c928ae9dc7519fca",
+        "sele0114.q1c": "db39c6620fd7217aa7210aa0ae01f25de8624c6b2c9da6bfc0384c44dfd4da13"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "D3",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0116",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "V4",
+        "D3"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sele0116.hea": "8d66217a10c80955ca477572c0237190e9c127f58ba72d382e205080a7c32dda",
+        "sele0116.dat": "ba21187e08711ff33fe842cb4c34c2b4a9ee9bf7ad434fc50792986bb19987a8",
+        "sele0116.q1c": "f32c60693730598cd132feeed5067fd1ae82f931dce89098b37fdd07864d7ad7"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "V4",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0121",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "V4",
+        "D3"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sele0121.hea": "5b0d25e28b27ea76f1f7f37e0505407c1bd16fc87e9cd7060b87c37da2f3022a",
+        "sele0121.dat": "759ecef55f622b9081405c8cff26d48170af38b5707cbb5866eb8e29d535d4bb",
+        "sele0121.q1c": "3f26617d71fb4429073ff23e177067155625e269e3cf256c4c10be5f1f98b022"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "V4",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0122",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "V4",
+        "D3"
+      ],
+      "q1c_annotation_count": 298,
+      "file_sha256": {
+        "sele0122.hea": "6322df5be666f72e03fdc0769c9d229907b7bfbd29f0d9bb2fe03ed95f5b156f",
+        "sele0122.dat": "d0f1bb1c7ab46804082d7d7b657108ab6437304165501177f1ecafb822bc49ea",
+        "sele0122.q1c": "1c99ecd15b31d67d24658a221f67ccdded63c1aff8c4b07551e062c13ed9caea"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "V4",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0124",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "V4",
+        "D3"
+      ],
+      "q1c_annotation_count": 450,
+      "file_sha256": {
+        "sele0124.hea": "34a0fdcff135cf6ec043e7a3663ed5384a2e263f652fff6f5a121e7248c162b9",
+        "sele0124.dat": "30788109131b431ebbfb48c47b2dff22cddddd3ef0d784b1b3b40dda9e5aeadd",
+        "sele0124.q1c": "2bf1249aab71e9faecc666b5e1ab60b04b70cddfc33ed23bde7f7f6a34b03ef0"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "V4",
+          "qrs_intervals": 50,
+          "available_boundary_counts": {
+            "p_onset": 50,
+            "p_peak": 50,
+            "p_offset": 50,
+            "qrs_onset": 50,
+            "qrs_offset": 50,
+            "t_onset": 50,
+            "t_peak": 50,
+            "t_offset": 50
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0129",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "D3",
+        "V3"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sele0129.hea": "74c040d1058b8488e6d6346a66aa333c68d526ade22830b9b4bb1f708ce16f08",
+        "sele0129.dat": "9373696a19980c19ee439e4a8bdc59dcd73474fca072f11807b449dd1e8b7a97",
+        "sele0129.q1c": "17fd8092dafc824ca54d2a79338bdfdfdb3ea30d0e28b3fa9b0f6b5bf02a47ef"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "D3",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0133",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "D3",
+        "V3"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sele0133.hea": "e50138233c46498f4b3d5f86db6e51f3034ef237584484fb7732e5e698f8b161",
+        "sele0133.dat": "dcf8dacee8fc815e895e4f06d88664ee63e6e3bb4ec7b17b2dcfb4970d579b92",
+        "sele0133.q1c": "eb418f804db2b23f094244fc2933fa1e0a45e75cd68712c860c60b8535fb78d3"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "D3",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0166",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "V4",
+        "D3"
+      ],
+      "q1c_annotation_count": 324,
+      "file_sha256": {
+        "sele0166.hea": "815795b966e82ba792539271b549c6c8408953998e305bcd7e7c8ed720385711",
+        "sele0166.dat": "6a7a7d3e732212c598ce1f8ddc2e05a7145d5d752f4fe15f1ea07d125466405c",
+        "sele0166.q1c": "b194b0cc61b94d2a720e0bb245bb3fde46745ce3d03eeb1661121f6b8e8c85d1"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "V4",
+          "qrs_intervals": 36,
+          "available_boundary_counts": {
+            "p_onset": 36,
+            "p_peak": 36,
+            "p_offset": 36,
+            "qrs_onset": 36,
+            "qrs_offset": 36,
+            "t_onset": 36,
+            "t_peak": 36,
+            "t_offset": 36
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0203",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "CM5",
+        "CC5"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sele0203.hea": "19f102f67f21a86fdb6e3867a1c7b6eb4b3c50435a3fd78c56128e4a56483f50",
+        "sele0203.dat": "329c38c3c031ca4a588bf2b380f85ab09d5a895cc6433e4886458f499e6a3b09",
+        "sele0203.q1c": "c9c685b9a2cadc3137996f1218bf941f79884edbe2778a1855e10296cb5a65c5"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "CM5",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0210",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "CM5",
+        "CC5"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sele0210.hea": "70eec5655b200dd791c069ddb2b03e2634cb254f214e05769920ed02721210c0",
+        "sele0210.dat": "4f9c8eb20f9563f8b01e4a12ab51313c0dd75d3c1e81a8a11e9d6801100a0d6c",
+        "sele0210.q1c": "996d0255b0cabcef867eefc0d295e28d39f7bc6c9756cef02417d0ebf018385f"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "CM5",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0211",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "CM5",
+        "CC5"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sele0211.hea": "778446b23e93e296b148fe6f3476d3b4028a1ec38d0bf343a27b5001f543fa03",
+        "sele0211.dat": "923109eb2694d1ba5ecc3949808871c36623e994eaba6fbe10e968b11a40901f",
+        "sele0211.q1c": "86a62ea6bab5e5f0b56c225750b92d2062b089116c8781d77f12ad29fde895ad"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "CM5",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0405",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "CM5",
+        "mod.V1"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sele0405.hea": "6f67209525ec8f788765b95bae8120220ff4080cc249a5cdce7c61626617c5f9",
+        "sele0405.dat": "2f73e99fa9477e3e3e18bab80f08af5be45247f05036ed450e4d145ac035e344",
+        "sele0405.q1c": "d240efa6e549d74d80a6c7a0d9c8cd3bb403adba7e5e1c9320b1e183d4d0ac0d"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "CM5",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0406",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "CM5",
+        "CC5"
+      ],
+      "q1c_annotation_count": 264,
+      "file_sha256": {
+        "sele0406.hea": "d89b4bf70ba0effd784903971eb8616b7b5849737bb5eea7ac41e05d5fd3392f",
+        "sele0406.dat": "523e3a7757237e52b0d6c3b54996461a6969b9346487946e1d1ce5d0ebf8973e",
+        "sele0406.q1c": "0a408ad1a30e4dd9986d8d489c3d0c8c89c2437c42894a3e7970ba3d2949d036"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "CM5",
+          "qrs_intervals": 31,
+          "available_boundary_counts": {
+            "p_onset": 31,
+            "p_peak": 31,
+            "p_offset": 31,
+            "qrs_onset": 31,
+            "qrs_offset": 31,
+            "t_onset": 0,
+            "t_peak": 31,
+            "t_offset": 31
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0509",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "V1-V2",
+        "V4-V5"
+      ],
+      "q1c_annotation_count": 240,
+      "file_sha256": {
+        "sele0509.hea": "4e944e25d43acfdca038c7e7b9c3bac12e5c03f744c8c2b6862ccdcad15999ef",
+        "sele0509.dat": "aeca82ae572db13041e6adc8fbf3a529e213658f876e8c61f3fc198370de00c0",
+        "sele0509.q1c": "28e100ae403df52e6057a4e3149dcd809eef13a194bba3cc933058039b22452f"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "V1-V2",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0603",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "CM5",
+        "CM2"
+      ],
+      "q1c_annotation_count": 300,
+      "file_sha256": {
+        "sele0603.hea": "995918ec4d9b5af4feab0a96994567e52fd2aba9693625c7ab0cdfcfdd0ff687",
+        "sele0603.dat": "9208dd98fdeabc170d4bf3c422003447a4ba5459d30679863a1261bac27f80a7",
+        "sele0603.q1c": "8773b57a2fb62402d78ff9cad751f654cca95c228fbdb8905bd824af0a9cb041"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "CM5",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0604",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "CM2",
+        "ML5"
+      ],
+      "q1c_annotation_count": 300,
+      "file_sha256": {
+        "sele0604.hea": "91c6d95bf1dcc0801546a44328d5b5eaa4a423f5d453fc48bea25ddc60d21fcf",
+        "sele0604.dat": "a303477524fd64cac5d1c17b3fedc7032c2d5f4a1aefa3e8578a1f478c8a0e2b",
+        "sele0604.q1c": "035daa446485e9c72b01b218fdf13496b5acf76ec9195d45f6ada6b6d90d11a1"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "CM2",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0607",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "CM5",
+        "CM4"
+      ],
+      "q1c_annotation_count": 246,
+      "file_sha256": {
+        "sele0607.hea": "ac0986ae731b1a420627fa5f5d9101763981457467c8a345fb8fb2c9d28c48c0",
+        "sele0607.dat": "3f32528bcc7242a59c2f5080e530a229ad7b6cefa65ef491403409a2a37e028e",
+        "sele0607.q1c": "dc04aa6b9cef5a1137603e73675ec83f52980136bc032e8814e057bce2ffc7f6"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "CM5",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 0,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0609",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "CM5",
+        "ML5"
+      ],
+      "q1c_annotation_count": 270,
+      "file_sha256": {
+        "sele0609.hea": "c28cc6aaea7d994877cea57988f7d7f33ae8cecc04056fcb2666894235de5c30",
+        "sele0609.dat": "b0cceb1a2612651b372f84fd94a69e7ba142c94ea67085091e0cdfb6ceaa69eb",
+        "sele0609.q1c": "c45bd3b88286f068731b594647b91b349aa95687aef3492da0e4e5c079d91f9d"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "CM5",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 30,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    },
+    {
+      "record": "sele0704",
+      "sampling_rate_hz": 250.0,
+      "sample_count": 225000,
+      "leads": [
+        "V5",
+        "V1"
+      ],
+      "q1c_annotation_count": 318,
+      "file_sha256": {
+        "sele0704.hea": "a80822e7a41771f675d105f2b0d5e36d82cff2ab8055359bf8c10106bc0c0dbe",
+        "sele0704.dat": "e304ad44148b0a2c3fc9f6577a6a5711e1f0308415d54c1eb41abb2843803f0f",
+        "sele0704.q1c": "a1da321a315f0f70d78becca5e2a8dcc287f8caee18a0baabc8af2958d855e6c"
+      },
+      "channels": [
+        {
+          "channel_index": 0,
+          "lead": "V5",
+          "qrs_intervals": 30,
+          "available_boundary_counts": {
+            "p_onset": 30,
+            "p_peak": 30,
+            "p_offset": 30,
+            "qrs_onset": 30,
+            "qrs_offset": 30,
+            "t_onset": 20,
+            "t_peak": 30,
+            "t_offset": 30
+          }
+        }
+      ]
+    }
+  ],
+  "split_status": "Record-separated from the 28 records with existing model evaluation results; same records excluded from every method comparison. All eligible channels and q1c beats retained."
+}

@@ -17,9 +17,11 @@ import {
   type PlotSelection,
 } from './scientific-plot';
 import { Choice, Toggle } from '@/components/controls';
+import { DelineationPanel } from './delineation-panel';
 import { Slider } from '@/components/ui/slider';
 import { api, format, timeLabel } from '@/lib/api';
 import type { Mode, Recording, Region, SignalData } from '@/types/ecg';
+import type { DelineationResult } from '@/types/delineation';
 
 type Props = {
   recording: Recording;
@@ -51,6 +53,16 @@ export function ECGViewer({
     [error, setError] = useState('');
   const [drag, setDrag] = useState<'select' | 'pan' | 'zoom'>('select'),
     [peaks, setPeaks] = useState(true),
+    [delineationEnabled, setDelineationEnabled] = useState(false),
+    [delineationResult, setDelineationResult] = useState<{
+      requestKey: string;
+      result: DelineationResult;
+    } | null>(null),
+    [delineationFailure, setDelineationFailure] = useState<{
+      requestKey: string;
+      message: string;
+    } | null>(null),
+    [finishedDelineationRequest, setFinishedDelineationRequest] = useState(''),
     [scaleRevision, setScaleRevision] = useState(0);
   const panel = useRef<HTMLDivElement>(null);
   const { id, analysis, units } = recording,
@@ -86,6 +98,57 @@ export function ECGViewer({
       });
     return () => controller.abort();
   }, [id, analysis.revision]);
+  const measurementRegion = selection ?? viewport;
+  const delineationRequestKey = `${id}:${analysis.revision}:${measurementRegion.start}:${measurementRegion.end}`;
+  const delineation =
+    delineationResult?.requestKey === delineationRequestKey
+      ? delineationResult.result
+      : null;
+  const delineationLoading =
+    delineationEnabled && finishedDelineationRequest !== delineationRequestKey;
+  const delineationError =
+    delineationFailure?.requestKey === delineationRequestKey
+      ? delineationFailure.message
+      : '';
+  useEffect(() => {
+    if (!delineationEnabled) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      api<DelineationResult>(
+        `/ecg/${id}/delineation?start=${measurementRegion.start}&end=${measurementRegion.end}`,
+        { signal: controller.signal },
+      )
+        .then((value) => {
+          setDelineationResult({
+            requestKey: delineationRequestKey,
+            result: value,
+          });
+        })
+        .catch((e) => {
+          if (e.name !== 'AbortError') {
+            setDelineationFailure({
+              requestKey: delineationRequestKey,
+              message: e.message,
+            });
+          }
+        })
+        .finally(() => {
+          if (!controller.signal.aborted)
+            setFinishedDelineationRequest(delineationRequestKey);
+        });
+    }, 180);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [
+    delineationEnabled,
+    delineationRequestKey,
+    id,
+    analysis.revision,
+    measurementRegion.start,
+    measurementRegion.end,
+  ]);
   const visible = useMemo(
     () =>
       analysis.beats.filter(
@@ -146,8 +209,95 @@ export function ECGViewer({
         ),
         hovertemplate: '%{text}<extra>R peak (filtered amplitude)</extra>',
       });
+    if (delineationEnabled && delineation) {
+      const groups = [
+        {
+          name: 'P-wave landmarks',
+          color: '#85bcff',
+          items: [
+            ['p_onset', 'P onset', 'square-open'],
+            ['p_peak', 'P peak', 'circle'],
+            ['p_offset', 'P offset', 'square'],
+          ],
+        },
+        {
+          name: 'QRS landmarks',
+          color: '#edb66e',
+          items: [
+            ['qrs_onset', 'QRS onset', 'square-open'],
+            ['q_peak', 'Q peak', 'diamond'],
+            ['r_peak', 'R peak', 'triangle-down'],
+            ['s_peak', 'S peak', 'diamond-open'],
+            ['qrs_offset', 'QRS offset', 'square'],
+          ],
+        },
+        {
+          name: 'T-wave landmarks',
+          color: '#d49be9',
+          items: [
+            ['t_onset', 'T onset', 'square-open'],
+            ['t_peak', 'T peak', 'circle'],
+            ['t_offset', 'T offset', 'square'],
+          ],
+        },
+      ] as const;
+      const amplitudeKey =
+        mode === 'Raw'
+          ? 'raw'
+          : mode === 'Baseline'
+            ? 'baseline'
+            : mode === 'Band-pass'
+              ? 'bandpass'
+              : 'filtered';
+      const rPeakShownSeparately = peaks || mode === 'Detected beats' || mode === 'Annotated';
+      for (const group of groups) {
+        const points = delineation.beats.flatMap((beat) =>
+          group.items.flatMap(([key, label, symbol]) => {
+            const point = beat.landmarks[key];
+            const y = point.amplitudes[amplitudeKey];
+            return !(key === 'r_peak' && rPeakShownSeparately) &&
+              point.status === 'complete' &&
+              point.time_s !== null &&
+              point.time_s >= viewport.start &&
+              point.time_s <= viewport.end &&
+              y !== null
+              ? [{ x: point.time_s, y, label, symbol, beat: beat.beat_index }]
+              : [];
+          }),
+        );
+        if (points.length)
+          traces.push({
+            type: 'scatter',
+            mode: 'markers',
+            x: points.map((point) => point.x),
+            y: points.map((point) => point.y),
+            name: group.name,
+            marker: {
+              color: group.color,
+              symbol: points.map((point) => point.symbol),
+              size: 7,
+              line: { color: '#15221d', width: 0.7 },
+            },
+            text: points.map(
+              (point) =>
+                `Beat ${point.beat}<br>${point.label}<br>${format(point.x, 3)} s · ${format(point.y, 3)} ${units}`,
+            ),
+            hovertemplate: '%{text}<extra>Experimental DWT/CWT</extra>',
+          });
+      }
+    }
     return traces;
-  }, [signal, mode, peaks, visible, units, advanced]);
+  }, [
+    signal,
+    mode,
+    peaks,
+    visible,
+    units,
+    advanced,
+    delineationEnabled,
+    delineation,
+    viewport,
+  ]);
   const layout = useMemo<Partial<Layout>>(() => {
     const shapes: Partial<Shape>[] = [];
     for (const w of analysis.quality.qdb_windows ?? [])
@@ -390,6 +540,12 @@ export function ECGViewer({
         </div>
         <div className="toolbar-group">
           <Toggle label="R peaks" checked={peaks} onChange={setPeaks} />
+          <Toggle
+            label="PQRST overlay"
+            checked={delineationEnabled}
+            onChange={setDelineationEnabled}
+            help="Experimental NeuroKit2 DWT landmarks with guarded CWT QRS-onset refinement. Results are validity-gated and not clinically validated."
+          />
           <span className="toolbar-divider" />
           <button
             className="icon-button"
@@ -521,6 +677,12 @@ export function ECGViewer({
           <span>{timeLabel(duration)}</span>
         </div>
       </div>
+      <DelineationPanel
+        enabled={delineationEnabled}
+        loading={delineationLoading}
+        error={delineationError}
+        result={delineation}
+      />
     </section>
   );
 }

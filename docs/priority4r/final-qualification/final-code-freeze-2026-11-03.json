@@ -1,0 +1,142 @@
+{
+  "task": "Priority 4R final independent delineation evaluation; immutable pre-result source and environment freeze",
+  "freeze_local": "2026-11-03",
+  "freeze_utc": "2026-11-03T15:03:41.762779+00:00",
+  "starting_git_head": "358fa4ab68b114854257618ef323c92530f268fc",
+  "current_git_head": "358fa4ab68b114854257618ef323c92530f268fc",
+  "working_tree_state_at_task_start_count": 89,
+  "initial_state_snapshot": "docs/priority4r/final-qualification/starting-state-2026-11-03.json",
+  "pre_evaluation_source_sha256": {
+    "backend/app/ai/providers.py": "e4e1b53a6023afdebb05298c9f194143b030acba965f641901c6a258d1ab9a12",
+    "backend/app/main.py": "789348e9416096c81210e882e46365fc9070ae17d2ab230455eb0d49791011e4",
+    "backend/app/models.py": "ce1861d9603cfbd34b7a1a90a94cd77251f77255e03bd19641d7db79e89096ad",
+    "backend/app/processing/beats.py": "7cb1751ec2986521f5728f7e61035636c0c1038cf0b79116a45613f113897821",
+    "backend/app/processing/delineation.py": "294b3e36f8b236f2df4914989d6380ff7e0f2f704baf59befe210cb9293cdafb",
+    "backend/app/processing/filters.py": "a7bdb57433c7d06d98eb683cc1a3c1d372cdee26e16f962f7af8b56bc2c37a88",
+    "backend/app/processing/peaks.py": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+    "backend/app/processing/pipeline.py": "cc364769fe590b4ecdcc3329ddaac1165579e92bb73ea7d6141626e09ef86b0d",
+    "backend/app/processing/preprocessing.py": "b60a97f03508e00a9e0302d0f758be8d6651b48d761798665d8c1e4f8fec3dbe",
+    "backend/app/processing/qualified.py": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+    "backend/app/processing/validity.py": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+    "backend/research/priority2r/candidates.py": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983",
+    "backend/research/priority4/benchmark_delineation.py": "92d0258bfd14cb45c33af9d5cdc40f3700fc43e81b3c48a28890bf06b522c558",
+    "backend/research/priority4/compare_independent.py": "d2261d69ac97576960c2c3dde114f34ee3235e8c6a19edd5305a19e424ae014a",
+    "backend/research/priority4/evaluate_qtdb.py": "51002229b38fc8e15540fac57759878547052ef700c6d6e04e18b9d927f27cbd",
+    "backend/pyproject.toml": "e1ab7793aae689421c62326da7829e5c44ef9f3bf760d3f2ddcd5431e3af6df3",
+    "backend/uv.lock": "c16366a4446ca580d9b601c8e6efebb031d9f6d777df7f0353ba876d08d6e5da",
+    "backend/tests/test_delineation.py": "c11ef507f73ed26a0343a73c55e1345e71ee396b428f3f8a5cd5b5da28504492",
+    "backend/tests/test_delineation_api.py": "fed28221878bf513528065e8d41d709b3307d61cda7420bc79c27466ab71adf3",
+    "backend/tests/test_priority2r_phase3.py": "3b5392504ad45d421e4144594286b08dbef6aaa7da9e48ad09deba3af716dfef",
+    "backend/tests/test_priority4_qtdb_evaluator.py": "f1bbfa8457e2ee948cac1340bbb748011280a66d03aa22fe777a242fb9500ac7",
+    "backend/tests/test_priority4r_comparison.py": "e50cb37f3eeb5e1edb6f547e6b623152278ddedcd56a80d9d924e7748497eb98",
+    "frontend/components/assistant/assistant-panel.tsx": "6009ece369ce7cbb776c37b8cd1f599f40e4ecf4db689ea4659005af5569b2ec",
+    "frontend/components/ecg/analysis-tabs.tsx": "924f5c6e40dffb7d6103d4e5870c1a5189a932b47da2d1b193cd1805954bf662",
+    "frontend/components/ecg/delineation-panel.tsx": "9a98a00a9128a49a85284cd9c227dc010efe0b3230a824508d13fda27ea659e7",
+    "frontend/components/ecg/ecg-viewer.tsx": "604d0fda40618faa96eb5d776fab2c682bbc1eb3768dba65519da6c545cb9c1b",
+    "frontend/types/delineation.ts": "260568c4e92630bf73520630d06e7878d0b03949e15c3165d8b2e10129a94f72",
+    "frontend/types/ecg.ts": "78504abcbbfb2be8cda57a51c6ff15cdf4eac6903a9d82cdf94dce9d19a3e60b",
+    "frontend/tests/delineation.spec.ts": "8e295818db5ecdb8068555c8e18dd404c3efb1f1d8c080bc65752f79cd5a76b2",
+    "frontend/package.json": "3e8efa71199b43e7d9631364af826d9bed9e5ea1e412766779742d5d4fcf8c59",
+    "frontend/package-lock.json": "c7b83ec34044a9688e8c9177b33579cb42f2194802ced879da02566262858102",
+    "docs/priority1-signal-validity-aware-measurements.md": "90545324fd682806ef87f2d3f308c7f2a0b95c2f694b703d3a95dd7480adea7c",
+    "docs/priority2r/phase3/phase3-candidate-gates.json": "4294141cf050b7cd5c8579175a3e95744ad3f575f307dba1e281c9418dae6310",
+    "docs/priority2r/phase3/phase3-report.md": "ebca93c4d98ad69a246ca69274910b33218af7b26a276d7495c435d74d1bfb0e"
+  },
+  "protected_priority1_and_priority2_sources": {
+    "backend/app/processing/validity.py": {
+      "current_sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+      "pinned_priority4r_start_freeze_sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+      "matches": true
+    },
+    "backend/app/processing/qualified.py": {
+      "current_sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+      "pinned_priority4r_start_freeze_sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+      "matches": true
+    },
+    "backend/app/processing/pipeline.py": {
+      "current_sha256": "cc364769fe590b4ecdcc3329ddaac1165579e92bb73ea7d6141626e09ef86b0d",
+      "pinned_priority4r_start_freeze_sha256": "cc364769fe590b4ecdcc3329ddaac1165579e92bb73ea7d6141626e09ef86b0d",
+      "matches": true
+    },
+    "backend/research/priority2r/candidates.py": {
+      "current_sha256": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983",
+      "pinned_priority4r_start_freeze_sha256": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983",
+      "matches": true
+    }
+  },
+  "c03_status": "RESEARCH-ONLY, NOT PROMOTED; candidate source and gate/report identities frozen above",
+  "previous_priority4_and_priority4r_evidence_sha256": {
+    "docs/priority4/priority4-qt-delineation-protocol-addendum.md": "e79a8cb7e86ee863707ad51090ad164b64fa2a5f32c09fdab366afa49dc6b974",
+    "docs/priority4/priority4-qt-delineation-protocol.md": "27a0e9f39ef7a05161324cdace98f2a76aeeaa560d646e3a5d3ad113fbc44d99",
+    "docs/priority4/priority4-qtdb-acquisition-2026-11-03.json": "1fe9c8384c96b926e36f270769b66c1fa3d0c5600b9971e7fe1737a48795ea52",
+    "docs/priority4/priority4-qtdb-development-2026-11-03.json": "1dcb688da2353526a924bff90158cca48508eec7b39b66769a125e62cfd4d47a",
+    "docs/priority4/priority4-qtdb-heldout-2026-11-03.json": "963888f9d85027f98f644239e42bd8a90154bbdcee763cb2ddb2fcea2462e5b3",
+    "docs/priority4/priority4-qtdb-heldout-freeze-2026-11-03.json": "a6bbfb05fce66dbb368635a117e7a6b8da6d929e69672a2d8ab5a89c231f41a1",
+    "docs/priority4/priority4-report-2026-11-03.md": "6492ee82bfd51aa12bcfc5af668b2d8ecc1694fedcc39dd82af7f615a70a1714",
+    "docs/priority4/priority4-start-freeze-2026-11-03.json": "751f8038299340d1386cc50eaecf070d7123744db25e3c85d11790c1f5b52ce9",
+    "docs/priority4r/priority4r-development-cwt-2026-11-03.json": "8be3f14a7c27eeb54f9c36fc778b026b6525fcda2978e55a13b4ea7d736bd391",
+    "docs/priority4r/priority4r-development-dwt-2026-11-03.json": "29bf741f08606b3a35fda194f45814aa91c46da0ef83d20c1a3be4901c26d1a5",
+    "docs/priority4r/priority4r-development-hybrid-2026-11-03.json": "25c3cb856dc0e92fd3c334e8372c3ed925690465c2aea813fe9bc340ebe33798",
+    "docs/priority4r/priority4r-development-hybrid-final-window-2026-11-03.json": "f656906e2db5ca4a1bb2caa510e31a9ef4f7cf042ec0dd36fc76fb008923d570",
+    "docs/priority4r/priority4r-heldout-final-freeze-2026-11-03.json": "2bce5cc4c5b4f58f13b95883359810a4ac451b933f9225edc4c9c2835a85e387",
+    "docs/priority4r/priority4r-heldout-freeze-2026-11-03.json": "4fd0545d13fe84a701d140dd40b690264747dff5858597d97d0427e22b26bd82",
+    "docs/priority4r/priority4r-heldout-hybrid-final-reused-2026-11-03.json": "438b8df57426cfd646c1081fbea3be1fc552d8e327d998adeaf7dca57f3e31d6",
+    "docs/priority4r/priority4r-heldout-hybrid-reused-2026-11-03.json": "25ec0704d10dbb5fad72a7f04bb95087d031dac71050b27c993f4d6f7fa0e043",
+    "docs/priority4r/priority4r-report-2026-11-03.md": "43c93150b06d59e95dee7661a1de9d44cb548666275fc7419825b89ce1da6c5b",
+    "docs/priority4r/priority4r-start-freeze-2026-11-03.json": "b3dea604a5bc3df43db518e78a179d9430590bb2305048a21372082f5322ecf2"
+  },
+  "original_priority4r_start_freeze_sha256": "b3dea604a5bc3df43db518e78a179d9430590bb2305048a21372082f5322ecf2",
+  "protocol_sha256": "f3b55bf5e7150543b8ebc10a8e6c118d9c31a9f190eaa01bc6b1e605535f2ba7",
+  "independent_record_manifest_sha256": "643d1e883555a7702a35f5fa0b25613e030636dc6ea7b86de5d9de68342e1f72",
+  "independent_record_count": 77,
+  "independent_annotation_channel_count": 77,
+  "independent_q1c_annotation_count": 23249,
+  "sampling_rate_counts_hz": {
+    "250.0": 77
+  },
+  "methods": {
+    "dwt": "NeuroKit2 0.3.0 ecg_delineate(method=dwt), original Priority #4 method",
+    "dwt_cwt_onset": "Existing Priority #4R experimental DWT/CWT QRS-onset hybrid",
+    "dwt_prominence_guarded": "Final route; DWT plus bounded NeuroKit2 prominence candidates, existing production R peaks, order/validity guards"
+  },
+  "algorithm_parameters_frozen_in_source": "backend/app/processing/delineation.py; no thresholds or source changes after opening independent predictions",
+  "evaluator_sha256": "51002229b38fc8e15540fac57759878547052ef700c6d6e04e18b9d927f27cbd",
+  "comparison_analysis_sha256": "d2261d69ac97576960c2c3dde114f34ee3235e8c6a19edd5305a19e424ae014a",
+  "benchmark_sha256": "92d0258bfd14cb45c33af9d5cdc40f3700fc43e81b3c48a28890bf06b522c558",
+  "environment": {
+    "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "neurokit2": "0.3.0",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "wfdb": "4.3.1",
+      "fastapi": "0.141.1",
+      "pydantic": "2.13.5",
+      "pandas": "3.0.5"
+    },
+    "dependency_lock_sha256": "c16366a4446ca580d9b601c8e6efebb031d9f6d777df7f0353ba876d08d6e5da"
+  },
+  "acceptance_protocol": "No clinical thresholds; zero-degradation record-cluster non-inferiority versus the current hybrid as frozen in the protocol; no tuning after independent result inspection.",
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261103,
+    "cluster": "QTDB record"
+  },
+  "output_paths_reserved_non_overwriting": [
+    "docs/priority4r/final-qualification/independent-dwt-2026-11-03.json",
+    "docs/priority4r/final-qualification/independent-dwt-cwt-onset-2026-11-03.json",
+    "docs/priority4r/final-qualification/independent-final-dwt-prominence-2026-11-03.json",
+    "docs/priority4r/final-qualification/independent-comparison-2026-11-03.json"
+  ],
+  "paid_external_api_calls": 0,
+  "tests_before_freeze": {
+    "p4r_focused": "33 passed, 2 dependency deprecation warnings",
+    "priority1_priority2_api_provider": "108 passed, 4 warnings; AI_PROVIDER=none",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "frontend_delineation_playwright": "1 passed",
+    "uv_lock_check": "passed",
+    "git_diff_check": "passed"
+  }
+}

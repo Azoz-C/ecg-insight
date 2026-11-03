@@ -1,0 +1,438 @@
+{
+  "priority": 4,
+  "created_utc": "2026-11-03T01:04:45Z",
+  "starting_head": "358fa4ab68b114854257618ef323c92530f268fc",
+  "working_tree": [
+    {
+      "status": " M",
+      "path": "backend/app/ai/providers.py",
+      "sha256": "e4e1b53a6023afdebb05298c9f194143b030acba965f641901c6a258d1ab9a12"
+    },
+    {
+      "status": " M",
+      "path": "backend/app/main.py",
+      "sha256": "331b82ba7b1dccf85c272ef1777de2dcf93f233a33d532a90c201b76ed41c6d6"
+    },
+    {
+      "status": " M",
+      "path": "backend/app/models.py",
+      "sha256": "ce1861d9603cfbd34b7a1a90a94cd77251f77255e03bd19641d7db79e89096ad"
+    },
+    {
+      "status": " M",
+      "path": "backend/tests/test_api.py",
+      "sha256": "6f8e39036af3f10b04799f0a5cee47576d6f114245d0bde7b204f5f91f4d0473"
+    },
+    {
+      "status": " M",
+      "path": "backend/tests/test_priority2r_phase3.py",
+      "sha256": "77f047b651c239e208175b81700975f1dad8f988af181217b010f26f1cfc5f6e"
+    },
+    {
+      "status": " M",
+      "path": "backend/tests/test_provider.py",
+      "sha256": "2bc24d7d1a63edc84c5d53af0804e85cae5af36e7a6e087e7802aa7cb6a36eb7"
+    },
+    {
+      "status": " M",
+      "path": "frontend/components/assistant/assistant-panel.tsx",
+      "sha256": "6009ece369ce7cbb776c37b8cd1f599f40e4ecf4db689ea4659005af5569b2ec"
+    },
+    {
+      "status": " M",
+      "path": "frontend/components/ecg/analysis-tabs.tsx",
+      "sha256": "924f5c6e40dffb7d6103d4e5870c1a5189a932b47da2d1b193cd1805954bf662"
+    },
+    {
+      "status": " M",
+      "path": "frontend/components/report.tsx",
+      "sha256": "184a28378d04b9d33cdd21fc78af94a133661c8d2c7a802e55720953575093ba"
+    },
+    {
+      "status": " M",
+      "path": "frontend/tests/workspace.spec.ts",
+      "sha256": "e09b8d1637b2bf6f225a13f01e31ce15621f5eff404d9f4d1400c81e159722fe"
+    },
+    {
+      "status": " M",
+      "path": "frontend/types/ecg.ts",
+      "sha256": "78504abcbbfb2be8cda57a51c6ff15cdf4eac6903a9d82cdf94dce9d19a3e60b"
+    },
+    {
+      "status": "??",
+      "path": "backend/research/priority3/offline_improvements.py",
+      "sha256": "96a70204e4ef862052b4424d1c94c9a5bf088567fb0f2c115ecad22cc706df31"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-offline-beat-count-audit.json",
+      "sha256": "8d1b2eca680be142f77a25cc5a3379952c8d9a904ad24eca6c201821677a66d1"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-offline-code-change-audit.json",
+      "sha256": "dafc2427bbd280bdcf9405b90aa694f64bbb0823d769a55e757dac5a10d83bb2"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-offline-deterministic-replay.json",
+      "sha256": "acb376bbd33a8082cd6f79bd2c4cb30cb3d0379251d174c9574b42e6d266254f"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-offline-fallback-audit.json",
+      "sha256": "b98bf0d850d2f908280e89c07adf3a02d5b7b1f25b198586df18bc3ba2bbf544"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-offline-final-freeze.json",
+      "sha256": "c920d9dc991c801b0ca48fdfeba94bc038ddc89182c695532532d61f04070952"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-offline-history-provenance-audit.json",
+      "sha256": "6b97f9f6d97b383d712e88552914e0f21e48ec7eddd3a610bfbfd89ca2a1bd1d"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-offline-protected-state.json",
+      "sha256": "c3582afc4b620209a0b1ec96e01655025c7ed2f7a18e002b105fccf4f87b15d7"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-offline-qualification-report.md",
+      "sha256": "1aab023ff67bfdca247483c9d4595192f1da488d58a621cf0bb4a92893a84c4e"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-offline-regression-gates.json",
+      "sha256": "680d2a3436fb7ebea375f28cbf60454d198289436af6131658968f6200c79042"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-offline-remaining-findings.json",
+      "sha256": "3c79baef7191f4bd3db1f6280be2bc52e21f11e7523fae477c4196fa974d6243"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-offline-remediation-map.json",
+      "sha256": "1c81ccf4af8ab72642eba82383b7a0253dfec416cd8b1280fcbec53010e6ff54"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-offline-start-freeze.json",
+      "sha256": "75dda84451a75bfca27b8803f5ab6ae48a6091ea0c2f92da8668ac72900b7196"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-correction-cleanup-audit.json",
+      "sha256": "53c1c5c1b67f08516f5fdd50b7f137bba8c01b25a0d9f762daba251ad4b4492f"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-correction-final-freeze.json",
+      "sha256": "20eee5f0909442b126d67d9ab0fd18a8a5a755a1ee0af593dd1b7161499d278f"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-correction-provider-capture.json",
+      "sha256": "b8608e37b092c9de928fa50ccdee101c99dc23205c375af6d35d9420a4640085"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-correction-provider-error.json",
+      "sha256": "060203229a9ac8cb0ac07acdf1377fd9ef54551efdf47aa622ce5172c3d2d65e"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-correction-qualification-report.md",
+      "sha256": "ede2b9dd490879ea672fc253ba6fe55a1fe7efda99d64c1a7728b0c4cb7a5ad2"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-correction-request.json",
+      "sha256": "cca3ae8ff6424b4ad4f54859e16da48868fffb9676a4a93d2718d2b00926a2b8"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-correction-response.json",
+      "sha256": "22008921948e507d4a58a2db3ff4c7ca3974998897cacb8c01d34b1c99be5496"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-correction-source-integrity.json",
+      "sha256": "3878cd1e70a6fbcb5872205c3406df10bc0bb1c9d7f6e88d7307ab25c6fdff58"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-correction-start-freeze.json",
+      "sha256": "c55f807b5b9b03b608d1658ff0239ac7e0107d35b212c09091d22b4c5fcee1f0"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry-cleanup-audit.json",
+      "sha256": "53c1c5c1b67f08516f5fdd50b7f137bba8c01b25a0d9f762daba251ad4b4492f"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry-final-freeze.json",
+      "sha256": "cb805a142c1b2c97df363b55677d5722de0944fd1be71a29d7d3962201ddb723"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry-provider-capture.json",
+      "sha256": "979faf0546482affd8ad250b9f98a2328ee5622ea73012febfa59618722550b0"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry-provider-error.json",
+      "sha256": "8b8ba7adb8d8b3e26e9314d5d58cdace51533e5da901189c0ee64df6cdf31b7c"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry-qualification-report.md",
+      "sha256": "b627a501f2414e6241dc23faddef83393b655fa0a10ed65126564c69e9a68259"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry-request.json",
+      "sha256": "0a7c655be01031bb3c6995a5089e5a56ef0aa096a54635aa45bc075c1925e37d"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry-response.json",
+      "sha256": "226619648871f9dc1d756576ad9d8fd37d71ee457bfa9519a209597ce6a12df8"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry-source-integrity.json",
+      "sha256": "ed49c71456a09786182eff23fb64708a97da51fe4c62e1818356e274cd13979a"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry-start-freeze.json",
+      "sha256": "60ea57a7451d571b3ffb864fcd03a560eec78f1091af7b42817714e35ecbf993"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry2-cleanup-audit.json",
+      "sha256": "53c1c5c1b67f08516f5fdd50b7f137bba8c01b25a0d9f762daba251ad4b4492f"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry2-final-freeze.json",
+      "sha256": "658baa0d3eccd19f9a9d7d9305ff87419f695ae954aecb8484f93c204b1b7385"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry2-provider-capture.json",
+      "sha256": "b8871d732f4aca38761bde0508c70759c1ba2eef073da7aa827bfc14d4164beb"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry2-provider-error.json",
+      "sha256": "9042f173df06e85650b6788a0a7d12fd5542622a168d1a2a44ed8df1b6080314"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry2-qualification-report.md",
+      "sha256": "328c023c029903e74bd20dee2836dbc21e2713d0e9fdc74ae4c0f0e4fb9df7f4"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry2-request.json",
+      "sha256": "1133903e72ff7eedb0fec88a00d6b0504bc01370e8f5027bf2566f86c68a5ccf"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry2-response.json",
+      "sha256": "cd6a09f8dea81e7e6b5e0972dacc76b94f35723ed9c0b87a348bf39d26565063"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry2-source-integrity.json",
+      "sha256": "f6477969d54670de882caef0b8ac28f0fd7e0a1fbfe45741feb7fd739879991a"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-auth-retry2-start-freeze.json",
+      "sha256": "70a9f0cd18a89007944a11e89cc8db7dc370a93cafb5de6aee0254919508e271"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-smoke-retest-cleanup-audit.json",
+      "sha256": "c32557908269ed72f2d70d7ad46e0903a0c1f0412c267975deb8ab0b7e89b51b"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-smoke-retest-final-freeze.json",
+      "sha256": "2734169e495c19930ee845caa94c3f69673a80107b684ad72b158c909dba3cc7"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-smoke-retest-provider-capture.json",
+      "sha256": "26571f27e98b789bdb810a92a5769390bf0670d60a3aac4555fdcd5171524487"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-smoke-retest-provider-error.json",
+      "sha256": "bc5fed9d1cb216032c0431c1d8041958405514b643aa74a0623ceb8d2e0dfca5"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-smoke-retest-qualification-report.md",
+      "sha256": "49c70fae79f7d35d2016b3901c635a79d16f9d594081f06f09e5ab17d8611860"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-smoke-retest-request.json",
+      "sha256": "874b7ed8fe5c892473a7e03026203aa6c3bbb282642120764f82031b8c8f963f"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-smoke-retest-response.json",
+      "sha256": "657f72d33710b72bcdb1c8824d2ab78f04cd43ab8e68c67532dd8808029d41d8"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-smoke-retest-source-integrity.json",
+      "sha256": "6f8907f5ed26f703ef641b3534a064d46875b0bf01e94c7b12715de2ebb991c7"
+    },
+    {
+      "status": "??",
+      "path": "docs/priority3/priority3-phase3a-smoke-retest-start-freeze.json",
+      "sha256": "0aac5000eb2b2eb183d1c4321c1d73c9372660ca97cf307c57cea1a20770fe07"
+    }
+  ],
+  "working_tree_count": 60,
+  "starting_diff_stat": [
+    " backend/app/ai/providers.py                       | 112 +++++++++++++++++++++-",
+    " backend/app/main.py                               | 109 ++++++++++++++++++++-",
+    " backend/app/models.py                             |  20 ++++",
+    " backend/tests/test_api.py                         |  21 ++++",
+    " backend/tests/test_priority2r_phase3.py           |  14 ++-",
+    " backend/tests/test_provider.py                    | 105 ++++++++++++++++++++",
+    " frontend/components/assistant/assistant-panel.tsx |  69 ++++++++++---",
+    " frontend/components/ecg/analysis-tabs.tsx         |  26 ++++-",
+    " frontend/components/report.tsx                    |  16 +++-",
+    " frontend/tests/workspace.spec.ts                  |  29 ++++++",
+    " frontend/types/ecg.ts                             |  31 +++++-",
+    " 11 files changed, 519 insertions(+), 33 deletions(-)"
+  ],
+  "existing_test_files": [
+    "backend/tests/conftest.py",
+    "backend/tests/test_api.py",
+    "backend/tests/test_butqdb.py",
+    "backend/tests/test_challenge2017_external.py",
+    "backend/tests/test_challenge2017_noise.py",
+    "backend/tests/test_importing.py",
+    "backend/tests/test_measurement_validity.py",
+    "backend/tests/test_phase4b_analysis.py",
+    "backend/tests/test_priority2_evaluation.py",
+    "backend/tests/test_priority2r_architecture.py",
+    "backend/tests/test_priority2r_candidates.py",
+    "backend/tests/test_priority2r_cycle2.py",
+    "backend/tests/test_priority2r_phase3.py",
+    "backend/tests/test_priority2r_phase4.py",
+    "backend/tests/test_priority2r_phase4r.py",
+    "backend/tests/test_priority2r_phase4r2_sampler.py",
+    "backend/tests/test_priority2r_second_lock.py",
+    "backend/tests/test_priority2r_summaries.py",
+    "backend/tests/test_priority2r_trace.py",
+    "backend/tests/test_priority2r_xqrs_integration.py",
+    "backend/tests/test_priority3_diagnostics.py",
+    "backend/tests/test_processing.py",
+    "backend/tests/test_provider.py",
+    "backend/tests/test_quality.py",
+    "backend/tests/test_stage7a3_features.py",
+    "backend/tests/test_stage7a_qrs_usability.py",
+    "backend/tests/test_staged_quality.py",
+    "backend/tests/test_step2_noise_stress.py",
+    "backend/tests/test_step3_qdb_failure_analysis.py",
+    "backend/tests/test_step4_qdb_target_audit.py",
+    "backend/tests/test_step5_ecgassess_validation.py",
+    "backend/tests/test_step8_engineering.py",
+    "backend/tests/test_step8_onboarding.py",
+    "backend/tests/test_step8_pilot.py",
+    "backend/tests/test_step8_research.py",
+    "backend/tests/test_validation_v3.py",
+    "frontend/tests/importing.spec.ts",
+    "frontend/tests/measurement-validity.spec.ts",
+    "frontend/tests/step8.spec.ts",
+    "frontend/tests/workspace.spec.ts"
+  ],
+  "existing_test_execution": "Not run at priority start; post-change verification recorded separately.",
+  "protected_source_identities": [
+    {
+      "path": "backend/app/processing/validity.py",
+      "sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db"
+    },
+    {
+      "path": "backend/app/processing/qualified.py",
+      "sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc"
+    },
+    {
+      "path": "backend/app/processing/pipeline.py",
+      "sha256": "cc364769fe590b4ecdcc3329ddaac1165579e92bb73ea7d6141626e09ef86b0d"
+    },
+    {
+      "path": "backend/app/processing/peaks.py",
+      "sha256": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987"
+    },
+    {
+      "path": "backend/app/models.py",
+      "sha256": "ce1861d9603cfbd34b7a1a90a94cd77251f77255e03bd19641d7db79e89096ad"
+    },
+    {
+      "path": "backend/app/main.py",
+      "sha256": "331b82ba7b1dccf85c272ef1777de2dcf93f233a33d532a90c201b76ed41c6d6"
+    },
+    {
+      "path": "backend/app/ai/context.py",
+      "sha256": "109ca21ab5382419613f501936f788c1ba2e431b63c777363068883d60b7b506"
+    },
+    {
+      "path": "backend/app/ai/providers.py",
+      "sha256": "e4e1b53a6023afdebb05298c9f194143b030acba965f641901c6a258d1ab9a12"
+    },
+    {
+      "path": "backend/research/priority2r/candidates.py",
+      "sha256": "d187e51ecb642930268f96f65bcb3e33728c25347994b855321e781c80673983"
+    },
+    {
+      "path": "docs/priority1-signal-validity-aware-measurements.md",
+      "sha256": "90545324fd682806ef87f2d3f308c7f2a0b95c2f694b703d3a95dd7480adea7c"
+    },
+    {
+      "path": "docs/priority2r/second-lock/second-lock-report.md",
+      "sha256": "20f6738cd4e09cb536ac44e93257a8a63d1ef43f62f9f0acf21433481e471efd"
+    },
+    {
+      "path": "docs/priority2r/phase4/phase4-report.md",
+      "sha256": "05a311175ab2d5496815398443f42c423b36fbec145b5d2a5e07031706abbdef"
+    },
+    {
+      "path": "frontend/components/assistant/assistant-panel.tsx",
+      "sha256": "6009ece369ce7cbb776c37b8cd1f599f40e4ecf4db689ea4659005af5569b2ec"
+    },
+    {
+      "path": "frontend/components/ecg/analysis-tabs.tsx",
+      "sha256": "924f5c6e40dffb7d6103d4e5870c1a5189a932b47da2d1b193cd1805954bf662"
+    },
+    {
+      "path": "frontend/components/report.tsx",
+      "sha256": "184a28378d04b9d33cdd21fc78af94a133661c8d2c7a802e55720953575093ba"
+    },
+    {
+      "path": "frontend/types/ecg.ts",
+      "sha256": "78504abcbbfb2be8cda57a51c6ff15cdf4eac6903a9d82cdf94dce9d19a3e60b"
+    }
+  ],
+  "preserved_facts": [
+    "Priority #1 signal-validity-aware measurements and interpolation provenance are qualified.",
+    "Priority #2 R-peak remediation remains subject to research limitations.",
+    "C03 remains research-only and NOT PROMOTED; production detector configuration is not changed.",
+    "Priority #3 deterministic assistant improvements are partially qualified; real GPT-6 Luna verification remains pending.",
+    "No paid external API requests are authorized or will be made."
+  ]
+}

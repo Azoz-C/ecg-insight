@@ -1,0 +1,126 @@
+{
+  "benchmark": "Priority #4R final cold-cache delineation latency",
+  "method_version": "NeuroKit2 0.3.0",
+  "algorithm_sha256": "294b3e36f8b236f2df4914989d6380ff7e0f2f704baf59befe210cb9293cdafb",
+  "benchmark_source_sha256": "92d0258bfd14cb45c33af9d5cdc40f3700fc43e81b3c48a28890bf06b522c558",
+  "evaluation": {
+    "record": "sel308",
+    "channel_index": 0,
+    "lead": "ECG1",
+    "sampling_rate_hz": 250.0,
+    "signal_samples": 225000,
+    "annotated_qrs_intervals": 50,
+    "region_seconds": {
+      "start": 601.2239999999999,
+      "end": 797.9040000000001,
+      "duration": 196.68000000000018
+    },
+    "cold_cache": true,
+    "method_order": "rotated fixed order across repetitions",
+    "process_working_set_before_benchmark_mb": 161.910784,
+    "methods": {
+      "dwt": {
+        "runs": 7,
+        "latency_ms": {
+          "median": 4193.283799999335,
+          "p95_nearest_rank": 8806.650500002434,
+          "all_runs": [
+            8806.650500002434,
+            4057.910899995477,
+            4266.269700005068,
+            4080.1581000050646,
+            4067.186500004027,
+            4193.283799999335,
+            4281.660199994803
+          ]
+        },
+        "working_set_mb": {
+          "median_peak": 306.688,
+          "p95_peak": 316.186624,
+          "median_delta_from_call_start": 58.85952,
+          "all_peak_mb": [
+            296.30464,
+            309.075968,
+            305.238016,
+            306.688,
+            316.186624,
+            309.059584,
+            305.577984
+          ]
+        },
+        "serialized_response_bytes": {
+          "median": 653521,
+          "max": 653521
+        }
+      },
+      "dwt_cwt_onset": {
+        "runs": 7,
+        "latency_ms": {
+          "median": 12418.555899996136,
+          "p95_nearest_rank": 12895.479499995417,
+          "all_runs": [
+            12700.943800002278,
+            12361.465200003295,
+            12384.40979999723,
+            12337.510999997903,
+            12895.479499995417,
+            12545.477699997718,
+            12418.555899996136
+          ]
+        },
+        "working_set_mb": {
+          "median_peak": 308.736,
+          "p95_peak": 312.676352,
+          "median_delta_from_call_start": 58.69568,
+          "all_peak_mb": [
+            298.696704,
+            303.550464,
+            309.587968,
+            308.658176,
+            308.736,
+            308.8384,
+            312.676352
+          ]
+        },
+        "serialized_response_bytes": {
+          "median": 647348,
+          "max": 647348
+        }
+      },
+      "dwt_prominence_guarded": {
+        "runs": 7,
+        "latency_ms": {
+          "median": 4392.789699995774,
+          "p95_nearest_rank": 4424.656800001685,
+          "all_runs": [
+            4392.789699995774,
+            4312.685099997907,
+            4345.842900002026,
+            4400.271799997427,
+            4361.738200001128,
+            4424.656800001685,
+            4407.548199997109
+          ]
+        },
+        "working_set_mb": {
+          "median_peak": 307.265536,
+          "p95_peak": 312.40192,
+          "median_delta_from_call_start": 59.899904,
+          "all_peak_mb": [
+            303.161344,
+            307.265536,
+            312.40192,
+            306.01216,
+            311.599104,
+            309.112832,
+            305.741824
+          ]
+        },
+        "serialized_response_bytes": {
+          "median": 649159,
+          "max": 649159
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "task": "Frozen independent run identity and R-peak regression audit",
+  "record_manifest_sha256": "643d1e883555a7702a35f5fa0b25613e030636dc6ea7b86de5d9de68342e1f72",
+  "final_code_freeze_sha256": "c54de991b0374b91e7f0e6f568f17e3c18dba3505fd08fe167ebe9160c50159a",
+  "record_count": 77,
+  "method_channel_count": 231,
+  "same_record_set_and_lead_sampling_rate": true,
+  "processing_errors": {
+    "dwt": 0,
+    "hybrid": 0,
+    "final": 0
+  },
+  "r_peak_samples_identical_across_methods": true,
+  "r_peak_pairing_counts_identical_across_methods": true,
+  "evaluator_source_hash_matches_freeze": true,
+  "method_versions": {
+    "dwt": [
+      "0.3.0"
+    ],
+    "hybrid": [
+      "0.3.0"
+    ],
+    "final": [
+      "0.3.0"
+    ]
+  },
+  "result_sha256": {
+    "dwt": {
+      "path": "docs/priority4r/final-qualification/independent-dwt-2026-11-03.json",
+      "sha256": "58ac01f8a8e2da9217665f87e4dc1ef71334661903570ef1015de6a3181b5137"
+    },
+    "hybrid": {
+      "path": "docs/priority4r/final-qualification/independent-dwt-cwt-onset-2026-11-03.json",
+      "sha256": "e122e137b0c40e7d7b9bb4b10629f4a95f0c95284f69110f78cd2fce7768dffc"
+    },
+    "final": {
+      "path": "docs/priority4r/final-qualification/independent-final-dwt-prominence-2026-11-03.json",
+      "sha256": "86817f1d99bbb2b4974960534e29c3883dfa6f6107faaefec0839631f3244128"
+    }
+  },
+  "paid_external_api_calls": 0
+}
