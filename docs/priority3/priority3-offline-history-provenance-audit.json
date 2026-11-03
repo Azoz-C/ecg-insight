@@ -1,0 +1,38 @@
+{
+  "schema": "ecg-insight-priority3-offline-history-provenance-audit-v1",
+  "result": "TRACEABILITY_IMPROVED_FULL_REPLAY_UNRESOLVED",
+  "persisted_provenance": [
+    "schema version",
+    "revision and measurement schema",
+    "scope",
+    "canonical context SHA-256",
+    "bounded coverage/status/reasons",
+    "provider/adapter/model and prompt hash where applicable",
+    "timestamp",
+    "hash-only storage and replayability label"
+  ],
+  "not_persisted": [
+    "full context",
+    "raw waveform",
+    "credentials",
+    "authorization headers",
+    "environment dump"
+  ],
+  "integrity_test": "backend/tests/test_api.py::test_regions_context_followup_and_no_ai_fallback",
+  "integrity_test_assertions": [
+    "fingerprint recomputed from response context",
+    "context omitted from persisted response",
+    "scope/revision references retained",
+    "credential/header labels absent"
+  ],
+  "legacy_test": "backend/tests/test_api.py::test_quality_configuration_and_legacy_migration and frontend/tests/workspace.spec.ts::legacy assistant history without provenance remains readable",
+  "revision_mismatch_test": "backend/tests/test_importing.py::test_late_assistant_response_cannot_restore_old_context",
+  "legacy_entries": "readable; provenance remains unknown; no migration or fabricated evidence",
+  "replayability": {
+    "label": "requires_revision_and_matching_context_builder",
+    "full_evidence_snapshot_retained": false,
+    "hash_alone_replays_context": false,
+    "limitation": "Exact historical evidence reconstruction requires the retained analysis revision and matching context builder; the fingerprint alone cannot replay the context."
+  },
+  "database_migration": "none"
+}

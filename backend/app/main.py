@@ -1,3 +1,5 @@
+import hashlib
+import json
 import re
 import secrets
 import shutil
@@ -15,13 +17,14 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import select
 
 from app.ai.context import ContextBudgetExceeded, build_context
-from app.ai.providers import provider
+from app.ai.providers import SYSTEM_PROMPT, provider
 from app.api_models import Health, HistoryRow, SignalPayload, UploadInspection
 from app.config import settings
 from app.importing import configure_import, inspect_table
 from app.limits import RequestSizeLimit
 from app.models import (
     Annotation,
+    AssistantEvidenceProvenance,
     AssistantRequest,
     AssistantResponse,
     Beat,
@@ -66,6 +69,103 @@ from app.storage import (
 )
 
 processing_slots = BoundedSemaphore(2)
+
+
+def assistant_evidence_provenance(context, result, adapter: str, created_at: str):
+    context_value = context.model_dump(mode="json")
+    canonical_context = json.dumps(
+        context_value,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    )
+
+    if context.comparison and "a" in context.comparison:
+        scope = {
+            "kind": "segment_comparison",
+            "segments": {
+                key: {"start": context.comparison[key]["start"], "end": context.comparison[key]["end"]}
+                for key in ("a", "b")
+            },
+        }
+        coverage_inputs = [
+            (
+                f"segment_{key}",
+                context.comparison[key].get("data_coverage"),
+                context.comparison[key].get("measurement_status", {}),
+            )
+            for key in ("a", "b")
+        ]
+    elif context.comparison and context.comparison.get("previous_beat"):
+        scope = {
+            "kind": "beat_comparison",
+            "beat_indices": [
+                context.comparison["previous_beat"]["index"],
+                context.comparison["current_beat"]["index"],
+            ],
+        }
+        coverage_inputs = [("whole_recording_context", context.data_coverage, context.measurement_status)]
+    elif context.selected_segment:
+        scope = {
+            "kind": "segment",
+            "start": context.selected_segment["start"],
+            "end": context.selected_segment["end"],
+        }
+        coverage_inputs = [
+            (
+                "selected_segment",
+                context.selected_segment.get("data_coverage"),
+                context.selected_segment.get("measurement_status", {}),
+            )
+        ]
+    elif context.selected_beat:
+        scope = {"kind": "beat", "beat_index": context.selected_beat.index}
+        coverage_inputs = [("whole_recording_context", context.data_coverage, context.measurement_status)]
+    else:
+        scope = {"kind": "whole_recording"}
+        coverage_inputs = [("whole_recording", context.data_coverage, context.measurement_status)]
+
+    coverage_summaries = []
+    for label, coverage_data, statuses in coverage_inputs:
+        coverage_data = (
+            coverage_data.model_dump(mode="json")
+            if hasattr(coverage_data, "model_dump")
+            else (coverage_data or {})
+        )
+        status_values = {
+            key: value.model_dump(mode="json") if hasattr(value, "model_dump") else value
+            for key, value in (statuses or {}).items()
+        }
+        coverage_summaries.append(
+            {
+                "scope": label,
+                "provenance": coverage_data.get("provenance", "unknown"),
+                "analysis_eligible_fraction": coverage_data.get("analysis_eligible_fraction"),
+                "excluded_duration": coverage_data.get("excluded_duration"),
+                "measurement_status": status_values,
+            }
+        )
+
+    uses_chat_adapter = adapter == "OpenAICompatibleProvider"
+    return AssistantEvidenceProvenance(
+        schema_version=1,
+        recording_revision=context.revision,
+        measurement_schema_version=2,
+        scope=scope,
+        context_sha256=hashlib.sha256(canonical_context.encode("utf-8")).hexdigest(),
+        context_storage="hash_only",
+        replayability="requires_revision_and_matching_context_builder",
+        coverage_summaries=coverage_summaries,
+        provider=result.provider,
+        adapter=adapter,
+        model=settings.ai_model if uses_chat_adapter else None,
+        system_prompt_sha256=(
+            hashlib.sha256(SYSTEM_PROMPT.encode("utf-8")).hexdigest() if uses_chat_adapter else None
+        ),
+        model_response_received=uses_chat_adapter and result.provider == settings.ai_provider,
+        created_at=created_at,
+    )
 
 
 @asynccontextmanager
@@ -658,9 +758,12 @@ async def assistant(record_id: str, payload: AssistantRequest, request: Request)
             provider="safety",
             context=context,
         )
+        selected_adapter = "SafetyResponse"
     else:
+        selected_provider = provider(payload.demo_mode)
+        selected_adapter = type(selected_provider).__name__
         try:
-            result = await provider(payload.demo_mode).answer(payload.message, context, history)
+            result = await selected_provider.answer(payload.message, context, history)
         except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
             # Never expose provider credentials, upstream response bodies, or internal endpoints.
             result = AssistantResponse(
@@ -669,6 +772,8 @@ async def assistant(record_id: str, payload: AssistantRequest, request: Request)
                 limitations=["External AI response unavailable."],
                 context=context,
             )
+    created_at = utcnow()
+    result.evidence_provenance = assistant_evidence_provenance(context, result, selected_adapter, created_at)
     with database() as db:
         row = owned(db, record_id, request.state.owner)
         if row.revision != context.revision:
@@ -692,7 +797,7 @@ async def assistant(record_id: str, payload: AssistantRequest, request: Request)
                 "message": payload.message,
                 "response": result.model_dump(exclude={"context"}),
                 "references": refs,
-                "created_at": utcnow(),
+                "created_at": created_at,
             },
         ][-100:]
     return result

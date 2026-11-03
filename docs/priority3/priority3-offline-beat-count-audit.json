@@ -1,0 +1,39 @@
+{
+  "schema": "ecg-insight-priority3-offline-beat-count-audit-v1",
+  "result": "PASS",
+  "formatter": "backend/app/ai/providers.py::qualified_beat_count_text",
+  "scenarios": [
+    {
+      "state": "qualified positive",
+      "result": "PASS",
+      "test": "test_demo_selection_does_not_leak_whole_record_values"
+    },
+    {
+      "state": "qualified zero",
+      "result": "PASS",
+      "test": "test_demo_qualified_zero_and_partial_beat_counts_are_explicit"
+    },
+    {
+      "state": "null/unavailable with reason codes",
+      "result": "PASS",
+      "test": "test_demo_unavailable_segment_beats_are_not_rendered_as_none",
+      "frozen_response": "Measured facts\nFrom 22.00 to 27.00 s, Selected region qualified beat count is unavailable because its validity provenance is unknown. Beat-count reason codes: legacy_validity_unknown, span_processing_unavailable, no_analyzable_span. Selected region coverage fraction is unknown. Mean HR is not available; mean RR is not available; RR standard deviation is not available . Selected region Data coverage: unknown; excluded duration 4.964 s. Selected region mean RR measurement status: unavailable. Selected region mean RR reason codes: legacy_validity_unknown, span_processing_unavailable, insufficient_qualified_peaks.\n\nAlgorithmic observations\n0 events overlap this region.\n\nInterpretation\nThe measurements and events above refer to this region. Coverage describes data availability, not ECG quality.\n\nUncertainty\nSignal-processing findings cannot determine a medical cause. QRS/P/Q/S/T landmarks are not reliably detected."
+    },
+    {
+      "state": "partial coverage/count",
+      "result": "PASS",
+      "test": "test_demo_qualified_zero_and_partial_beat_counts_are_explicit"
+    },
+    {
+      "state": "unknown legacy provenance",
+      "result": "PASS",
+      "test": "test_demo_unknown_legacy_beat_provenance_does_not_claim_count"
+    },
+    {
+      "state": "A/B comparison attribution",
+      "result": "PASS",
+      "frozen_acceptance": "19/19 passed"
+    }
+  ],
+  "detector_or_measurement_logic_changed": false
+}

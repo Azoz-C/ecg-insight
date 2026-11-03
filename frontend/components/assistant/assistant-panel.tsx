@@ -200,36 +200,77 @@ export function AssistantPanel({
         )}
         {turns.map((turn, i) => (
           <article className="chat-turn" key={i}>
-            <div className="chat-question">{turn.message}</div>
+            {turn.message ? (
+              <div className="chat-question">{turn.message}</div>
+            ) : turn.role === 'user' && turn.content ? (
+              <div className="chat-question">{turn.content}</div>
+            ) : null}
             <div className="chat-meta">
-              <Sparkles
-                size={11}
-                style={{ display: 'inline', marginRight: 5 }}
-              />
-              {turn.response.provider === 'demo'
-                ? 'DETERMINISTIC DEMO · NO LLM'
-                : turn.response.provider === 'none'
-                  ? 'AI NOT CONFIGURED'
-                  : 'ECG ASSISTANT'}
+              {turn.response ? (
+                <>
+                  <Sparkles
+                    size={11}
+                    style={{ display: 'inline', marginRight: 5 }}
+                  />
+                  {turn.response.provider === 'demo'
+                    ? 'DETERMINISTIC DEMO · NO LLM'
+                    : turn.response.provider === 'none'
+                      ? 'AI NOT CONFIGURED'
+                      : 'ECG ASSISTANT'}
+                </>
+              ) : (
+                'LEGACY HISTORY · EVIDENCE PROVENANCE UNKNOWN'
+              )}
               {turn.references?.revision &&
               turn.references.revision !== recording.analysis.revision
                 ? ' · PREVIOUS ANALYSIS'
                 : ''}
             </div>
-            <div className="chat-answer">{turn.response.answer}</div>
+            {turn.response ? (
+              <div className="chat-answer">{turn.response.answer}</div>
+            ) : turn.role === 'assistant' && turn.content ? (
+              <div className="chat-answer">{turn.content}</div>
+            ) : null}
             <div className="chat-links">
-              {turn.response.referenced_regions.map((r, j) => (
+              {(turn.response?.referenced_regions ?? []).map((r, j) => (
                 <button key={j} onClick={() => onRegion(r)}>
                   {r.label} ↗
                 </button>
               ))}
-              {turn.response.referenced_beats.map((n) => (
+              {(turn.response?.referenced_beats ?? []).map((n) => (
                 <button key={n} onClick={() => onBeat(n)}>
                   Beat {n} ↗
                 </button>
               ))}
             </div>
-            {turn.response.context && (
+            {turn.response?.evidence_provenance ? (
+              <details className="context-details">
+                <summary>Evidence provenance</summary>
+                <p>
+                  Revision {turn.response.evidence_provenance.recording_revision};{' '}
+                  {turn.response.evidence_provenance.scope.kind as string}. The context is
+                  represented by a SHA-256 fingerprint; the evidence snapshot is not stored.
+                </p>
+                <p>
+                  Adapter: {turn.response.evidence_provenance.adapter}; provider:{' '}
+                  {turn.response.evidence_provenance.provider}; model:{' '}
+                  {turn.response.evidence_provenance.model ?? 'not applicable'}.
+                  {turn.response.evidence_provenance.system_prompt_sha256
+                    ? ` System prompt SHA-256: ${turn.response.evidence_provenance.system_prompt_sha256}.`
+                    : ''}
+                </p>
+                <p>
+                  Rebuilding requires the same saved analysis revision and context builder. This
+                  fingerprint alone cannot replay the evidence.
+                </p>
+                <pre>
+                  {JSON.stringify(turn.response.evidence_provenance, null, 2)}
+                </pre>
+              </details>
+            ) : turn.response ? (
+              <p className="muted">Evidence provenance unknown for this saved response.</p>
+            ) : null}
+            {turn.response?.context && (
               <details className="context-details">
                 <summary>View measured context</summary>
                 <pre>{JSON.stringify(turn.response.context, null, 2)}</pre>

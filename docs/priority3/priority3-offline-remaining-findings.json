@@ -1,0 +1,25 @@
+{
+  "schema": "ecg-insight-priority3-offline-remaining-findings-v1",
+  "classification": "OFFLINE_ASSISTANT_IMPROVEMENTS PARTIALLY QUALIFIED",
+  "resolved": [
+    {
+      "id": "P3-SOFT-01",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "P3-SOFT-02",
+      "status": "RESOLVED"
+    }
+  ],
+  "partially_resolved": [
+    {
+      "id": "P3-SOFT-03",
+      "status": "TRACEABILITY_IMPROVED_FULL_REPLAY_UNRESOLVED",
+      "limitation": "Only a canonical context fingerprint and bounded provenance are stored; full evidence snapshots are not retained, so exact historic replay remains unavailable from the response alone."
+    }
+  ],
+  "deferred": [
+    "Real GPT-6 Luna stochastic Phase 3 remains pending.",
+    "The latest provider completion observed before this offline task was HTTP 429 insufficient_quota / credit_balance_exhausted; the latest stored Phase 3A freeze retains its historical authentication-failure classification."
+  ]
+}

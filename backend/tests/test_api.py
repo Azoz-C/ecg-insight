@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 
@@ -132,6 +133,26 @@ def test_regions_context_followup_and_no_ai_fallback(client):
     saved = client.get(f"/api/ecg/{rid}/conversation").json()
     assert saved[-1]["references"]["recording_id"] == rid
     assert saved[-1]["references"]["revision"] == record["analysis"]["revision"]
+    provenance = saved[-1]["response"]["evidence_provenance"]
+    assert provenance["schema_version"] == 1
+    assert provenance["recording_revision"] == record["analysis"]["revision"]
+    assert provenance["measurement_schema_version"] == 2
+    assert provenance["scope"] == {"kind": "beat_comparison", "beat_indices": [32, 31]}
+    assert len(provenance["context_sha256"]) == 64
+    assert provenance["context_storage"] == "hash_only"
+    assert provenance["replayability"] == "requires_revision_and_matching_context_builder"
+    assert provenance["adapter"] == "DemoProvider"
+    assert provenance["model"] is None
+    assert "context" not in saved[-1]["response"]
+    assert first["evidence_provenance"]["created_at"] == saved[-2]["created_at"]
+    canonical_context = json.dumps(
+        first["context"], sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+    )
+    assert saved[-2]["response"]["evidence_provenance"]["context_sha256"] == hashlib.sha256(
+        canonical_context.encode("utf-8")
+    ).hexdigest()
+    assert "OPENAI_API_KEY" not in json.dumps(saved)
+    assert "Authorization" not in json.dumps(saved)
     assert client.get(f"/api/ecg/{rid}").json()["regions"]["selected"] == selection
     assert client.post(f"/api/ecg/{rid}/segment/analyze", json={"start": 59, "end": 90}).status_code == 422
 

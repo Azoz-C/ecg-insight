@@ -592,21 +592,37 @@ function Findings({
       {turns.length ? (
         turns.map((t, i) => (
           <article key={i} style={{ marginTop: 20 }}>
-            <div className="chat-question">{t.message}</div>
+            {t.message ? (
+              <div className="chat-question">{t.message}</div>
+            ) : t.role === 'user' && t.content ? (
+              <div className="chat-question">{t.content}</div>
+            ) : null}
             <p className="chat-meta">
-              {t.response.provider} ·{' '}
+              {t.response?.provider ?? 'Legacy history · provenance unknown'} ·{' '}
               {t.references?.revision === recording.analysis.revision
                 ? 'Current analysis'
                 : 'Previous analysis'}
             </p>
-            <div className="chat-answer">{t.response.answer}</div>
+            {t.response ? (
+              <div className="chat-answer">{t.response.answer}</div>
+            ) : t.role === 'assistant' && t.content ? (
+              <div className="chat-answer">{t.content}</div>
+            ) : null}
+            {t.response?.evidence_provenance ? (
+              <p className="muted">
+                Evidence fingerprint {t.response.evidence_provenance.context_sha256.slice(0, 12)} ·
+                hash only
+              </p>
+            ) : t.response ? (
+              <p className="muted">Evidence provenance unknown for this saved response.</p>
+            ) : null}
             <div className="chat-links">
-              {t.response.referenced_regions.map((r, j) => (
+              {(t.response?.referenced_regions ?? []).map((r, j) => (
                 <button key={j} onClick={() => onRegion(r)}>
                   {r.label} ↗
                 </button>
               ))}
-              {t.response.referenced_beats.map((n) => (
+              {(t.response?.referenced_beats ?? []).map((n) => (
                 <button key={n} onClick={() => onBeat(n)}>
                   Beat {n} ↗
                 </button>

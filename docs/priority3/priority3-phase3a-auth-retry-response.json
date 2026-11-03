@@ -1,0 +1,22 @@
+{
+  "adapter_response_parsing_succeeded": false,
+  "application_provider": "error",
+  "application_route_http_status": 200,
+  "classification": "LLM_AUTHENTICATION_FAILED",
+  "external_request_count": 1,
+  "finish_reason": null,
+  "latency_ms": 445.832,
+  "provider_error_code": "invalid_api_key",
+  "provider_error_type": "invalid_request_error",
+  "provider_http_status": 401,
+  "provider_request_id": "req_42f9b3b199974e9cbe15f6985a24f9c6",
+  "provider_response_received": true,
+  "provider_response_shape_valid": null,
+  "recorded_utc": "2026-11-02T23:17:38.231311Z",
+  "response_text": null,
+  "response_text_recorded": false,
+  "route_exception_class": null,
+  "sanitized_provider_error_message": "Provider rejected the supplied credential (invalid_api_key).",
+  "schema": "ecg-insight-priority3a-auth-retry-response-v1",
+  "usage": null
+}

@@ -427,6 +427,25 @@ class AssistantContext(Model):
     context_limits: str
 
 
+class AssistantEvidenceProvenance(Model):
+    schema_version: Literal[1] = 1
+    recording_revision: str
+    measurement_schema_version: Literal[2] = 2
+    scope: dict[str, Any]
+    context_sha256: str
+    context_storage: Literal["hash_only"] = "hash_only"
+    replayability: Literal["requires_revision_and_matching_context_builder"] = (
+        "requires_revision_and_matching_context_builder"
+    )
+    coverage_summaries: list[dict[str, Any]] = []
+    provider: str
+    adapter: str
+    model: str | None = None
+    system_prompt_sha256: str | None = None
+    model_response_received: bool = False
+    created_at: str
+
+
 class AssistantResponse(Model):
     answer: str
     confidence: str = "limited"
@@ -435,3 +454,4 @@ class AssistantResponse(Model):
     limitations: list[str] = []
     provider: str
     context: AssistantContext | None = None
+    evidence_provenance: AssistantEvidenceProvenance | None = None

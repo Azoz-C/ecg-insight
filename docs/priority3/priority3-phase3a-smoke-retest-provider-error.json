@@ -1,0 +1,21 @@
+{
+  "adapter": "OpenAICompatibleProvider",
+  "adapter_exception_class": "httpx.HTTPStatusError",
+  "classification": "LLM_AUTHENTICATION_FAILED",
+  "cleanup_error_separate": false,
+  "credential_or_authorization_header_recorded": false,
+  "external_request_count": 1,
+  "http_status": 401,
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "provider_error_code": "invalid_api_key",
+  "provider_error_type": "invalid_request_error",
+  "provider_request_id": "req_21f6e546970041f297c1c2c467cf849d",
+  "recorded_utc": "2026-11-02T23:00:16.311429Z",
+  "request_attempted": true,
+  "response_parsing_started": true,
+  "response_received": true,
+  "sanitized_endpoint": "https://api.openai.com/v1/chat/completions",
+  "sanitized_provider_message": "Provider rejected the supplied credential (invalid_api_key).",
+  "schema": "ecg-insight-priority3-phase3a-smoke-retest-provider-error-v1"
+}

@@ -1,0 +1,117 @@
+{
+  "schema": "ecg-insight-priority3-offline-code-change-audit-v1",
+  "captured_utc": "2026-11-03T00:43:08.200119Z",
+  "starting_freeze_id": "P3-OFFLINE-START-20261103T001129Z",
+  "production_files_changed": [
+    "backend/app/ai/providers.py",
+    "backend/app/main.py",
+    "backend/app/models.py"
+  ],
+  "production_scope": "deterministic wording and optional response/history provenance only; no provider runtime or ECG science changes",
+  "frontend_history_surfaces": [
+    "frontend/components/assistant/assistant-panel.tsx",
+    "frontend/components/ecg/analysis-tabs.tsx",
+    "frontend/components/report.tsx",
+    "frontend/types/ecg.ts"
+  ],
+  "tests_changed": [
+    "backend/tests/test_provider.py",
+    "backend/tests/test_api.py",
+    "backend/tests/test_priority2r_phase3.py",
+    "frontend/tests/workspace.spec.ts"
+  ],
+  "legacy_guard_adjustment": "The old Priority 2R hash guard now exempts only the authorized Priority #3 assistant/history files; the independent start-to-final source audit covers those paths and all scientific sources remain hash-checked.",
+  "offline_tool_created": [
+    "backend/research/priority3/offline_improvements.py"
+  ],
+  "root_env_modified": false,
+  "credential_value_read_or_recorded": false,
+  "offline_test_processes_forced_to_ai_provider_none": true,
+  "external_llm_request_count": 0,
+  "source_changes": [
+    {
+      "path": "backend/app/ai/providers.py",
+      "change_type": "modified",
+      "start_sha256": "81c8da75d4d11f4ab6c30e6f0257e1a4b04a07d22bf74c717ad2e0379e868eac",
+      "final_sha256": "e4e1b53a6023afdebb05298c9f194143b030acba965f641901c6a258d1ab9a12",
+      "matches_start": false
+    },
+    {
+      "path": "backend/app/main.py",
+      "change_type": "modified",
+      "start_sha256": "b765a6ff1f5c86c32166580e752933e20e31c8f5ea04b08e6dfbdb211de6afb1",
+      "final_sha256": "331b82ba7b1dccf85c272ef1777de2dcf93f233a33d532a90c201b76ed41c6d6",
+      "matches_start": false
+    },
+    {
+      "path": "backend/app/models.py",
+      "change_type": "modified",
+      "start_sha256": "744440af6cc6dbe5aa74c3a386204dbf69462b6a05eafadefe1163918902ece1",
+      "final_sha256": "ce1861d9603cfbd34b7a1a90a94cd77251f77255e03bd19641d7db79e89096ad",
+      "matches_start": false
+    },
+    {
+      "path": "backend/tests/test_api.py",
+      "change_type": "modified",
+      "start_sha256": "925e540444d83ad20293542e58d7f0b018e84b95be4276007ec9a5377f63b562",
+      "final_sha256": "6f8e39036af3f10b04799f0a5cee47576d6f114245d0bde7b204f5f91f4d0473",
+      "matches_start": false
+    },
+    {
+      "path": "backend/tests/test_provider.py",
+      "change_type": "modified",
+      "start_sha256": "0a218e01d32adc3e44fd433dfe51eb997ce05df5889804f8e4af598cb2e49f30",
+      "final_sha256": "2bc24d7d1a63edc84c5d53af0804e85cae5af36e7a6e087e7802aa7cb6a36eb7",
+      "matches_start": false
+    },
+    {
+      "path": "backend/tests/test_priority2r_phase3.py",
+      "change_type": "modified",
+      "start_sha256": "92458e7b98d769eef286238d547a890d2ea56d68abef51dc2ce40ae39df8adf2",
+      "final_sha256": "77f047b651c239e208175b81700975f1dad8f988af181217b010f26f1cfc5f6e",
+      "matches_start": false
+    },
+    {
+      "path": "frontend/components/assistant/assistant-panel.tsx",
+      "change_type": "modified",
+      "start_sha256": "c6e7b9308730d67e5610f87649a66c07e9731ae4587dbdfa92cf62a56e659b97",
+      "final_sha256": "6009ece369ce7cbb776c37b8cd1f599f40e4ecf4db689ea4659005af5569b2ec",
+      "matches_start": false
+    },
+    {
+      "path": "frontend/components/ecg/analysis-tabs.tsx",
+      "change_type": "modified",
+      "start_sha256": "e0161e0b3b397aeec560a9bca84b1e8b5afd04d3514d0c810f3101a84e0270e4",
+      "final_sha256": "924f5c6e40dffb7d6103d4e5870c1a5189a932b47da2d1b193cd1805954bf662",
+      "matches_start": false
+    },
+    {
+      "path": "frontend/components/report.tsx",
+      "change_type": "modified",
+      "start_sha256": "e22806c7d3815ef04fd0780195affd35eb2603daaf21138e4b4f94d42b3953f3",
+      "final_sha256": "184a28378d04b9d33cdd21fc78af94a133661c8d2c7a802e55720953575093ba",
+      "matches_start": false
+    },
+    {
+      "path": "frontend/tests/workspace.spec.ts",
+      "change_type": "modified",
+      "start_sha256": "1b0204f6a981318422ae8ae7ee7f67ecabb9ca54fa58829310f6c83187c80104",
+      "final_sha256": "e09b8d1637b2bf6f225a13f01e31ce15621f5eff404d9f4d1400c81e159722fe",
+      "matches_start": false
+    },
+    {
+      "path": "frontend/types/ecg.ts",
+      "change_type": "modified",
+      "start_sha256": "479d4d558c9551d277565ad34237460f78229b1887907361b505209fc8754521",
+      "final_sha256": "78504abcbbfb2be8cda57a51c6ff15cdf4eac6903a9d82cdf94dce9d19a3e60b",
+      "matches_start": false
+    },
+    {
+      "path": "backend/research/priority3/offline_improvements.py",
+      "change_type": "created",
+      "start_sha256": null,
+      "final_sha256": "96a70204e4ef862052b4424d1c94c9a5bf088567fb0f2c115ecad22cc706df31",
+      "offline_only": true
+    }
+  ]
+}

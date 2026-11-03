@@ -155,6 +155,9 @@ test('complete demo, plot selection, filtering, beat explorer, assistant fallbac
     'Measured facts',
   );
   await expect(
+    page.getByText('Evidence provenance', { exact: true }).last(),
+  ).toBeVisible();
+  await expect(
     page
       .locator('.chat-links')
       .last()
@@ -206,6 +209,32 @@ test('complete demo, plot selection, filtering, beat explorer, assistant fallbac
     path: 'test-results/report-print.png',
     fullPage: true,
   });
+  expect(errors).toEqual([]);
+});
+
+test('legacy assistant history without provenance remains readable', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  const record = await loadDemo(page);
+  await page.route(`**/api/ecg/${record.id}/conversation`, (route) =>
+    route.fulfill({
+      json: [
+        {
+          role: 'assistant',
+          content: 'Historical response with no retained evidence provenance.',
+        },
+      ],
+    }),
+  );
+  await page.reload();
+  await expect(page.locator('.chat-meta')).toContainText(
+    'LEGACY HISTORY · EVIDENCE PROVENANCE UNKNOWN',
+  );
+  await expect(page.locator('.chat-answer')).toContainText(
+    'Historical response with no retained evidence provenance.',
+  );
   expect(errors).toEqual([]);
 });
 

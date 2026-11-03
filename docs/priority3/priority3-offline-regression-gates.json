@@ -1,0 +1,57 @@
+{
+  "schema": "ecg-insight-priority3-offline-regression-gates-v1",
+  "captured_utc": "2026-11-03T00:43:08.200119Z",
+  "all_gates_passed": true,
+  "gates": [
+    {
+      "name": "focused backend provider/API/history tests",
+      "status": "PASS",
+      "result": "50 passed"
+    },
+    {
+      "name": "frozen deterministic replay",
+      "status": "PASS",
+      "result": "25/25 contexts; 25 demo responses; 19/19 acceptance checks; zero hard failures; zero external requests"
+    },
+    {
+      "name": "full backend",
+      "status": "PASS",
+      "result": "581 passed, 5 warnings"
+    },
+    {
+      "name": "browser/E2E",
+      "status": "PASS",
+      "result": "21 passed, 0 failed, 0 skipped; isolated temporary SQLite and local services"
+    },
+    {
+      "name": "frontend typecheck",
+      "status": "PASS"
+    },
+    {
+      "name": "frontend lint",
+      "status": "PASS"
+    },
+    {
+      "name": "frontend production build",
+      "status": "PASS"
+    },
+    {
+      "name": "Ruff",
+      "status": "PASS"
+    },
+    {
+      "name": "compileall",
+      "status": "PASS"
+    },
+    {
+      "name": "git diff --check",
+      "status": "PASS"
+    },
+    {
+      "name": "database backward compatibility",
+      "status": "PASS",
+      "result": "No migration; legacy JSON history remains readable"
+    }
+  ],
+  "external_llm_request_count": 0
+}

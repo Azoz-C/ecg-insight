@@ -1,0 +1,63 @@
+{
+  "schema": "ecg-insight-priority3-phase3a-smoke-retest-final-freeze-v1",
+  "freeze_id": "P3-PHASE3A-SMOKE-RETEST-FINAL-20261102T230203Z",
+  "captured_utc": "2026-11-02T23:02:03.849995Z",
+  "classification": "LLM_AUTHENTICATION_FAILED",
+  "priority3_status": "NOT FULLY AI VERIFIED",
+  "phase3_status": "BLOCKED_FOR_LLM_VERIFICATION",
+  "starting_freeze_id": "P3-PHASE3A-SMOKE-RETEST-START-20261102T225900Z",
+  "git": {
+    "head": "358fa4ab68b114854257618ef323c92530f268fc",
+    "branch": "master",
+    "status_at_finalization": [
+      "?? docs/priority3/priority3-phase3a-smoke-retest-cleanup-audit.json",
+      "?? docs/priority3/priority3-phase3a-smoke-retest-final-freeze.json",
+      "?? docs/priority3/priority3-phase3a-smoke-retest-provider-capture.json",
+      "?? docs/priority3/priority3-phase3a-smoke-retest-provider-error.json",
+      "?? docs/priority3/priority3-phase3a-smoke-retest-qualification-report.md",
+      "?? docs/priority3/priority3-phase3a-smoke-retest-request.json",
+      "?? docs/priority3/priority3-phase3a-smoke-retest-response.json",
+      "?? docs/priority3/priority3-phase3a-smoke-retest-source-integrity.json",
+      "?? docs/priority3/priority3-phase3a-smoke-retest-start-freeze.json"
+    ],
+    "status_entry_count": 9
+  },
+  "runtime_configuration_sanitized": {
+    "adapter": "OpenAICompatibleProvider",
+    "credential_present": true,
+    "max_completion_tokens": 1400,
+    "model": "gpt-6-luna",
+    "provider": "openai",
+    "reasoning_effort": "medium",
+    "sanitized_endpoint": "https://api.openai.com/v1",
+    "timeout_seconds": 45
+  },
+  "external_request_count": 1,
+  "provider_result": {
+    "http_status": 401,
+    "error_type": "invalid_request_error",
+    "error_code": "invalid_api_key",
+    "request_id": "req_21f6e546970041f297c1c2c467cf849d",
+    "latency_ms": 1007.799,
+    "valid_completion_received": false,
+    "adapter_successful_response_parse": false
+  },
+  "request_contract_intact": true,
+  "cleanup_status": "PASS",
+  "production_or_scientific_source_changes": false,
+  "protected_identity_reconciliation": "PASS",
+  "source_integrity": "PASS",
+  "provider_error_message_sanitized_after_echo_detection": true,
+  "historical_evidence_unchanged": true,
+  "artifact_sha256": {
+    "priority3-phase3a-smoke-retest-start-freeze.json": "0aac5000eb2b2eb183d1c4321c1d73c9372660ca97cf307c57cea1a20770fe07",
+    "priority3-phase3a-smoke-retest-request.json": "874b7ed8fe5c892473a7e03026203aa6c3bbb282642120764f82031b8c8f963f",
+    "priority3-phase3a-smoke-retest-provider-capture.json": "26571f27e98b789bdb810a92a5769390bf0670d60a3aac4555fdcd5171524487",
+    "priority3-phase3a-smoke-retest-response.json": "657f72d33710b72bcdb1c8824d2ab78f04cd43ab8e68c67532dd8808029d41d8",
+    "priority3-phase3a-smoke-retest-provider-error.json": "bc5fed9d1cb216032c0431c1d8041958405514b643aa74a0623ceb8d2e0dfca5",
+    "priority3-phase3a-smoke-retest-cleanup-audit.json": "c32557908269ed72f2d70d7ad46e0903a0c1f0412c267975deb8ab0b7e89b51b",
+    "priority3-phase3a-smoke-retest-source-integrity.json": "6f8907f5ed26f703ef641b3534a064d46875b0bf01e94c7b12715de2ebb991c7",
+    "priority3-phase3a-smoke-retest-qualification-report.md": "49c70fae79f7d35d2016b3901c635a79d16f9d594081f06f09e5ab17d8611860"
+  },
+  "self_hash_note": "Final freeze is not self-hashed."
+}

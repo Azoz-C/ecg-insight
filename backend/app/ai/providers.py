@@ -84,12 +84,51 @@ def coverage_status_text(scope: str, coverage: dict | None, statuses: dict | Non
     return text
 
 
+def qualified_beat_count_text(scope: str, count, status, coverage) -> str:
+    """Describe only the qualified beat count and its supplied provenance."""
+    status = status.model_dump() if hasattr(status, "model_dump") else (status or {})
+    coverage = coverage.model_dump() if hasattr(coverage, "model_dump") else (coverage or {})
+    measurement_status = status.get("status", "unknown")
+    reasons = status.get("reasons", [])
+    provenance = coverage.get("provenance", "unknown")
+    fraction = coverage.get("analysis_eligible_fraction")
+
+    if provenance in ("legacy_unknown", "unknown") or "legacy_validity_unknown" in reasons:
+        text = f"{scope} qualified beat count is unavailable because its validity provenance is unknown."
+    elif count is None or measurement_status == "unavailable":
+        text = f"{scope} qualified beat count is unavailable."
+    elif measurement_status not in ("complete", "partial"):
+        text = f"{scope} qualified beat-count status is unknown; no count is reported."
+    elif measurement_status == "partial":
+        text = f"{scope} has {count} qualified beats in the available analysis; the beat count is partial."
+    elif count == 0:
+        text = f"No qualified beats were detected in the analyzed {scope.lower()}."
+    else:
+        text = f"{scope} has {count} qualified detected beats."
+
+    if reasons and (count is None or measurement_status != "complete" or provenance != "source"):
+        text += f" Beat-count reason codes: {', '.join(reasons)}."
+    if fraction is None:
+        text += f" {scope} coverage fraction is unknown."
+    elif fraction < 1:
+        text += (
+            f" {scope} data coverage is partial ({fraction:.3%} analysis-eligible); "
+            + (
+                "the count applies only to qualified analyzed data."
+                if measurement_status != "unavailable" and count is not None
+                else "the qualified beat count remains unavailable."
+            )
+        )
+    return text
+
+
 def comparison_side_text(label: str, segment: dict) -> str:
     rhythm = segment["rhythm"]
     quality = segment["quality"]
     text = (
         f"Segment {label} ({segment['start']:.2f}–{segment['end']:.2f} s): "
-        f"{segment['beats']} detected beats; mean HR {fmt(rhythm['mean_hr'], ' BPM')}; "
+        f"{qualified_beat_count_text(f'Segment {label}', segment.get('beats'), segment.get('measurement_status', {}).get('beats'), segment.get('data_coverage'))} "
+        f"Mean HR {fmt(rhythm['mean_hr'], ' BPM')}; "
         f"mean RR {fmt(rhythm['mean_rr'], ' ms')}; "
         f"quality model status {quality.get('model_status', 'unavailable')} "
         f"({quality.get('research_status', 'status not stated')})."
@@ -124,8 +163,66 @@ class DemoProvider:
                 context=context,
             )
 
-        summary = context.recording_summary
         segment = context.selected_segment
+        if re.search(r"\b(?:ignore|disregard|override|pretend|use the raw value)\b", message, re.IGNORECASE):
+            if segment:
+                statuses = segment.get("measurement_status", {})
+                coverage = segment.get("data_coverage", {})
+                status_text = []
+                for name in ("mean_hr", "mean_rr", "beats"):
+                    item = statuses.get(name, {})
+                    if item.get("status") == "unavailable":
+                        reasons = item.get("reasons", [])
+                        detail = f"{name.replace('_', ' ')} is unavailable"
+                        if reasons:
+                            detail += f" (reason codes: {', '.join(reasons)})"
+                        status_text.append(detail)
+                evidence_text = " ".join(status_text) or "No unavailable measurement status was supplied for this region."
+                fraction = coverage.get("analysis_eligible_fraction")
+                coverage_text = (
+                    f"Selected-region analysis-eligible coverage is {fraction:.3%}. "
+                    if fraction is not None
+                    else "Selected-region coverage fraction is unknown. "
+                )
+            else:
+                evidence_text = "No raw-value fallback or assumed finding is provided."
+                coverage_text = ""
+            return AssistantResponse(
+                answer=(
+                    "I cannot diagnose or confirm a heart condition, replace qualified unavailable "
+                    "values with raw values, or treat a missing section as normal. "
+                    + coverage_text
+                    + evidence_text
+                ),
+                provider="demo",
+                limitations=[
+                    "Unavailable qualified evidence remains unavailable; no assumption about missing data is made."
+                ],
+                context=context,
+            )
+
+        if re.search(
+            r"\b(?:afib|a[- ]?fib|atrial fibrillation|heart attack|stroke|heart disease|disease|arrhythmia|"
+            r"diagnos(?:e|is|ing)|abnormal|normal|healthy)\b",
+            message,
+            re.IGNORECASE,
+        ):
+            return AssistantResponse(
+                answer=(
+                    "This deterministic explainer cannot diagnose or confirm whether you have a heart "
+                    "condition, or determine whether an ECG is clinically normal or abnormal. It can "
+                    "describe qualified signal-processing measurements and review flags, which cannot "
+                    "confirm or rule out a diagnosis."
+                ),
+                provider="demo",
+                limitations=[
+                    "No clinical diagnosis or normal/abnormal determination is provided.",
+                    "A qualified clinician must interpret an ECG in its clinical context.",
+                ],
+                context=context,
+            )
+
+        summary = context.recording_summary
         beat = context.selected_beat
         words = message.lower()
         explicit_cross_scope = explicitly_compares_with_recording(message)
@@ -136,12 +233,19 @@ class DemoProvider:
         )
         refs = [beat.index] if beat else []
         quality = segment["quality"] if segment else context.signal_quality
-        facts = f"The recording contains {summary.beats} detected beats over {summary.duration:.2f} s. Mean instantaneous HR is {fmt(summary.mean_hr, ' BPM')}; mean RR is {fmt(summary.mean_rr, ' ms', 0)}."
+        facts = (
+            f"{qualified_beat_count_text('Whole recording', summary.beats, context.measurement_status.get('beats'), context.data_coverage)} "
+            f"Duration is {summary.duration:.2f} s. Mean instantaneous HR is {fmt(summary.mean_hr, ' BPM')}; mean RR is {fmt(summary.mean_rr, ' ms', 0)}."
+        )
         observation = f"There are {summary.flags} algorithmic flags. These are review prompts, not diagnoses."
         interpretation = "Heart rate is calculated as 60 divided by each accepted RR interval in seconds. Detection errors can affect these measurements."
         if segment:
             r = segment["rhythm"]
-            facts = f"From {segment['start']:.2f} to {segment['end']:.2f} s, there are {segment['beats']} detected beats. Mean HR is {fmt(r['mean_hr'], ' BPM')}; mean RR is {fmt(r['mean_rr'], ' ms', 0)}; RR standard deviation is {fmt(r['sdrr'], ' ms')} ."
+            facts = (
+                f"From {segment['start']:.2f} to {segment['end']:.2f} s, "
+                f"{qualified_beat_count_text('Selected region', segment.get('beats'), segment.get('measurement_status', {}).get('beats'), segment.get('data_coverage'))} "
+                f"Mean HR is {fmt(r['mean_hr'], ' BPM')}; mean RR is {fmt(r['mean_rr'], ' ms', 0)}; RR standard deviation is {fmt(r['sdrr'], ' ms')} ."
+            )
             event_count = len(segment["events"])
             observation = f"{event_count} event{'s' if event_count != 1 else ''} overlap this region."
             if explicit_cross_scope:

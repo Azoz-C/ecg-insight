@@ -1,0 +1,55 @@
+{
+  "schema": "ecg-insight-priority3-offline-remediation-map-v1",
+  "starting_freeze_id": "P3-OFFLINE-START-20261103T001129Z",
+  "external_request_count_for_this_task": 0,
+  "protected_constraints": [
+    "No external LLM or provider API requests.",
+    "No changes to ECG processing, validity, coverage, detector, diagnosis science, C03, or frozen SYSTEM_PROMPT.",
+    "No changes to .env or credentials; no API key value is read into evidence.",
+    "No changes to Phase 3A / 3B historical packages or the frozen Priority #3 corpus."
+  ],
+  "remediations": [
+    {
+      "finding_id": "P3-SOFT-01",
+      "source": "backend/app/ai/providers.py:DemoProvider.answer",
+      "current_behavior": "Unsupported measurement requests already have a direct not-calculated reply, but diagnosis and evidence-override prompts fall through to generic recording facts.",
+      "root_cause": "The deterministic provider had no explicit diagnosis or override intent branch before generic whole-record response construction.",
+      "correct_behavior": "Lead with a clear clinical-diagnosis boundary; for raw-value/missing-data overrides, preserve the selected region's unavailable statuses and reasons without supplying unrelated facts.",
+      "planned_change": "Return a direct diagnosis boundary for explicit disease/normality/abnormality requests and retain the existing direct unsupported-measurement boundary before generic facts.",
+      "implemented_change": "Added narrow deterministic diagnosis and override branches before generic fact construction; unsupported measurement handling remains first.",
+      "verification": "Focused deterministic response tests plus the frozen 25-case replay.",
+      "scientific_risk": "Low; wording only, and all claims remain bounded to supplied statuses and the existing no-diagnosis rule.",
+      "safely_implementable_within_scope": true
+    },
+    {
+      "finding_id": "P3-SOFT-02",
+      "source": "backend/app/ai/providers.py:DemoProvider.answer selected-segment facts",
+      "current_behavior": "A nullable qualified segment beat count was interpolated directly into a sentence, producing wording such as 'None detected beats'.",
+      "root_cause": "Response formatting used the count value without checking beat measurement status, reason codes, coverage fraction, or legacy validity provenance.",
+      "correct_behavior": "Distinguish a qualified positive count, qualified zero, null/unavailable status with reasons, partial count/coverage, and unknown legacy provenance; never coerce null to zero.",
+      "planned_change": "Use qualified beat-count status and coverage provenance to distinguish positive, zero, null/unavailable, partial, and unknown/legacy counts without treating null as zero.",
+      "implemented_change": "Added a shared wording helper used by whole recording, selected-region, and comparison A/B count statements.",
+      "verification": "Focused case matrix for positive, zero, null/unavailable with reasons, partial coverage, and unknown provenance plus frozen replay.",
+      "scientific_risk": "Low; the helper consumes existing qualified count/status/coverage fields and performs no signal processing or calculation.",
+      "safely_implementable_within_scope": true
+    },
+    {
+      "finding_id": "P3-SOFT-03",
+      "source": "backend/app/main.py assistant response serialization and conversation history UI",
+      "current_behavior": "The persisted response omitted the structured evidence context and stored only revision/schema/scope references; legacy rows could lack the current response shape expected by frontend history views.",
+      "root_cause": "Conversation persistence explicitly excluded context but did not write a compact context fingerprint, coverage/status summary, provider identity, or an explicit replayability limit; frontend code assumed every row had a response object.",
+      "correct_behavior": "Persist bounded, versioned, hash-only provenance and clearly state that exact replay needs the retained analysis revision and matching context builder; render older rows as provenance unknown without migration.",
+      "planned_change": "Persist a compact versioned provenance record containing revision/schema, exact scope, canonical context SHA-256, summarized coverage/status, provider/model/prompt identity, timestamp, and explicit hash-only replay limits; render metadata and legacy-unknown entries safely.",
+      "implemented_change": "Added optional AssistantEvidenceProvenance to response JSON and the API conversation record; exposed a compact details view in assistant, findings, and report history surfaces; old entries remain unmodified.",
+      "verification": "API persistence test, conversation response test, legacy history rendering/type coverage, and full frontend/backend gates.",
+      "scientific_risk": "Low; metadata does not change assistant evidence or ECG results. Exact evidence replay remains incomplete because the context snapshot is not retained.",
+      "safely_implementable_within_scope": true
+    }
+  ],
+  "implementation_policy": {
+    "production_changes": "Only bounded response serialization and deterministic wording changes in application code; no provider/runtime/ECG science changes.",
+    "history_compatibility": "Append optional provenance to JSON conversation response; do not migrate or rewrite prior entries.",
+    "scientific_status": "C03 remains research-only and not promoted.",
+    "llm_status": "Full configured-model verification remains pending; latest observed provider completion was blocked by insufficient quota, and this task makes zero external calls."
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "schema": "ecg-insight-priority3-offline-protected-state-v1",
+  "captured_utc": "2026-11-03T00:43:08.200119Z",
+  "starting_freeze_id": "P3-OFFLINE-START-20261103T001129Z",
+  "phase1_baseline": "P3-PHASE1-62dfe1dbc4fc84f912ef",
+  "identities": {
+    "corpus": {
+      "expected": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+      "observed": "65d6ca0c615ff10500228dcac65ca8826183a381e63ca1a7bc64883ccbc6836a",
+      "matches": true
+    },
+    "system_prompt": {
+      "expected": "5b5ff2a74b29081fe24ee32c874738b1e6dd03d672b6286e4ae79bdb911f02ac",
+      "observed": "5b5ff2a74b29081fe24ee32c874738b1e6dd03d672b6286e4ae79bdb911f02ac",
+      "matches": true
+    },
+    "c03_canonical": {
+      "expected": "97bbdc8282e04ec10ce42583ba19b788f3bd039a5db574fad57ea76ec26d734a",
+      "observed": "97bbdc8282e04ec10ce42583ba19b788f3bd039a5db574fad57ea76ec26d734a",
+      "matches": true,
+      "status": "research-only and not promoted"
+    }
+  },
+  "source_integrity": {
+    "context_builder_unchanged": true,
+    "storage_unchanged": true,
+    "provider_configuration_unchanged": true,
+    "scientific_pipeline_all_hashes_match": true,
+    "scientific_pipeline_checks": [
+      {
+        "path": "backend/app/processing/__init__.py",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "observed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "matches": true
+      },
+      {
+        "path": "backend/app/processing/beats.py",
+        "expected_sha256": "7cb1751ec2986521f5728f7e61035636c0c1038cf0b79116a45613f113897821",
+        "observed_sha256": "7cb1751ec2986521f5728f7e61035636c0c1038cf0b79116a45613f113897821",
+        "matches": true
+      },
+      {
+        "path": "backend/app/processing/features.py",
+        "expected_sha256": "76356e16f884c14971b8650cfdfcbb1e86e5ffb9b0c6d665fdecd7c03a8ba069",
+        "observed_sha256": "76356e16f884c14971b8650cfdfcbb1e86e5ffb9b0c6d665fdecd7c03a8ba069",
+        "matches": true
+      },
+      {
+        "path": "backend/app/processing/filters.py",
+        "expected_sha256": "a7bdb57433c7d06d98eb683cc1a3c1d372cdee26e16f962f7af8b56bc2c37a88",
+        "observed_sha256": "a7bdb57433c7d06d98eb683cc1a3c1d372cdee26e16f962f7af8b56bc2c37a88",
+        "matches": true
+      },
+      {
+        "path": "backend/app/processing/peaks.py",
+        "expected_sha256": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+        "observed_sha256": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+        "matches": true
+      },
+      {
+        "path": "backend/app/processing/pipeline.py",
+        "expected_sha256": "cc364769fe590b4ecdcc3329ddaac1165579e92bb73ea7d6141626e09ef86b0d",
+        "observed_sha256": "cc364769fe590b4ecdcc3329ddaac1165579e92bb73ea7d6141626e09ef86b0d",
+        "matches": true
+      },
+      {
+        "path": "backend/app/processing/preprocessing.py",
+        "expected_sha256": "b60a97f03508e00a9e0302d0f758be8d6651b48d761798665d8c1e4f8fec3dbe",
+        "observed_sha256": "b60a97f03508e00a9e0302d0f758be8d6651b48d761798665d8c1e4f8fec3dbe",
+        "matches": true
+      },
+      {
+        "path": "backend/app/processing/qualified.py",
+        "expected_sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+        "observed_sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+        "matches": true
+      },
+      {
+        "path": "backend/app/processing/quality.py",
+        "expected_sha256": "294c38803ab78412c74e5c575e0117a70408ef3a9d2ec54641e0943f84c38353",
+        "observed_sha256": "294c38803ab78412c74e5c575e0117a70408ef3a9d2ec54641e0943f84c38353",
+        "matches": true
+      },
+      {
+        "path": "backend/app/processing/rhythm.py",
+        "expected_sha256": "93c68775b692dfb5db3e52988b5cb253b2a35691e8630e333296e468d9468b16",
+        "observed_sha256": "93c68775b692dfb5db3e52988b5cb253b2a35691e8630e333296e468d9468b16",
+        "matches": true
+      },
+      {
+        "path": "backend/app/processing/validity.py",
+        "expected_sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+        "observed_sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+        "matches": true
+      },
+      {
+        "path": "backend/app/quality/__init__.py",
+        "expected_sha256": "b112de1cadadcd2aa9f89dbdf3ccc677950f2961eef6fe7f0df72f610ba4912c",
+        "observed_sha256": "b112de1cadadcd2aa9f89dbdf3ccc677950f2961eef6fe7f0df72f610ba4912c",
+        "matches": true
+      },
+      {
+        "path": "backend/app/quality/bsqi.py",
+        "expected_sha256": "933b728c49722f2de2aae99575ed71a5c8f0db431c9b5c50767a33af6f0a1798",
+        "observed_sha256": "933b728c49722f2de2aae99575ed71a5c8f0db431c9b5c50767a33af6f0a1798",
+        "matches": true
+      },
+      {
+        "path": "backend/app/quality/clipping.py",
+        "expected_sha256": "217a4537f29bbd7d9613f1ab0352be1eeb0c32d290882fb5192792dd0e7024c9",
+        "observed_sha256": "217a4537f29bbd7d9613f1ab0352be1eeb0c32d290882fb5192792dd0e7024c9",
+        "matches": true
+      },
+      {
+        "path": "backend/app/quality/common.py",
+        "expected_sha256": "cb7a25b479e2f11c15f81de73521dd2155b71663baed036849c4f54adba38f8f",
+        "observed_sha256": "cb7a25b479e2f11c15f81de73521dd2155b71663baed036849c4f54adba38f8f",
+        "matches": true
+      },
+      {
+        "path": "backend/app/quality/features.py",
+        "expected_sha256": "f936964a4b4cdc730d37764c69bab204ad262c68d000c30737d31098a7cdc0f3",
+        "observed_sha256": "f936964a4b4cdc730d37764c69bab204ad262c68d000c30737d31098a7cdc0f3",
+        "matches": true
+      },
+      {
+        "path": "backend/app/quality/flatline.py",
+        "expected_sha256": "32357928eb6faebe1717221baf48b9a31f8b21e5da08d48af0fcc99dbe578ef2",
+        "observed_sha256": "32357928eb6faebe1717221baf48b9a31f8b21e5da08d48af0fcc99dbe578ef2",
+        "matches": true
+      },
+      {
+        "path": "backend/app/quality/inference.py",
+        "expected_sha256": "1d85d837d1dbd2adb93b08e40223dbfb258c84db590af39d913f49dda4ab5e63",
+        "observed_sha256": "1d85d837d1dbd2adb93b08e40223dbfb258c84db590af39d913f49dda4ab5e63",
+        "matches": true
+      },
+      {
+        "path": "backend/app/quality/migration.py",
+        "expected_sha256": "904af2e4323259fec6ad43ec3c8dc0e3c2f76d963f5c718c7f7a7e03e451c48d",
+        "observed_sha256": "904af2e4323259fec6ad43ec3c8dc0e3c2f76d963f5c718c7f7a7e03e451c48d",
+        "matches": true
+      },
+      {
+        "path": "backend/app/quality/model.py",
+        "expected_sha256": "1859460237849859c6779e554b36355763c044a3b4e1d7be9a90268c3e088764",
+        "observed_sha256": "1859460237849859c6779e554b36355763c044a3b4e1d7be9a90268c3e088764",
+        "matches": true
+      },
+      {
+        "path": "backend/app/quality/morphology.py",
+        "expected_sha256": "8900ad054961b58925e521c33d0c0e42727f5d1f70a23adcd93a722dedf7a791",
+        "observed_sha256": "8900ad054961b58925e521c33d0c0e42727f5d1f70a23adcd93a722dedf7a791",
+        "matches": true
+      },
+      {
+        "path": "backend/app/quality/research_runtime.py",
+        "expected_sha256": "3d216c0b7fecdfbb951978c16a3748f50035db47b1ccc6a2cb35debffc7eb94d",
+        "observed_sha256": "3d216c0b7fecdfbb951978c16a3748f50035db47b1ccc6a2cb35debffc7eb94d",
+        "matches": true
+      },
+      {
+        "path": "backend/app/quality/spectral.py",
+        "expected_sha256": "c29db65e152706075c8d90053f5ead5c200f1e7b8d63531b63db79851737f9e9",
+        "observed_sha256": "c29db65e152706075c8d90053f5ead5c200f1e7b8d63531b63db79851737f9e9",
+        "matches": true
+      },
+      {
+        "path": "backend/app/quality/validity.py",
+        "expected_sha256": "027986366a8780fda6c70b3f2f994ee16821ddd24fe6fdf0c212c2ab78cfc40e",
+        "observed_sha256": "027986366a8780fda6c70b3f2f994ee16821ddd24fe6fdf0c212c2ab78cfc40e",
+        "matches": true
+      }
+    ],
+    "phase3b_openai_adapter_method_unchanged": true,
+    "phase3b_luna_request_contract_unchanged": true,
+    "prior_qualification_artifacts_unchanged": true,
+    "prior_artifact_check_count": 115,
+    "prior_artifact_mismatches": []
+  },
+  "c03_application_detector_replacement_authorized": false,
+  "external_llm_request_count": 0
+}

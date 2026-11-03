@@ -328,12 +328,24 @@ export function Report({ id }: { id: string }) {
             turns.slice(-3).map((t, i) => (
               <div key={i} style={{ marginBottom: 18 }}>
                 <p>
-                  <strong>{t.message}</strong> · {t.response.provider} ·{' '}
+                  <strong>{t.message ?? t.content ?? 'Legacy conversation entry'}</strong> ·{' '}
+                  {t.response?.provider ?? 'Legacy history · provenance unknown'} ·{' '}
                   {t.references?.revision === a.revision
                     ? 'Current analysis'
                     : 'Previous analysis revision'}
                 </p>
-                <p style={{ whiteSpace: 'pre-wrap' }}>{t.response.answer}</p>
+                {t.response ? (
+                  <>
+                    <p style={{ whiteSpace: 'pre-wrap' }}>{t.response.answer}</p>
+                    <p className="muted">
+                      {t.response.evidence_provenance
+                        ? `Evidence fingerprint ${t.response.evidence_provenance.context_sha256.slice(0, 12)} · hash only`
+                        : 'Evidence provenance unknown for this saved response.'}
+                    </p>
+                  </>
+                ) : t.role === 'assistant' ? (
+                  <p style={{ whiteSpace: 'pre-wrap' }}>{t.content}</p>
+                ) : null}
               </div>
             ))
           ) : (

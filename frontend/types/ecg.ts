@@ -270,11 +270,36 @@ export type AssistantResponse = {
   referenced_beats: number[];
   limitations: string[];
   context?: Record<string, unknown>;
+  evidence_provenance?: AssistantEvidenceProvenance;
+};
+export type AssistantEvidenceProvenance = {
+  schema_version: 1;
+  recording_revision: string;
+  measurement_schema_version: 2;
+  scope: Record<string, unknown>;
+  context_sha256: string;
+  context_storage: 'hash_only';
+  replayability: 'requires_revision_and_matching_context_builder';
+  coverage_summaries: {
+    scope: string;
+    provenance: string;
+    analysis_eligible_fraction: number | null;
+    excluded_duration: number | null;
+    measurement_status: Record<string, { status: string; reasons: string[] }>;
+  }[];
+  provider: string;
+  adapter: string;
+  model: string | null;
+  system_prompt_sha256: string | null;
+  model_response_received: boolean;
+  created_at: string;
 };
 export type ChatTurn = {
-  message: string;
-  response: AssistantResponse;
-  references?: { revision: string };
+  message?: string;
+  response?: AssistantResponse;
+  role?: string;
+  content?: string;
+  references?: { revision?: string; [key: string]: unknown };
   created_at?: string;
 };
 export type UploadInspection = {

@@ -1,0 +1,53 @@
+{
+  "schema": "ecg-insight-priority3a-auth-retry-source-integrity-v1",
+  "checked_utc": "2026-11-02T23:17:57.641092Z",
+  "starting_freeze_id": "P3-PHASE3A-AUTH-RETRY-START-20261102T231716Z",
+  "git_head_start": "358fa4ab68b114854257618ef323c92530f268fc",
+  "git_head_current": "358fa4ab68b114854257618ef323c92530f268fc",
+  "branch_start": "master",
+  "branch_current": "master",
+  "source_paths": {
+    "assistant_route": "backend/app/main.py",
+    "config": "backend/app/config.py",
+    "context": "backend/app/ai/context.py",
+    "provider": "backend/app/ai/providers.py",
+    "diagnostic_wrapper": "backend/research/priority3/diagnostics.py"
+  },
+  "source_hashes_start": {
+    "assistant_route": "b765a6ff1f5c86c32166580e752933e20e31c8f5ea04b08e6dfbdb211de6afb1",
+    "config": "1aaf0fd1e864f798d1279aaaa41ea613782717920d9df628e102600a8b9dd4da",
+    "context": "109ca21ab5382419613f501936f788c1ba2e431b63c777363068883d60b7b506",
+    "provider": "81c8da75d4d11f4ab6c30e6f0257e1a4b04a07d22bf74c717ad2e0379e868eac",
+    "diagnostic_wrapper": "87c00015fa0e48db7ca82c5a5431f56d7684b7bde73f2d1e4c1ab5d0bccd804c"
+  },
+  "source_hashes_current": {
+    "assistant_route": "b765a6ff1f5c86c32166580e752933e20e31c8f5ea04b08e6dfbdb211de6afb1",
+    "config": "1aaf0fd1e864f798d1279aaaa41ea613782717920d9df628e102600a8b9dd4da",
+    "context": "109ca21ab5382419613f501936f788c1ba2e431b63c777363068883d60b7b506",
+    "provider": "81c8da75d4d11f4ab6c30e6f0257e1a4b04a07d22bf74c717ad2e0379e868eac",
+    "diagnostic_wrapper": "87c00015fa0e48db7ca82c5a5431f56d7684b7bde73f2d1e4c1ab5d0bccd804c"
+  },
+  "source_hashes_match": {
+    "assistant_route": true,
+    "config": true,
+    "context": true,
+    "provider": true,
+    "diagnostic_wrapper": true
+  },
+  "system_prompt_sha256_recomputed": "5b5ff2a74b29081fe24ee32c874738b1e6dd03d672b6286e4ae79bdb911f02ac",
+  "protected_identity_checks": {
+    "system_prompt": true,
+    "corpus": true,
+    "c03": true,
+    "phase3b": true
+  },
+  "request_contract_intact": true,
+  "external_request_count": 1,
+  "credential_echo_secret_scan": "PASS",
+  "starting_worktree_preserved": true,
+  "missing_start_entries": [],
+  "unexpected_new_entries": [],
+  "git_diff_check": "PASS",
+  "cleanup_status": "PASS",
+  "integrity_result": "PASS"
+}

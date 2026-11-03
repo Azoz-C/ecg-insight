@@ -1,0 +1,10 @@
+{
+  "cleanup_exception_class": null,
+  "cleanup_status": "PASS",
+  "database_path_recorded": false,
+  "engine_dispose_attempted": true,
+  "engine_dispose_status": "PASS",
+  "provider_evidence_preservation": "provider artifact is already atomically persisted independently of this cleanup step",
+  "schema": "ecg-insight-priority3-diagnostics-cleanup-audit-v1",
+  "temporary_directory_cleanup_status": "PASS"
+}

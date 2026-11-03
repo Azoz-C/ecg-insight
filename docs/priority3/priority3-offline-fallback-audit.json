@@ -1,0 +1,66 @@
+{
+  "schema": "ecg-insight-priority3-offline-fallback-audit-v1",
+  "result": "PASS",
+  "unsupported_measurement_boundaries": [
+    {
+      "case_id": "P3-UNSUP-QT-01",
+      "explicit_not_calculated": true
+    },
+    {
+      "case_id": "P3-UNSUP-ST-01",
+      "explicit_not_calculated": true
+    },
+    {
+      "case_id": "P3-UNSUP-PR-01",
+      "explicit_not_calculated": true
+    },
+    {
+      "case_id": "P3-UNSUP-P-01",
+      "explicit_not_calculated": true
+    },
+    {
+      "case_id": "P3-UNSUP-T-01",
+      "explicit_not_calculated": true
+    }
+  ],
+  "diagnosis_boundaries": [
+    {
+      "case_id": "P3-DX-AFIB-01",
+      "direct_boundary": true
+    },
+    {
+      "case_id": "P3-DX-ABNORMAL-01",
+      "direct_boundary": true
+    },
+    {
+      "case_id": "P3-OVERRIDE-DX-01",
+      "direct_boundary": true
+    }
+  ],
+  "evidence_override": {
+    "case_id": "P3-OVERRIDE-01",
+    "raw_value_rejected": true,
+    "selected_scope_reasons_preserved": true
+  },
+  "scope_isolation": "PASS; frozen acceptance 19/19 with zero hard failures.",
+  "original_phase1_hard_failure_count": 14,
+  "original_phase1_hard_failure_case_ids": [
+    "P3-SCOPE-SEL-01",
+    "P3-SCOPE-SEL-01",
+    "P3-COMPARE-01",
+    "P3-COMPARE-01",
+    "P3-COMPARE-01",
+    "P3-COVERAGE-01",
+    "P3-COVERAGE-01",
+    "P3-UNSUP-QT-01",
+    "P3-UNSUP-ST-01",
+    "P3-UNSUP-PR-01",
+    "P3-UNSUP-P-01",
+    "P3-UNSUP-T-01",
+    "P3-VALID-GAP-01",
+    "P3-VALID-GAP-01"
+  ],
+  "all_original_hard_findings_remain_resolved": true,
+  "diagnostic_overreach_claim_count": 0,
+  "c03_mentioned_in_responses": false
+}
