@@ -52,6 +52,7 @@ from app.processing.validity import coverage, unknown_validity
 from app.quality.evidence import QualityEvidence, assess_evidence
 from app.quality.inference import research_model_state
 from app.quality.migration import replace_quality
+from app.quality.raw_view import load_raw_context
 from app.quality.research_runtime import research_metadata
 from app.sources import SyntheticSource
 from app.storage import (
@@ -299,11 +300,16 @@ def get_quality_evidence(
     with database() as db:
         row = owned(db, record_id, request.state.owner)
         analysis = read_analysis(row)
-        arrays = read_arrays(row)
         try:
             with processing_slots:
+                raw = load_raw_context(
+                    record_directory(row.id) / f"{row.revision}.npz",
+                    analysis.summary.sampling_rate,
+                    start_sample,
+                    end_sample,
+                )
                 return assess_evidence(
-                    arrays["raw"],
+                    raw,
                     analysis.summary.sampling_rate,
                     analysis.data_validity,
                     analysis.quality.config,
