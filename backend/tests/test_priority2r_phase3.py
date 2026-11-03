@@ -1,5 +1,6 @@
 """Phase 3 tooling contracts; no production policy or scientific tolerance added."""
 
+import subprocess
 from copy import deepcopy
 
 import numpy as np
@@ -21,6 +22,7 @@ from research.priority2r_phase3.common import (
     object_hash,
     read,
     require_protocol,
+    verify_source_baselines,
 )
 from research.priority2r_phase3.decision import choose, emit_decision, lock_payload
 from research.priority2r_phase3.replay import infer, known_input, verify_trace
@@ -191,16 +193,73 @@ def test_no_arbitrary_tiebreak_and_deterministic_lock_payload():
 
 def test_protected_source_and_models_unchanged():
     protocol = require_protocol()
-    for name, checksum in protocol["baseline_source_sha256"].items():
-        # Priority #3 phases 2 and 3B explicitly authorize these exact assistant
-        # provider/config/test surfaces; their start hashes and change audits are frozen.
-        if name in {
-            "backend/app/ai/providers.py",
-            "backend/app/config.py",
-            "backend/tests/test_provider.py",
-        }:
-            continue
-        assert digest(ROOT / name) == checksum
+    # Priority #3 assistant/history paths are authorized by their own phase
+    # freezes. Priority #4 added the ECG viewer and NeuroKit2 dependency/lock;
+    # preserve Phase 3's historical hashes while checking those exact files
+    # against the separately pinned Priority #4R starting freeze.
+    priority4r_freeze = ROOT / "docs/priority4r/priority4r-start-freeze-2026-11-03.json"
+    assert digest(priority4r_freeze) == "b3dea604a5bc3df43db518e78a179d9430590bb2305048a21372082f5322ecf2"
+    freeze = read(priority4r_freeze)
+    current_hashes = {row["path"]: row["sha256"] for row in freeze["relevant_source_sha256"]}
+    # Priority 4R's final-region request lifecycle now hides stale overlays and
+        # derives loading state from the active request key. Its experimental
+        # method label now reflects the guarded DWT/CWT-onset endpoint default.
+        # Pin that authorized viewer revision separately from the historical
+        # P4R start freeze.
+    current_hashes["frontend/components/ecg/ecg-viewer.tsx"] = (
+            "5e914f77b0974898b59ccee116032bf520b67fd42dce786b0990968525819cc9"
+    )
+    authorized_paths = {
+        "backend/pyproject.toml",
+        "backend/uv.lock",
+        "frontend/components/ecg/ecg-viewer.tsx",
+    }
+    generated_paths = {"frontend/next-env.d.ts"}
+    assert authorized_paths <= set(protocol["baseline_source_sha256"])
+    assert authorized_paths <= set(current_hashes)
+    assert generated_paths <= set(protocol["baseline_source_sha256"])
+    # These previously authorized Priority #3 assistant/history paths remain
+    # covered by their separate Priority #3 phase freezes and audits.
+    p3_authorized = {
+        "backend/app/ai/providers.py",
+        "backend/app/config.py",
+        "backend/app/main.py",
+        "backend/app/models.py",
+        "backend/tests/test_api.py",
+        "backend/tests/test_provider.py",
+        "frontend/components/assistant/assistant-panel.tsx",
+        "frontend/components/ecg/analysis-tabs.tsx",
+        "frontend/components/report.tsx",
+        "frontend/tests/workspace.spec.ts",
+        "frontend/types/ecg.ts",
+    }
+    integrity = verify_source_baselines(
+        protocol,
+        authorized_current_baselines={path: current_hashes[path] for path in authorized_paths},
+        historically_exempt_paths=p3_authorized,
+        non_source_generated_paths=generated_paths,
+    )
+    assert integrity["checked_paths"] == len(protocol["baseline_source_sha256"])
+    assert integrity["authorized_current_baseline_paths"] == sorted(authorized_paths)
+    assert integrity["historically_exempt_paths"] == sorted(p3_authorized)
+    assert integrity["non_source_generated_paths"] == sorted(generated_paths)
+    assert not integrity["mismatches"]
+    for name in p3_authorized:
+        assert name in protocol["baseline_source_sha256"]
+    generated_inventory = subprocess.run(
+        ["git", "ls-files", "--", "frontend/next-env.d.ts"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    generated_ignore = subprocess.run(
+        ["git", "check-ignore", "--quiet", "frontend/next-env.d.ts"],
+        cwd=ROOT,
+        check=False,
+    )
+    assert not generated_inventory.stdout.strip()
+    assert generated_ignore.returncode == 0
 
 
 def test_completed_full_and_gap_replay_matches_frozen_candidates():

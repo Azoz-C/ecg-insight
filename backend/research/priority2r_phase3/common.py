@@ -33,6 +33,60 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def verify_source_baselines(
+    protocol,
+    authorized_current_baselines=None,
+    historically_exempt_paths=None,
+    non_source_generated_paths=None,
+):
+    """Verify historical source identities with explicit frozen current-baseline exceptions.
+
+    Historical hashes stay immutable in the protocol. A narrowly authorized
+    dependency migration can provide a current hash from a separately pinned
+    source freeze; every other path continues to be checked against history.
+    """
+    historical = protocol.get("baseline_source_sha256", {})
+    authorized = dict(authorized_current_baselines or {})
+    exempt = set(historically_exempt_paths or ())
+    generated = set(non_source_generated_paths or ())
+    unknown = sorted(set(authorized) - set(historical))
+    if unknown:
+        raise ValueError(f"Authorized baselines are absent from the historical protocol: {unknown}")
+    unknown_exempt = sorted(exempt - set(historical))
+    if unknown_exempt:
+        raise ValueError(f"Historical exemptions are absent from the protocol: {unknown_exempt}")
+    unknown_generated = sorted(generated - set(historical))
+    if unknown_generated:
+        raise ValueError(f"Generated exclusions are absent from the protocol: {unknown_generated}")
+    overlap = sorted((exempt & set(authorized)) | (generated & (set(authorized) | exempt)))
+    if overlap:
+        raise ValueError(f"Source integrity classifications overlap: {overlap}")
+
+    mismatches = []
+    for name, historical_sha256 in historical.items():
+        if name in exempt or name in generated:
+            continue
+        expected = authorized.get(name, historical_sha256)
+        actual = digest(ROOT / name)
+        if actual != expected:
+            mismatches.append(
+                {
+                    "path": name,
+                    "expected_sha256": expected,
+                    "historical_sha256": historical_sha256,
+                    "actual_sha256": actual,
+                    "authorized_current_baseline": name in authorized,
+                }
+            )
+    return {
+        "checked_paths": len(historical),
+        "authorized_current_baseline_paths": sorted(authorized),
+        "historically_exempt_paths": sorted(exempt),
+        "non_source_generated_paths": sorted(generated),
+        "mismatches": mismatches,
+    }
+
+
 def plain(value):
     if isinstance(value, dict):
         return {str(k): plain(v) for k, v in value.items()}
