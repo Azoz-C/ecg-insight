@@ -1,0 +1,17 @@
+# Phase 6B Git integration report
+
+Date: 2026-11-04. The starting workspace was `codex/priority6-phase6br` at `48fa1e82ef681ae2ec738cbb3117c1bec9eb2b9e`, with an empty index, the pre-existing modified viewer, and 15 untracked Phase 6B artifacts. `codex/priority6-phase6a` and `codex/priority6-phase6b` pointed to `314447a02faac5b0686767bb6400d23f5ce48948`; local `master` and the locally recorded `origin/master` pointed to `0d5c2a5a9c659b35ed8d567bde0ede5f0f56c3ef`. The remote refs were inspected locally, not freshly fetched. The earlier detached Priority 5 worktree was left intact. The viewer's original and final SHA-256 remained `c3c97a0ec71e0a2a9ca93d0e8107ffd01eb953cebb7090385e4e7a34ed0be8b9` and was never staged.
+
+## Integration sequence
+
+A new branch `codex/priority6-phase6b-finalization` was created in the isolated worktree `C:/Users/ASUS/Documents/ChatGPT/ecg-insight-6b-finalization` from the verified Phase 6A baseline. The following commits form its history:
+
+1. `314447a02faac5b0686767bb6400d23f5ce48948` — existing Phase 6A baseline.
+2. `4b1e777467452fa8e2645176adeb235f5a828f7a` — recover the original 15 Phase 6B files. Each staged Git blob matched its original working-file SHA-256; no old report was rewritten.
+3. `69492dcbbe12c637c68568843744f8fae5a19211` — `cherry-pick -x` of the existing Phase 6B-R commit `48fa1e82ef681ae2ec738cbb3117c1bec9eb2b9e`. Git blob comparisons show all original 6B-R paths identical. The original branch and commit remain intact. There were no conflicts and no history rewrite.
+4. `a8f7d50000faa28c810d2b9354eac216bd5e057a` — add three narrowly scoped `.gitattributes` files to preserve LF checkout bytes for Priority 6 source, tests and reports despite the local Windows `core.autocrlf=true`. No existing source or scientific evidence blob was changed. Two Phase 6A files had one mixed CRLF each in the original workspace before their first commit; that historical representation was normalized in the original Git blobs and cannot be recreated from those blobs while preserving them unchanged. See [clean checkout](clean-checkout-verification.md).
+5. The final documentation commit adds the Phase 6B finalization reports. Its exact identity can be resolved with `git log -1 --format=%H -- docs/priority6/phase6b-finalization/phase6b-engineering-closure.md` from the final integration checkout; `git rev-parse HEAD` identifies the final branch tip. A commit cannot contain its own exact SHA without changing that SHA.
+
+All branch names and existing worktrees were preserved. The original workspace retains its prior 15 untracked Phase 6B files and viewer edit; an additional local copy of the new artifact inventory may be present there. The integration worktree contains the recovered files as tracked history. The separate detached clean-checkout worktree is `C:/Users/ASUS/Documents/ChatGPT/ecg-insight-6b-clean-verification`; it contains no checked-out LUDB dataset. No worktree or branch was removed. None of the integration commits was pushed, merged into `master`, or deployed.
+
+The recovered Phase 6B/6B-R modules, tests and reports were selectively staged; the input dataset ZIP, raw signals, annotations, private allocation manifest, credentials, production files and user viewer edit were excluded. Prior Git objects and historical classifications were retained as they stood. The qualification of the actual checkout and any scientific limitations are separate from this Git history; see [verification](clean-checkout-verification.md) and [closure](phase6b-engineering-closure.md).
