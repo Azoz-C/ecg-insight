@@ -1,0 +1,3 @@
+# Preserve Phase 6B test source identities on Windows checkouts.
+test_priority6b_*.py text eol=lf
+test_priority6br_*.py text eol=lf

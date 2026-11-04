@@ -1,0 +1,3 @@
+# Preserve Phase 6B research source identities on Windows checkouts.
+priority6b/*.py text eol=lf
+priority6br/*.py text eol=lf

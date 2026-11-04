@@ -1,0 +1,5 @@
+# Preserve audited Phase 6 report bytes on Windows checkouts.
+phase6a/*.md text eol=lf
+phase6b/*.md text eol=lf
+phase6br/*.md text eol=lf
+phase6b-finalization/*.md text eol=lf
