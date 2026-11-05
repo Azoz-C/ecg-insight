@@ -1,0 +1,7 @@
+# Evaluator repair
+
+The v1 evaluator computed baseline and references before its candidate stages but wrapped record processing in a broad exception handler. A later candidate or reporting exception could therefore mark the record as a processing failure and replace otherwise successful baseline observations. It also counted only some P/T audit entries, omitting reason-only guard entries.
+
+The v2 evaluator completes and appends baseline/reference events before entering independent candidate stages. Each QRS, P/T v1, P/T v2 and intervening-activity stage has its own error accounting and timer. A failed optional stage cannot discard the baseline or the other candidates. QRS proposals are applied to the corresponding baseline beat identity only after validation; candidate exceptions leave values unavailable for that method, with no candidate-only recovery. The evaluator validates each output's lead and exact beat keys. P/T guard reason-only entries are counted with explicit `guard:<field>:<reason>` categories. It exports only aggregate counters, per-lead QRS summaries and aggregate shifts/reasons; record IDs, event positions, annotations and waveforms are not serialized.
+
+Source or reference parsing failures are counted separately. When annotation parsing fails, the QRS denominator is unknown and cannot be imputed as zero. When parsing succeeds but baseline fails, eligible references remain in the denominator with unavailable predictions. This distinction is preserved in the frozen result.
