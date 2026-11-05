@@ -1,0 +1,52 @@
+{
+  "schema_version": "priority6da.integrity-inventory.v1",
+  "captured_on": "2026-11-05",
+  "baseline_commit": "9490a7ee7a177d0668d69c878776b01f104c10ba",
+  "branch_at_capture": "codex/priority6-phase6da",
+  "hash_algorithm": "SHA-256",
+  "note": "Hashes below are working-file byte hashes collected from the clean Phase 6C closure checkout before Phase 6D-A additions. No listed protected file was modified by this phase.",
+  "protected_production_files": {
+    "backend/app/main.py": "2113a523228d72dd66ededc412f312ee11e7a3cc93f5f5e0108ba9eaad463357",
+    "backend/app/processing/delineation.py": "0a118cde853aab69806cab8369766a0d5fb488b055bad1928992d24607381a5f",
+    "backend/app/processing/peaks.py": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+    "backend/app/processing/validity.py": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+    "backend/app/processing/qualified.py": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc"
+  },
+  "frozen_phase6c_research_artifacts": {
+    "backend/research/priority6cr2/qrs_fullbeat.py": "81a1319f0a604fdbaef9419a0d9cb4ef1bbf35ae32542deb9677997403e4a90e",
+    "backend/research/priority6cr2/evaluation.py": "9649358aa2e28cf47b00db649ebcc8ebedc323308881aa0786c029380a5f2088",
+    "docs/priority6/phase6c-closure/phase6c-closure-report.md": "7d7efac194102bac965c3ba2093f558c34d5bec6fca975af4d96e2edbaeeb293",
+    "docs/priority6/phase6cr2/development-freeze-v2.json": "ab0c002ec59e7305b7f1ebe2e217791207a3e40198eaa06a466f7dd8705ef66e",
+    "docs/priority6/phase6cr2/development-results-v2.json": "935dde5f0cb4ad92c215c9b2906b1de2e3c7fcfc2ed2d78f93a736bc481ef4f7"
+  },
+  "phase6da_new_sources_and_tests": {
+    "backend/research/priority6da/__init__.py": "d1d53338069cf323eef8bce71fd047a069276924815aa3653e18c31c2053fa48",
+    "backend/research/priority6da/reference.py": "9a3a4a3625a8bd58c3438f48681ab72c3622ac65a22c901be343f83077c1f68a",
+    "backend/tests/test_priority6da_reference_contract.py": "c52c2f587b033366a4cb6d3a2658c7d648472281a4c41a4294adb57529f91a4e"
+  },
+  "dependency_files": {
+    "backend/pyproject.toml": "e1ab7793aae689421c62326da7829e5c44ef9f3bf760d3f2ddcd5431e3af6df3",
+    "backend/uv.lock": "c16366a4446ca580d9b601c8e6efebb031d9f6d777df7f0353ba876d08d6e5da"
+  },
+  "user_owned_original_worktree": {
+    "path": "frontend/components/ecg/ecg-viewer.tsx",
+    "sha256": "c3c97a0ec71e0a2a9ca93d0e8107ffd01eb953cebb7090385e4e7a34ed0be8b9",
+    "verification": "Matched the user-provided identity in the original user worktree; left unstaged and untouched."
+  },
+  "dependency_environment": {
+    "python": "3.14.4",
+    "neurokit2": "0.3.0",
+    "wfdb": "4.3.1",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pytest": "9.1.1",
+    "dependency_lock_changed": false
+  },
+  "data_boundary": {
+    "isp_archive_downloaded": false,
+    "isp_waveforms_or_annotations_inspected": false,
+    "reserved_ludb_records_accessed": false,
+    "independent_accuracy_scoring_performed": false,
+    "patient_level_exports_committed": false
+  }
+}

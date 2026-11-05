@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ecg-insight/priority6da/reference-contract.schema.json",
+  "title": "ECG Insight dataset-neutral qualified reference contract",
+  "description": "Metadata-only contract. It does not parse, infer, or score ECG waveforms. Semantic identity and eligibility checks are enforced by backend/research/priority6da/reference.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "annotation_id", "dataset_id", "dataset_release", "record_id", "subject_group_id", "lead_id", "grid", "signal_grid", "coordinate_map", "wave_type", "decision", "onset_index", "offset_index", "peak_index", "source_onset_index", "source_offset_index", "source_peak_index", "peak_semantics", "annotation_source", "source_provenance", "review_status", "association_status", "associated_qrs_annotation_id", "association_provenance", "reason", "uncertainty_code"],
+  "properties": {
+    "schema_version": {"const": "priority6da.reference.v1"},
+    "annotation_id": {"type": "string", "minLength": 1},
+    "dataset_id": {"type": "string", "minLength": 1},
+    "dataset_release": {"type": "string", "minLength": 1},
+    "record_id": {"type": "string", "minLength": 1},
+    "subject_group_id": {"type": ["string", "null"], "description": "Use only a source-provided or custodian-verified group key; null is unknown, not a fabricated unique subject."},
+    "lead_id": {"type": "string", "minLength": 1},
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["grid_id", "sample_rate_hz", "sample_count", "origin_index", "provenance"],
+      "properties": {
+        "grid_id": {"type": "string", "minLength": 1},
+        "sample_rate_hz": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "sample_count": {"type": ["integer", "null"], "minimum": 1},
+        "origin_index": {"type": "integer"},
+        "provenance": {"type": "string", "minLength": 1}
+      }
+    },
+    "signal_grid": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["grid_id", "sample_rate_hz", "sample_count", "origin_index", "provenance"],
+          "properties": {
+            "grid_id": {"type": "string", "minLength": 1},
+            "sample_rate_hz": {"type": ["number", "null"], "exclusiveMinimum": 0},
+            "sample_count": {"type": ["integer", "null"], "minimum": 1},
+            "origin_index": {"type": "integer"},
+            "provenance": {"type": "string", "minLength": 1}
+          }
+        }
+      ]
+    },
+    "coordinate_map": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/coordinateMap"}]},
+    "wave_type": {"enum": ["p", "qrs", "t"]},
+    "decision": {"enum": ["SUPPORTED", "ABSENT", "MISSING_REFERENCE", "AMBIGUOUS", "NOT_ASSESSABLE", "UNSUPPORTED_PATTERN"]},
+    "onset_index": {"type": ["integer", "null"]},
+    "offset_index": {"type": ["integer", "null"]},
+    "peak_index": {"type": ["integer", "null"]},
+    "source_onset_index": {"type": ["integer", "null"], "description": "Original/source signal-grid onset index; retained separately from annotation-grid index."},
+    "source_offset_index": {"type": ["integer", "null"], "description": "Original/source signal-grid offset index; retained separately from annotation-grid index."},
+    "source_peak_index": {"type": ["integer", "null"], "description": "Original/source signal-grid peak index, only when explicitly annotated."},
+    "peak_semantics": {"enum": ["explicit_wave_peak", "generic_qrs_complex_marker", "anatomical_r", "anatomical_q", "anatomical_s", "not_annotated"]},
+    "annotation_source": {"enum": ["manual", "assisted", "algorithmic", "unknown"]},
+    "source_provenance": {"type": "string", "minLength": 1},
+    "review_status": {"enum": ["unreviewed", "independent_reviewed", "adjudicated"]},
+    "association_status": {"enum": ["not_applicable", "associated", "unverified", "ambiguous", "unavailable"]},
+    "associated_qrs_annotation_id": {"type": ["string", "null"]},
+    "association_provenance": {"type": ["string", "null"]},
+    "reason": {"type": ["string", "null"]},
+    "uncertainty_code": {"type": ["string", "null"], "description": "Qualitative source/reviewer category only; not a calibrated probability."}
+  },
+  "$defs": {
+    "coordinateMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset_id", "dataset_release", "record_id", "lead_id", "annotation_grid_id", "signal_grid_id", "method", "provenance", "scale_numerator", "scale_denominator", "offset_samples", "rounding"],
+      "properties": {
+        "dataset_id": {"type": "string", "minLength": 1},
+        "dataset_release": {"type": "string", "minLength": 1},
+        "record_id": {"type": "string", "minLength": 1},
+        "lead_id": {"type": "string", "minLength": 1},
+        "annotation_grid_id": {"type": "string", "minLength": 1},
+        "signal_grid_id": {"type": "string", "minLength": 1},
+        "method": {"enum": ["identity", "rational_affine"]},
+        "provenance": {"type": "string", "minLength": 1},
+        "scale_numerator": {"type": ["integer", "null"], "minimum": 1},
+        "scale_denominator": {"type": ["integer", "null"], "minimum": 1},
+        "offset_samples": {"type": ["integer", "null"]},
+        "rounding": {"enum": ["identity", "floor", "ceil", "nearest_ties_even", null]}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"decision": {"const": "SUPPORTED"}}, "required": ["decision"]},
+      "then": {"properties": {"onset_index": {"type": "integer"}, "offset_index": {"type": "integer"}, "reason": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"decision": {"enum": ["ABSENT", "MISSING_REFERENCE", "AMBIGUOUS", "NOT_ASSESSABLE", "UNSUPPORTED_PATTERN"]}}, "required": ["decision"]},
+      "then": {"properties": {"onset_index": {"type": "null"}, "offset_index": {"type": "null"}, "peak_index": {"type": "null"}, "source_onset_index": {"type": "null"}, "source_offset_index": {"type": "null"}, "source_peak_index": {"type": "null"}, "reason": {"type": "string", "minLength": 1}}}
+    },
+    {
+      "if": {"properties": {"coordinate_map": {"type": "null"}}, "required": ["coordinate_map"]},
+      "then": {"properties": {"signal_grid": {"type": "null"}, "source_onset_index": {"type": "null"}, "source_offset_index": {"type": "null"}, "source_peak_index": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"wave_type": {"const": "qrs"}}, "required": ["wave_type"]},
+      "then": {"properties": {"association_status": {"const": "not_applicable"}, "associated_qrs_annotation_id": {"type": "null"}, "association_provenance": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"association_status": {"const": "associated"}}, "required": ["association_status"]},
+      "then": {"properties": {"review_status": {"const": "adjudicated"}, "associated_qrs_annotation_id": {"type": "string", "minLength": 1}, "association_provenance": {"type": "string", "minLength": 1}}}
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ecg-insight/priority6da/expert-review-form.schema.json",
+  "title": "Synthetic-safe ECG expert adjudication form",
+  "description": "Schema only. Real case keys and reviewer identities belong in custodian-controlled storage. No algorithm predictions or waveforms are included.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "case_token", "dataset_release", "record_key", "lead_id", "grid", "blinding", "independent_reviews", "final_decision"],
+  "properties": {
+    "schema_version": {"const": "priority6da.expert-review.v1"},
+    "case_token": {"type": "string", "minLength": 1, "description": "Opaque custodian-generated token; do not encode patient identity."},
+    "dataset_release": {"type": "string", "minLength": 1},
+    "record_key": {"type": "string", "minLength": 1, "description": "Restricted source key in actual use; synthetic token in examples."},
+    "subject_group_key": {"type": ["string", "null"], "description": "Must be source-provided or custodian-verified; never manufacture a unique key when unknown."},
+    "lead_id": {"type": "string", "minLength": 1},
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["grid_id", "sample_rate_hz", "sample_count", "origin_index", "units", "provenance"],
+      "properties": {
+        "grid_id": {"type": "string", "minLength": 1},
+        "sample_rate_hz": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "sample_count": {"type": ["integer", "null"], "minimum": 1},
+        "origin_index": {"type": "integer"},
+        "units": {"type": ["string", "null"]},
+        "provenance": {"type": "string", "minLength": 1},
+        "mapping_to_original_signal": {"type": ["object", "null"], "description": "Must document transform, scale, offset, rounding and evidence; null means NOT_EVALUABLE for source-grid timing."}
+      }
+    },
+    "blinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_predictions_hidden", "candidate_identity_hidden", "waveform_display_preserves_source_index"],
+      "properties": {
+        "candidate_predictions_hidden": {"const": true},
+        "candidate_identity_hidden": {"const": true},
+        "waveform_display_preserves_source_index": {"type": "boolean"},
+        "deviation_reason": {"type": ["string", "null"]}
+      }
+    },
+    "independent_reviews": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"$ref": "#/$defs/review"}
+    },
+    "final_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reviewer_count", "adjudication_method", "rationale", "signoff_key"],
+      "properties": {
+        "status": {"$ref": "#/$defs/status"},
+        "reviewer_count": {"type": "integer", "minimum": 2},
+        "adjudication_method": {"enum": ["agreement", "consensus", "third_reviewer", "unresolved"]},
+        "rationale": {"type": "string", "minLength": 1},
+        "signoff_key": {"type": ["string", "null"], "description": "Restricted qualified reviewer identity reference; null until sign-off."}
+      }
+    },
+    "algorithm_prediction_disclosed": {"const": false}
+  },
+  "$defs": {
+    "status": {"enum": ["SUPPORTED", "ABSENT", "AMBIGUOUS", "NOT_ASSESSABLE", "UNSUPPORTED_PATTERN"]},
+    "point": {"type": ["integer", "null"], "description": "Integer index on the stated annotation grid; null when no supported endpoint exists."},
+    "waveGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wave_group_key", "wave_type", "status", "onset_index", "offset_index", "peak_index", "peak_semantics", "same_beat_association", "rationale"],
+      "properties": {
+        "wave_group_key": {"type": "string", "minLength": 1},
+        "wave_type": {"enum": ["p", "qrs", "t"]},
+        "status": {"$ref": "#/$defs/status"},
+        "onset_index": {"$ref": "#/$defs/point"},
+        "offset_index": {"$ref": "#/$defs/point"},
+        "peak_index": {"$ref": "#/$defs/point"},
+        "peak_semantics": {"enum": ["explicit_wave_peak", "generic_qrs_complex_marker", "anatomical_r", "anatomical_q", "anatomical_s", "not_annotated"]},
+        "same_beat_association": {"enum": ["associated", "unverified", "ambiguous", "unavailable", "not_applicable"]},
+        "associated_qrs_group_key": {"type": ["string", "null"]},
+        "uncertainty_category": {"enum": ["low", "moderate", "high", "unspecified"]},
+        "rationale": {"type": "string", "minLength": 1}
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer_key", "qualification_record_key", "independent_first_pass", "signal_assessability", "wave_groups", "locked_at"],
+      "properties": {
+        "reviewer_key": {"type": "string", "minLength": 1, "description": "Restricted pseudonymous reviewer key."},
+        "qualification_record_key": {"type": "string", "minLength": 1, "description": "Restricted record documenting credentials and review scope."},
+        "independent_first_pass": {"const": true},
+        "signal_assessability": {"enum": ["ASSESSABLE", "PARTIALLY_ASSESSABLE", "NOT_ASSESSABLE"]},
+        "wave_groups": {"type": "array", "items": {"$ref": "#/$defs/waveGroup"}},
+        "locked_at": {"type": "string", "format": "date-time"},
+        "general_rationale": {"type": "string"}
+      }
+    }
+  }
+}
