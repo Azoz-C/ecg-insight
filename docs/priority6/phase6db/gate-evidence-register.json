@@ -1,0 +1,41 @@
+{
+  "schema_version": "priority6db.gate-evidence.v1",
+  "captured_on": "2026-11-05",
+  "evidence_root_note": "Paths are repository-relative when supplied. Private approvals, identities, and dataset artifacts must remain in custodian-controlled storage.",
+  "gates": {
+    "G1": {
+      "requirements": {
+        "official_release_identity": {"status": "VERIFIED", "evidence_class": "official_source", "evidence_path": "docs/priority6/phase6da/isp-v2-provenance-audit.md", "sha256": "13ea211336a2d030ffdf93edeb51eefb88619e3350df247c55bd7a590f3da721", "note": "Release identity verified from official public metadata; archive bytes not acquired."},
+        "rights_and_use_authorization": {"status": "PARTIALLY_VERIFIED", "evidence_class": "official_source", "note": "CC BY-ND 4.0 metadata found; scope-specific rights/legal approval absent."},
+        "custodian_controlled_destination": {"status": "UNRESOLVED", "evidence_class": "source_document", "note": "Runbook is a plan; no destination exists or was tested."},
+        "assigned_independent_custodian": {"status": "UNRESOLVED", "evidence_class": "source_document", "note": "No independent custodian assigned."},
+        "integrity_and_extraction_plan": {"status": "PARTIALLY_VERIFIED", "evidence_class": "source_document", "note": "Procedure prepared; no authorized acquisition or byte-level validation performed."},
+        "data_protection_and_retention_plan": {"status": "UNRESOLVED", "evidence_class": "source_document", "note": "Institutional plan and approval absent."}
+      }
+    },
+    "G2": {
+      "requirements": {
+        "source_format_and_grid_mapping": {"status": "UNRESOLVED", "evidence_class": "source_document", "note": "No archive inspection; native/stored/annotation grids unresolved."},
+        "development_cohort_and_subject_grouping": {"status": "UNRESOLVED", "evidence_class": "source_document", "note": "No subject linkage key or approved cohort."},
+        "approved_reference_review_protocol": {"status": "REQUIRES_EXPERT_REVIEW", "evidence_class": "source_document", "note": "Workflow is a draft; no clinical approval."},
+        "authorized_reviewers": {"status": "UNRESOLVED", "evidence_class": "source_document", "note": "No reviewers appointed or qualified."},
+        "uncertainty_and_disagreement_policy": {"status": "REQUIRES_EXPERT_REVIEW", "evidence_class": "source_document", "note": "Draft policy requires clinical approval."},
+        "sealed_cohort_separation": {"status": "UNRESOLVED", "evidence_class": "source_document", "note": "No data acquired or custodian isolation demonstrated."}
+      }
+    },
+    "G3": {
+      "requirements": {
+        "dataset_and_subject_independence": {"status": "UNRESOLVED", "evidence_class": "source_document", "note": "Creator split and subject-linkage evidence absent."},
+        "annotation_provenance_qualification": {"status": "PARTIALLY_VERIFIED", "evidence_class": "source_document", "note": "Public claim of cardiologist/manual segmentation only; per-record review process unverified."},
+        "same_beat_reference_qualification": {"status": "UNRESOLVED", "evidence_class": "source_document", "note": "No expert adjudication performed."},
+        "custody_access_denial_verification": {"status": "UNRESOLVED", "evidence_class": "source_document", "note": "No custodian or security verifier; checklist not executed."},
+        "frozen_algorithm_adapter_and_configuration": {"status": "UNRESOLVED", "evidence_class": "source_document", "note": "No independent evaluation configuration frozen for ISP."},
+        "approved_primary_endpoints": {"status": "REQUIRES_EXPERT_REVIEW", "evidence_class": "source_document", "note": "Clinical/statistical approval absent."},
+        "approved_accuracy_and_coverage_criteria": {"status": "REQUIRES_EXPERT_REVIEW", "evidence_class": "source_document", "note": "No numerical clinical tolerance or coverage threshold approved."},
+        "statistical_sample_size_and_precision_plan": {"status": "REQUIRES_EXPERT_REVIEW", "evidence_class": "source_document", "note": "No independent statistician approval or sample-size justification."},
+        "clinical_and_statistical_signoffs": {"status": "UNRESOLVED", "evidence_class": "source_document", "note": "Approvers unassigned."},
+        "incident_and_disclosure_policy": {"status": "REQUIRES_EXPERT_REVIEW", "evidence_class": "source_document", "note": "Draft handling rules require institutional approval."}
+      }
+    }
+  }
+}

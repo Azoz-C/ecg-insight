@@ -1,0 +1,221 @@
+{
+  "all_protected_hashes_match": true,
+  "base_commit": "d8cc0160e13ae74a5da99fc1b66f597b96f9fce8",
+  "branch": "codex/priority6-phase6db",
+  "captured_on": "2026-11-05",
+  "data_boundary": {
+    "custody_established": false,
+    "external_author_contact_sent": false,
+    "g1_g2_g3_authorized": false,
+    "independent_accuracy_scoring_performed": false,
+    "isp_archive_downloaded": false,
+    "isp_waveforms_or_annotations_inspected": false,
+    "patient_level_data_committed": false,
+    "reserved_ludb_records_accessed": false
+  },
+  "environment": {
+    "dependency_lock_changed": false,
+    "neurokit2": "0.3.0",
+    "numpy": "2.5.3",
+    "pytest": "9.1.1",
+    "python": "3.14.4",
+    "scipy": "1.18.1",
+    "wfdb": "4.3.1"
+  },
+  "git_core_autocrlf": "true",
+  "hash_algorithm": "SHA-256",
+  "head_at_capture": "d8cc0160e13ae74a5da99fc1b66f597b96f9fce8",
+  "head_note": "The final local commit SHA is reported separately after commit.",
+  "line_ending_note": "The working tree was LF-normalized at capture. Git may materialize CRLF on a later checkout because core.autocrlf=true; both working-file and canonical staged-blob SHA-256 values are recorded for new files.",
+  "new_phase6db_files": {
+    "backend/research/priority6db/__init__.py": {
+      "git_blob_oid": "2c0206a4fc6117e512f6ffd5cca0914e57bfc362",
+      "index_blob_sha256": "5890915e25ba4230c648553efe78f417d9d12f4ebf6ae3c63b56bae69c370e89",
+      "working_file_sha256": "5890915e25ba4230c648553efe78f417d9d12f4ebf6ae3c63b56bae69c370e89"
+    },
+    "backend/research/priority6db/gate_checker.py": {
+      "git_blob_oid": "90d4d742a6a825623072d43da2f781bdbcb698b0",
+      "index_blob_sha256": "bf9d3fb29de53412ba3c5a5d308bca65e2e2f127cf05bc6ccbe56e9588102f29",
+      "working_file_sha256": "bf9d3fb29de53412ba3c5a5d308bca65e2e2f127cf05bc6ccbe56e9588102f29"
+    },
+    "backend/research/priority6db/review_workflow.py": {
+      "git_blob_oid": "f1554df50e9e7532ae94dae363db898ab1cef727",
+      "index_blob_sha256": "2c393cc07dfae43086c9d7735115be6c45e9a63e02496d975d5a5b452432b199",
+      "working_file_sha256": "2c393cc07dfae43086c9d7735115be6c45e9a63e02496d975d5a5b452432b199"
+    },
+    "backend/tests/test_priority6db_gate_checker.py": {
+      "git_blob_oid": "11926a686e6abb0c32a7d349f11c91ef59e56413",
+      "index_blob_sha256": "64a67479137d8b1f5d8905615a66a0e9f3babefa8da73dba1f1c485691fa6544",
+      "working_file_sha256": "64a67479137d8b1f5d8905615a66a0e9f3babefa8da73dba1f1c485691fa6544"
+    },
+    "backend/tests/test_priority6db_review_workflow.py": {
+      "git_blob_oid": "8ce5f8d4ad81f00422ce39f30a2cba341f25f042",
+      "index_blob_sha256": "9e6dbdd82954f6883632f67a3c49ed2067e82065b532818c4cedcdf9c0c5349b",
+      "working_file_sha256": "9e6dbdd82954f6883632f67a3c49ed2067e82065b532818c4cedcdf9c0c5349b"
+    },
+    "docs/priority6/phase6db/author-inquiry-package.md": {
+      "git_blob_oid": "a25f09910660a6f747dc05d8d23d1b50e6b40a99",
+      "index_blob_sha256": "c41a7da5143e0be520aa87dc525fb3f7323fab459b5a7e4f52c2ff11eadf9960",
+      "working_file_sha256": "c41a7da5143e0be520aa87dc525fb3f7323fab459b5a7e4f52c2ff11eadf9960"
+    },
+    "docs/priority6/phase6db/author-response-register.json": {
+      "git_blob_oid": "21ee3089a9da5a1142fe4a6fbdecce6b373a9e57",
+      "index_blob_sha256": "9ce5003f9cea72cb281717dfba46a2185cd2e743c51abaa40085a687765c28cc",
+      "working_file_sha256": "9ce5003f9cea72cb281717dfba46a2185cd2e743c51abaa40085a687765c28cc"
+    },
+    "docs/priority6/phase6db/custody-implementation-runbook.md": {
+      "git_blob_oid": "7add389dd8b5f915b323bfccea260d59c89a31f0",
+      "index_blob_sha256": "64d6863de631484f09363326ef8cfa097226925ab78c4d3ccdf312989e7a1eb2",
+      "working_file_sha256": "64d6863de631484f09363326ef8cfa097226925ab78c4d3ccdf312989e7a1eb2"
+    },
+    "docs/priority6/phase6db/custody-verification-checklist.md": {
+      "git_blob_oid": "dcf6d179cc3afab05ffb29ab0161f8fe0dfb82e5",
+      "index_blob_sha256": "5bb4bdb807b851a082fa2587a80ea75510478c5e564dba83595d3d27e482cfa6",
+      "working_file_sha256": "5bb4bdb807b851a082fa2587a80ea75510478c5e564dba83595d3d27e482cfa6"
+    },
+    "docs/priority6/phase6db/custody-verification-form.json": {
+      "git_blob_oid": "0a0f7ac2c25a84274c040aee7e6d903698a6e1fd",
+      "index_blob_sha256": "cda1e8b4b3f162f93a662669284fa15c28263a91fe92be2e597c850c69448363",
+      "working_file_sha256": "cda1e8b4b3f162f93a662669284fa15c28263a91fe92be2e597c850c69448363"
+    },
+    "docs/priority6/phase6db/expert-review-workflow.md": {
+      "git_blob_oid": "33f701ad60972faf5c931eeb9d7ff640a8d932ae",
+      "index_blob_sha256": "2a340a55e6528e92709bf59933767f70f94ba4fa93a6b51ff40dd80a75287b5a",
+      "working_file_sha256": "2a340a55e6528e92709bf59933767f70f94ba4fa93a6b51ff40dd80a75287b5a"
+    },
+    "docs/priority6/phase6db/external-evidence-register.md": {
+      "git_blob_oid": "4dda876fa5d5793ed6544fa2fd7afcf3a7e573ed",
+      "index_blob_sha256": "87f6b51fd8279c964c42abeded8aa814f11edb13f50250a3ed53d80e84c78eb7",
+      "working_file_sha256": "87f6b51fd8279c964c42abeded8aa814f11edb13f50250a3ed53d80e84c78eb7"
+    },
+    "docs/priority6/phase6db/gate-evidence-register.json": {
+      "git_blob_oid": "be9ffd89d7cbeb9592b262c7c137581f9ee4f2f0",
+      "index_blob_sha256": "88ce07f129829dd1ad67ac9c4251281d93b69ed850ed36185f9a3d53262bf550",
+      "working_file_sha256": "88ce07f129829dd1ad67ac9c4251281d93b69ed850ed36185f9a3d53262bf550"
+    },
+    "docs/priority6/phase6db/gate-evidence.schema.json": {
+      "git_blob_oid": "de7e8b1fba126b1719733a14fc4e2d3b1789aeaa",
+      "index_blob_sha256": "d342087782783458635b5ed16bcf6866530990a7389e8e9f31f2f2feeeb84f24",
+      "working_file_sha256": "d342087782783458635b5ed16bcf6866530990a7389e8e9f31f2f2feeeb84f24"
+    },
+    "docs/priority6/phase6db/gate-readiness-snapshot.json": {
+      "git_blob_oid": "1d7a2ebdc583fc6c93723505e77b71aa5556582a",
+      "index_blob_sha256": "ffba8d4be0dff5417660fb81f4b4e3653196e8b6fb8026b4b974e18bd4d5c2e7",
+      "working_file_sha256": "ffba8d4be0dff5417660fb81f4b4e3653196e8b6fb8026b4b974e18bd4d5c2e7"
+    },
+    "docs/priority6/phase6db/isp-reader-and-acquisition-specification.md": {
+      "git_blob_oid": "4777e446ceb7b731c42b40333907e2b10d509c00",
+      "index_blob_sha256": "f2c542f860c457b1a756aff9b65280f1adc7a1da97ae5be6d32b7286cc9627b1",
+      "working_file_sha256": "f2c542f860c457b1a756aff9b65280f1adc7a1da97ae5be6d32b7286cc9627b1"
+    },
+    "docs/priority6/phase6db/phase6db-final-handoff.md": {
+      "git_blob_oid": "c19f7454c37dee5106bcc10b84c163a4062fa43d",
+      "index_blob_sha256": "3c8cbbf0c9c8f5fbd868ee630ea2458261ff33839ba994c98d91f87f2f5c6c3d",
+      "working_file_sha256": "3c8cbbf0c9c8f5fbd868ee630ea2458261ff33839ba994c98d91f87f2f5c6c3d"
+    },
+    "docs/priority6/phase6db/phase6db-verification-report.md": {
+      "git_blob_oid": "6c8d25b078f452f96ae6f97d63b25a72f0986d22",
+      "index_blob_sha256": "5a6d67e9837887d7c679d3853a6dc8a957aa713220b0328f369867e73060e62d",
+      "working_file_sha256": "5a6d67e9837887d7c679d3853a6dc8a957aa713220b0328f369867e73060e62d"
+    },
+    "docs/priority6/phase6db/reference-adjudication-readiness.md": {
+      "git_blob_oid": "1ac68e5c666916058e3d966ae0de2c8e4b2e2701",
+      "index_blob_sha256": "3b773ebc8fbd8874ee5b6582c57957997583aefe292d9cae416eb616fb07ba5a",
+      "working_file_sha256": "3b773ebc8fbd8874ee5b6582c57957997583aefe292d9cae416eb616fb07ba5a"
+    },
+    "docs/priority6/phase6db/review-case.schema.json": {
+      "git_blob_oid": "59d454869f7e885b8b8b3493ff921e284007978c",
+      "index_blob_sha256": "321d31690e6cbdf5974230c467d1d15863b0e25d99612a24259178f3f9bcd049",
+      "working_file_sha256": "321d31690e6cbdf5974230c467d1d15863b0e25d99612a24259178f3f9bcd049"
+    },
+    "docs/priority6/phase6db/scientific-approval-and-gate-register.md": {
+      "git_blob_oid": "b7976dfa002de6fad258a6a43d1423b9bcb9f27f",
+      "index_blob_sha256": "e45992d89233433a9bd8edccf1c4715a7f3b86c3a4a291e0217c03c664a16336",
+      "working_file_sha256": "e45992d89233433a9bd8edccf1c4715a7f3b86c3a4a291e0217c03c664a16336"
+    },
+    "docs/priority6/phase6db/scientific-approval-register.json": {
+      "git_blob_oid": "d1f573864ec059f532e1a9ad8f17936ff9823362",
+      "index_blob_sha256": "dacf8b2024f91b3c2694c8cb3f7b33f5a42056f0c3b4408c265c9e50e9f32922",
+      "working_file_sha256": "dacf8b2024f91b3c2694c8cb3f7b33f5a42056f0c3b4408c265c9e50e9f32922"
+    }
+  },
+  "protected_files": {
+    "backend/app/main.py": {
+      "actual_sha256": "2113a523228d72dd66ededc412f312ee11e7a3cc93f5f5e0108ba9eaad463357",
+      "expected_sha256": "2113a523228d72dd66ededc412f312ee11e7a3cc93f5f5e0108ba9eaad463357",
+      "match": true
+    },
+    "backend/app/processing/delineation.py": {
+      "actual_sha256": "0a118cde853aab69806cab8369766a0d5fb488b055bad1928992d24607381a5f",
+      "expected_sha256": "0a118cde853aab69806cab8369766a0d5fb488b055bad1928992d24607381a5f",
+      "match": true
+    },
+    "backend/app/processing/peaks.py": {
+      "actual_sha256": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+      "expected_sha256": "85893060fa59dc4f8747c946068dc7d1367c06b8ee6a6137595cbfd76873a987",
+      "match": true
+    },
+    "backend/app/processing/qualified.py": {
+      "actual_sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+      "expected_sha256": "f6a5daedf2f6139e2c35292617d8e59937f7f5bace9d4b9911dda56d4207a3fc",
+      "match": true
+    },
+    "backend/app/processing/validity.py": {
+      "actual_sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+      "expected_sha256": "7422f56fd17d6a3c85bfb51db5a7847c6add23fb08c48139e4949a9199ee98db",
+      "match": true
+    },
+    "backend/pyproject.toml": {
+      "actual_sha256": "e1ab7793aae689421c62326da7829e5c44ef9f3bf760d3f2ddcd5431e3af6df3",
+      "expected_sha256": "e1ab7793aae689421c62326da7829e5c44ef9f3bf760d3f2ddcd5431e3af6df3",
+      "match": true
+    },
+    "backend/research/priority6cr2/evaluation.py": {
+      "actual_sha256": "9649358aa2e28cf47b00db649ebcc8ebedc323308881aa0786c029380a5f2088",
+      "expected_sha256": "9649358aa2e28cf47b00db649ebcc8ebedc323308881aa0786c029380a5f2088",
+      "match": true
+    },
+    "backend/research/priority6cr2/qrs_fullbeat.py": {
+      "actual_sha256": "81a1319f0a604fdbaef9419a0d9cb4ef1bbf35ae32542deb9677997403e4a90e",
+      "expected_sha256": "81a1319f0a604fdbaef9419a0d9cb4ef1bbf35ae32542deb9677997403e4a90e",
+      "match": true
+    },
+    "backend/uv.lock": {
+      "actual_sha256": "c16366a4446ca580d9b601c8e6efebb031d9f6d777df7f0353ba876d08d6e5da",
+      "expected_sha256": "c16366a4446ca580d9b601c8e6efebb031d9f6d777df7f0353ba876d08d6e5da",
+      "match": true
+    },
+    "docs/priority6/phase6c-closure/phase6c-closure-report.md": {
+      "actual_sha256": "7d7efac194102bac965c3ba2093f558c34d5bec6fca975af4d96e2edbaeeb293",
+      "expected_sha256": "7d7efac194102bac965c3ba2093f558c34d5bec6fca975af4d96e2edbaeeb293",
+      "match": true
+    },
+    "docs/priority6/phase6cr2/development-freeze-v2.json": {
+      "actual_sha256": "ab0c002ec59e7305b7f1ebe2e217791207a3e40198eaa06a466f7dd8705ef66e",
+      "expected_sha256": "ab0c002ec59e7305b7f1ebe2e217791207a3e40198eaa06a466f7dd8705ef66e",
+      "match": true
+    },
+    "docs/priority6/phase6cr2/development-results-v2.json": {
+      "actual_sha256": "935dde5f0cb4ad92c215c9b2906b1de2e3c7fcfc2ed2d78f93a736bc481ef4f7",
+      "expected_sha256": "935dde5f0cb4ad92c215c9b2906b1de2e3c7fcfc2ed2d78f93a736bc481ef4f7",
+      "match": true
+    }
+  },
+  "schema_version": "priority6db.integrity.v1",
+  "user_owned_viewer": {
+    "path": "frontend/components/ecg/ecg-viewer.tsx",
+    "preserved": true,
+    "sha256": "c3c97a0ec71e0a2a9ca93d0e8107ffd01eb953cebb7090385e4e7a34ed0be8b9",
+    "worktree": "C:/Users/ASUS/Documents/ChatGPT/AI-integrated ECG filtration"
+  },
+  "verification": {
+    "credential_pattern_scan": "no matches",
+    "focused_tests": "64 passed, 0 failed; 4 warnings",
+    "gate_checker_result": "G1 BLOCKED; G2 BLOCKED; G3 BLOCKED",
+    "json_files_valid": 8,
+    "local_markdown_links": "resolved",
+    "production_and_history_diff": "none",
+    "ruff": "passed",
+    "uv_lock_check_offline": "passed"
+  }
+}

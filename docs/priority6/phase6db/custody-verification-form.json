@@ -1,0 +1,27 @@
+{
+  "schema_version": "priority6db.custody-verification-form.v1",
+  "execution_status": "NOT_EXECUTED",
+  "custodian_ref": null,
+  "independent_verifier_ref": null,
+  "host_or_service_ref": null,
+  "os_or_platform_build": null,
+  "policy_bundle_sha256": null,
+  "executed_at": null,
+  "tests": [
+    {"id": "C01", "status": "NOT_RUN", "evidence_ref": null, "evidence_sha256": null, "deviation": null},
+    {"id": "C02", "status": "NOT_RUN", "evidence_ref": null, "evidence_sha256": null, "deviation": null},
+    {"id": "C03", "status": "NOT_RUN", "evidence_ref": null, "evidence_sha256": null, "deviation": null},
+    {"id": "C04", "status": "NOT_RUN", "evidence_ref": null, "evidence_sha256": null, "deviation": null},
+    {"id": "C05", "status": "NOT_RUN", "evidence_ref": null, "evidence_sha256": null, "deviation": null},
+    {"id": "C06", "status": "NOT_RUN", "evidence_ref": null, "evidence_sha256": null, "deviation": null},
+    {"id": "C07", "status": "NOT_RUN", "evidence_ref": null, "evidence_sha256": null, "deviation": null},
+    {"id": "C08", "status": "NOT_RUN", "evidence_ref": null, "evidence_sha256": null, "deviation": null},
+    {"id": "C09", "status": "NOT_RUN", "evidence_ref": null, "evidence_sha256": null, "deviation": null},
+    {"id": "C10", "status": "NOT_RUN", "evidence_ref": null, "evidence_sha256": null, "deviation": null},
+    {"id": "C11", "status": "NOT_RUN", "evidence_ref": null, "evidence_sha256": null, "deviation": null},
+    {"id": "C12", "status": "NOT_RUN", "evidence_ref": null, "evidence_sha256": null, "deviation": null},
+    {"id": "C13", "status": "NOT_RUN", "evidence_ref": null, "evidence_sha256": null, "deviation": null},
+    {"id": "C14", "status": "NOT_RUN", "evidence_ref": null, "evidence_sha256": null, "deviation": null}
+  ],
+  "note": "Use placeholders for sensitive paths and people in repository copies. Store full custody evidence outside Git under custodian control."
+}

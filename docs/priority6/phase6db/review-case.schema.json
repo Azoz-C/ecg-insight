@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/priority6db/review-case.schema.json",
+  "title": "Synthetic or custodian-controlled ECG reference review case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_token", "dataset_release", "record_token", "lead_id", "wave_type", "coordinate_grid_id", "source_provenance_ref", "fixture_only", "reviewer_decisions", "adjudication"],
+  "properties": {
+    "case_token": {"type": "string", "minLength": 1},
+    "dataset_release": {"type": "string", "minLength": 1},
+    "record_token": {"type": "string", "minLength": 1},
+    "lead_id": {"type": "string", "minLength": 1},
+    "wave_type": {"enum": ["p", "qrs", "t"]},
+    "coordinate_grid_id": {"type": "string", "minLength": 1},
+    "source_provenance_ref": {"type": "string", "minLength": 1},
+    "fixture_only": {"type": "boolean"},
+    "reviewer_decisions": {"type": "array", "items": {"$ref": "#/$defs/review"}, "maxItems": 2},
+    "adjudication": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/adjudication"}]}
+  },
+  "$defs": {
+    "review": {
+      "type": "object",
+      "required": ["reviewer_ref", "decision_date", "predictions_hidden", "decision", "onset_index", "peak_index", "offset_index", "rationale"],
+      "additionalProperties": false,
+      "properties": {
+        "reviewer_ref": {"type": "string", "minLength": 1},
+        "decision_date": {"type": "string", "format": "date"},
+        "predictions_hidden": {"const": true},
+        "decision": {"enum": ["SUPPORTED", "ABSENT", "AMBIGUOUS", "NOT_ASSESSABLE", "UNSUPPORTED_PATTERN"]},
+        "onset_index": {"type": ["integer", "null"], "minimum": 0},
+        "peak_index": {"type": ["integer", "null"], "minimum": 0},
+        "offset_index": {"type": ["integer", "null"], "minimum": 0},
+        "association_status": {"type": ["string", "null"]},
+        "associated_qrs_token": {"type": ["string", "null"]},
+        "rationale": {"type": "string", "minLength": 1}
+      }
+    },
+    "adjudication": {
+      "type": "object",
+      "required": ["adjudicator_ref", "decision_date", "authority_evidence_ref", "decision", "rationale"],
+      "additionalProperties": false,
+      "properties": {
+        "adjudicator_ref": {"type": "string", "minLength": 1},
+        "decision_date": {"type": "string", "format": "date"},
+        "authority_evidence_ref": {"type": "string", "minLength": 1},
+        "decision": {"enum": ["SUPPORTED", "ABSENT", "AMBIGUOUS", "NOT_ASSESSABLE", "UNSUPPORTED_PATTERN"]},
+        "onset_index": {"type": ["integer", "null"], "minimum": 0},
+        "peak_index": {"type": ["integer", "null"], "minimum": 0},
+        "offset_index": {"type": ["integer", "null"], "minimum": 0},
+        "association_status": {"type": ["string", "null"]},
+        "associated_qrs_token": {"type": ["string", "null"]},
+        "association_rationale": {"type": ["string", "null"]},
+        "rationale": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

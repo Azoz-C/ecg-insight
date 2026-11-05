@@ -1,0 +1,89 @@
+{
+  "schema_version": "priority6db.scientific-approval-register.v1",
+  "captured_on": "2026-11-05",
+  "research_candidate_promotion": "NOT_AUTHORIZED",
+  "gates": {
+    "G1": "BLOCKED",
+    "G2": "BLOCKED",
+    "G3": "BLOCKED"
+  },
+  "decisions": [
+    {
+      "id": "A01",
+      "decision": "dataset_rights_and_proposed_use",
+      "owner_role": ["dataset_rights_holder", "qualified_legal_data_rights_reviewer"],
+      "options": ["approve_defined_scope", "request_addendum_or_restrictions", "decline_dataset"],
+      "required_signoff": "written scope-specific authorization and independent rights review",
+      "evidence": ["license identity", "rights chain", "permitted storage/review/publication activities"],
+      "status": "UNASSIGNED",
+      "blocking_dependency": "G1 acquisition authorization",
+      "next_action": "User decides whether to send the unsent inquiry; no acquisition until resolved."
+    },
+    {
+      "id": "A02",
+      "decision": "independent_custody_environment",
+      "owner_role": ["independent_custodian", "institutional_it_security_verifier"],
+      "options": ["institution_managed_windows_enclave", "separate_custodian_controlled_service", "defer_acquisition"],
+      "required_signoff": "custodian assignment plus witnessed access-denial and log verification",
+      "evidence": ["identity/group inventory", "effective ACL/privilege evidence", "backup isolation", "C01-C14 results"],
+      "status": "UNASSIGNED",
+      "blocking_dependency": "G1 acquisition and G3 sealed evaluation",
+      "next_action": "Institution provisions environment and assigns distinct verifier."
+    },
+    {
+      "id": "A03",
+      "decision": "source_grid_subject_linkage_and_parser",
+      "owner_role": ["dataset_creator", "independent_custodian", "ecg_engineering_reviewer"],
+      "options": ["accept_verified_schema", "request_clarification", "reject_if_unrecoverable"],
+      "required_signoff": "versioned mapping and qualification record",
+      "evidence": ["count crosswalk", "file/header metadata", "subject groups", "coordinate transform provenance"],
+      "status": "AWAITING_EXTERNAL_EVIDENCE",
+      "blocking_dependency": "G2 reference review and G3 subject-disjoint evaluation",
+      "next_action": "Obtain creator documentation and validate only after G1."
+    },
+    {
+      "id": "A04",
+      "decision": "clinical_claim_reference_semantics_and_endpoints",
+      "owner_role": ["qualified_ecg_clinical_lead", "clinical_governance"],
+      "options": ["approve_measurement_research_claim", "narrow_to_supported_boundaries", "defer_until_use_defined"],
+      "required_signoff": "signed target-population/endpoints/adjudication protocol",
+      "evidence": ["lead/sample-rate scope", "wave labels", "same-beat rules", "acceptance thresholds", "false-valid policy"],
+      "status": "UNASSIGNED",
+      "blocking_dependency": "G2 reviewer authorization and G3 scoring",
+      "next_action": "Clinical lead defines intended claim and approves reference policy."
+    },
+    {
+      "id": "A05",
+      "decision": "reviewer_qualification_blinding_and_adjudication",
+      "owner_role": ["clinical_lead", "independent_custodian", "ecg_reviewers"],
+      "options": ["two_independent_plus_third_if_disagreement", "documented_consensus", "defer_if_reviewers_unavailable"],
+      "required_signoff": "verified reviewer authority and locked blinded workflow",
+      "evidence": ["private qualification records", "separate first-pass decisions", "adjudication/audit records"],
+      "status": "UNASSIGNED",
+      "blocking_dependency": "G2 reference review and G3 P/T interval qualification",
+      "next_action": "Appoint and independently verify reviewers before real review."
+    },
+    {
+      "id": "A06",
+      "decision": "sample_size_precision_power_and_multiplicity",
+      "owner_role": ["independent_statistician"],
+      "options": ["approve_precision_based_design", "approve_power_based_design_if_hypothesis_tested", "descriptive_only_if_not_estimable"],
+      "required_signoff": "prospective statistical analysis and sample-size justification",
+      "evidence": ["subject/event counts", "within-subject assumptions", "subgroup plan", "CI precision/power", "bootstrap implementation"],
+      "status": "UNASSIGNED",
+      "blocking_dependency": "G3 independent scoring",
+      "next_action": "Statistician approves design without access to sealed outcomes."
+    },
+    {
+      "id": "A07",
+      "decision": "partition_freeze_execution_and_output_release",
+      "owner_role": ["independent_custodian", "independent_verifier", "disclosure_reviewer"],
+      "options": ["freeze_subject_disjoint_cohort_and_run", "defer_if_any_isolation_or_provenance_test_fails"],
+      "required_signoff": "pre-run authorization and controlled aggregate-release approval",
+      "evidence": ["private manifest hash", "source/config/evaluator hashes", "execution identity", "disclosure review"],
+      "status": "NOT_PREPARED",
+      "blocking_dependency": "G3 independent scoring",
+      "next_action": "Do not create a sealed partition until G1/G2 and custody prerequisites pass."
+    }
+  ]
+}

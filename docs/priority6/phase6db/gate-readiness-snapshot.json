@@ -1,0 +1,212 @@
+{
+  "authorization_granted": false,
+  "gates": {
+    "G1": {
+      "blockers": [
+        {
+          "reason": "status_partially_verified",
+          "requirement": "rights_and_use_authorization"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "rights_and_use_authorization"
+        },
+        {
+          "reason": "status_unresolved",
+          "requirement": "custodian_controlled_destination"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "custodian_controlled_destination"
+        },
+        {
+          "reason": "status_unresolved",
+          "requirement": "assigned_independent_custodian"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "assigned_independent_custodian"
+        },
+        {
+          "reason": "status_partially_verified",
+          "requirement": "integrity_and_extraction_plan"
+        },
+        {
+          "reason": "status_unresolved",
+          "requirement": "data_protection_and_retention_plan"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "data_protection_and_retention_plan"
+        }
+      ],
+      "requirements": {
+        "assigned_independent_custodian": "BLOCKED",
+        "custodian_controlled_destination": "BLOCKED",
+        "data_protection_and_retention_plan": "BLOCKED",
+        "integrity_and_extraction_plan": "BLOCKED",
+        "official_release_identity": "PASS",
+        "rights_and_use_authorization": "BLOCKED"
+      },
+      "status": "BLOCKED"
+    },
+    "G2": {
+      "blockers": [
+        {
+          "reason": "status_unresolved",
+          "requirement": "source_format_and_grid_mapping"
+        },
+        {
+          "reason": "status_unresolved",
+          "requirement": "development_cohort_and_subject_grouping"
+        },
+        {
+          "reason": "status_requires_expert_review",
+          "requirement": "approved_reference_review_protocol"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "approved_reference_review_protocol"
+        },
+        {
+          "reason": "status_unresolved",
+          "requirement": "authorized_reviewers"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "authorized_reviewers"
+        },
+        {
+          "reason": "status_requires_expert_review",
+          "requirement": "uncertainty_and_disagreement_policy"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "uncertainty_and_disagreement_policy"
+        },
+        {
+          "reason": "status_unresolved",
+          "requirement": "sealed_cohort_separation"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "sealed_cohort_separation"
+        },
+        {
+          "reason": "prerequisite_G1_blocked",
+          "requirement": "G2"
+        }
+      ],
+      "requirements": {
+        "approved_reference_review_protocol": "BLOCKED",
+        "authorized_reviewers": "BLOCKED",
+        "development_cohort_and_subject_grouping": "BLOCKED",
+        "sealed_cohort_separation": "BLOCKED",
+        "source_format_and_grid_mapping": "BLOCKED",
+        "uncertainty_and_disagreement_policy": "BLOCKED"
+      },
+      "status": "BLOCKED"
+    },
+    "G3": {
+      "blockers": [
+        {
+          "reason": "status_unresolved",
+          "requirement": "dataset_and_subject_independence"
+        },
+        {
+          "reason": "status_partially_verified",
+          "requirement": "annotation_provenance_qualification"
+        },
+        {
+          "reason": "status_unresolved",
+          "requirement": "same_beat_reference_qualification"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "same_beat_reference_qualification"
+        },
+        {
+          "reason": "status_unresolved",
+          "requirement": "custody_access_denial_verification"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "custody_access_denial_verification"
+        },
+        {
+          "reason": "status_unresolved",
+          "requirement": "frozen_algorithm_adapter_and_configuration"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "frozen_algorithm_adapter_and_configuration"
+        },
+        {
+          "reason": "status_requires_expert_review",
+          "requirement": "approved_primary_endpoints"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "approved_primary_endpoints"
+        },
+        {
+          "reason": "status_requires_expert_review",
+          "requirement": "approved_accuracy_and_coverage_criteria"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "approved_accuracy_and_coverage_criteria"
+        },
+        {
+          "reason": "status_requires_expert_review",
+          "requirement": "statistical_sample_size_and_precision_plan"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "statistical_sample_size_and_precision_plan"
+        },
+        {
+          "reason": "status_unresolved",
+          "requirement": "clinical_and_statistical_signoffs"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "clinical_and_statistical_signoffs"
+        },
+        {
+          "reason": "status_requires_expert_review",
+          "requirement": "incident_and_disclosure_policy"
+        },
+        {
+          "reason": "approval_missing",
+          "requirement": "incident_and_disclosure_policy"
+        },
+        {
+          "reason": "prerequisite_G1_blocked",
+          "requirement": "G3"
+        },
+        {
+          "reason": "prerequisite_G2_blocked",
+          "requirement": "G3"
+        }
+      ],
+      "requirements": {
+        "annotation_provenance_qualification": "BLOCKED",
+        "approved_accuracy_and_coverage_criteria": "BLOCKED",
+        "approved_primary_endpoints": "BLOCKED",
+        "clinical_and_statistical_signoffs": "BLOCKED",
+        "custody_access_denial_verification": "BLOCKED",
+        "dataset_and_subject_independence": "BLOCKED",
+        "frozen_algorithm_adapter_and_configuration": "BLOCKED",
+        "incident_and_disclosure_policy": "BLOCKED",
+        "same_beat_reference_qualification": "BLOCKED",
+        "statistical_sample_size_and_precision_plan": "BLOCKED"
+      },
+      "status": "BLOCKED"
+    }
+  },
+  "note": "Evidence completeness only; external authorized decision-makers retain all authorization authority.",
+  "schema_version": "priority6db.gate-result.v1",
+  "status": "BLOCKED",
+  "synthetic_validation_only": false
+}

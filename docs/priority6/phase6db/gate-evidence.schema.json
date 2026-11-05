@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/priority6db/gate-evidence.schema.json",
+  "title": "G1/G2/G3 evidence register; not an authorization instrument",
+  "type": "object",
+  "required": ["schema_version", "gates"],
+  "properties": {
+    "schema_version": {"const": "priority6db.gate-evidence.v1"},
+    "captured_on": {"type": "string", "format": "date"},
+    "gates": {
+      "type": "object",
+      "required": ["G1", "G2", "G3"],
+      "properties": {
+        "G1": {"$ref": "#/$defs/gate"},
+        "G2": {"$ref": "#/$defs/gate"},
+        "G3": {"$ref": "#/$defs/gate"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["status", "evidence_class"],
+      "properties": {
+        "status": {"enum": ["VERIFIED", "PARTIALLY_VERIFIED", "AWAITING_EXTERNAL_RESPONSE", "REQUIRES_EXPERT_REVIEW", "UNRESOLVED", "FAILED"]},
+        "evidence_class": {"enum": ["official_source", "human_approval", "verified_process", "source_document", "synthetic_fixture"]},
+        "evidence_path": {"type": ["string", "null"]},
+        "sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "approval": {"$ref": "#/$defs/approval"},
+        "note": {"type": "string"}
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": ["approver_ref", "role", "decision", "decision_date", "evidence_path", "sha256", "authority_verifier_ref", "authority_evidence_path", "authority_evidence_sha256"],
+      "properties": {
+        "approver_ref": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "minLength": 1},
+        "decision": {"const": "APPROVED"},
+        "decision_date": {"type": "string", "format": "date"},
+        "evidence_path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "authority_verifier_ref": {"type": "string", "minLength": 1},
+        "authority_evidence_path": {"type": "string", "minLength": 1},
+        "authority_evidence_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "gate": {
+      "type": "object",
+      "required": ["requirements"],
+      "properties": {
+        "requirements": {"type": "object", "additionalProperties": {"$ref": "#/$defs/evidence"}}
+      },
+      "additionalProperties": false
+    }
+  }
+}
