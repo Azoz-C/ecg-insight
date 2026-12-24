@@ -448,6 +448,7 @@ class AssistantEvidenceProvenance(Model):
 
 class AssistantResponse(Model):
     answer: str
+    answer_kind: Literal["recording", "education", "clarification", "conversation"] | None = None
     confidence: str = "limited"
     referenced_regions: list[dict[str, Any]] = []
     referenced_beats: list[int] = []

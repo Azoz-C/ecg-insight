@@ -1,6 +1,10 @@
 # ECG Insight
 
-A working ECG analysis application for biomedical engineering research and education. Import a CSV/TXT recording, inspect raw and filtered waveforms, select a time region, explore detected beats, compare segments, and ask an assistant to explain **computed measurements**.
+A working ECG analysis application for biomedical engineering research and education. Import a CSV/TXT recording, inspect raw and filtered waveforms, select a time region, explore detected beats, compare segments, and chat with the assistant about ECG measurements, concepts, or everyday topics.
+
+[See automatic filtering on a noisy ECG](artifacts/ecg-filter-comparison/raw-vs-filtered.png) · [PDF](artifacts/ecg-filter-comparison/raw-vs-filtered.pdf) · [Paired samples](artifacts/ecg-filter-comparison/comparison.csv)
+
+The comparison shows seconds 310–320 of the MLII channel from record 118e06 at 360 Hz. ECG Insight processed a 30-second excerpt through its upload and analysis API using the default 0.5–40 Hz bandpass and baseline removal. The CSV contains the original and filtered values in mV. Source: George Moody and Roger Mark, [MIT-BIH Noise Stress Test Database v1.0.0](https://physionet.org/content/nstdb/1.0.0/), PhysioNet, [ODC Attribution 1.0](https://opendatacommons.org/licenses/by/1-0/). Original study: Moody GB, Muldrow WE, Mark RG. *A noise stress test for arrhythmia detectors*. Computers in Cardiology 1984, 11:381–384.
 
 **Research / Educational Use. ECG Insight is not a certified diagnostic medical device and does not provide medical diagnoses.** The peak detector and rhythm flags are experimental. Quality exposes descriptive SQIs; the probability meter is disabled pending application calibration. Software verification on synthetic signals is not clinical validation.
 
@@ -109,7 +113,7 @@ The synthetic sample uses deterministic P/QRS/T-shaped Gaussian components with 
 
 Default: `AI_PROVIDER=none`. The entire analysis pipeline works with no key. The UI shows **AI Assistant is not configured**. Select **Demo explainer** to get deterministic, measurement-based explanations; these are visibly labeled as not an LLM.
 
-For an OpenAI-compatible Chat Completions provider, set in root `.env` and restart FastAPI:
+For OpenAI, set in root `.env` and restart FastAPI:
 
 ```dotenv
 AI_PROVIDER=openai
@@ -117,6 +121,17 @@ AI_BASE_URL=https://api.openai.com/v1
 AI_MODEL=your-provider-supported-model-id
 OPENAI_API_KEY=your-key
 ```
+
+For Gemini, set its key and the Gemini OpenAI-compatible endpoint in root `.env`, then restart FastAPI:
+
+```dotenv
+AI_PROVIDER=gemini
+AI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+AI_MODEL=gemini-flash-lite-latest
+GEMINI_API_KEY=your-gemini-key
+```
+
+Gemini uses a separate `GEMINI_API_KEY` setting so the key is not accidentally sent to the OpenAI endpoint. Use a model enabled for your Google AI project. The Gemini compatibility endpoint is beta; see [Google's OpenAI compatibility documentation](https://ai.google.dev/gemini-api/docs/openai).
 
 For a local OpenAI-compatible server:
 

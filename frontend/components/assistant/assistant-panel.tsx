@@ -267,7 +267,7 @@ export function AssistantPanel({
                   {JSON.stringify(turn.response.evidence_provenance, null, 2)}
                 </pre>
               </details>
-            ) : turn.response ? (
+            ) : turn.response && turn.response.provider !== 'greeting' ? (
               <p className="muted">Evidence provenance unknown for this saved response.</p>
             ) : null}
             {turn.response?.context && (

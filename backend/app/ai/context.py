@@ -5,6 +5,13 @@ from app.models import AssistantContext, AssistantRequest, Region
 from app.processing.pipeline import analyze_segment
 from app.storage import RecordRow, read_analysis, read_arrays
 
+TIME_RANGE = re.compile(
+    r"(?<![\w.\-−])(?:(?P<prefix>from|between)\s+)?(?P<start>[-−]?\d+(?:\.\d+)?)\s*"
+    r"(?:seconds?\b\s*|s\b\s*)?(?P<separator>\bto\b|\band\b|[-–—])\s*"
+    r"(?P<end>[-−]?\d+(?:\.\d+)?)\s*(?:seconds?|s)\b",
+    re.IGNORECASE,
+)
+
 
 class ContextBudgetExceeded(ValueError):
     pass
@@ -119,9 +126,20 @@ def build_context(row: RecordRow, request: AssistantRequest) -> AssistantContext
             "morphology": qualified.morphology,
         }
     )
-    prior = row.conversation[-1].get("references", {}) if row.conversation else {}
-    if prior.get("revision") != analysis.revision or prior.get("measurement_schema_version") != 2:
-        prior = {}
+    prior = {}
+    prior_scope = {}
+    for turn in reversed(row.conversation):
+        refs = turn.get("references", {})
+        response = turn.get("response", {})
+        if refs.get("revision") != analysis.revision or refs.get("measurement_schema_version") != 2:
+            continue
+        if response.get("provider") in ("greeting", "safety", "error", "none"):
+            continue
+        if response.get("answer_kind") in ("conversation", "education", "clarification"):
+            continue
+        prior = refs
+        prior_scope = (response.get("evidence_provenance") or {}).get("scope") or {}
+        break
     beat_match = re.search(r"\bbeat\s+(\d+)\b", request.message, re.IGNORECASE)
     index = int(beat_match.group(1)) if beat_match else request.beat_index
     if index is None and re.search(
@@ -135,8 +153,36 @@ def build_context(row: RecordRow, request: AssistantRequest) -> AssistantContext
     selected_beat = next((b for b in analysis.beats if b.index == index), None)
     if index is not None and selected_beat is None:
         raise ValueError("That beat index is outside this recording.")
+    ranges = list(
+        dict.fromkeys(
+            (float(match["start"].replace("−", "-")), float(match["end"].replace("−", "-")))
+            for match in TIME_RANGE.finditer(request.message)
+            if match["separator"].lower() != "and" or (match["prefix"] or "").lower() == "between"
+        )
+    )
     region = request.segment
-    if region is None and re.search(r"most noise|noisiest|lowest quality", request.message, re.IGNORECASE):
+    compare_regions = (request.compare.a, request.compare.b) if request.compare else None
+    if len(ranges) == 1 and not compare_regions:
+        region = Region(start=ranges[0][0], end=ranges[0][1])
+    elif len(ranges) == 2:
+        compare_regions = tuple(Region(start=start, end=end) for start, end in ranges)
+        region = None
+    elif (
+        not ranges
+        and compare_regions is None
+        and prior_scope.get("kind") == "segment_comparison"
+        and re.search(
+            r"\b(?:(?:those|these|the) two (?:segments|regions|sections)|"
+            r"(?:both|either|neither) (?:segments|regions|sections)|segment [ab])\b",
+            request.message,
+            re.IGNORECASE,
+        )
+    ):
+        compare_regions = tuple(Region(**prior_scope["segments"][key]) for key in ("a", "b"))
+        region = None
+    if region is None and not compare_regions and re.search(
+        r"most noise|noisiest|lowest quality", request.message, re.IGNORECASE
+    ):
         scored = [r for r in analysis.quality.severe_noise_regions if r.probability is not None]
         if scored:
             worst = max(scored, key=lambda r: r.probability)
@@ -144,29 +190,31 @@ def build_context(row: RecordRow, request: AssistantRequest) -> AssistantContext
     time_match = re.search(
         r"(?:around|at)\s+(\d+(?:\.\d+)?)\s*(?:s\b|seconds?)", request.message, re.IGNORECASE
     )
-    if time_match and region is None:
+    if time_match and region is None and not compare_regions:
         center = float(time_match.group(1))
         if center > analysis.summary.duration:
             raise ValueError("That timestamp is outside this recording.")
         region = Region(start=max(0, center - 2), end=min(analysis.summary.duration, center + 2))
     if (
         region is None
+        and not compare_regions
         and selected_beat is None
         and re.search(
-            r"\b(this section|this segment|this region|compare it|compare with|rest of the recording)\b",
+            r"\b((?:this|that|the) (?:(?:earlier|previous) )?(?:section|segment|region)|"
+            r"compare it|compare with|rest of the recording)\b",
             request.message,
             re.IGNORECASE,
         )
         and prior.get("segment")
     ):
         region = Region(**prior["segment"])
-    arrays = read_arrays(row) if region or request.compare else None
+    arrays = read_arrays(row) if region or compare_regions else None
     segment = analyze_segment(analysis, arrays, region, row.units) if region else None
     comparison = None
-    if request.compare:
+    if compare_regions:
         comparison = {
-            "a": analyze_segment(analysis, arrays, request.compare.a, row.units).model_dump(),
-            "b": analyze_segment(analysis, arrays, request.compare.b, row.units).model_dump(),
+            key: analyze_segment(analysis, arrays, selection, row.units).model_dump()
+            for key, selection in zip(("a", "b"), compare_regions, strict=True)
         }
     elif beat_match and prior.get("beat_index") and prior["beat_index"] != index:
         previous = next((b for b in analysis.beats if b.index == prior["beat_index"]), None)

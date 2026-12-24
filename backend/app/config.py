@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     max_samples: int = 2_000_000
     ai_provider: str = "none"
     openai_api_key: str = ""
+    gemini_api_key: str = ""
     ai_base_url: str = "https://api.openai.com/v1"
     ai_model: str = ""
     ai_reasoning_effort: Literal["medium"] = "medium"

@@ -6,7 +6,13 @@ import re
 import httpx
 import pytest
 
-from app.ai.providers import DemoProvider, OpenAICompatibleProvider
+from app.ai.providers import (
+    DemoProvider,
+    GeminiProvider,
+    OpenAICompatibleProvider,
+    parse_chat_answer,
+    provider,
+)
 from app.config import Settings, settings
 from app.models import AssistantContext
 
@@ -90,6 +96,116 @@ def test_local_provider_keeps_existing_request_parameters(client, monkeypatch):
     assert "max_completion_tokens" not in body
 
 
+def test_gemini_provider_uses_its_own_key_endpoint_and_model(client, monkeypatch):
+    context = _selected_demo_context(client)
+    captured = {}
+
+    class FakeClient:
+        def __init__(self, **kwargs):
+            captured["client_kwargs"] = kwargs
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def post(self, url, headers, json):
+            captured.update({"url": url, "headers": headers, "body": json})
+            response_body = {
+                "answer": "Synthetic Gemini response.",
+                "confidence": "limited",
+                "referenced_regions": [],
+                "referenced_beats": [],
+                "limitations": [],
+            }
+            return httpx.Response(
+                200,
+                request=httpx.Request("POST", url),
+                json={"choices": [{"message": {"content": json_module.dumps(response_body)}}]},
+            )
+
+    import json as json_module
+
+    monkeypatch.setattr(httpx, "AsyncClient", FakeClient)
+    monkeypatch.setattr(settings, "ai_provider", "gemini")
+    monkeypatch.setattr(settings, "ai_model", "gemini-flash-lite-latest")
+    monkeypatch.setattr(settings, "ai_base_url", "https://api.openai.com/v1")
+    monkeypatch.setattr(settings, "gemini_api_key", "test-gemini-key")
+    monkeypatch.setattr(settings, "openai_api_key", "must-not-be-used")
+
+    assert isinstance(provider(), GeminiProvider)
+    result = asyncio.run(GeminiProvider().answer("Synthetic check", context, []))
+
+    assert result.provider == "gemini"
+    assert result.answer.endswith("Synthetic Gemini response.")
+    assert captured["url"] == (
+        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+    )
+    assert captured["headers"]["Authorization"] == "Bearer test-gemini-key"
+    assert captured["body"]["model"] == "gemini-flash-lite-latest"
+    assert captured["body"]["temperature"] == 0.2
+    assert captured["body"]["max_tokens"] == 1400
+    assert "must-not-be-used" not in json_module.dumps(captured)
+
+
+def test_gemini_provider_does_not_fall_back_to_openai_key(monkeypatch):
+    monkeypatch.setattr(settings, "ai_provider", "gemini")
+    monkeypatch.setattr(settings, "ai_model", "gemini-flash-lite-latest")
+    monkeypatch.setattr(settings, "gemini_api_key", "")
+    monkeypatch.setattr(settings, "openai_api_key", "openai-key")
+
+    assert type(provider()).__name__ == "UnconfiguredProvider"
+
+
+def test_health_reports_gemini_as_configured(client, monkeypatch):
+    monkeypatch.setattr(settings, "ai_provider", "gemini")
+    monkeypatch.setattr(settings, "ai_model", "gemini-flash-lite-latest")
+    monkeypatch.setattr(settings, "gemini_api_key", "test-gemini-key")
+
+    response = client.get("/api/health")
+
+    assert response.status_code == 200
+    assert response.json()["ai_provider"] == "gemini"
+    assert response.json()["ai_configured"] is True
+
+
+def test_greeting_with_selected_segment_skips_ecg_context_and_provider(client, monkeypatch):
+    record = client.post("/api/ecg/demo").json()
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("Greeting attempted to build context or select a provider")
+
+    monkeypatch.setattr("app.main.build_context", unexpected)
+    monkeypatch.setattr("app.main.provider", unexpected)
+    response = client.post(
+        f"/api/ecg/{record['id']}/assistant",
+        json={"message": " Hi! ", "segment": {"start": 6.65, "end": 17.61}},
+    )
+
+    assert response.status_code == 200
+    reply = response.json()
+    assert reply["provider"] == "greeting"
+    assert reply["answer"].startswith("Hi!")
+    assert reply["context"] is None
+    assert reply["referenced_regions"] == []
+    saved = client.get(f"/api/ecg/{record['id']}/conversation").json()
+    assert saved[-1]["references"]["segment"] is None
+    assert saved[-1]["response"]["answer"] == reply["answer"]
+
+
+def test_fenced_gemini_answer_survives_invalid_beat_references():
+    content = '```json\n{"answer":"Readable answer.", "referenced_beats":[7.408, 8.212, 2, true]}\n```'
+    reply = parse_chat_answer(content, "gemini")
+    assert reply.answer == "Readable answer."
+    assert reply.referenced_beats == [2]
+
+
+def test_incomplete_structured_response_is_not_rendered_as_text():
+    with pytest.raises(ValueError, match="invalid answer JSON"):
+        parse_chat_answer('```json\n{"answer": "Truncated', "gemini")
+
+
 def test_ai_reasoning_effort_rejects_values_outside_frozen_choice():
     from pydantic import ValidationError
 
@@ -139,7 +255,7 @@ def test_structured_provider_filters_fabricated_links_and_sends_no_raw_arrays(cl
     assert "raw" not in sent and "filename" not in sent
 
 
-def test_provider_failure_is_an_explicit_recoverable_response(client, monkeypatch):
+def test_provider_failure_is_an_explicit_recoverable_response(client, monkeypatch, caplog):
     record = client.post("/api/ecg/demo").json()
     monkeypatch.setattr(settings, "ai_provider", "local")
     monkeypatch.setattr(settings, "ai_model", "test-model")
@@ -152,6 +268,28 @@ def test_provider_failure_is_an_explicit_recoverable_response(client, monkeypatc
     assert response.status_code == 200
     assert response.json()["provider"] == "error"
     assert "Private upstream error" not in response.text
+    assert "category=network" in caplog.text
+    assert "Private upstream error" not in caplog.text
+
+
+def test_gemini_success_provenance_records_model_response(client, monkeypatch):
+    record = client.post("/api/ecg/demo").json()
+    monkeypatch.setattr(settings, "ai_provider", "gemini")
+    monkeypatch.setattr(settings, "ai_model", "test-gemini-model")
+    monkeypatch.setattr(settings, "gemini_api_key", "test-key")
+
+    async def successful(self, message, context, history):
+        from app.models import AssistantResponse
+
+        return AssistantResponse(answer="Synthetic response", provider="gemini", context=context)
+
+    monkeypatch.setattr(GeminiProvider, "answer", successful)
+    response = client.post(f"/api/ecg/{record['id']}/assistant", json={"message": "Explain"})
+
+    provenance = response.json()["evidence_provenance"]
+    assert provenance["adapter"] == "GeminiProvider"
+    assert provenance["model"] == "test-gemini-model"
+    assert provenance["model_response_received"] is True
 
 
 def test_demo_selection_does_not_leak_whole_record_values(client):

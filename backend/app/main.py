@@ -1,5 +1,6 @@
 import hashlib
 import json
+import logging
 import re
 import secrets
 import shutil
@@ -150,7 +151,7 @@ def assistant_evidence_provenance(context, result, adapter: str, created_at: str
             }
         )
 
-    uses_chat_adapter = adapter == "OpenAICompatibleProvider"
+    uses_chat_adapter = adapter in ("OpenAICompatibleProvider", "GeminiProvider")
     return AssistantEvidenceProvenance(
         schema_version=1,
         recording_revision=context.revision,
@@ -229,9 +230,14 @@ async def value_error(request, exc):
 def health():
     configured = (
         settings.ai_provider == "demo"
-        or settings.ai_provider in ("openai", "local")
+        or settings.ai_provider == "local"
         and bool(settings.ai_model)
-        and (bool(settings.openai_api_key) or settings.ai_provider == "local")
+        or settings.ai_provider == "openai"
+        and bool(settings.ai_model)
+        and bool(settings.openai_api_key)
+        or settings.ai_provider == "gemini"
+        and bool(settings.ai_model)
+        and bool(settings.gemini_api_key)
     )
     return Health(
         status="ok",
@@ -788,31 +794,47 @@ def conversation(record_id: str, request: Request) -> list[dict]:
 
 @app.post("/api/ecg/{record_id}/assistant", response_model=AssistantResponse)
 async def assistant(record_id: str, payload: AssistantRequest, request: Request):
-    with database() as db:
-        row = owned(db, record_id, request.state.owner)
-        try:
-            context = build_context(row, payload)
-        except ContextBudgetExceeded:
-            return AssistantResponse(
-                provider="unavailable",
-                context=None,
-                answer="Assistant context unavailable: selected evidence cannot fit safely. Select a smaller region.",
-                limitations=[
-                    "The 30,000-character context limit was exceeded. No provider request was made."
-                ],
-            )
-        history = [
-            turn
-            for turn in row.conversation
-            if turn.get("references", {}).get("revision") == context.revision
-            and turn.get("references", {}).get("measurement_schema_version") == 2
-        ]
-    # Urgent symptom guidance is available even without an AI provider.
-    if re.search(
+    greeting = re.fullmatch(
+        r"(?:hi|hello|hey|good (?:morning|afternoon|evening))(?:\s+there)?[\s.!?]*",
+        payload.message.strip(),
+        re.IGNORECASE,
+    ) is not None
+    urgent = re.search(
         r"severe chest pain|fainting|severe shortness of breath|can't breathe|cannot breathe",
         payload.message,
         re.IGNORECASE,
-    ):
+    )
+    with database() as db:
+        row = owned(db, record_id, request.state.owner)
+        revision = row.revision
+        context = None
+        if not greeting and not urgent:
+            try:
+                context = build_context(row, payload)
+            except ContextBudgetExceeded:
+                return AssistantResponse(
+                    provider="unavailable",
+                    context=None,
+                    answer="Assistant context unavailable: selected evidence cannot fit safely. Select a smaller region.",
+                    limitations=[
+                        "The 30,000-character context limit was exceeded. No provider request was made."
+                    ],
+                )
+        history = [
+            turn
+            for turn in row.conversation
+            if turn.get("references", {}).get("revision") == revision
+            and turn.get("references", {}).get("measurement_schema_version") == 2
+            and turn.get("response", {}).get("provider") not in ("greeting", "safety", "error", "none")
+        ]
+    # Urgent symptom guidance is available even without an AI provider.
+    if greeting:
+        result = AssistantResponse(
+            answer="Hi! What would you like to know about your ECG?",
+            provider="greeting",
+            answer_kind="conversation",
+        )
+    elif urgent:
         result = AssistantResponse(
             answer="If you are experiencing severe chest pain, fainting, or severe difficulty breathing, seek urgent medical help now or call your local emergency number. Do not wait for ECG Insight to analyze this recording.",
             provider="safety",
@@ -824,19 +846,38 @@ async def assistant(record_id: str, payload: AssistantRequest, request: Request)
         selected_adapter = type(selected_provider).__name__
         try:
             result = await selected_provider.answer(payload.message, context, history)
-        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
+        except (httpx.HTTPError, TimeoutError, ValueError, KeyError, IndexError, TypeError) as exc:
             # Never expose provider credentials, upstream response bodies, or internal endpoints.
+            status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
+            category = (
+                "http_status" if isinstance(exc, httpx.HTTPStatusError)
+                else "timeout" if isinstance(exc, (httpx.TimeoutException, TimeoutError))
+                else "network" if isinstance(exc, httpx.HTTPError)
+                else "invalid_response"
+            )
+            logging.getLogger(__name__).warning(
+                "AI provider request failed: category=%s status=%s", category, status
+            )
+            if status == 429:
+                message = "The AI service is limiting requests right now. Try again later."
+            elif category == "timeout":
+                message = "The AI service took too long to respond. Try asking again."
+            elif category == "invalid_response":
+                message = "The AI service returned an incomplete or unreadable reply. Try asking again."
+            else:
+                message = "The AI service could not answer right now. Try again or use the demo explainer."
             result = AssistantResponse(
-                answer="The AI provider could not complete this request. Your ECG analysis is unchanged. Try again or use the demo explainer.",
+                answer=message,
                 provider="error",
                 limitations=["External AI response unavailable."],
                 context=context,
             )
     created_at = utcnow()
-    result.evidence_provenance = assistant_evidence_provenance(context, result, selected_adapter, created_at)
+    if context is not None:
+        result.evidence_provenance = assistant_evidence_provenance(context, result, selected_adapter, created_at)
     with database() as db:
         row = owned(db, record_id, request.state.owner)
-        if row.revision != context.revision:
+        if row.revision != revision:
             raise HTTPException(
                 409,
                 "Recording configuration changed while the assistant was responding. Ask again using the current analysis.",
@@ -844,12 +885,12 @@ async def assistant(record_id: str, payload: AssistantRequest, request: Request)
         refs = {
             "measurement_schema_version": 2,
             "recording_id": record_id,
-            "revision": context.revision,
+            "revision": revision,
             "segment": {k: context.selected_segment[k] for k in ("start", "end")}
-            if context.selected_segment
+            if context and context.selected_segment
             else None,
-            "beat_index": context.selected_beat.index if context.selected_beat else None,
-            "event_ids": [e.id for e in context.relevant_events],
+            "beat_index": context.selected_beat.index if context and context.selected_beat else None,
+            "event_ids": [e.id for e in context.relevant_events] if context else [],
         }
         row.conversation = [
             *row.conversation,
